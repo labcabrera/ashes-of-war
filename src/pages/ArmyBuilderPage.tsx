@@ -10,6 +10,7 @@ import { useState, type ChangeEvent } from 'react';
 import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import ArmyProblems from '../components/army/ArmyProblems';
 import ArmyBudgetBar from '../components/army/ArmyBudgetBar';
 import ArmyEditor from '../components/army/ArmyEditor';
 import ArmySaveManager from '../components/army/ArmySaveManager';
@@ -150,10 +151,11 @@ export default function ArmyBuilderPage() {
             {army ? (
               <>
                 <Paper sx={{ p: 2 }}>
-                  <Typography variant="subtitle2" gutterBottom>
+                  <Typography variant="h5" component="h2" gutterBottom>
                     {t('army.budget.title')}
                   </Typography>
-                  <ArmyBudgetBar budget={armyBudget(army, unitsById, ruleset)} />
+                  <ArmyBudgetBar key={army.id} budget={armyBudget(army, unitsById, ruleset)} />
+                  {army.mode === 'companies' && <ArmyProblems army={army} />}
                 </Paper>
                 <Paper sx={{ p: 2 }}>
                   <ArmyEditor key={army.id} army={army} list={list} onEditSettings={() => setSettingsOpen('edit')} />

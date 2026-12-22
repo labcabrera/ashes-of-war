@@ -42,7 +42,7 @@ export const veil = alpha(colours.ground, 0.86);
 export const slotStyles = {
   mandatory: { bgcolor: '#26343a', border: `2px solid ${colours.blue}` },
   optional: { bgcolor: colours.panel, border: `2px dashed ${colours.edge}` },
-  missing: { bgcolor: '#3c2420', border: `2px solid ${colours.red}` },
+  missing: { bgcolor: '#3c2420', border: `3px solid ${colours.red}` },
 } as const;
 
 const theme = createTheme({

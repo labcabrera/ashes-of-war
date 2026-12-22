@@ -512,6 +512,7 @@
       "convertHelp": "The current units go to a free company. It cannot go back to free mode."
     },
     "problems": {
+      "none": "The companies have all their mandatory units.",
       "missing": "Unit missing",
       "role": "{{unit}} does not fit this slot",
       "year": "{{unit}} was not available in the year of the list",

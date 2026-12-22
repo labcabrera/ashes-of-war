@@ -14,7 +14,6 @@ import type { useArmyList } from '../../hooks/useArmyList';
 import ConfirmDialog from '../common/ConfirmDialog';
 import AddCompanyDialog from './AddCompanyDialog';
 import ArmyNodeDialog from './ArmyNodeDialog';
-import ArmyProblems from './ArmyProblems';
 import CompanySlotsEditor from './CompanySlotsEditor';
 import { companyName } from './companyText';
 import FreeCompanyUnits from './FreeCompanyUnits';
@@ -95,7 +94,6 @@ export default function ArmyEditor({ army, list, onEditSettings }: Props) {
       {isFree && companies[0] && freeUnits(companies[0].id)}
       {!isFree && (
         <>
-          <ArmyProblems army={army} />
           {companies.length === 0 && <Typography color="text.secondary">{t('army.company.none')}</Typography>}
           <Stack spacing={2}>
             {companies.map((company) => {
@@ -104,7 +102,7 @@ export default function ArmyEditor({ army, list, onEditSettings }: Props) {
               return (
                 <Paper key={company.id} component="section" aria-label={name} variant="outlined" sx={{ p: 2 }}>
                   <Stack direction="row" useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
-                    <Typography variant="subtitle1" component="h3" sx={{ fontWeight: 700 }}>{name}</Typography>
+                    <Typography variant="subtitle1" component="h3" sx={{ typography: 'h6' }}>{name}</Typography>
                     {type && (
                       <Chip
                         size="small"

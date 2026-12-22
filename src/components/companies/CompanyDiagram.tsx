@@ -5,10 +5,10 @@
 import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Unit } from '../../domain/types';
-import { colours, slotStyles, veil } from '../../theme';
+import { colours, motion, slotStyles, veil } from '../../theme';
 import UnitImage from '../units/UnitImage';
 import NatoSymbol, { type SymbolId } from '../symbols/NatoSymbol';
 
@@ -34,7 +34,10 @@ export interface DiagramItem {
 
 const LINE = `2px solid ${colours.blue}`;
 
-function DiagramBox({ item }: { item: DiagramItem }) {
+const contentKey = ({ key, unit }: DiagramItem) => `${key} ${unit?.id}`;
+const allItems = (items: DiagramItem[]): DiagramItem[] => items.flatMap((item) => [item, ...allItems(item.children ?? [])]);
+
+function DiagramBox({ item, isNew }: { item: DiagramItem; isNew: boolean }) {
   const { t } = useTranslation();
   const { title, details, symbol, symbolLabel, mandatory, problem, onClick, actions, anchor, unit } = item;
   const isMissing = problem?.severity === 'error';
@@ -58,9 +61,9 @@ function DiagramBox({ item }: { item: DiagramItem }) {
     </Stack>
   );
   const content = (
-    <Box sx={{ width: '100%' }}>
+    <Box key={unit?.id} sx={{ width: '100%', ...(isNew && { animation: `drop ${motion.slow}` }) }}>
       {unit && (
-        <Box sx={{ position: 'relative', height: 76, overflow: 'hidden', '& img': { transition: 'transform 0.3s ease' } }}>
+        <Box sx={{ position: 'relative', height: 76, overflow: 'hidden', '& img': { transition: `transform ${motion.slow}` } }}>
           <UnitImage unit={unit} sx={{ height: '100%' }} />
           <Box sx={{ position: 'absolute', left: 6, bottom: 6, display: 'grid', p: 0.4, borderRadius: 0.5, bgcolor: veil }}>
             {symbol && <NatoSymbol symbol={symbol} width={30} label={symbolLabel} />}
@@ -106,7 +109,15 @@ function DiagramBox({ item }: { item: DiagramItem }) {
 }
 
 /** Boxes one below another, joined by a line on their left. On a phone it can continue to the next column. */
-function Branch({ items, isTop = false, continues = false }: { items: DiagramItem[]; isTop?: boolean; continues?: boolean }) {
+interface BranchProps {
+  items: DiagramItem[];
+  /** What was in the diagram when it was opened: the rest drops into its place. */
+  initial: ReadonlySet<string>;
+  isTop?: boolean;
+  continues?: boolean;
+}
+
+function Branch({ items, initial, isTop = false, continues = false }: BranchProps) {
   if (items.length === 0) return null;
   return (
     <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, pl: isTop ? { xs: 2.5, md: 0 } : 2.5 }}>
@@ -119,13 +130,13 @@ function Branch({ items, isTop = false, continues = false }: { items: DiagramIte
             pt: 1,
             // Vertical line down to the next box, and a short one to this box.
             '&::before, &::after': { content: '""', position: 'absolute', left: -12 },
-            '&::before': { top: 0, bottom: 0, borderLeft: LINE },
+            '&::before': { top: 0, bottom: 0, borderLeft: LINE, transformOrigin: 'top', animation: `grow-down ${motion.slow} backwards` },
             '&:last-of-type::before': continues ? { bottom: { xs: 0, md: 'auto' }, height: { md: 32 } } : { bottom: 'auto', height: 32 },
-            '&::after': { top: 32, width: 12, borderTop: LINE },
+            '&::after': { top: 32, width: 12, borderTop: LINE, transformOrigin: 'left', animation: `grow ${motion.quick} 0.2s backwards` },
           }}
         >
-          <DiagramBox item={item} />
-          <Branch items={item.children ?? []} />
+          <DiagramBox item={item} isNew={Boolean(item.unit) && !initial.has(contentKey(item))} />
+          <Branch items={item.children ?? []} initial={initial} />
         </Box>
       ))}
     </Box>
@@ -139,6 +150,7 @@ interface Props {
 
 export default function CompanyDiagram({ title, items }: Props) {
   const { t } = useTranslation();
+  const [initial] = useState(() => new Set(allItems(items).map(contentKey)));
   const slots = items.filter(({ children }) => !children);
   // Slots of the company itself share the first column, so that its groups fit side by side.
   const columns = [
@@ -180,11 +192,11 @@ export default function CompanyDiagram({ title, items }: Props) {
                   pl: { md: 2.5 },
                   // Line along the top that joins the columns, and down to the boxes of each one.
                   '&::before, &::after': { content: { xs: 'none', md: '""' }, position: 'absolute', left: 8 },
-                  '&::before': { top: index === 0 ? 0 : 16, height: index === 0 ? 32 : 16, borderLeft: LINE },
-                  '&::after': { top: 16, right: -10, borderTop: index < columns.length - 1 ? LINE : 0 },
+                  '&::before': { top: index === 0 ? 0 : 16, height: index === 0 ? 32 : 16, borderLeft: LINE, transformOrigin: 'top', animation: `grow-down ${motion.quick} backwards` },
+                  '&::after': { top: 16, right: -10, borderTop: index < columns.length - 1 ? LINE : 0, transformOrigin: 'left', animation: `grow ${motion.slow} backwards` },
                 }}
               >
-                <Branch items={column} isTop continues={index < columns.length - 1} />
+                <Branch items={column} initial={initial} isTop continues={index < columns.length - 1} />
               </Box>
             ))}
           </Box>

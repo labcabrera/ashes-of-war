@@ -23,9 +23,9 @@
 
 ## 4. Army builder
 
-- [ ] 4.1 Restyle the diagram, with lines that draw themselves, and tell mandatory, optional and missing slots apart; verify also in greyscale
-- [ ] 4.2 Animate the arrival of units and the count of points; verify that the final figure is exact after quick changes
-- [ ] 4.3 Make the summary of the list clearer: points first, then what is missing; verify with an empty, an incomplete and a complete list
+- [x] 4.1 Restyle the diagram, with lines that draw themselves, and tell mandatory, optional and missing slots apart; verify also in greyscale
+- [x] 4.2 Animate the arrival of units and the count of points; verify that the final figure is exact after quick changes
+- [x] 4.3 Make the summary of the list clearer: points first, then what is missing; verify with an empty, an incomplete and a complete list
 
 ## 5. Home and other pages
 
