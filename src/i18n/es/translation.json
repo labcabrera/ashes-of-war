@@ -397,46 +397,36 @@
   "army": {
     "title": "Constructor de Ejércitos",
     "faction": {
-      "label": "Facción",
-      "german": "Alemán (Wehrmacht)",
-      "soviet-union": "Soviético (Ejército Rojo)"
+      "label": "Facción"
     },
     "year": {
-      "label": "Año"
+      "label": "Año",
+      "any": "Cualquier año"
     },
     "budget": {
       "title": "Presupuesto",
       "points": "Puntos",
-      "overBudget": "Presupuesto excedido"
+      "exceeded": "Superado"
     },
     "units": {
-      "title": "Unidades del ejército",
-      "empty": "Aún no se han añadido unidades.",
-      "selectTitle": "Añadir unidad",
-      "add": "Añadir al ejército",
-      "remove": "Eliminar"
+      "selectTitle": "Añadir unidades",
+      "add": "Añadir unidad",
+      "inYear": "Unidades disponibles en {{year}}",
+      "addNamed": "Añadir {{name}}",
+      "inElement": "{{count}} en este elemento"
     },
     "graph": {
       "title": "Estructura de mando",
       "instructions": "Usa el árbol para organizar el ejército. Cada elemento de mando permite añadir unidades debajo; el ejército también permite añadir nuevas formaciones.",
       "createPrompt": "Crea o selecciona un ejército para comenzar su estructura jerárquica.",
       "navigation": "Árbol de navegación",
-      "children": "Elementos subordinados",
-      "childrenCount_one": "{{count}} subordinado",
-      "childrenCount_other": "{{count}} subordinados",
-      "noChildren": "Este elemento todavía no tiene subordinados.",
-      "unitLeaf": "Las unidades no pueden tener elementos subordinados.",
       "addFormation": "Añadir formación subordinada",
-      "addTo": "Añadir bajo: {{parent}}",
-      "selectParent": "Selecciona un elemento de mando en el árbol para añadir unidades.",
       "edit": "Modificar",
       "label": "Nombre del elemento",
       "formationType": "Tipo de formación",
       "quantity": "Cantidad",
       "deleteTitle": "Eliminar elemento",
       "deletePrompt": "Se eliminará este elemento y toda su estructura subordinada.",
-      "invalidConnectionTitle": "Enlace no válido",
-      "invalidConnection": "Una unidad no puede mandar subordinados ni una formación depender de sí misma o de sus descendientes.",
       "unknownUnit": "Unidad no disponible",
       "kinds": {
         "army": "Ejército",
@@ -447,25 +437,60 @@
       }
     },
     "save": {
-      "title": "Guardar ejército",
+      "title": "Listas guardadas",
       "new": "Nuevo ejército",
       "name": "Nombre del ejército",
-      "saved": "Ejército guardado.",
-      "deleted": "Ejército eliminado."
+      "duplicate": "Duplicar",
+      "copyName": "{{name}} (copia)",
+      "deleteTitle": "Eliminar lista",
+      "deletePrompt": "Se eliminará «{{name}}» de este navegador. No se puede deshacer.",
+      "failed": "El último cambio no se ha podido guardar en este navegador. Exporta la lista para no perderla."
     },
     "export": {
       "success": "Ejército exportado correctamente.",
-      "button": "Exportar"
+      "button": "Exportar lista",
+      "all": "Exportar todas"
     },
     "import": {
-      "success": "Ejército importado correctamente.",
+      "success": "Listas importadas.",
       "error": "Fichero de ejército inválido.",
-      "button": "Importar"
+      "button": "Importar",
+      "partial": "Algunas listas del fichero no se han podido leer y no se han importado."
     },
     "resources": {
       "fuel": "Combustible",
       "logistics": "Logística",
       "intelligence": "Inteligencia"
+    },
+    "settings": {
+      "edit": "Ajustes de la lista"
+    },
+    "unreadable": {
+      "store": "Las listas guardadas en este navegador no se pueden leer. Pueden ser de una versión más reciente de la aplicación. No se han modificado.",
+      "lists_one": "{{count}} lista guardada no se puede leer. Se conserva como estaba.",
+      "lists_other": "{{count}} listas guardadas no se pueden leer. Se conservan como estaban.",
+      "download": "Descargar",
+      "discard": "Descartar",
+      "discardPrompt": "Se eliminarán de este navegador los datos que no se pueden leer. Descárgalos antes si puedes necesitarlos."
+    },
+    "ruleset": {
+      "changed": "Esta lista se editó por última vez con otros valores del juego, así que sus puntos pueden haber cambiado. Los puntos mostrados son los actuales."
+    },
+    "company": {
+      "type": "Tipo de compañía",
+      "noType": "Sin tipo",
+      "slot": "Puesto",
+      "noSlot": "Sin puesto",
+      "missing": "Por debajo del mínimo de {{min}}",
+      "exceededSlot": "Por encima del máximo de {{max}}",
+      "ok": "Entre {{min}} y {{max}}"
+    },
+    "print": {
+      "button": "Vista para imprimir",
+      "print": "Imprimir",
+      "back": "Volver a la lista",
+      "notFound": "Esta lista no está guardada en este navegador.",
+      "profiles": "Perfiles de las unidades"
     }
   },
   "companies": {
@@ -494,6 +519,36 @@
     "rules": {
       "min": "Mínimo",
       "max": "Máximo"
+    },
+    "catalogue": {
+      "german-panzergrenadier-company": {
+        "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega mando, escuadras de panzergranaderos y transporte opcional.",
+        "slots": {
+          "company-hq": "Mando de compañía",
+          "company-command-stand": "Peana de mando de compañía",
+          "company-medic-stand": "Peana sanitaria",
+          "panzergrenadier-sections": "Sección de panzergranaderos",
+          "section-command-stand": "Peana de mando de sección",
+          "panzergrenadier-squad-group": "Escuadra",
+          "panzergrenadier-squad": "Escuadra de panzergranaderos",
+          "squad-transport": "Transporte o semioruga de transporte",
+          "hmg-support": "Peanas de HMG",
+          "8cm-mortar-support": "Peanas de mortero de 8 cm",
+          "towed-anti-tank-support": "Equipo antitanque remolcado",
+          "towed-anti-aircraft-support": "Antiaéreo remolcado"
+        }
+      },
+      "german-infantry-company": {
+        "description": "Compañía de infantería alemana organizada alrededor de un mando de compañía, secciones de fusileros, escuadras de infantería y elementos de apoyo orgánico o agregado.",
+        "slots": {
+          "company-hq": "Mando de compañía",
+          "rifle-sections": "Secciones de fusileros",
+          "rifle-squads": "Escuadras de fusileros",
+          "machine-gun-support": "Ametralladoras",
+          "anti-tank-support": "Cazacarros",
+          "artillery-support": "Artillería"
+        }
+      }
     }
   },
   "campaign": {

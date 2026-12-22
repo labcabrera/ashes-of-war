@@ -93,7 +93,7 @@ export default function CompanyCard({ company, onClick }: Props) {
             color="text.secondary"
             sx={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
           >
-            {company.description}
+            {t(`companies.catalogue.${company.id}.description`)}
           </Typography>
 
           <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mt: 'auto' }}>

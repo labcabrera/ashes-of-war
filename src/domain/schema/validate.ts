@@ -3,7 +3,7 @@
  * belongs to. Used by the tests; the application does not validate its bundled data.
  */
 import type { z } from 'zod';
-import { armyTypeSchema, companySchema, type CompanyUnitRule } from './organisation.ts';
+import { companySchema, type CompanyUnitRule } from './organisation.ts';
 import { rulesetSchema } from './ruleset.ts';
 import { infantryEntrySchema, towedEntrySchema, vehicleEntrySchema } from './unit.ts';
 import { weaponEntrySchema } from './weapon.ts';
@@ -14,7 +14,6 @@ export interface CatalogueSource {
   towed: unknown[];
   weapons: unknown[];
   companies: unknown[];
-  armyTypes: unknown[];
   ruleset: unknown;
 }
 
@@ -29,16 +28,15 @@ export function schemaErrors(schema: z.ZodType, value: unknown, name: string): s
     : result.error.issues.map(({ path, message }) => `${name}: ${path.join('.') || '(entry)'} ${message}`);
 }
 
-function companyUnitIds(rules: CompanyUnitRule[]): string[] {
-  return rules.flatMap((rule) => [...(rule.unitId ? [rule.unitId] : []), ...companyUnitIds(rule.children ?? [])]);
-}
+const allRules = (rules: CompanyUnitRule[]): CompanyUnitRule[] =>
+  rules.flatMap((rule) => [rule, ...allRules(rule.children ?? [])]);
 
 export function validateCatalogue(source: CatalogueSource): string[] {
   const errors: string[] = [];
   /** Units, weapons and companies are looked up by id separately, so they may share one. */
   const seen: Record<string, Set<string>> = {};
 
-  const check = <T>(kind: 'units' | 'weapons' | 'companies' | 'armyTypes', schema: z.ZodType<T>, values: unknown[]): T[] => {
+  const check = <T>(kind: 'units' | 'weapons' | 'companies', schema: z.ZodType<T>, values: unknown[]): T[] => {
     const ids = (seen[kind] ??= new Set());
     return values.flatMap((value, index) => {
       const id = idOf(value, `${kind}[${index}]`);
@@ -57,7 +55,6 @@ export function validateCatalogue(source: CatalogueSource): string[] {
     ...check('units', towedEntrySchema, source.towed),
   ];
   const companies = check('companies', companySchema, source.companies);
-  check('armyTypes', armyTypeSchema, source.armyTypes);
   errors.push(...schemaErrors(rulesetSchema, source.ruleset, 'ruleset'));
 
   const unitIds = new Set([...source.infantry, ...source.vehicles, ...source.towed].map((unit) => idOf(unit, '')));
@@ -68,8 +65,11 @@ export function validateCatalogue(source: CatalogueSource): string[] {
     });
   }
   for (const company of companies) {
-    for (const id of companyUnitIds(company.rules)) {
-      if (!unitIds.has(id)) errors.push(`${company.id}: rules refer to unknown unit "${id}"`);
+    const slotIds = new Set<string>();
+    for (const { id, unitId } of allRules(company.rules)) {
+      if (slotIds.has(id)) errors.push(`${company.id}: rule id "${id}" is repeated`);
+      slotIds.add(id);
+      if (unitId && !unitIds.has(unitId)) errors.push(`${company.id}: rules refer to unknown unit "${unitId}"`);
     }
   }
   return errors;

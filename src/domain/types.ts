@@ -9,7 +9,7 @@ import type { Facing, FactionId, ResourceKey, TowedType, VehicleType, WeaponType
 
 export * from './schema/values.ts';
 export type { CalculatedField } from './ruleset/calculated.ts';
-export type { ArmyType, CompanyType, CompanyUnitRule } from './schema/organisation.ts';
+export type { CompanyType, CompanyUnitRule } from './schema/organisation.ts';
 export type { Ruleset } from './schema/ruleset.ts';
 export type {
   InfantryEntry,

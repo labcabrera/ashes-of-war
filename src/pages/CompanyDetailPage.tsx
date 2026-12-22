@@ -75,7 +75,7 @@ export default function CompanyDetailPage() {
           </Box>
         </Stack>
         <Typography color="text.secondary" sx={{ mt: 2 }}>
-          {company.description}
+          {t(`companies.catalogue.${company.id}.description`)}
         </Typography>
       </Paper>
 

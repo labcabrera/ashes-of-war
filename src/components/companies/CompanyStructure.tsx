@@ -1,11 +1,14 @@
 /**
  * CompanyStructure renders a vertical formation tree for one company.
  */
+import { createContext, useContext } from 'react';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import type { CompanySlotRole, CompanyType, CompanyUnitRule } from '../../domain/types';
 import { unitTypeIconUrl } from '../../utils/images';
 import { useDisplaySettings } from '../../hooks/useDisplaySettings';
+
+const CompanyIdContext = createContext('');
 
 const ROLE_ORDER: CompanySlotRole[] = ['captain', 'section', 'squad', 'support'];
 
@@ -24,6 +27,7 @@ function groupedRules(company: CompanyType): Record<CompanySlotRole, CompanyUnit
 
 function FormationCard({ rule, required }: { rule: CompanyUnitRule; required: boolean }) {
   const { t } = useTranslation();
+  const companyId = useContext(CompanyIdContext);
   const { unitTypeIconStyle } = useDisplaySettings();
 
   return (
@@ -73,7 +77,7 @@ function FormationCard({ rule, required }: { rule: CompanyUnitRule; required: bo
               overflow: 'hidden',
             }}
           >
-            {rule.label}
+            {t(`companies.catalogue.${companyId}.slots.${rule.id}`)}
           </Typography>
           <Typography variant="caption" sx={{ color: 'grey.700', fontSize: '0.62rem' }}>
             {t(`units.types.${rule.unitType}`)}
@@ -303,7 +307,7 @@ export default function CompanyStructure({ company }: { company: CompanyType }) 
         </Box>
 
         <Typography variant="body2" sx={{ mb: 2, textAlign: 'center', fontStyle: 'italic', color: 'grey.700' }}>
-          {company.description}
+          {t(`companies.catalogue.${company.id}.description`)}
         </Typography>
 
         <Box sx={{ pr: { xs: 0, md: 2 } }}>

@@ -13,6 +13,8 @@ export const weaponEntries = Object.values(import.meta.glob<WeaponEntry>('./weap
 export const allCompanies = Object.values(import.meta.glob<CompanyType>('./companies/*/*.json', { eager: true, import: 'default' }));
 
 export const unitEntries: UnitEntry[] = [...infantryEntries, ...vehicleEntries, ...towedEntries];
+export const companiesById: ReadonlyMap<string, CompanyType> = new Map(allCompanies.map((company) => [company.id, company]));
+
 export const ruleset: Ruleset = rulesetJson;
 
 export const { units: allUnits, weapons: allWeapons } = deriveCatalogue(

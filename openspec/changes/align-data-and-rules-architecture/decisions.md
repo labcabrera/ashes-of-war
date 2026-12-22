@@ -85,3 +85,21 @@ Errors noticed and **not** changed, because they need a decision or a better sou
 - Units and weapons no longer keep separate filters: changing tab starts a new search, and going back restores the
   previous one.
 - The "back to catalogue" button also returns to the search the user came from.
+
+## 7. Army builder
+
+- **Review: resource limits** now grow with the points of the list. The old 180-point limits were kept as rates, so a
+  1000-point German list goes from 30 fuel to 167.
+- The army types file (`army-types.json`) was deleted. It only provided those limits; its descriptions and years were
+  never shown. It can be recovered with `git show 23dc40e:src/data/army-types/army-types.json`.
+- **Company slots.** Units fill the innermost slots, and the limits of a group multiply theirs: with 2 to 3 platoons of 2
+  to 3 squads, the company needs 4 to 9 squads. A new unit goes to the slot that needs it most and can be moved by hand.
+- **Review:** the company texts were only in Spanish or English depending on the company. Both languages were completed.
+- Adding the same unit again to an element raises its quantity instead of adding another line.
+- Points and year can be changed after creating the list. A list without a year offers every unit.
+- A list that cannot be read is kept apart and the rest keep working. If the whole store is unreadable, nothing can
+  be saved until the user discards it.
+- A change that cannot be saved stays on screen, so the list can still be exported.
+- A duplicated list keeps the ruleset version of the original. The notice disappears after the first edit.
+- The open list is part of the page address.
+- The printable view has two buttons on screen, which are not printed.

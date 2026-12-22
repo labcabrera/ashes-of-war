@@ -48,13 +48,13 @@
 
 ## 7. Army builder
 
-- [ ] 7.1 Move budget and migrations to `src/domain/army` and add storage version 4 with migrations from 1 to 3; verify existing migration tests still pass and that data with an unknown version is preserved
-- [ ] 7.2 Scale resource limits by points and faction; verify the two resource limit scenarios
-- [ ] 7.3 Add company types to companies, slot assignment to units and slot checks, and move company labels to translations; verify each company scenario
-- [ ] 7.4 Add list year, name search, type filter and repeated adding to the unit selector; verify that a 1941 list does not offer later units
-- [ ] 7.5 Add duplication, delete confirmation, save failure notice, ruleset version notice, and backup of all lists; verify each scenario of the `saved-armies` and `army-builder` specs
-- [ ] 7.6 Add the printable view; verify in the browser print preview that it has no controls
-- [ ] 7.7 Update the saved armies section of `AGENTS.md`; verify it matches the new storage version
+- [x] 7.1 Move budget and migrations to `src/domain/army` and add storage version 4 with migrations from 1 to 3; verify existing migration tests still pass and that data with an unknown version is preserved
+- [x] 7.2 Scale resource limits by points and faction; verify the two resource limit scenarios
+- [x] 7.3 Add company types to companies, slot assignment to units and slot checks, and move company labels to translations; verify each company scenario
+- [x] 7.4 Add list year, name search, type filter and repeated adding to the unit selector; verify that a 1941 list does not offer later units
+- [x] 7.5 Add duplication, delete confirmation, save failure notice, ruleset version notice, and backup of all lists; verify each scenario of the `saved-armies` and `army-builder` specs
+- [x] 7.6 Add the printable view; verify in the browser print preview that it has no controls
+- [x] 7.7 Update the saved armies section of `AGENTS.md`; verify it matches the new storage version
 
 ## 8. Loading and integration checks
 

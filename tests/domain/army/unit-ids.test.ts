@@ -2,9 +2,9 @@
  * Ensures unit ids published in a release can still be resolved to a catalogue unit.
  */
 import { describe, expect, it } from 'vitest';
-import { allUnits } from '../../src/data/catalogue';
-import { renamedUnitIds, resolveUnitId } from '../../src/hooks/migrations/unit-ids';
-import publishedUnitIds from '../fixtures/unit-ids-0.1.1.json';
+import { allUnits } from '../../../src/data/catalogue';
+import { renamedUnitIds, resolveUnitId } from '../../../src/domain/army/unit-ids';
+import publishedUnitIds from '../../fixtures/unit-ids-0.1.1.json';
 
 const currentIds = new Set(allUnits.map((unit) => unit.id));
 

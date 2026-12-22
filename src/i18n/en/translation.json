@@ -383,46 +383,36 @@
   "army": {
     "title": "Army Builder",
     "faction": {
-      "label": "Faction",
-      "german": "German (Wehrmacht)",
-      "soviet-union": "Soviet (Red Army)"
+      "label": "Faction"
     },
     "year": {
-      "label": "Year"
+      "label": "Year",
+      "any": "Any year"
     },
     "budget": {
       "title": "Budget",
       "points": "Points",
-      "overBudget": "Over budget"
+      "exceeded": "Exceeded"
     },
     "units": {
-      "title": "Army Units",
-      "empty": "No units added yet.",
-      "selectTitle": "Add unit",
-      "add": "Add to Army",
-      "remove": "Remove"
+      "selectTitle": "Add units",
+      "add": "Add unit",
+      "inYear": "Units available in {{year}}",
+      "addNamed": "Add {{name}}",
+      "inElement": "{{count}} in this element"
     },
     "graph": {
       "title": "Command Structure",
       "instructions": "Use the tree to organize the army. Each command element can add units below it; the army can also add new formations.",
       "createPrompt": "Create or select an army to begin its hierarchical structure.",
       "navigation": "Navigation tree",
-      "children": "Subordinate elements",
-      "childrenCount_one": "{{count}} subordinate",
-      "childrenCount_other": "{{count}} subordinates",
-      "noChildren": "This element has no subordinates yet.",
-      "unitLeaf": "Units cannot have subordinate elements.",
       "addFormation": "Add subordinate formation",
-      "addTo": "Add under: {{parent}}",
-      "selectParent": "Select a command element in the tree before adding units.",
       "edit": "Edit",
       "label": "Element name",
       "formationType": "Formation type",
       "quantity": "Quantity",
       "deleteTitle": "Delete element",
       "deletePrompt": "This element and its full subordinate branch will be deleted.",
-      "invalidConnectionTitle": "Invalid connection",
-      "invalidConnection": "A unit cannot command subordinates, and a formation cannot report to itself or its descendants.",
       "unknownUnit": "Unavailable unit",
       "kinds": {
         "army": "Army",
@@ -433,25 +423,60 @@
       }
     },
     "save": {
-      "title": "Save Army",
+      "title": "Saved lists",
       "new": "New army",
       "name": "Army Name",
-      "saved": "Army saved.",
-      "deleted": "Army deleted."
+      "duplicate": "Duplicate",
+      "copyName": "{{name}} (copy)",
+      "deleteTitle": "Delete list",
+      "deletePrompt": "“{{name}}” will be deleted from this browser. This cannot be undone.",
+      "failed": "The last change could not be saved in this browser. Export the list to avoid losing it."
     },
     "export": {
       "success": "Army exported successfully.",
-      "button": "Export"
+      "button": "Export list",
+      "all": "Export all"
     },
     "import": {
-      "success": "Army imported successfully.",
+      "success": "Lists imported.",
       "error": "Invalid army file.",
-      "button": "Import"
+      "button": "Import",
+      "partial": "Some lists in the file could not be read and were not imported."
     },
     "resources": {
       "fuel": "Fuel",
       "logistics": "Logistics",
       "intelligence": "Intelligence"
+    },
+    "settings": {
+      "edit": "List settings"
+    },
+    "unreadable": {
+      "store": "The lists saved in this browser cannot be read. They may come from a newer version of the application. They have not been changed.",
+      "lists_one": "{{count}} saved list cannot be read. It is kept as it was.",
+      "lists_other": "{{count}} saved lists cannot be read. They are kept as they were.",
+      "download": "Download",
+      "discard": "Discard",
+      "discardPrompt": "The data that cannot be read will be deleted from this browser. Download it first if you may need it."
+    },
+    "ruleset": {
+      "changed": "This list was last edited with other game values, so its points may have changed. The points shown are the current ones."
+    },
+    "company": {
+      "type": "Company type",
+      "noType": "No type",
+      "slot": "Slot",
+      "noSlot": "No slot",
+      "missing": "Below the minimum of {{min}}",
+      "exceededSlot": "Above the maximum of {{max}}",
+      "ok": "Between {{min}} and {{max}}"
+    },
+    "print": {
+      "button": "Printable view",
+      "print": "Print",
+      "back": "Back to the list",
+      "notFound": "This list is not saved in this browser.",
+      "profiles": "Unit profiles"
     }
   },
   "companies": {
@@ -480,6 +505,36 @@
     "rules": {
       "min": "Minimum",
       "max": "Maximum"
+    },
+    "catalogue": {
+      "german-panzergrenadier-company": {
+        "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields a headquarters, panzergrenadier squads and optional transport.",
+        "slots": {
+          "company-hq": "Company headquarters",
+          "company-command-stand": "Company command stand",
+          "company-medic-stand": "Medic stand",
+          "panzergrenadier-sections": "Panzergrenadier platoon",
+          "section-command-stand": "Platoon command stand",
+          "panzergrenadier-squad-group": "Squad",
+          "panzergrenadier-squad": "Panzergrenadier squad",
+          "squad-transport": "Transport or half-track",
+          "hmg-support": "HMG stands",
+          "8cm-mortar-support": "8 cm mortar stands",
+          "towed-anti-tank-support": "Towed anti-tank gun",
+          "towed-anti-aircraft-support": "Towed anti-aircraft gun"
+        }
+      },
+      "german-infantry-company": {
+        "description": "German infantry company built around a company headquarters, rifle platoons, infantry squads and organic or attached support.",
+        "slots": {
+          "company-hq": "Company headquarters",
+          "rifle-sections": "Rifle platoons",
+          "rifle-squads": "Rifle squads",
+          "machine-gun-support": "Machine guns",
+          "anti-tank-support": "Tank destroyers",
+          "artillery-support": "Artillery"
+        }
+      }
     }
   },
   "campaign": {

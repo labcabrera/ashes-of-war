@@ -55,8 +55,7 @@ const company = {
   name: 'Company',
   faction: 'german',
   classification: 'infantry',
-  description: 'A company.',
-  rules: [{ id: 'hq', role: 'captain', label: 'HQ', unitType: 'infantry', unitId: 'german-squad', min: 1, max: 1 }],
+  rules: [{ id: 'hq', role: 'captain', unitType: 'infantry', unitId: 'german-squad', min: 1, max: 1 }],
 };
 
 const valid: CatalogueSource = {
@@ -65,7 +64,6 @@ const valid: CatalogueSource = {
   towed: [towed],
   weapons: [weapon],
   companies: [company],
-  armyTypes: [{ id: 'early', name: 'Early', description: 'Early war', pointBudget: 180, resourcePools: [] }],
   ruleset,
 };
 const without = (value: object, key: string) => Object.fromEntries(Object.entries(value).filter(([k]) => k !== key));

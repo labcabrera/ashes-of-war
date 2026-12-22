@@ -18,6 +18,7 @@ import { DisplaySettingsProvider } from './hooks/useDisplaySettings';
 
 const ArmyBuilderPage = lazy(() => import('./pages/ArmyBuilderPage'));
 const BalancePage = lazy(() => import('./pages/BalancePage'));
+const ArmyPrintPage = lazy(() => import('./pages/ArmyPrintPage'));
 const CompaniesPage = lazy(() => import('./pages/CompaniesPage'));
 const CompanyDetailPage = lazy(() => import('./pages/CompanyDetailPage'));
 
@@ -44,6 +45,8 @@ const router = createBrowserRouter([
       { path: 'wiki/:articleId', element: <WikiArticlePage /> },
     ],
   },
+  // Outside the layout: a printed list has no navigation.
+  { path: '/army-builder/print/:armyId', element: <ArmyPrintPage /> },
 ]);
 
 export default function App() {

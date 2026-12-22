@@ -38,8 +38,8 @@ Only run these when explicitly asked:
 | --- | --- |
 | `src/App.tsx`, `src/pages` | Router and route-level views |
 | `src/components/<area>` | Components grouped by feature |
-| `src/hooks` | State, filters and persistence; stored-data migrations in `migrations/` |
-| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting). No React, DOM or app imports |
+| `src/hooks` | State, filters and persistence |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists). No React, DOM or app imports |
 | `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
@@ -68,24 +68,29 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Ids start with the faction (`german-...`, `soviet-union-...`) and are the lookup key everywhere: weapon
   references, descriptions and images. File names do not always match the id.
 - Saved armies store unit ids, and a unit whose id no longer exists silently stops counting towards the
-  budget. Renaming a published unit id requires an entry in `src/hooks/migrations/unit-ids.ts`. Do not
+  budget. Renaming a published unit id requires an entry in `src/domain/army/unit-ids.ts`. Do not
   remove one without deciding what happens to existing armies.
 - Weapon images are resolved from the id by `src/utils/images.ts`, which also maps weapon id prefixes to
   factions. Extend it when adding weapons for another faction.
 
 ## Saved armies
 
-- Key `aow:armies`, managed by `src/hooks/useArmyList.ts`. An army is a flat list of nodes linked by
-  `parentId`: exactly one `army` root, no cycles, and `unit` nodes never have children.
-- `migrateArmiesStore` in `src/hooks/migrations/armies.ts` handles both stored data and imported
-  `.aow.json` files. It silently drops invalid armies and returns an empty store for unknown versions, and
-  outdated data is overwritten with the result.
+- Key `aow:armies`. `src/hooks/useArmyList.ts` reads and writes it; the logic is in `src/domain/army`: `store`
+  (versions and migrations), `edit` (changes), `budget` (limits) and `company` (slot checks).
+- An army is a flat list of nodes linked by `parentId`: exactly one `army` root, no cycles, and `unit` nodes never
+  have children.
+- `migrateArmiesStore` handles both stored data and imported `.aow.json` files. Armies it cannot read are kept in
+  `unreadable`, and data of an unknown version blocks saving, until the user discards them. Never drop either.
 - Any change to the persisted shape needs a bump of `ARMIES_SCHEMA_VERSION`, a migration from every earlier
-  version, and a test. Tightening `isArmy` or `isNode` can delete armies that are valid today.
+  version, and a test. Tightening `isArmy` or `isNode` can make armies that are valid today unreadable.
+- `normalizeArmy` and `normalizeNode` copy known fields only: add new fields there or they are lost on load.
+- Units store the `slotId` of their company type. Renaming a published company id or slot id breaks that link.
+- Limits and company checks only warn. They never prevent saving.
 
 ## Text and content
 
 - Never hardcode UI text: use `t()` and add the key to both translation files.
+- Company texts are in both translation files, under `companies.catalogue.<id>`.
 - Unit and weapon texts go in both `descriptions.json` files, keyed by id. Read them with `getDescription`,
   which falls back to the other language.
 - Rules and wiki pages are AsciiDoc. A new page needs an entry in the section's `index.json` and its
