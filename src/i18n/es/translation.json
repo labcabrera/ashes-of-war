@@ -528,8 +528,10 @@
     "notFound": "Compañía no encontrada.",
     "back": "Volver a compañías",
     "cards": {
-      "required": "{{count}} requeridas",
-      "optional": "{{count}} opcionales"
+      "mandatory_one": "{{count}} unidad obligatoria",
+      "mandatory_other": "{{count}} unidades obligatorias",
+      "minimumPoints": "desde {{points}} pts",
+      "unavailable": "incompleta en {{year}}"
     },
     "sidebar": {
       "filters": "Filtros",

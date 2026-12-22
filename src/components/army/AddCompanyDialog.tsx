@@ -1,38 +1,56 @@
 /**
  * AddCompanyDialog - chooses the type of a new company, or a free one.
  */
-import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, List, ListItemButton, ListItemText } from '@mui/material';
+import {
+  Box, Button, Card, CardActionArea, Dialog, DialogActions, DialogContent, DialogTitle, Typography,
+} from '@mui/material';
+import DashboardCustomizeIcon from '@mui/icons-material/DashboardCustomize';
 import { useTranslation } from 'react-i18next';
 import { allCompanies } from '../../data/catalogue';
-import type { FactionId } from '../../domain/types';
-import NatoSymbol from '../symbols/NatoSymbol';
+import type { Army } from '../../domain/army/types';
+import { photoCardSx } from '../common/photoCard';
+import CompanyCard from '../companies/CompanyCard';
 
 interface Props {
-  faction?: FactionId;
+  army: Army;
   onAdd: (companyTypeId?: string) => void;
   onClose: () => void;
 }
 
-export default function AddCompanyDialog({ faction, onAdd, onClose }: Props) {
+export default function AddCompanyDialog({ army, onAdd, onClose }: Props) {
   const { t } = useTranslation();
-  const types = allCompanies.filter((company) => !faction || company.faction === faction);
+  const types = allCompanies.filter(({ faction }) => !army.faction || faction === army.faction);
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle>{t('army.company.add')}</DialogTitle>
+    <Dialog open onClose={onClose} fullWidth maxWidth="md">
+      <DialogTitle>
+        {t('army.company.add')}
+        <Typography variant="body2" color="text.secondary">
+          {[army.faction && t(`factions.${army.faction}`), army.year].filter(Boolean).join(' · ')}
+        </Typography>
+      </DialogTitle>
       <DialogContent>
-        <List disablePadding>
-          {types.map(({ id, name, classification, draft }) => (
-            <ListItemButton key={id} divider onClick={() => onAdd(id)} sx={{ gap: 2 }}>
-              <NatoSymbol symbol={classification} />
-              <ListItemText primary={name} secondary={t(`companies.catalogue.${id}.description`)} />
-              {draft && <Chip size="small" color="warning" variant="outlined" label={t('companies.draft')} />}
-            </ListItemButton>
+        <Box
+          sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 2, pt: 0.5 }}
+        >
+          {types.map((company) => (
+            <CompanyCard key={company.id} company={company} year={army.year} onClick={() => onAdd(company.id)} />
           ))}
-          <ListItemButton onClick={() => onAdd()}>
-            <ListItemText primary={t('army.company.free')} secondary={t('army.company.freeDescription')} />
-          </ListItemButton>
-        </List>
+          <Card sx={{ ...photoCardSx, border: '1px dashed', borderColor: 'primary.light', bgcolor: 'transparent' }}>
+            <CardActionArea
+              onClick={() => onAdd()}
+              sx={{ height: '100%', p: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 1, textAlign: 'center' }}
+            >
+              <DashboardCustomizeIcon color="secondary" sx={{ fontSize: 44 }} />
+              <Typography component="h3" sx={{ fontWeight: 700 }}>
+                {t('army.company.free')}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {t('army.company.freeDescription')}
+              </Typography>
+            </CardActionArea>
+          </Card>
+        </Box>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose}>{t('common.cancel')}</Button>

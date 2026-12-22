@@ -528,8 +528,10 @@
     "notFound": "Company not found.",
     "back": "Back to companies",
     "cards": {
-      "required": "{{count}} required",
-      "optional": "{{count}} optional"
+      "mandatory_one": "{{count}} mandatory unit",
+      "mandatory_other": "{{count}} mandatory units",
+      "minimumPoints": "from {{points}} pts",
+      "unavailable": "incomplete in {{year}}"
     },
     "sidebar": {
       "filters": "Filters",

@@ -11,8 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { unitsById } from '../../data/catalogue';
 import type { NodeChanges } from '../../domain/army/edit';
 import type { Army, ArmyNode } from '../../domain/army/types';
-import type { Unit } from '../../domain/types';
-import { factionFlagUrl, unitImageUrl } from '../../utils/images';
+import UnitImage from '../units/UnitImage';
 import ArmyNodeDialog from './ArmyNodeDialog';
 import { unitName } from './companyText';
 import UnitPickerDialog from './UnitPickerDialog';
@@ -23,20 +22,6 @@ interface Props {
   onAddUnit: (unitId: string) => void;
   onUpdate: (nodeId: string, changes: NodeChanges) => void;
   onDelete: (nodeId: string) => void;
-}
-
-function UnitThumbnail({ unit }: { unit: Unit }) {
-  const flagUrl = factionFlagUrl(unit.faction);
-  const [image, setImage] = useState(unit.imageUrl ?? unitImageUrl(unit.faction, unit.id));
-  return (
-    <Box
-      component="img"
-      src={image}
-      alt=""
-      onError={() => setImage(flagUrl)}
-      sx={{ width: 56, height: 40, objectFit: image === flagUrl ? 'contain' : 'cover', borderRadius: 0.75, flexShrink: 0 }}
-    />
-  );
 }
 
 export default function FreeCompanyUnits({ army, companyId, onAddUnit, onUpdate, onDelete }: Props) {
@@ -60,7 +45,7 @@ export default function FreeCompanyUnits({ army, companyId, onAddUnit, onUpdate,
           ].filter(Boolean).join(' · ');
           return (
             <ListItem key={node.id} disableGutters divider sx={{ gap: 1, flexWrap: 'wrap' }}>
-              {unit && <UnitThumbnail unit={unit} />}
+              {unit && <UnitImage unit={unit} sx={{ width: 84, height: 54, borderRadius: 0.75, flexShrink: 0 }} />}
               <Box sx={{ flex: '1 1 160px', minWidth: 0 }}>
                 <Typography variant="body2" sx={{ fontWeight: 700 }}>{name}</Typography>
                 <Typography variant="caption" color="text.secondary">{details}</Typography>

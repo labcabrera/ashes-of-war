@@ -5,6 +5,7 @@ import { allUnits, companiesById, ruleset } from '../../src/data/catalogue';
 import { addCompany, createArmy, fillSlot } from '../../src/domain/army/edit';
 import { catalogue } from '../../src/data/catalogue';
 import type { Army } from '../../src/domain/army/types';
+import { DisplaySettingsProvider } from '../../src/hooks/useDisplaySettings';
 import { ARMIES_KEY } from '../../src/hooks/useArmyList';
 import i18n from '../../src/i18n';
 import ArmyBuilderPage from '../../src/pages/ArmyBuilderPage';
@@ -20,7 +21,7 @@ function open(value?: object) {
   else localStorage.removeItem(ARMIES_KEY);
   return render(
     <MemoryRouter initialEntries={['/army-builder?army=army']}>
-      <ArmyBuilderPage />
+      <DisplaySettingsProvider><ArmyBuilderPage /></DisplaySettingsProvider>
     </MemoryRouter>,
   );
 }
@@ -91,7 +92,7 @@ describe('a free list', () => {
 describe('a list of companies', () => {
   it('adds companies of its faction, repeated or free', () => {
     open({ ...companies, nodes: companies.nodes.slice(0, 1) });
-    for (const name of [/^.*Panzerkompanie/, /^.*Panzerkompanie/, /^Free company/]) {
+    for (const name of [/^Panzerkompanie/, /^Panzerkompanie/, /^Free company/]) {
       click('Add company');
       expect(dialog().queryByText('Tankovaya rota')).toBeNull();
       fireEvent.click(dialog().getByRole('button', { name }));

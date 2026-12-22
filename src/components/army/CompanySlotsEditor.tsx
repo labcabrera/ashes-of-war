@@ -56,11 +56,12 @@ export default function CompanySlotsEditor({ army, companyId, type, name, onAddG
       key: node?.id ?? `${parentId}-${rule.id}-${number}`,
       anchor: slotAnchor(position),
       title,
+      unit,
       symbol,
       symbolLabel: symbol && symbolName(symbol, t),
       mandatory,
       details: node
-        ? [slotName(type.id, rule.id, t), unit && `${unit.cost} ${t('units.sidebar.costUnit')}`].filter(Boolean).join(' · ')
+        ? slotName(type.id, rule.id, t)
         : t('army.company.choose'),
       problem: reason && {
         severity: reason === 'missing' ? 'error' : 'warning',

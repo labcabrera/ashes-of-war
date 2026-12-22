@@ -7,7 +7,9 @@ import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { Unit } from '../../domain/types';
 import { slotStyles } from '../../theme';
+import UnitImage from '../units/UnitImage';
 import NatoSymbol, { type SymbolId } from '../symbols/NatoSymbol';
 
 export interface DiagramItem {
@@ -19,6 +21,8 @@ export interface DiagramItem {
   symbol?: SymbolId;
   symbolLabel?: string;
   mandatory: boolean;
+  /** Unit in the slot. Its photograph is what tells a filled slot from an empty one. */
+  unit?: Unit;
   /** Shown in the box, as an error or as a warning. */
   problem?: { severity: 'error' | 'warning'; text: string };
   onClick?: () => void;
@@ -33,11 +37,11 @@ const lineColour = 'primary.main';
 
 function DiagramBox({ item }: { item: DiagramItem }) {
   const { t } = useTranslation();
-  const { title, details, symbol, symbolLabel, mandatory, problem, onClick, actions, anchor } = item;
+  const { title, details, symbol, symbolLabel, mandatory, problem, onClick, actions, anchor, unit } = item;
   const isMissing = problem?.severity === 'error';
-  const content = (
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', width: '100%', textAlign: 'left', color: 'text.primary' }}>
-      {symbol && <NatoSymbol symbol={symbol} width={36} label={symbolLabel} />}
+  const text = (
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', width: '100%', p: 1, pr: actions && !unit ? 4.5 : 1, textAlign: 'left', color: 'text.primary' }}>
+      {symbol && !unit && <NatoSymbol symbol={symbol} width={36} label={symbolLabel} />}
       <Box sx={{ minWidth: 0, flex: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.2, overflowWrap: 'anywhere' }}>
           {title}
@@ -54,6 +58,26 @@ function DiagramBox({ item }: { item: DiagramItem }) {
       </Box>
     </Stack>
   );
+  const content = (
+    <Box sx={{ width: '100%' }}>
+      {unit && (
+        <Box sx={{ position: 'relative', height: 76, overflow: 'hidden', '& img': { transition: 'transform 0.3s ease' } }}>
+          <UnitImage unit={unit} sx={{ height: '100%' }} />
+          <Box sx={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 -28px 24px -12px rgba(13,17,21,0.75)' }} />
+          <Box sx={{ position: 'absolute', left: 6, bottom: 6, display: 'grid', p: 0.4, borderRadius: 0.5, bgcolor: 'rgba(13,17,21,0.8)' }}>
+            {symbol && <NatoSymbol symbol={symbol} width={30} label={symbolLabel} />}
+          </Box>
+          <Typography
+            variant="caption"
+            sx={{ position: 'absolute', right: 6, bottom: 6, px: 0.75, borderRadius: 0.5, fontWeight: 700, bgcolor: 'rgba(13,17,21,0.8)' }}
+          >
+            {unit.cost} {t('units.sidebar.costUnit')}
+          </Typography>
+        </Box>
+      )}
+      {text}
+    </Box>
+  );
 
   return (
     <Box
@@ -61,8 +85,8 @@ function DiagramBox({ item }: { item: DiagramItem }) {
       data-slot={mandatory ? 'mandatory' : 'optional'}
       sx={{
         ...slotStyles[isMissing ? 'missing' : mandatory ? 'mandatory' : 'optional'],
-        display: 'flex',
-        alignItems: 'center',
+        position: 'relative',
+        overflow: 'hidden',
         width: { xs: '100%', md: 200 },
         borderRadius: 1,
         scrollMarginTop: 96,
@@ -70,13 +94,15 @@ function DiagramBox({ item }: { item: DiagramItem }) {
       }}
     >
       {onClick ? (
-        <ButtonBase onClick={onClick} sx={{ flex: 1, minWidth: 0, p: 1 }}>
+        <ButtonBase onClick={onClick} sx={{ width: '100%', color: 'text.primary', '&:hover': { bgcolor: 'action.hover' }, '&:hover img': { transform: 'scale(1.05)' } }}>
           {content}
         </ButtonBase>
       ) : (
-        <Box sx={{ flex: 1, minWidth: 0, p: 1 }}>{content}</Box>
+        content
       )}
-      {actions}
+      {actions && (
+        <Box sx={{ position: 'absolute', top: 4, right: 4, borderRadius: '50%', bgcolor: 'rgba(13,17,21,0.7)' }}>{actions}</Box>
+      )}
     </Box>
   );
 }

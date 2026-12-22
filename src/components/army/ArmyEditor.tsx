@@ -136,7 +136,7 @@ export default function ArmyEditor({ army, list, onEditSettings }: Props) {
 
       {isAdding && (
         <AddCompanyDialog
-          faction={army.faction}
+          army={army}
           onClose={() => setIsAdding(false)}
           onAdd={(companyTypeId) => {
             list.addCompany(army.id, companyTypeId);

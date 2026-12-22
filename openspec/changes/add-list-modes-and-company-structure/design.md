@@ -117,7 +117,12 @@ The diagram always uses these symbols. The existing pictogram/NATO setting still
 uses the new symbols too. The old PNG files in `nato/` are deleted. A box shows the symbol of its unit, or that of the
 first role or type its slot accepts when empty.
 
-### 8. Example companies
+### 8. Photographs show what has been chosen
+
+A filled slot shows the photograph of its unit with the symbol on top; an empty one, only the symbol. Company cards
+show their main unit, worked out from the slots and the year of the list, so there are no covers to maintain.
+
+### 9. Example companies
 
 They only use units already in the catalogue. Sizes are examples for playing, not historical claims, and are drafts.
 
