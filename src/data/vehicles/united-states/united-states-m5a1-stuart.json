@@ -1,0 +1,77 @@
+{
+  "id": "united-states-m5a1-stuart",
+  "name": "M5A1 Stuart",
+  "type": "tank",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Cadillac / Massey-Harris / American Car and Foundry",
+    "modelFamily": "M3 Stuart",
+    "crew": 4,
+    "combatWeightTons": 15.38,
+    "engine": "2 × Cadillac Series 42, 296 hp",
+    "unitsBuilt": 6810,
+    "productionStart": 1942,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 58,
+      "offRoad": 39
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 44,
+        "inclinationDeg": 23
+      },
+      "side": {
+        "thicknessMM": 29,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 25,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 13,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M3_Stuart"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 3
+    },
+    "weapons": [
+      {
+        "id": "united-states-37mm-m6",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

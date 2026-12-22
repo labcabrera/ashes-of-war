@@ -5,33 +5,33 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Demag / Büssing-NAG",
     "modelFamily": "Sd.Kfz. 250",
     "crew": 3,
-    "combatWeightTons": 6,
+    "combatWeightTons": 6.02,
     "engine": "Maybach HL 42 TRKM, 100 PS",
     "unitsBuilt": 339,
-    "productionStart": 1943,
+    "productionStart": 1942,
     "productionEnd": 1944,
     "speedKmh": {
       "road": 60,
-      "offRoad": 25,
+      "offRoad": 10,
       "sustainedMarch": 35
     },
     "armor": {
       "front": {
-        "thicknessMM": 15,
+        "thicknessMM": 14.5,
         "inclinationDeg": 30
       },
       "side": {
         "thicknessMM": 8,
-        "inclinationDeg": 22
+        "inclinationDeg": 35
       },
       "rear": {
-        "thicknessMM": 8,
-        "inclinationDeg": 0
+        "thicknessMM": 10,
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 6,
@@ -39,7 +39,8 @@
         "notes": "Open-topped turret roof and hull floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._250"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Sd.Kfz._250",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Sd.Kfz._250."
   },
   "game": {
     "resourceCosts": {

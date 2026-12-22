@@ -8,8 +8,14 @@
   "faction": "soviet-union",
   "from": 1942,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 9,
+    "sourceUrl": "https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+    "sourceNotes": "Squad of July 1942. Guards units had more light machine guns than other rifle units. The unit keeps 10 members in the game."
+  },
   "game": {
-    "cost": 14,
+    "cost": 11,
     "movement": {
       "tactical": {
         "road": 10,
@@ -30,7 +36,18 @@
     "resourceCosts": {
       "logistics": 5
     },
-    "weapons": [],
+    "weapons": [
+      {
+        "id": "soviet-union-dp",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "soviet-union-mosin-nagant-m1891-30",
+        "count": 9,
+        "type": "normal"
+      }
+    ],
     "resilience": 3,
     "recover": 4,
     "morale": 4,

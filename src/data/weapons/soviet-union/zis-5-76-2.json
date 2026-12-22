@@ -1,0 +1,77 @@
+{
+  "id": "soviet-union-zis-5-76-2",
+  "name": "76.2 mm ZiS-5",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 76.2,
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 662
+    },
+    "typicalAmmunition": [
+      "BR-350A APHEBC",
+      "BR-350B APHEBC",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=KV-1",
+    "notes": "Main gun of the KV-1 from 1941, related to the F-34 of the T-34 and with similar ammunition.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-350B",
+        "projectileWeightKg": 6.5,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 86
+          },
+          {
+            "rangeM": 300,
+            "penetrationMM": 81
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 75
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 68
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 62
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -2,
+        "characteristics": [
+          "area-3"
+        ]
+      }
+    ]
+  }
+}

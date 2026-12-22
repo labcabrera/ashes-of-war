@@ -5,7 +5,7 @@
   "faction": "united-states",
   "from": 1941,
   "to": 1945,
-  "reviewedAt": "2026-06-28",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "American Car & Foundry",
     "modelFamily": "M3 Stuart",
@@ -16,19 +16,19 @@
     "productionEnd": 1943,
     "speedKmh": {
       "road": 58,
-      "offRoad": 30
+      "offRoad": 32
     },
     "armor": {
       "front": {
-        "thicknessMM": 51,
-        "inclinationDeg": 16
+        "thicknessMM": 45,
+        "inclinationDeg": 23
       },
       "side": {
-        "thicknessMM": 28,
+        "thicknessMM": 25,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 28,
+        "thicknessMM": 25,
         "inclinationDeg": 0
       },
       "exposed": {
@@ -36,8 +36,8 @@
         "inclinationDeg": 0
       }
     },
-    "sourceUrl": "https://afvdatabase.com/usa/m3stuart.html",
-    "sourceNotes": "Off-road speed: https://ww2db.com/vehicle_spec.php?q=a300. End of production: https://en.wikipedia.org/wiki/M3_Stuart. No sustained march speed found."
+    "sourceUrl": "https://wikitanks.com/index.php?title=M3_Stuart",
+    "sourceNotes": "Values that WikiTanks does not give: https://afvdatabase.com/usa/m3stuart.html. End of production: https://en.wikipedia.org/wiki/M3_Stuart. No sustained march speed found."
   },
   "game": {
     "resourceCosts": {
@@ -54,6 +54,16 @@
         "id": "united-states-browning-m1919",
         "count": 1,
         "type": "hull"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "turret"
       }
     ],
     "keywords": [

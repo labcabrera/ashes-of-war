@@ -5,34 +5,34 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "FAMO / Daimler-Benz / MAN",
     "modelFamily": "Panzer II",
     "crew": 4,
     "combatWeightTons": 10.8,
     "engine": "Maybach HL 62 TR, 140 PS",
-    "unitsBuilt": 1217,
+    "unitsBuilt": 853,
     "productionStart": 1942,
     "productionEnd": 1944,
     "speedKmh": {
       "road": 40,
-      "offRoad": 22,
+      "offRoad": 20,
       "sustainedMarch": 28
     },
     "armor": {
       "front": {
-        "thicknessMM": 30,
-        "inclinationDeg": 21,
-        "notes": "Panzer II hull glacis plate."
+        "thicknessMM": 35,
+        "inclinationDeg": 13,
+        "notes": "Hull front plate."
       },
       "side": {
         "thicknessMM": 15,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 10,
-        "inclinationDeg": 0
+        "thicknessMM": 15,
+        "inclinationDeg": 7
       },
       "exposed": {
         "thicknessMM": 5,
@@ -40,7 +40,8 @@
         "notes": "Open-topped superstructure with thin gun-shield only."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Marder_II"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Marder_II",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Marder_II."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-pak-40-l46",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

@@ -1,0 +1,73 @@
+{
+  "id": "soviet-union-20-k",
+  "name": "45 mm 20-K",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1933,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 45,
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 760
+    },
+    "typicalAmmunition": [
+      "BR-240SP AP",
+      "B-240 APHE",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=T-26",
+    "notes": "Tank gun of the T-26, BT-7, T-70 and BA-10. It could pierce any German tank of 1941 at short range, but not the later ones.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-240SP",
+        "projectileWeightKg": 1.43,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 43
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 36
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 31
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 28
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "35/10/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "35/10/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -1,
+        "characteristics": [
+          "area-2"
+        ]
+      }
+    ]
+  }
+}

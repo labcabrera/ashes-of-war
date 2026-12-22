@@ -5,12 +5,12 @@
   "faction": "german",
   "from": 1940,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krauss-Maffei / Borgward / Saurer",
     "modelFamily": "Sd.Kfz. 7",
     "crew": 8,
-    "combatWeightTons": 11.55,
+    "combatWeightTons": 11.53,
     "engine": "Maybach HL 62 TUK, 140 PS",
     "unitsBuilt": 750,
     "productionStart": 1940,
@@ -40,7 +40,8 @@
         "notes": "Open cargo bed mounting the unshielded 2cm Flakvierling 38 quad gun and its standing crew."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sd.Kfz._7"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Sd.Kfz._7",
+    "sourceNotes": "Values that WikiTanks does not give, such as the off-road speed: https://en.wikipedia.org/wiki/Sd.Kfz._7."
   },
   "game": {
     "resourceCosts": {

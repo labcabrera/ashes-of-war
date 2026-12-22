@@ -5,33 +5,32 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Alkett / MIAG",
     "modelFamily": "StuG III",
     "crew": 4,
     "combatWeightTons": 23.9,
     "engine": "Maybach HL 120 TRM, 300 PS",
-    "unitsBuilt": 7720,
+    "unitsBuilt": 8423,
     "productionStart": 1942,
     "productionEnd": 1945,
     "speedKmh": {
-      "road": 38,
-      "offRoad": 16,
+      "road": 40,
+      "offRoad": 24,
       "sustainedMarch": 24
     },
     "armor": {
       "front": {
         "thicknessMM": 80,
-        "inclinationDeg": 9,
-        "notes": "Single-piece 80mm glacis plate (some early Ausf. G used 50+30mm appliqué); plus 5mm Schürzen side skirts standoff armour from 1943, not separately modelled."
+        "inclinationDeg": 10
       },
       "side": {
         "thicknessMM": 30,
-        "inclinationDeg": 0
+        "inclinationDeg": 11
       },
       "rear": {
-        "thicknessMM": 30,
+        "thicknessMM": 50,
         "inclinationDeg": 10
       },
       "exposed": {
@@ -40,7 +39,8 @@
         "notes": "Superstructure and hull roof; commander's cupola added from late 1942."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/StuG_III"
+    "sourceUrl": "https://wikitanks.com/index.php?title=StuG_III",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/StuG_III."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +50,11 @@
     "weapons": [
       {
         "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

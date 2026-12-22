@@ -1,0 +1,56 @@
+{
+  "id": "german-3.7-cm-pak-36",
+  "name": "3.7 cm PaK 36",
+  "type": "towed-anti-tank",
+  "faction": "german",
+  "from": 1939,
+  "to": 1942,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Rheinmetall",
+    "modelFamily": "PaK 36",
+    "crew": 5,
+    "combatWeightTons": 0.327,
+    "unitsBuilt": 20000,
+    "productionStart": 1928,
+    "productionEnd": 1942,
+    "sourceUrl": "https://wikitanks.com/index.php?title=3,7_cm_PaK_36",
+    "sourceNotes": "Combat weight: https://en.wikipedia.org/wiki/3.7_cm_Pak_36."
+  },
+  "game": {
+    "cost": 12,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 12,
+        "crossCountry": 10,
+        "rough": 5
+      },
+      "dash": {
+        "road": 18,
+        "crossCountry": 14,
+        "rough": 7
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 1,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "german-pak-36",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "united-states-m3-half-track",
+  "name": "M3 Half-track",
+  "type": "mechanised",
+  "roles": [
+    "transport"
+  ],
+  "faction": "united-states",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "White / Autocar / Diamond T",
+    "modelFamily": "M3 Half-track",
+    "crew": 3,
+    "combatWeightTons": 9.1,
+    "engine": "White 160AX, 149 hp",
+    "unitsBuilt": 12391,
+    "productionStart": 1941,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 72,
+      "offRoad": 15
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 13,
+        "inclinationDeg": 25
+      },
+      "side": {
+        "thicknessMM": 6.4,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 6.4,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M3_Half-track",
+    "sourceNotes": "Off-road speed: https://www.quartermastersection.com/american/afvs/190/M3HalfTrack."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 3
+    },
+    "weapons": [
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "half-track",
+      "transport-10",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

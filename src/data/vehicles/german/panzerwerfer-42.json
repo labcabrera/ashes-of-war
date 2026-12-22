@@ -5,16 +5,16 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Opel",
     "modelFamily": "Sd.Kfz. 4 (Maultier)",
-    "crew": 4,
+    "crew": 3,
     "combatWeightTons": 7.1,
     "engine": "Opel 3.6-litre inline-6, 68 PS",
-    "unitsBuilt": 296,
+    "unitsBuilt": 300,
     "productionStart": 1943,
-    "productionEnd": 1944,
+    "productionEnd": 1945,
     "speedKmh": {
       "road": 40,
       "offRoad": 18,
@@ -39,7 +39,8 @@
         "notes": "Open-topped armoured superstructure protecting the 10-round 15cm Nebelwerfer 41 launcher rack and crew."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzerwerfer"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzerwerfer",
+    "sourceNotes": "Units built: https://wikitanks.com/index.php?title=Panzerwerfer_42_auf_Maultier (that page gives no other data)."
   },
   "game": {
     "resourceCosts": {

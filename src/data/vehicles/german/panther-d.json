@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1943,
   "to": 1943,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "MAN / Daimler-Benz",
     "modelFamily": "Panther",
     "crew": 5,
     "combatWeightTons": 44.8,
     "engine": "Maybach HL 230 P30, 700 PS",
-    "unitsBuilt": 850,
+    "unitsBuilt": 842,
     "productionStart": 1943,
     "productionEnd": 1943,
     "speedKmh": {
       "road": 46,
-      "offRoad": 24,
+      "offRoad": 30,
       "sustainedMarch": 30
     },
     "armor": {
@@ -28,7 +28,7 @@
       },
       "side": {
         "thicknessMM": 40,
-        "inclinationDeg": 0
+        "inclinationDeg": 40
       },
       "rear": {
         "thicknessMM": 40,
@@ -40,7 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panther_tank"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panther",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panther_tank."
   },
   "game": {
     "resourceCosts": {

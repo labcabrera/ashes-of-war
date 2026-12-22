@@ -8,6 +8,12 @@
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 10,
+    "sourceUrl": "https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+    "sourceNotes": "Squad of the submachine gun company, created in December 1941."
+  },
   "game": {
     "cost": 12,
     "movement": {

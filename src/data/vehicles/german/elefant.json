@@ -5,34 +5,33 @@
   "faction": "german",
   "from": 1944,
   "to": 1944,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Nibelungenwerk (rebuild of Porsche Tiger hulls)",
     "modelFamily": "Elefant",
     "crew": 6,
-    "combatWeightTons": 65,
+    "combatWeightTons": 70.6,
     "engine": "2x Maybach HL 120 TRM, 300 PS each (petrol-electric drive)",
     "unitsBuilt": 48,
     "productionStart": 1944,
     "productionEnd": 1944,
     "speedKmh": {
-      "road": 20,
+      "road": 30,
       "offRoad": 10,
       "sustainedMarch": 13
     },
     "armor": {
       "front": {
         "thicknessMM": 200,
-        "inclinationDeg": 38,
-        "notes": "Bolted 100mm appliqué plate over the original 100mm casemate front."
+        "inclinationDeg": 25
       },
       "side": {
         "thicknessMM": 80,
-        "inclinationDeg": 0
+        "inclinationDeg": 30
       },
       "rear": {
         "thicknessMM": 80,
-        "inclinationDeg": 10
+        "inclinationDeg": 20
       },
       "exposed": {
         "thicknessMM": 30,
@@ -40,7 +39,8 @@
         "notes": "Hull and casemate roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Elefant"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Elefant",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Elefant."
   },
   "game": {
     "resourceCosts": {
@@ -55,7 +55,7 @@
       },
       {
         "id": "german-mg-34-42",
-        "count": 1,
+        "count": 2,
         "type": "hull"
       }
     ],

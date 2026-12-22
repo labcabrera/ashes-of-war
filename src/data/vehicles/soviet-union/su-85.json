@@ -5,7 +5,7 @@
   "faction": "soviet-union",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "UZTM (Uralmash), Sverdlovsk",
     "modelFamily": "T-34 chassis",
@@ -17,7 +17,7 @@
     "productionEnd": 1944,
     "speedKmh": {
       "road": 55,
-      "offRoad": 20,
+      "offRoad": 40,
       "sustainedMarch": 40
     },
     "armor": {
@@ -28,11 +28,11 @@
       },
       "side": {
         "thicknessMM": 45,
-        "inclinationDeg": 0
+        "inclinationDeg": 20
       },
       "rear": {
         "thicknessMM": 45,
-        "inclinationDeg": 0
+        "inclinationDeg": 20
       },
       "exposed": {
         "thicknessMM": 20,
@@ -40,7 +40,8 @@
         "notes": "Hull and casemate roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/SU-85"
+    "sourceUrl": "https://wikitanks.com/index.php?title=SU-85",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/SU-85."
   },
   "game": {
     "resourceCosts": {

@@ -5,11 +5,11 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Deutsche Eisenwerke / Alkett",
     "modelFamily": "Geschützwagen III/IV",
-    "crew": 5,
+    "crew": 6,
     "combatWeightTons": 24,
     "engine": "Maybach HL 120 TRM, 300 PS",
     "unitsBuilt": 714,
@@ -17,21 +17,21 @@
     "productionEnd": 1945,
     "speedKmh": {
       "road": 42,
-      "offRoad": 18,
+      "offRoad": 24,
       "sustainedMarch": 25
     },
     "armor": {
       "front": {
         "thicknessMM": 30,
-        "inclinationDeg": 8
+        "inclinationDeg": 20
       },
       "side": {
         "thicknessMM": 20,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 15,
-        "inclinationDeg": 0
+        "thicknessMM": 20,
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 10,
@@ -39,7 +39,8 @@
         "notes": "Open-topped fighting compartment; crew protected only by thin shields against shrapnel."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Hummel_(vehicle)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Hummel",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Hummel_(vehicle)."
   },
   "game": {
     "resourceCosts": {
@@ -49,6 +50,11 @@
     "weapons": [
       {
         "id": "german-sfh-18",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

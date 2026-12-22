@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Alkett",
     "modelFamily": "Sturmtiger",
     "crew": 5,
-    "combatWeightTons": 65,
+    "combatWeightTons": 68,
     "engine": "Maybach HL 230 P45, 700 PS",
     "unitsBuilt": 18,
-    "productionStart": 1944,
-    "productionEnd": 1944,
+    "productionStart": 1943,
+    "productionEnd": 1945,
     "speedKmh": {
-      "road": 38,
-      "offRoad": 14,
+      "road": 40,
+      "offRoad": 16,
       "sustainedMarch": 18
     },
     "armor": {
@@ -27,14 +27,12 @@
         "notes": "Heavily sloped cast superstructure front, based on the Tiger I hull glacis with an additional armoured mantlet for the rocket launcher."
       },
       "side": {
-        "thicknessMM": 80,
-        "inclinationDeg": 0,
-        "notes": "Tiger I hull side armour, retained unchanged."
+        "thicknessMM": 82,
+        "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 80,
-        "inclinationDeg": 8,
-        "notes": "Tiger I hull rear plate."
+        "thicknessMM": 82,
+        "inclinationDeg": 8
       },
       "exposed": {
         "thicknessMM": 25,
@@ -42,7 +40,8 @@
         "notes": "Superstructure and hull roof."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sturmtiger"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Sturmtiger",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Sturmtiger."
   },
   "game": {
     "resourceCosts": {
@@ -52,6 +51,11 @@
     "weapons": [
       {
         "id": "german-rw-61",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

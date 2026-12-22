@@ -16,3 +16,6 @@ design/*.md
 design/*.adoc
 
 initial-notes.adoc
+
+# Local reports
+docs/reports/

@@ -5,34 +5,34 @@
   "faction": "german",
   "from": 1938,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp-Gruson",
     "modelFamily": "Panzer IV",
     "crew": 5,
-    "combatWeightTons": 18.8,
+    "combatWeightTons": 18.5,
     "engine": "Maybach HL 120 TR/TRM, 300-320 PS",
-    "unitsBuilt": 211,
-    "productionStart": 1937,
+    "unitsBuilt": 182,
+    "productionStart": 1938,
     "productionEnd": 1939,
     "speedKmh": {
       "road": 42,
-      "offRoad": 18,
+      "offRoad": 20,
       "sustainedMarch": 25
     },
     "armor": {
       "front": {
         "thicknessMM": 30,
-        "inclinationDeg": 12,
-        "notes": "Hull glacis and turret front, increased from the Ausf. A's 15mm and given a single-piece superstructure front."
+        "inclinationDeg": 9,
+        "notes": "Hull and superstructure front, increased from the Ausf. A's 14.5mm and given a single-piece superstructure front."
       },
       "side": {
-        "thicknessMM": 15,
+        "thicknessMM": 14.5,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 15,
-        "inclinationDeg": 8
+        "thicknessMM": 14.5,
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 8,
@@ -40,8 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
-    "sourceNotes": "Produced from May 1938: https://www.historyofwar.org/articles/weapons_panzer_IV.html."
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_IV."
   },
   "game": {
     "resourceCosts": {

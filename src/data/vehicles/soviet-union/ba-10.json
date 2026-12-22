@@ -1,0 +1,76 @@
+{
+  "id": "soviet-union-ba-10",
+  "name": "BA-10",
+  "type": "mechanised",
+  "roles": [
+    "reconnaissance"
+  ],
+  "faction": "soviet-union",
+  "from": 1938,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Izhorsky / GAZ",
+    "modelFamily": "BA-10",
+    "crew": 4,
+    "combatWeightTons": 5.14,
+    "engine": "GAZ-M1, 50 hp",
+    "unitsBuilt": 3311,
+    "productionStart": 1938,
+    "productionEnd": 1941,
+    "speedKmh": {
+      "road": 53,
+      "offRoad": 22
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "side": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 6,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=BA-10",
+    "sourceNotes": "Side, rear and roof plates: https://www.quartermastersection.com/russian/afvs/800/BA-10. The slopes are not given, so the plates are recorded as vertical. No off-road speed was found: it is that of the BA-64."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-20-k",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "reconnaissance"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

@@ -8,6 +8,12 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 5,
+    "sourceUrl": "https://www.wwiidaybyday.com/kstn/kstn131n1mai44.htm",
+    "sourceNotes": "Machine gun in service from 1942: https://en.wikipedia.org/wiki/MG_42."
+  },
   "game": {
     "cost": 13,
     "movement": {

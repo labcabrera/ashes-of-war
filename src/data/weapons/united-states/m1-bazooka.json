@@ -1,0 +1,41 @@
+{
+  "id": "united-states-m1-bazooka",
+  "name": "M1 Bazooka",
+  "type": "hard",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 60,
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "heat": 81
+    },
+    "typicalAmmunition": [
+      "M6 HEAT",
+      "M6A1 HEAT"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Bazooka",
+    "sourceNotes": "Penetration (76 mm at 30 degrees) and muzzle velocity: https://wikitanks.com/index.php?title=M1_Bazooka.",
+    "notes": "Shoulder-fired rocket launcher with a shaped charge. It could stop the tanks of 1942, but not the front of a Panther or a Tiger."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "heat",
+        "name": "HEAT",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "30/10/-1",
+        "armourPenetration": 8,
+        "characteristics": [
+          "heat",
+          "one-shot"
+        ]
+      }
+    ]
+  }
+}

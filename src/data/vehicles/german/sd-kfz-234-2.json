@@ -8,7 +8,7 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Büssing-NAG",
     "modelFamily": "Sd.Kfz. 234",
@@ -19,23 +19,23 @@
     "productionStart": 1943,
     "productionEnd": 1944,
     "speedKmh": {
-      "road": 80,
-      "offRoad": 30,
+      "road": 90,
+      "offRoad": 33,
       "sustainedMarch": 50
     },
     "armor": {
       "front": {
         "thicknessMM": 30,
-        "inclinationDeg": 40,
-        "notes": "Hull glacis (30mm at 40°) and turret front (Schürzen-protected mantlet) simplified into a single facing; effective thickness against the game's flat armor value is higher due to the steep angle."
+        "inclinationDeg": 35,
+        "notes": "Hull front plate."
       },
       "side": {
         "thicknessMM": 8,
-        "inclinationDeg": 25
+        "inclinationDeg": 30
       },
       "rear": {
         "thicknessMM": 10,
-        "inclinationDeg": 20
+        "inclinationDeg": 22
       },
       "exposed": {
         "thicknessMM": 6,
@@ -43,7 +43,8 @@
         "notes": "Open-topped turret roof and hull floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sd.Kfz._234"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Sd.Kfz._234",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Sd.Kfz._234."
   },
   "game": {
     "resourceCosts": {

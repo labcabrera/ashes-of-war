@@ -1,0 +1,55 @@
+{
+  "id": "german-5-cm-pak-38",
+  "name": "5 cm PaK 38",
+  "type": "towed-anti-tank",
+  "faction": "german",
+  "from": 1940,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Rheinmetall-Borsig",
+    "modelFamily": "PaK 38",
+    "crew": 5,
+    "combatWeightTons": 1,
+    "unitsBuilt": 9566,
+    "productionStart": 1940,
+    "productionEnd": 1943,
+    "sourceUrl": "https://wikitanks.com/index.php?title=5_cm_PaK_38"
+  },
+  "game": {
+    "cost": 18,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 10,
+        "crossCountry": 8,
+        "rough": 4
+      },
+      "dash": {
+        "road": 15,
+        "crossCountry": 12,
+        "rough": 6
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 2,
+      "logistics": 6
+    },
+    "weapons": [
+      {
+        "id": "german-pak-38",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

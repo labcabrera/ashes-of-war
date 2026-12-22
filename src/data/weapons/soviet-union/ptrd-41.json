@@ -1,0 +1,54 @@
+{
+  "id": "soviet-union-ptrd-41",
+  "name": "PTRD-41",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 14.5,
+    "barrelLength": "1,350 mm",
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "ap": 1012
+    },
+    "typicalAmmunition": [
+      "14.5x114mm B-32",
+      "14.5x114mm BS-41"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/PTRD-41",
+    "notes": "Single-shot anti-tank rifle, simple to produce in great numbers. It threatened the sides and rear of German tanks.",
+    "ammunition": {
+      "ap": {
+        "name": "BS-32 / BS-41",
+        "projectileWeightKg": 0.064,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 40
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 30
+          }
+        ],
+        "sourceUrl": "https://wikitanks.com/index.php?title=PTRD"
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "ap",
+        "name": "AP",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "35/10/-1"
+      }
+    ]
+  }
+}

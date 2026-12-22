@@ -1,0 +1,43 @@
+{
+  "id": "united-states-105mm-m2a1",
+  "name": "105 mm M2A1",
+  "type": "artillery",
+  "faction": "united-states",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 105,
+    "barrelLength": "L/22",
+    "mounting": [
+      "towed",
+      "vehicle-mounted"
+    ],
+    "muzzleVelocityMps": {
+      "he": 472
+    },
+    "typicalAmmunition": [
+      "HE",
+      "M67 HEAT"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/M101_howitzer",
+    "notes": "Standard American field howitzer, towed or mounted on the M7 Priest."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 3,
+        "rangeModifier": "50/25/-2",
+        "armourPenetration": 4,
+        "suppressionModifier": -4,
+        "characteristics": [
+          "area-12",
+          "indirect"
+        ]
+      }
+    ]
+  }
+}

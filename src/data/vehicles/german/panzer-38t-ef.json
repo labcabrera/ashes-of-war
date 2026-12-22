@@ -1,0 +1,75 @@
+{
+  "id": "german-panzer-38t-ef",
+  "name": "Panzer 38(t) Ausf. E/F",
+  "type": "tank",
+  "faction": "german",
+  "from": 1940,
+  "to": 1942,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "BMM",
+    "modelFamily": "Panzer 38(t)",
+    "crew": 4,
+    "combatWeightTons": 9.85,
+    "engine": "Praga EPA, 125 PS",
+    "unitsBuilt": 525,
+    "productionStart": 1940,
+    "productionEnd": 1941,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 15
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 50,
+        "inclinationDeg": 17,
+        "notes": "Two plates of 25 mm."
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0,
+        "notes": "Two plates of 15 mm."
+      },
+      "rear": {
+        "thicknessMM": 15,
+        "inclinationDeg": 12
+      },
+      "exposed": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_38(t)",
+    "sourceNotes": "Units built are the sum of both variants."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-38t",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-37t",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "german-mg-37t",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

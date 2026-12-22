@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Deutsche Eisenwerke / Alkett",
     "modelFamily": "Geschützwagen III/IV",
@@ -17,22 +17,21 @@
     "productionEnd": 1945,
     "speedKmh": {
       "road": 40,
-      "offRoad": 20,
+      "offRoad": 24,
       "sustainedMarch": 26
     },
     "armor": {
       "front": {
         "thicknessMM": 30,
-        "inclinationDeg": 21,
-        "notes": "Geschützwagen III/IV hull glacis."
+        "inclinationDeg": 20
       },
       "side": {
-        "thicknessMM": 15,
+        "thicknessMM": 20,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 10,
-        "inclinationDeg": 0
+        "thicknessMM": 20,
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 5,
@@ -40,7 +39,8 @@
         "notes": "Tall open-topped fighting compartment with thin shielding only."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Nashorn"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Nashorn",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Nashorn."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +50,11 @@
     "weapons": [
       {
         "id": "german-kwk-43-l71",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

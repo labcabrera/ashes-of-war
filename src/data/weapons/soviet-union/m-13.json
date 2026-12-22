@@ -1,0 +1,38 @@
+{
+  "id": "soviet-union-m-13",
+  "name": "132 mm M-13",
+  "type": "artillery",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 132,
+    "mounting": [
+      "vehicle-mounted"
+    ],
+    "typicalAmmunition": [
+      "M-13 rocket"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/Katyusha_rocket_launcher",
+    "notes": "Rocket of the BM-13 \"Katyusha\", fired from 16 rails on a truck. Less accurate than a gun, it covered a wide area in seconds."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "salvo",
+        "name": "Salvo",
+        "shots": 16,
+        "ballistic": 2,
+        "rangeModifier": "35/18/-2",
+        "armourPenetration": 3,
+        "suppressionModifier": -3,
+        "characteristics": [
+          "area-8",
+          "indirect",
+          "limited-ammunition-16"
+        ]
+      }
+    ]
+  }
+}

@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Alkett / Becker",
     "modelFamily": "Lorraine 37L",
-    "crew": 5,
+    "crew": 4,
     "combatWeightTons": 8.3,
     "engine": "Delahaye 135, 70 PS",
-    "unitsBuilt": 184,
+    "unitsBuilt": 204,
     "productionStart": 1942,
     "productionEnd": 1943,
     "speedKmh": {
       "road": 35,
-      "offRoad": 18,
+      "offRoad": 17,
       "sustainedMarch": 24
     },
     "armor": {
@@ -28,11 +28,11 @@
       },
       "side": {
         "thicknessMM": 9,
-        "inclinationDeg": 0
+        "inclinationDeg": 45
       },
       "rear": {
         "thicknessMM": 9,
-        "inclinationDeg": 0
+        "inclinationDeg": 35
       },
       "exposed": {
         "thicknessMM": 5,
@@ -40,7 +40,8 @@
         "notes": "Open-topped fighting compartment with thin gun-shield only."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Marder_I"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Marder_I",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Marder_I."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-pak-40-l46",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

@@ -1,0 +1,76 @@
+{
+  "id": "united-states-57mm-m1",
+  "name": "57 mm M1",
+  "type": "hard",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 57,
+    "mounting": [
+      "towed"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 831
+    },
+    "typicalAmmunition": [
+      "Mk. IX APCBC",
+      "Mk. III AP"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=Ca%C3%B1%C3%B3n_de_57_mm_M1",
+    "notes": "American version of the British 6-pounder, the main anti-tank gun of the infantry regiments from 1943.",
+    "ammunition": {
+      "apcbc": {
+        "name": "Mk. IX",
+        "projectileWeightKg": 3.23,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 92
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 82
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 71
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 61
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 52
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "40/15/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "40/15/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -1,
+        "characteristics": [
+          "area-2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "united-states-m10",
+  "name": "M10",
+  "type": "tank-destroyer",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Fisher",
+    "modelFamily": "M10",
+    "crew": 5,
+    "combatWeightTons": 29.6,
+    "engine": "GM 6046, 410 hp",
+    "unitsBuilt": 4993,
+    "productionStart": 1942,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 48,
+      "offRoad": 27
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 38,
+        "inclinationDeg": 55
+      },
+      "side": {
+        "thicknessMM": 38,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 38,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M10_3-inch_Gun_Motor_Carriage",
+    "sourceNotes": "Units built are those of the M10, without the M10A1."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "united-states-3-inch-m7",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m2hb",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

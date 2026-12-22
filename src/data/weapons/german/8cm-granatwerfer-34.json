@@ -1,0 +1,41 @@
+{
+  "id": "german-8cm-granatwerfer-34",
+  "name": "8 cm Granatwerfer 34",
+  "type": "artillery",
+  "faction": "german",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 81.4,
+    "barrelLength": "1.14 m",
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "he": 174
+    },
+    "typicalAmmunition": [
+      "HE"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/8_cm_Granatwerfer_34",
+    "notes": "Standard German medium mortar, known for its accuracy and for the speed of its crews."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "35/18/-2",
+        "armourPenetration": 3,
+        "suppressionModifier": -3,
+        "characteristics": [
+          "area-8",
+          "indirect"
+        ]
+      }
+    ]
+  }
+}

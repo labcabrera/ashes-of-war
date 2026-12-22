@@ -1,0 +1,68 @@
+{
+  "id": "german-pak-38",
+  "name": "5 cm PaK 38",
+  "type": "hard",
+  "faction": "german",
+  "from": 1940,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 50,
+    "barrelLength": "L/60",
+    "mounting": [
+      "towed"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 835,
+      "apcr": 1180
+    },
+    "typicalAmmunition": [
+      "PzGr. 39 APCBC",
+      "PzGr. 40 APCR"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/5_cm_Pak_38",
+    "sourceNotes": "Muzzle velocities: https://wikitanks.com/index.php?title=5_cm_PaK_38.",
+    "notes": "Successor of the PaK 36. With tungsten ammunition it could stop a T-34, but the 7.5 cm PaK 40 soon replaced it as the main anti-tank gun.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39",
+        "projectileWeightKg": 2.06,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 69
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 59
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 48
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 38
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 29
+          }
+        ],
+        "sourceUrl": "https://wikitanks.com/index.php?title=5_cm_PaK_38"
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1"
+      }
+    ]
+  }
+}

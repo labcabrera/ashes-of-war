@@ -5,7 +5,7 @@
   "faction": "soviet-union",
   "from": 1941,
   "to": 1943,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 8 (Kalinin), Podlipki",
     "modelFamily": "53-K (M1937)",
@@ -14,7 +14,8 @@
     "unitsBuilt": 37354,
     "productionStart": 1937,
     "productionEnd": 1943,
-    "sourceUrl": "https://en.wikipedia.org/wiki/45_mm_anti-tank_gun_M1937_(53-K)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Ca%C3%B1%C3%B3n_antitanque_de_45_mm_Mod._1937_%2853-K%29",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/45_mm_anti-tank_gun_M1937_(53-K)."
   },
   "game": {
     "cost": 12,

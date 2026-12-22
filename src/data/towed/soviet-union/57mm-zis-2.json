@@ -5,16 +5,17 @@
   "faction": "soviet-union",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 92 (Gorky)",
     "modelFamily": "ZiS-2 (M1943)",
-    "crew": 5,
-    "combatWeightTons": 1.05,
+    "crew": 7,
+    "combatWeightTons": 1.25,
     "unitsBuilt": 9645,
     "productionStart": 1941,
     "productionEnd": 1945,
-    "sourceUrl": "https://en.wikipedia.org/wiki/57_mm_anti-tank_gun_M1943_(ZiS-2)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Ca%C3%B1%C3%B3n_antitanque_de_57_mm_Mod._1941_%28ZiS-2%29",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/57_mm_anti-tank_gun_M1943_(ZiS-2)."
   },
   "game": {
     "cost": 22,

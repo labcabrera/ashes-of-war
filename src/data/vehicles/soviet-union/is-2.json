@@ -5,34 +5,34 @@
   "faction": "soviet-union",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Chelyabinsk Kirov Plant (ChKZ)",
     "modelFamily": "IS (Iosif Stalin)",
     "crew": 4,
     "combatWeightTons": 46,
     "engine": "V-2-IS V12 diesel, 520 PS",
-    "unitsBuilt": 3854,
+    "unitsBuilt": 3475,
     "productionStart": 1943,
     "productionEnd": 1945,
     "speedKmh": {
       "road": 37,
-      "offRoad": 15,
+      "offRoad": 19,
       "sustainedMarch": 25
     },
     "armor": {
       "front": {
         "thicknessMM": 120,
-        "inclinationDeg": 0,
-        "notes": "Cast turret and glacis."
+        "inclinationDeg": 30,
+        "notes": "Hull front of the 1943 model. The 1944 model had it at 60 degrees."
       },
       "side": {
         "thicknessMM": 90,
-        "inclinationDeg": 0
+        "inclinationDeg": 15
       },
       "rear": {
         "thicknessMM": 60,
-        "inclinationDeg": 0
+        "inclinationDeg": 49
       },
       "exposed": {
         "thicknessMM": 15,
@@ -40,7 +40,8 @@
         "notes": "Hull roof and floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/IS-2"
+    "sourceUrl": "https://wikitanks.com/index.php?title=IS-2",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/IS-2."
   },
   "game": {
     "resourceCosts": {
@@ -52,6 +53,16 @@
         "id": "soviet-union-d-25t",
         "count": 1,
         "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "resilience": 3,

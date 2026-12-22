@@ -8,6 +8,12 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 9,
+    "sourceUrl": "https://bayonetstrength.uk/GermanArmy/GerInfBn/Org%20of%20the%20German%20Inf%20Bn%201938-45.pdf",
+    "sourceNotes": "Squad of September 1944 with StG 44 and no machine gun; 8 men from November. The unit keeps 10 members in the game."
+  },
   "game": {
     "cost": 13,
     "movement": {
@@ -32,13 +38,8 @@
     },
     "weapons": [
       {
-        "id": "german-mg-34-42",
-        "count": 1,
-        "type": "normal"
-      },
-      {
         "id": "german-stg-44",
-        "count": 8,
+        "count": 9,
         "type": "normal"
       },
       {

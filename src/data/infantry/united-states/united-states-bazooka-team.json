@@ -1,0 +1,55 @@
+{
+  "id": "united-states-bazooka-team",
+  "name": "Bazooka Team",
+  "type": "infantry",
+  "roles": [
+    "anti-tank"
+  ],
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 3,
+    "sourceUrl": "https://bayonetstrength.uk/USArmy/USInfBn/Org%20of%20the%20US%20Inf%20Bn%201940-45.pdf",
+    "sourceNotes": "Teams of three men of the assault section created in 1945. Until then the launchers had no crew of their own and were issued to the rifle platoons."
+  },
+  "game": {
+    "cost": 12,
+    "movement": {
+      "tactical": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "cruise": {
+        "road": 16,
+        "crossCountry": 12,
+        "rough": 6
+      },
+      "dash": {
+        "road": 25,
+        "crossCountry": 19,
+        "rough": 9
+      }
+    },
+    "weapons": [
+      {
+        "id": "united-states-m1-bazooka",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "united-states-m1-garand",
+        "count": 2,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "members": 3,
+    "hitPoints": 3,
+    "baseCount": 1
+  }
+}

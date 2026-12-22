@@ -5,16 +5,17 @@
   "faction": "soviet-union",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 172 (Motovilikha), Perm",
     "modelFamily": "M-42 (M1942)",
-    "crew": 5,
+    "crew": 6,
     "combatWeightTons": 0.625,
     "unitsBuilt": 10843,
     "productionStart": 1942,
     "productionEnd": 1945,
-    "sourceUrl": "https://en.wikipedia.org/wiki/45_mm_anti-tank_gun_M1942_(M-42)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Ca%C3%B1%C3%B3n_antitanque_de_45_mm_Mod._1942_%28M-42%29",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/45_mm_anti-tank_gun_M1942_(M-42)."
   },
   "game": {
     "cost": 15,

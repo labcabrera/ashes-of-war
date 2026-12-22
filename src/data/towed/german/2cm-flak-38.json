@@ -1,0 +1,56 @@
+{
+  "id": "german-2cm-flak-38",
+  "name": "2 cm FlaK 38",
+  "type": "towed-anti-aircraft",
+  "faction": "german",
+  "from": 1940,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "modelFamily": "FlaK 38",
+    "crew": 5,
+    "combatWeightTons": 0.405,
+    "unitsBuilt": 40000,
+    "sourceUrl": "https://en.wikipedia.org/wiki/2_cm_Flak_30,_Flak_38_and_Flakvierling_38",
+    "sourceNotes": "More than 40,000 were built."
+  },
+  "game": {
+    "cost": 14,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 10,
+        "crossCountry": 8,
+        "rough": 4
+      },
+      "dash": {
+        "road": 15,
+        "crossCountry": 12,
+        "rough": 6
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 2,
+      "logistics": 6
+    },
+    "weapons": [
+      {
+        "id": "german-2cm-flak-38",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "keywords": [
+      "anti-air"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

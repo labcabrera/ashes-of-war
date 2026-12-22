@@ -1,0 +1,63 @@
+{
+  "id": "soviet-union-su-122",
+  "name": "SU-122",
+  "type": "assault-gun",
+  "faction": "soviet-union",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "UZTM",
+    "modelFamily": "SU-122",
+    "crew": 5,
+    "combatWeightTons": 30.9,
+    "engine": "V-2-34, 500 hp",
+    "unitsBuilt": 638,
+    "productionStart": 1942,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 55,
+      "offRoad": 25
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 45,
+        "inclinationDeg": 50
+      },
+      "side": {
+        "thicknessMM": 45,
+        "inclinationDeg": 20
+      },
+      "rear": {
+        "thicknessMM": 45,
+        "inclinationDeg": 20
+      },
+      "exposed": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=SU-122",
+    "sourceNotes": "WikiTanks gives 638 to 1,148 units built."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 7,
+      "logistics": 7
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-m-30",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

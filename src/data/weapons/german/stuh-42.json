@@ -1,0 +1,43 @@
+{
+  "id": "german-stuh-42",
+  "name": "10.5 cm StuH 42",
+  "type": "artillery",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 105,
+    "mounting": [
+      "casemate"
+    ],
+    "muzzleVelocityMps": {
+      "apc": 470,
+      "heat": 495
+    },
+    "typicalAmmunition": [
+      "HE",
+      "PzGr. rot Pz APC",
+      "Gr. 38 HL HEAT"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=StuH_42",
+    "notes": "Howitzer derived from the leFH 18 and mounted on the StuG III to support infantry with high-explosive fire."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 3,
+        "rangeModifier": "50/25/-2",
+        "armourPenetration": 4,
+        "suppressionModifier": -4,
+        "characteristics": [
+          "area-12",
+          "indirect"
+        ]
+      }
+    ]
+  }
+}

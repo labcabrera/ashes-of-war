@@ -1,0 +1,65 @@
+{
+  "id": "soviet-union-bt-7",
+  "name": "BT-7",
+  "type": "tank",
+  "faction": "soviet-union",
+  "from": 1935,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "KhPZ",
+    "modelFamily": "BT",
+    "crew": 3,
+    "combatWeightTons": 13.8,
+    "engine": "Mikulin M-17T, 450 hp",
+    "unitsBuilt": 4821,
+    "productionStart": 1935,
+    "productionEnd": 1939,
+    "speedKmh": {
+      "road": 52,
+      "offRoad": 38
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 22,
+        "inclinationDeg": 18
+      },
+      "side": {
+        "thicknessMM": 13,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 13,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=BT-7",
+    "sourceNotes": "Units built are those of the 1935 and 1937 models. Speeds are the lowest of the ranges given on tracks: 52 to 72 km/h on road and 38 to 50 off road."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-20-k",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

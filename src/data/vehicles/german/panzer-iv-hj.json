@@ -1,0 +1,73 @@
+{
+  "id": "german-panzer-iv-hj",
+  "name": "Panzer IV Ausf. H/J",
+  "type": "tank",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Krupp / VOMAG / Nibelungenwerk",
+    "modelFamily": "Panzer IV",
+    "crew": 5,
+    "combatWeightTons": 25,
+    "engine": "Maybach HL 120 TRM, 295 PS",
+    "unitsBuilt": 5484,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 38,
+      "offRoad": 16
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 80,
+        "inclinationDeg": 10
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 12,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_IV",
+    "sourceNotes": "Units built are the sum of both variants."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

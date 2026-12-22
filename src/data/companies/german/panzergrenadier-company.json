@@ -93,6 +93,9 @@
       "accepts": {
         "roles": [
           "mortar"
+        ],
+        "exclude": [
+          "german-wehrmacht-light-mortar-team"
         ]
       }
     },

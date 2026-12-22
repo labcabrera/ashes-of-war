@@ -3,35 +3,35 @@
   "name": "Panzer II Ausf. A",
   "type": "tank",
   "faction": "german",
-  "from": 1936,
+  "from": 1937,
   "to": 1942,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "MAN / Daimler-Benz / Henschel / Wegmann and others",
     "modelFamily": "Panzer II",
     "crew": 3,
     "combatWeightTons": 8.9,
     "engine": "Maybach HL 62 TR, 140 PS",
-    "unitsBuilt": 1088,
-    "productionStart": 1936,
-    "productionEnd": 1937,
+    "unitsBuilt": 1033,
+    "productionStart": 1937,
+    "productionEnd": 1940,
     "speedKmh": {
       "road": 40,
-      "offRoad": 20,
+      "offRoad": 15,
       "sustainedMarch": 26
     },
     "armor": {
       "front": {
-        "thicknessMM": 14,
-        "inclinationDeg": 10
+        "thicknessMM": 14.5,
+        "inclinationDeg": 9
       },
       "side": {
-        "thicknessMM": 14,
+        "thicknessMM": 14.5,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 14,
-        "inclinationDeg": 0
+        "thicknessMM": 14.5,
+        "inclinationDeg": 9
       },
       "exposed": {
         "thicknessMM": 6,
@@ -39,7 +39,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_II"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_II",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_II. Units built are those of the Ausf. c, A, B and C."
   },
   "game": {
     "resourceCosts": {

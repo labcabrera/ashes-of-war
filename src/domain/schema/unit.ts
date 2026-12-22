@@ -71,7 +71,8 @@ const infantryShape = z.strictObject({
   type: z.literal('infantry'),
   /** The type says nothing about what infantry does, so its role is required. */
   roles,
-  historical: z.strictObject({ members: positiveInt.optional(), ...source }).optional(),
+  /** `members` is the real strength, which may differ from the members of the unit in the game. */
+  historical: z.strictObject({ members: positiveInt.optional(), ...source }),
   game: z.strictObject({ ...game, members: positiveInt, baseCount: positiveInt }),
   overrides,
 });
@@ -114,13 +115,17 @@ function checkEntry(entry: UnitEntry, ctx: z.RefinementCtx) {
   const report = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message });
 
   if (entry.from > entry.to) report(['from'], 'must not be later than "to"');
-  if (entry.historical && !entry.reviewedAt) report(['reviewedAt'], 'is required with historical data');
+  if (!entry.reviewedAt) report(['reviewedAt'], 'is required with historical data');
 
-  if (entry.historical && 'productionStart' in entry.historical) {
+  if ('productionStart' in entry.historical) {
     const { productionStart = -Infinity, productionEnd = Infinity } = entry.historical;
     if (entry.from < productionStart || entry.from > productionEnd) {
       report(['from'], 'must lie within the production years');
     }
+  }
+
+  if (entry.type === 'infantry' && !entry.roles.includes('medic') && !entry.game.weapons?.length) {
+    report(['game', 'weapons'], 'is required for infantry other than medics');
   }
 
   const calculated = calculatedFields(entry);

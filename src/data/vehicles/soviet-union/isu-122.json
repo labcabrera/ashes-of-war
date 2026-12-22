@@ -1,0 +1,62 @@
+{
+  "id": "soviet-union-isu-122",
+  "name": "ISU-122",
+  "type": "assault-gun",
+  "faction": "soviet-union",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "ChKZ",
+    "modelFamily": "ISU-122",
+    "crew": 5,
+    "combatWeightTons": 46,
+    "engine": "V-2IS, 600 hp",
+    "unitsBuilt": 1735,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 37,
+      "offRoad": 16
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 90,
+        "inclinationDeg": 30
+      },
+      "side": {
+        "thicknessMM": 90,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 60,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=ISU-122"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 10,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-a-19s",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

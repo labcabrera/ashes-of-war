@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "MAN / Daimler-Benz / MNH / Demag",
     "modelFamily": "Panther",
     "crew": 5,
-    "combatWeightTons": 46,
+    "combatWeightTons": 45.5,
     "engine": "Maybach HL 230 P30, 700 PS",
-    "unitsBuilt": 3000,
+    "unitsBuilt": 2953,
     "productionStart": 1944,
     "productionEnd": 1945,
     "speedKmh": {
       "road": 46,
-      "offRoad": 24,
+      "offRoad": 30,
       "sustainedMarch": 30
     },
     "armor": {
@@ -28,8 +28,7 @@
       },
       "side": {
         "thicknessMM": 50,
-        "inclinationDeg": 0,
-        "notes": "Simplified single-plate upper hull side, thicker than earlier variants."
+        "inclinationDeg": 40
       },
       "rear": {
         "thicknessMM": 40,
@@ -41,7 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panther_tank"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panther",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panther_tank."
   },
   "game": {
     "resourceCosts": {
@@ -58,6 +58,11 @@
         "id": "german-mg-34-42",
         "count": 1,
         "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "keywords": [

@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1937,
   "to": 1941,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp-Gruson",
     "modelFamily": "Panzer IV",
@@ -13,26 +13,25 @@
     "combatWeightTons": 17.3,
     "engine": "Maybach HL 108 TR, 250 PS",
     "unitsBuilt": 35,
-    "productionStart": 1936,
-    "productionEnd": 1937,
+    "productionStart": 1937,
+    "productionEnd": 1938,
     "speedKmh": {
-      "road": 31,
-      "offRoad": 14,
+      "road": 32,
+      "offRoad": 17,
       "sustainedMarch": 20
     },
     "armor": {
       "front": {
-        "thicknessMM": 15,
-        "inclinationDeg": 12,
-        "notes": "Hull glacis and turret front; thin pre-war armour basis."
+        "thicknessMM": 14.5,
+        "inclinationDeg": 9
       },
       "side": {
-        "thicknessMM": 15,
+        "thicknessMM": 14.5,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 10,
-        "inclinationDeg": 8
+        "thicknessMM": 14.5,
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 8,
@@ -40,8 +39,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
-    "sourceNotes": "Withdrawn from front-line service in spring 1941: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_A.html."
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_IV. Withdrawn from front-line service in spring 1941: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_A.html."
   },
   "game": {
     "resourceCosts": {
@@ -58,6 +57,11 @@
         "id": "german-mg-34-42",
         "count": 1,
         "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "keywords": [

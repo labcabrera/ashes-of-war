@@ -5,7 +5,7 @@
   "faction": "soviet-union",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 9 (Uralmash)",
     "modelFamily": "BS-3 (M1944)",
@@ -14,7 +14,8 @@
     "unitsBuilt": 3816,
     "productionStart": 1944,
     "productionEnd": 1951,
-    "sourceUrl": "https://en.wikipedia.org/wiki/100_mm_field_gun_M1944_(BS-3)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Ca%C3%B1%C3%B3n_de_campa%C3%B1a_de_100_mm_Mod._1944_%28BS-3%29",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/100_mm_field_gun_M1944_(BS-3)."
   },
   "game": {
     "cost": 36,

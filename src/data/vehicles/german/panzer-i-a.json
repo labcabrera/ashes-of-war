@@ -5,33 +5,33 @@
   "faction": "german",
   "from": 1934,
   "to": 1941,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp / Henschel / MAN and others",
     "modelFamily": "Panzer I",
     "crew": 2,
     "combatWeightTons": 5.4,
     "engine": "Krupp M305, 57 PS",
-    "unitsBuilt": 818,
+    "unitsBuilt": 1190,
     "productionStart": 1934,
     "productionEnd": 1936,
     "speedKmh": {
       "road": 37,
-      "offRoad": 18,
+      "offRoad": 12,
       "sustainedMarch": 25
     },
     "armor": {
       "front": {
         "thicknessMM": 13,
-        "inclinationDeg": 12
+        "inclinationDeg": 21
       },
       "side": {
         "thicknessMM": 13,
-        "inclinationDeg": 0
+        "inclinationDeg": 21
       },
       "rear": {
         "thicknessMM": 13,
-        "inclinationDeg": 0
+        "inclinationDeg": 22
       },
       "exposed": {
         "thicknessMM": 6,
@@ -39,7 +39,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_I"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_I",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_I."
   },
   "game": {
     "resourceCosts": {

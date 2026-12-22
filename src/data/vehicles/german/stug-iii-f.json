@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1942,
   "to": 1942,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Alkett",
     "modelFamily": "StuG III",
     "crew": 4,
-    "combatWeightTons": 21.6,
+    "combatWeightTons": 23.2,
     "engine": "Maybach HL 120 TRM, 300 PS",
     "unitsBuilt": 366,
     "productionStart": 1942,
     "productionEnd": 1942,
     "speedKmh": {
       "road": 40,
-      "offRoad": 17,
+      "offRoad": 24,
       "sustainedMarch": 24
     },
     "armor": {
@@ -32,7 +32,7 @@
       },
       "rear": {
         "thicknessMM": 30,
-        "inclinationDeg": 10
+        "inclinationDeg": 30
       },
       "exposed": {
         "thicknessMM": 11,
@@ -40,7 +40,8 @@
         "notes": "Superstructure and hull roof."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/StuG_III"
+    "sourceUrl": "https://wikitanks.com/index.php?title=StuG_III",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/StuG_III."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-kwk-40-l43",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

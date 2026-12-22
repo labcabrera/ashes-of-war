@@ -8,8 +8,21 @@
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 2,
+    "sourceUrl": "https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+    "sourceNotes": "Snipers are listed in the rifle company and platoon. Soviet snipers worked in pairs: https://warfarehistorynetwork.com/article/the-wwii-sniper-caught-in-the-crosshairs-of-famous-sharpshooters/."
+  },
   "game": {
     "cost": 9,
+    "weapons": [
+      {
+        "id": "soviet-union-mosin-nagant-m1891-30",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
     "keywords": [
       "sniper"
     ],

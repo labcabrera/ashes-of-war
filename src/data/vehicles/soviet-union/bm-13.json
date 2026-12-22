@@ -1,0 +1,62 @@
+{
+  "id": "soviet-union-bm-13",
+  "name": "BM-13 Katyusha",
+  "type": "sp-artillery",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "modelFamily": "BM-13",
+    "crew": 6,
+    "combatWeightTons": 7.2,
+    "engine": "ZIS-5, 73 hp",
+    "speedKmh": {
+      "road": 50,
+      "offRoad": 20,
+      "sustainedMarch": 35
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Unarmoured truck."
+      },
+      "side": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Katyusha_rocket_launcher",
+    "sourceNotes": "Weight, road speed and the 20 km/h of the ZIS-6 truck on dirt roads, used as its off-road speed: http://uncle-vova.com/card/bm-13-16-katjusha-boevaja-mashina-reaktivnoj-artillerii-na-shassi-zis-6/."
+  },
+  "game": {
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 6
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-m-13",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "open-topped"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

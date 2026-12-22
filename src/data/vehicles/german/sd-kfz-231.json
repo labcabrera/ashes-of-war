@@ -8,33 +8,33 @@
   "faction": "german",
   "from": 1937,
   "to": 1943,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Büssing-NAG",
     "modelFamily": "Sd.Kfz. 231 (8-Rad)",
     "crew": 4,
-    "combatWeightTons": 8.3,
+    "combatWeightTons": 8.15,
     "engine": "Büssing-NAG L8V-GS, 155 PS",
-    "unitsBuilt": 607,
-    "productionStart": 1936,
-    "productionEnd": 1942,
+    "unitsBuilt": 279,
+    "productionStart": 1937,
+    "productionEnd": 1941,
     "speedKmh": {
       "road": 85,
-      "offRoad": 30,
+      "offRoad": 31,
       "sustainedMarch": 50
     },
     "armor": {
       "front": {
         "thicknessMM": 18,
-        "inclinationDeg": 20
+        "inclinationDeg": 35
       },
       "side": {
         "thicknessMM": 8,
-        "inclinationDeg": 15
+        "inclinationDeg": 35
       },
       "rear": {
         "thicknessMM": 10,
-        "inclinationDeg": 15
+        "inclinationDeg": 35
       },
       "exposed": {
         "thicknessMM": 6,
@@ -42,7 +42,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._231_(8-Rad)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Schwerer_Panzersp%C3%A4hwagen_%288-r%C3%A4d%29",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Schwerer_Panzersp%C3%A4hwagen. WikiTanks marks the 279 built as doubtful."
   },
   "game": {
     "resourceCosts": {

@@ -1,0 +1,41 @@
+{
+  "id": "soviet-union-82mm-mortar",
+  "name": "82 mm Mortar",
+  "type": "artillery",
+  "faction": "soviet-union",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 82,
+    "barrelLength": "1.22 m",
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "he": 211
+    },
+    "typicalAmmunition": [
+      "HE"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/82-BM-37",
+    "notes": "Standard medium mortar of the Soviet rifle battalions."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "35/18/-2",
+        "armourPenetration": 3,
+        "suppressionModifier": -3,
+        "characteristics": [
+          "area-8",
+          "indirect"
+        ]
+      }
+    ]
+  }
+}

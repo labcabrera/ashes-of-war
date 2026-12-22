@@ -5,7 +5,7 @@
   "faction": "united-states",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-28",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Fisher Tank Arsenal",
     "modelFamily": "M4 Sherman",
@@ -17,7 +17,7 @@
     "productionEnd": 1945,
     "speedKmh": {
       "road": 42,
-      "offRoad": 32,
+      "offRoad": 26,
       "sustainedMarch": 42
     },
     "armor": {
@@ -31,15 +31,15 @@
       },
       "rear": {
         "thicknessMM": 38,
-        "inclinationDeg": 0
+        "inclinationDeg": 22
       },
       "exposed": {
         "thicknessMM": 25,
         "inclinationDeg": 0
       }
     },
-    "sourceUrl": "https://afvdatabase.com/usa/m4sherman.html",
-    "sourceNotes": "M4A3(75)W. Off-road speed: https://www.ww2-weapons.com/sherman-tank-with-76mm-gun."
+    "sourceUrl": "https://wikitanks.com/index.php?title=M4_Sherman",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://afvdatabase.com/usa/m4sherman.html. M4A3(75)W."
   },
   "game": {
     "resourceCosts": {
@@ -48,7 +48,22 @@
     },
     "weapons": [
       {
-        "id": "soviet-union-76mm-m1",
+        "id": "soviet-union-75mm-m3",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "united-states-browning-m2hb",
         "count": 1,
         "type": "turret"
       }

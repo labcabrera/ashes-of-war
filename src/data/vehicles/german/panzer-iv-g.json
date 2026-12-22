@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "imageUrl": "/images/units/german/german-panzer-iv-g.jpg",
   "historical": {
     "manufacturer": "Krupp / Vomag / Nibelungenwerk",
@@ -13,12 +13,12 @@
     "crew": 5,
     "combatWeightTons": 23.6,
     "engine": "Maybach HL 120 TRM, 300 PS",
-    "unitsBuilt": 1687,
+    "unitsBuilt": 1927,
     "productionStart": 1942,
     "productionEnd": 1943,
     "speedKmh": {
       "road": 38,
-      "offRoad": 16,
+      "offRoad": 20,
       "sustainedMarch": 25
     },
     "armor": {
@@ -33,7 +33,7 @@
       },
       "rear": {
         "thicknessMM": 20,
-        "inclinationDeg": 8
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 10,
@@ -41,7 +41,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_IV."
   },
   "game": {
     "resourceCosts": {
@@ -58,6 +59,11 @@
         "id": "german-mg-34-42",
         "count": 1,
         "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "keywords": [

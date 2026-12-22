@@ -1,0 +1,61 @@
+{
+  "id": "german-medium-mortar-team",
+  "name": "8 cm Mortar Team",
+  "type": "infantry",
+  "roles": [
+    "mortar"
+  ],
+  "faction": "german",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 7,
+    "sourceUrl": "https://bayonetstrength.uk/GermanArmy/GerInfBn/Org%20of%20the%20German%20Inf%20Bn%201938-45.pdf",
+    "sourceNotes": "Troop of one mortar in 1937: an NCO and six crewmen. The unit has 5 members in the game."
+  },
+  "game": {
+    "cost": 13,
+    "movement": {
+      "tactical": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "cruise": {
+        "road": 16,
+        "crossCountry": 12,
+        "rough": 6
+      },
+      "dash": {
+        "road": 25,
+        "crossCountry": 19,
+        "rough": 9
+      }
+    },
+    "resourceCosts": {
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-8cm-granatwerfer-34",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "german-mauser-kar-98k",
+        "count": 4,
+        "type": "normal"
+      }
+    ],
+    "keywords": [
+      "indirect-fire"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4,
+    "members": 5,
+    "hitPoints": 3,
+    "baseCount": 1
+  }
+}

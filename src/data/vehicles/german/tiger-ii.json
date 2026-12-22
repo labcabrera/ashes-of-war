@@ -5,14 +5,14 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Henschel & Sohn",
     "modelFamily": "Tiger II",
     "crew": 5,
     "combatWeightTons": 69.8,
     "engine": "Maybach HL 230 P30, 700 PS",
-    "unitsBuilt": 492,
+    "unitsBuilt": 489,
     "productionStart": 1944,
     "productionEnd": 1945,
     "speedKmh": {
@@ -40,7 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Tiger_II"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Tiger_II",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Tiger_II."
   },
   "game": {
     "resourceCosts": {

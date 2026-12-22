@@ -5,19 +5,19 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Vomag",
     "modelFamily": "Panzer IV",
     "crew": 4,
     "combatWeightTons": 24,
     "engine": "Maybach HL 120 TRM, 300 PS",
-    "unitsBuilt": 1976,
+    "unitsBuilt": 769,
     "productionStart": 1944,
-    "productionEnd": 1945,
+    "productionEnd": 1944,
     "speedKmh": {
       "road": 40,
-      "offRoad": 20,
+      "offRoad": 18,
       "sustainedMarch": 26
     },
     "armor": {
@@ -28,11 +28,11 @@
       },
       "side": {
         "thicknessMM": 30,
-        "inclinationDeg": 0
+        "inclinationDeg": 30
       },
       "rear": {
         "thicknessMM": 20,
-        "inclinationDeg": 10
+        "inclinationDeg": 35
       },
       "exposed": {
         "thicknessMM": 10,
@@ -40,7 +40,8 @@
         "notes": "Hull and casemate roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Jagdpanzer_IV"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Jagdpanzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Jagdpanzer_IV. Units built are those with the L/48 gun, without the Panzer IV/70."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

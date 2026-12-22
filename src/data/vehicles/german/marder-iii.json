@@ -5,34 +5,34 @@
   "faction": "german",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "BMM (Böhmisch-Mährische Maschinenfabrik)",
     "modelFamily": "Panzer 38(t)",
     "crew": 4,
     "combatWeightTons": 10.7,
     "engine": "Praga AC/2, 150 PS",
-    "unitsBuilt": 2252,
+    "unitsBuilt": 1766,
     "productionStart": 1942,
     "productionEnd": 1944,
     "speedKmh": {
       "road": 42,
-      "offRoad": 22,
+      "offRoad": 20,
       "sustainedMarch": 28
     },
     "armor": {
       "front": {
         "thicknessMM": 50,
-        "inclinationDeg": 12,
-        "notes": "Panzer 38(t) hull glacis (front opening retains the original 50mm plate on the late H/M variants)."
+        "inclinationDeg": 17,
+        "notes": "Panzer 38(t) hull front plate (retained on the late H/M variants)."
       },
       "side": {
-        "thicknessMM": 15,
+        "thicknessMM": 30,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 10,
-        "inclinationDeg": 0
+        "thicknessMM": 15,
+        "inclinationDeg": 16
       },
       "exposed": {
         "thicknessMM": 5,
@@ -40,7 +40,8 @@
         "notes": "Open-topped superstructure with thin gun-shield only."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Marder_III"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Marder_III",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Marder_III. Covers the three versions of the vehicle."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-pak-40-l46",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

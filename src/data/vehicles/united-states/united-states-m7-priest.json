@@ -1,0 +1,68 @@
+{
+  "id": "united-states-m7-priest",
+  "name": "M7 Priest",
+  "type": "sp-artillery",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "American Locomotive / Federal Machine and Welder",
+    "modelFamily": "M7",
+    "crew": 8,
+    "combatWeightTons": 23,
+    "engine": "Continental R-975 C1, 400 hp",
+    "unitsBuilt": 3490,
+    "productionStart": 1942,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 39,
+      "offRoad": 24
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 13,
+        "inclinationDeg": 30
+      },
+      "side": {
+        "thicknessMM": 38,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 13,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M7_Priest"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "united-states-105mm-m2a1",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "united-states-browning-m2hb",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

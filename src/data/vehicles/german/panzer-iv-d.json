@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1939,
   "to": 1944,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp-Gruson / Vomag",
     "modelFamily": "Panzer IV",
@@ -14,17 +14,16 @@
     "engine": "Maybach HL 120 TRM, 300 PS",
     "unitsBuilt": 248,
     "productionStart": 1939,
-    "productionEnd": 1941,
+    "productionEnd": 1940,
     "speedKmh": {
-      "road": 40,
-      "offRoad": 17,
+      "road": 42,
+      "offRoad": 20,
       "sustainedMarch": 24
     },
     "armor": {
       "front": {
         "thicknessMM": 30,
-        "inclinationDeg": 12,
-        "notes": "Original 30mm glacis; many were retrofitted with 30mm appliqué plates to reach 60mm during 1940-1941."
+        "inclinationDeg": 9
       },
       "side": {
         "thicknessMM": 20,
@@ -32,7 +31,7 @@
       },
       "rear": {
         "thicknessMM": 20,
-        "inclinationDeg": 8
+        "inclinationDeg": 10
       },
       "exposed": {
         "thicknessMM": 10,
@@ -40,8 +39,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
-    "sourceNotes": "In combat until early 1944: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_D.html."
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_IV. In combat until early 1944: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_D.html."
   },
   "game": {
     "resourceCosts": {
@@ -58,6 +57,11 @@
         "id": "german-mg-34-42",
         "count": 1,
         "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "keywords": [

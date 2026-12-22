@@ -1,0 +1,79 @@
+{
+  "id": "german-panzer-iii-n",
+  "name": "Panzer III Ausf. N",
+  "type": "tank",
+  "faction": "german",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "MNH / MIAG and others",
+    "modelFamily": "Panzer III",
+    "crew": 5,
+    "combatWeightTons": 23,
+    "engine": "Maybach HL 120 TR, 295 PS",
+    "unitsBuilt": 830,
+    "productionStart": 1942,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 19
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 70,
+        "inclinationDeg": 9,
+        "notes": "50 mm plate with 20 mm of spaced armour."
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 50,
+        "inclinationDeg": 17
+      },
+      "exposed": {
+        "thicknessMM": 16,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_III",
+    "sourceNotes": "Units built: 167 new and 663 converted from other variants."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-37-l24",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

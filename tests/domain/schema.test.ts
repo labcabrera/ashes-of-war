@@ -17,7 +17,7 @@ const infantry = {
   name: 'Squad',
   type: 'infantry',
   roles: ['command'],
-  reviewedAt: undefined,
+  historical: { members: 12, sourceUrl },
   game: { ...checks, cost: 11, hitPoints: 3, movement, members: 10, baseCount: 2, weapons: [{ id: 'gun', count: 1, type: 'normal' }] },
 };
 const vehicle = {
@@ -116,6 +116,26 @@ describe('catalogue schemas', () => {
     ['a repeated rule id', { accepts: undefined, children: [{ id: 'hq', min: 1, max: 1, accepts: { types: ['tank'] } }] }, 'is repeated'],
   ])('rejects %s', (_, rule, message) => {
     expect(errorsOf({ companies: [companyWith(rule)] })).toContainEqual(expect.stringContaining(message));
+  });
+
+  it('requires the real composition of infantry, which may differ from the game', () => {
+    expect(errorsOf({ infantry: [without(infantry, 'historical')] })).toContainEqual(expect.stringMatching(/^german-squad: historical/));
+    expect(infantry.historical.members).not.toBe(infantry.game.members);
+    expect(errorsOf({ infantry: [infantry] })).toEqual([]);
+  });
+
+  it('requires weapons for infantry other than medics', () => {
+    const unarmed = { ...infantry, game: without(infantry.game, 'weapons') };
+    const error = 'german-squad: game.weapons is required for infantry other than medics';
+    expect(errorsOf({ infantry: [unarmed] })).toContain(error);
+    expect(errorsOf({ infantry: [{ ...infantry, game: { ...infantry.game, weapons: [] } }] })).toContain(error);
+    expect(errorsOf({ infantry: [infantry, { ...unarmed, id: 'german-medic', roles: ['medic'] }] })).toEqual([]);
+  });
+
+  it('rejects infantry available before one of its weapons', () => {
+    expect(errorsOf({ infantry: [{ ...infantry, from: 1939 }] })).toEqual([
+      'german-squad: game.weapons.0.id "gun" is not available until 1942, after the unit (1939)',
+    ]);
   });
 
   it('requires a source and a review date for historical data', () => {

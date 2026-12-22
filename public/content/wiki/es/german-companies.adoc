@@ -9,7 +9,7 @@
 
 == Alcance
 
-Esta entrada presenta estructuras *teóricas* representativas del Heer para jugar a modo de referencia a escala de compañía. Una _K.St.N._ (link:https://www.wwiidaybyday.com/kstn/kstnmain.htm[Kriegsstärkenachweisungen]) era una tabla autorizada de organización y dotación. La fuerza disponible en combate podía ser mucho menor por bajas, reemplazos, vehículos averiados o reorganizaciones locales.
+Esta entrada presenta estructuras *teóricas* representativas del Heer para jugar a modo de referencia a escala de compañía. Una _K.St.N._ (link:https://panzerworld.com/german-organizational-tables-diagrams[Kriegsstärkenachweisungen]) era una tabla autorizada de organización y dotación. La fuerza disponible en combate podía ser mucho menor por bajas, reemplazos, vehículos averiados o reorganizaciones locales.
 
 En estas plantillas se han omitido elementos de apoyo como sanidad, transmisiones o zapadores así como otros elementos de logistica o administración que no suelen aparecer en el juego. En algunos casos se han simplificado o agrupado elementos para facilitar su uso como referencia rápida.
 

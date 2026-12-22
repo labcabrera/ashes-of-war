@@ -5,34 +5,34 @@
   "faction": "soviet-union",
   "from": 1940,
   "to": 1944,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "KhPZ Plant No. 183, Kharkiv",
     "modelFamily": "T-34",
     "crew": 4,
-    "combatWeightTons": 26,
+    "combatWeightTons": 26.3,
     "engine": "V-2-34 V12 diesel, 500 PS",
-    "unitsBuilt": 115,
+    "unitsBuilt": 400,
     "productionStart": 1940,
-    "productionEnd": 1940,
+    "productionEnd": 1941,
     "speedKmh": {
-      "road": 54,
-      "offRoad": 22,
+      "road": 55,
+      "offRoad": 40,
       "sustainedMarch": 40
     },
     "armor": {
       "front": {
         "thicknessMM": 45,
-        "inclinationDeg": 0,
-        "notes": "Sloped glacis plate."
+        "inclinationDeg": 60,
+        "notes": "Sloped upper front plate."
       },
       "side": {
-        "thicknessMM": 15,
-        "inclinationDeg": 0
+        "thicknessMM": 45,
+        "inclinationDeg": 40
       },
       "rear": {
-        "thicknessMM": 15,
-        "inclinationDeg": 0
+        "thicknessMM": 45,
+        "inclinationDeg": 42
       },
       "exposed": {
         "thicknessMM": 10,
@@ -40,7 +40,8 @@
         "notes": "Hull roof and floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/T-34"
+    "sourceUrl": "https://wikitanks.com/index.php?title=T-34",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34."
   },
   "game": {
     "resourceCosts": {
@@ -52,6 +53,16 @@
         "id": "soviet-union-l-11-76-2",
         "count": 1,
         "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "resilience": 3,

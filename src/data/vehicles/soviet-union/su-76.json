@@ -5,7 +5,7 @@
   "faction": "soviet-union",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "GAZ (Gorky) / Plant No. 38, Kirov",
     "modelFamily": "SU-76 (T-70 chassis)",
@@ -17,20 +17,20 @@
     "productionEnd": 1945,
     "speedKmh": {
       "road": 45,
-      "offRoad": 15,
+      "offRoad": 32,
       "sustainedMarch": 30
     },
     "armor": {
       "front": {
         "thicknessMM": 35,
-        "inclinationDeg": 0
+        "inclinationDeg": 20
       },
       "side": {
         "thicknessMM": 15,
-        "inclinationDeg": 0
+        "inclinationDeg": 20
       },
       "rear": {
-        "thicknessMM": 10,
+        "thicknessMM": 15,
         "inclinationDeg": 0
       },
       "exposed": {
@@ -39,7 +39,8 @@
         "notes": "Open-topped fighting compartment."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/SU-76"
+    "sourceUrl": "https://wikitanks.com/index.php?title=SU-76",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/SU-76."
   },
   "game": {
     "resourceCosts": {
@@ -49,6 +50,11 @@
     "weapons": [
       {
         "id": "soviet-union-zis-3",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "soviet-union-dt",
         "count": 1,
         "type": "hull"
       }

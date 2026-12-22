@@ -49,7 +49,7 @@ export function validateCatalogue(source: CatalogueSource): string[] {
     });
   };
 
-  check('weapons', weaponEntrySchema, source.weapons);
+  const weapons = check('weapons', weaponEntrySchema, source.weapons);
   const units = [
     ...check('units', infantryEntrySchema, source.infantry),
     ...check('units', vehicleEntrySchema, source.vehicles),
@@ -63,6 +63,17 @@ export function validateCatalogue(source: CatalogueSource): string[] {
   for (const unit of units) {
     unit.game.weapons?.forEach(({ id }, index) => {
       if (!weaponIds.has(id)) errors.push(`${unit.id}: game.weapons.${index}.id refers to unknown weapon "${id}"`);
+    });
+  }
+  /** Infantry only: vehicles may start before the weapon entry they share with other units. */
+  const weaponById = new Map(weapons.map((weapon) => [weapon.id, weapon]));
+  for (const unit of units) {
+    if (unit.type !== 'infantry') continue;
+    unit.game.weapons?.forEach(({ id }, index) => {
+      const weapon = weaponById.get(id);
+      if (weapon && weapon.from > unit.from) {
+        errors.push(`${unit.id}: game.weapons.${index}.id "${id}" is not available until ${weapon.from}, after the unit (${unit.from})`);
+      }
     });
   }
   for (const company of companies) {

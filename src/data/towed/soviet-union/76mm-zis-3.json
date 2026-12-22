@@ -5,16 +5,17 @@
   "faction": "soviet-union",
   "from": 1942,
   "to": 1945,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 92 (Gorky)",
     "modelFamily": "ZiS-3 (M1942)",
-    "crew": 6,
-    "combatWeightTons": 1.2,
+    "crew": 7,
+    "combatWeightTons": 1.116,
     "unitsBuilt": 103000,
     "productionStart": 1941,
     "productionEnd": 1945,
-    "sourceUrl": "https://en.wikipedia.org/wiki/ZiS-3"
+    "sourceUrl": "https://wikitanks.com/index.php?title=ZiS-3",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/ZiS-3."
   },
   "game": {
     "cost": 18,

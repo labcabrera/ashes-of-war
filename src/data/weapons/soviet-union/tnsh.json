@@ -1,0 +1,46 @@
+{
+  "id": "soviet-union-tnsh",
+  "name": "20 mm TNSh",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 20,
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "ap": 817
+    },
+    "typicalAmmunition": [
+      "BZ APCR",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=T-60",
+    "sourceNotes": "Origin of the gun: https://en.wikipedia.org/wiki/ShVAK_cannon.",
+    "notes": "Tank version of the ShVAK aircraft cannon, mounted in the T-60."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "ap",
+        "name": "AP",
+        "shots": 3,
+        "ballistic": 1,
+        "rangeModifier": "30/15/-1",
+        "armourPenetration": 3
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 3,
+        "ballistic": 1,
+        "rangeModifier": "30/15/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -1
+      }
+    ]
+  }
+}

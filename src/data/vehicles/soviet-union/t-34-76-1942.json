@@ -5,34 +5,34 @@
   "faction": "soviet-union",
   "from": 1942,
   "to": 1944,
-  "reviewedAt": "2026-06-11",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Plant No. 183 (Nizhny Tagil) / STZ (Stalingrad) / Plant No. 112 (Gorky)",
     "modelFamily": "T-34",
     "crew": 4,
-    "combatWeightTons": 30,
+    "combatWeightTons": 28.5,
     "engine": "V-2-34 V12 diesel, 500 PS",
     "unitsBuilt": 5800,
     "productionStart": 1942,
     "productionEnd": 1942,
     "speedKmh": {
-      "road": 53,
-      "offRoad": 22,
+      "road": 55,
+      "offRoad": 40,
       "sustainedMarch": 38
     },
     "armor": {
       "front": {
-        "thicknessMM": 65,
-        "inclinationDeg": 0,
-        "notes": "Sloped glacis plate."
+        "thicknessMM": 45,
+        "inclinationDeg": 60,
+        "notes": "Sloped upper front plate."
       },
       "side": {
-        "thicknessMM": 20,
-        "inclinationDeg": 0
+        "thicknessMM": 45,
+        "inclinationDeg": 40
       },
       "rear": {
-        "thicknessMM": 20,
-        "inclinationDeg": 0
+        "thicknessMM": 45,
+        "inclinationDeg": 42
       },
       "exposed": {
         "thicknessMM": 10,
@@ -40,7 +40,8 @@
         "notes": "Hull roof and floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/T-34"
+    "sourceUrl": "https://wikitanks.com/index.php?title=T-34",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34. Units built come from the previous source: WikiTanks repeats those of 1941."
   },
   "game": {
     "resourceCosts": {
@@ -49,9 +50,19 @@
     },
     "weapons": [
       {
-        "id": "soviet-union-f-32-76-2",
+        "id": "soviet-union-f-34-76-2",
         "count": 1,
         "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "resilience": 3,

@@ -8,6 +8,12 @@
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 9,
+    "sourceUrl": "https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+    "sourceNotes": "Squad from July 1942: 11 men in 1941 and 12 in March 1942. The unit keeps 10 members in the game."
+  },
   "game": {
     "cost": 9,
     "movement": {
@@ -32,8 +38,13 @@
     },
     "weapons": [
       {
+        "id": "soviet-union-dp",
+        "count": 1,
+        "type": "normal"
+      },
+      {
         "id": "soviet-union-mosin-nagant-m1891-30",
-        "count": 10,
+        "count": 9,
         "type": "normal"
       }
     ],

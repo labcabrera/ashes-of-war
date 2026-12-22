@@ -1,0 +1,58 @@
+{
+  "id": "united-states-rifle-squad",
+  "name": "Rifle Squad",
+  "type": "infantry",
+  "roles": [
+    "rifle"
+  ],
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 12,
+    "sourceUrl": "https://bayonetstrength.uk/USArmy/USInfBn/Org%20of%20the%20US%20Inf%20Bn%201940-45.pdf",
+    "sourceNotes": "Squad with its own automatic rifle team, from 1942. In 1940 the automatic rifles were in a separate squad. The unit has 10 members in the game."
+  },
+  "game": {
+    "cost": 10,
+    "movement": {
+      "tactical": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "cruise": {
+        "road": 16,
+        "crossCountry": 12,
+        "rough": 6
+      },
+      "dash": {
+        "road": 25,
+        "crossCountry": 19,
+        "rough": 9
+      }
+    },
+    "resourceCosts": {
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "united-states-bar-m1918a2",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "united-states-m1-garand",
+        "count": 9,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "members": 10,
+    "hitPoints": 3,
+    "baseCount": 2
+  }
+}

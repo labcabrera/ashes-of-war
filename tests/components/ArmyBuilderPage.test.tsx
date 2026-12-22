@@ -217,6 +217,13 @@ describe('saved lists', () => {
     expect(screen.getByText(/other game values/)).toBeInTheDocument();
   });
 
+  it('warn and keep their units when the catalogue was corrected after ruleset 0.2.0', () => {
+    const tanks = { id: 'u', kind: 'unit', label: 'Tanks', parentId: free.nodes[1]!.id, unitId: 'soviet-union-t-34-76-1941', quantity: 3 };
+    open({ ...free, faction: 'soviet-union', rulesetVersion: '0.2.0', nodes: [...free.nodes, tanks] });
+    expect(screen.getByText(/other game values/)).toBeInTheDocument();
+    expect(units()).toMatchObject([{ unitId: 'soviet-union-t-34-76-1941', quantity: 3 }]);
+  });
+
   it('mark exceeded points', () => {
     const tigers = { id: 'u', kind: 'unit', label: 'Tigers', parentId: free.nodes[1]!.id, unitId: 'german-tiger-i', quantity: 50 };
     open({ ...free, nodes: [...free.nodes, tigers] });

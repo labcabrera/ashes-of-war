@@ -8,6 +8,11 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzerschreck",
+    "sourceNotes": "No source found for the strength of the team: the 3 members are those of the game."
+  },
   "game": {
     "cost": 12,
     "movement": {

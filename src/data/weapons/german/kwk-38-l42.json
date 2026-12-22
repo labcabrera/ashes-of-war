@@ -1,0 +1,63 @@
+{
+  "id": "german-kwk-38-l42",
+  "name": "5 cm KwK 38 L/42",
+  "type": "hard",
+  "faction": "german",
+  "from": 1940,
+  "to": 1943,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 50,
+    "barrelLength": "L/42",
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 685
+    },
+    "typicalAmmunition": [
+      "PzGr. 39 APC",
+      "PzGr. 40 APCR"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/5_cm_KwK_38",
+    "sourceNotes": "First year: https://wikitanks.com/index.php?title=Panzer_III.",
+    "notes": "Short 5 cm gun of the Panzer III, fitted from July 1940 to replace the 3.7 cm KwK 36. It fired a shorter cartridge than the PaK 38 and was replaced in turn by the long KwK 39.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39",
+        "projectileWeightKg": 2.06,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 55
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 47
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 37
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 28
+          }
+        ],
+        "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_III"
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1"
+      }
+    ]
+  }
+}

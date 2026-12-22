@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Deutsche Eisenwerke / Krupp-Gruson",
     "modelFamily": "Panzer IV",
@@ -27,12 +27,12 @@
         "notes": "Panzer IV hull glacis retained unchanged from the gun-tank chassis."
       },
       "side": {
-        "thicknessMM": 25,
+        "thicknessMM": 30,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 20,
-        "inclinationDeg": 8
+        "thicknessMM": 25,
+        "inclinationDeg": 0
       },
       "exposed": {
         "thicknessMM": 3,
@@ -40,7 +40,8 @@
         "notes": "Folding 10mm armoured sides of the gun platform dropped flat to fire, leaving the open-topped FlaK 43 mount fully exposed above the hull deck."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Flakpanzer_IV"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Flakpanzer_IV_M%C3%B6belwagen",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Flakpanzer_IV."
   },
   "game": {
     "resourceCosts": {
@@ -50,6 +51,11 @@
     "weapons": [
       {
         "id": "german-37mm-flak-43",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
         "count": 1,
         "type": "hull"
       }

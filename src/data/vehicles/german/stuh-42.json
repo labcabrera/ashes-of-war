@@ -1,0 +1,67 @@
+{
+  "id": "german-stuh-42",
+  "name": "StuH 42",
+  "type": "assault-gun",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Alkett",
+    "modelFamily": "StuG III",
+    "crew": 4,
+    "combatWeightTons": 23.9,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 1299,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 24
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 80,
+        "inclinationDeg": 10
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 11
+      },
+      "rear": {
+        "thicknessMM": 50,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 16,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=StuH_42"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-stuh-42",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

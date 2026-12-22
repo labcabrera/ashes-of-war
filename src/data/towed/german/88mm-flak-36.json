@@ -5,16 +5,17 @@
   "faction": "german",
   "from": 1939,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp",
     "modelFamily": "FlaK 36",
-    "crew": 8,
+    "crew": 10,
     "combatWeightTons": 7,
     "unitsBuilt": 21000,
     "productionStart": 1936,
     "productionEnd": 1945,
-    "sourceUrl": "https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41"
+    "sourceUrl": "https://wikitanks.com/index.php?title=8,8_cm_FlaK_18",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41."
   },
   "game": {
     "cost": 35,

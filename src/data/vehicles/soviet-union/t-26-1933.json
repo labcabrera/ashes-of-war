@@ -1,0 +1,70 @@
+{
+  "id": "soviet-union-t-26-1933",
+  "name": "T-26 Model 1933",
+  "type": "tank",
+  "faction": "soviet-union",
+  "from": 1933,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Factory No. 174 / STZ",
+    "modelFamily": "T-26",
+    "crew": 3,
+    "combatWeightTons": 9.4,
+    "engine": "GAZ T-26, 90 hp",
+    "unitsBuilt": 5500,
+    "productionStart": 1933,
+    "productionEnd": 1936,
+    "speedKmh": {
+      "road": 30,
+      "offRoad": 16
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "side": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 6,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=T-26",
+    "sourceNotes": "The off-road speed is that of the 1938 model, the only one given."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-20-k",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

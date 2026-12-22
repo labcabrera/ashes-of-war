@@ -5,13 +5,13 @@
   "faction": "german",
   "from": 1939,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Rheinmetall / Krupp",
     "modelFamily": "sFH 18",
-    "crew": 8,
+    "crew": 7,
     "combatWeightTons": 5.51,
-    "unitsBuilt": 5403,
+    "unitsBuilt": 6756,
     "productionStart": 1933,
     "productionEnd": 1945,
     "sourceUrl": "https://en.wikipedia.org/wiki/15_cm_sFH_18"

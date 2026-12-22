@@ -1,0 +1,39 @@
+{
+  "id": "united-states-m1-garand",
+  "name": "M1 Garand",
+  "type": "soft",
+  "faction": "united-states",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 7.62,
+    "barrelLength": "24 in",
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "ball": 853
+    },
+    "typicalAmmunition": [
+      ".30-06 Springfield"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/M1_Garand",
+    "notes": "First semi-automatic rifle to be the standard weapon of an army. Its rate of fire gave American squads an advantage over bolt-action rifles."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "support",
+        "name": "Support",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "40/20/-1",
+        "suppressionModifier": 0,
+        "characteristics": [
+          "reliability-3-plus"
+        ]
+      }
+    ]
+  }
+}

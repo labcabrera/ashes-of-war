@@ -1,11 +1,11 @@
 {
   "id": "german-mp-40",
-  "name": "MP40",
+  "name": "MP38/40",
   "type": "soft",
   "faction": "german",
-  "from": 1940,
+  "from": 1938,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "caliberMM": 9,
     "barrelLength": "251mm",
@@ -29,7 +29,8 @@
       "9x19mm Parabellum"
     ],
     "sourceUrl": "https://en.wikipedia.org/wiki/MP_40",
-    "notes": "Open-bolt blowback submachine gun developed from the MP38, issued from 1940 onward primarily to squad leaders, NCOs, paratroopers and vehicle crews. Its folding stock and 32-round magazine made it well suited to close-quarters and mechanized warfare."
+    "sourceNotes": "The MP 38 was adopted in 1938 and the MP 40 was produced from 1940, according to the same page.",
+    "notes": "Covers the MP 38 and its successor, the MP 40, which was cheaper to produce. Open-bolt blowback submachine gun developed from the MP38, issued from 1940 onward primarily to squad leaders, NCOs, paratroopers and vehicle crews. Its folding stock and 32-round magazine made it well suited to close-quarters and mechanized warfare."
   },
   "game": {
     "profiles": [

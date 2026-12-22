@@ -6,8 +6,14 @@
     "assault"
   ],
   "faction": "german",
-  "from": 1940,
+  "from": 1944,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 9,
+    "sourceUrl": "https://bayonetstrength.uk/GermanArmy/GerInfBn/Org%20of%20the%20German%20Inf%20Bn%201938-45.pdf",
+    "sourceNotes": "Submachine gun squad of the Volksgrenadier company of September 1944. The unit has 10 members in the game."
+  },
   "game": {
     "cost": 14,
     "movement": {

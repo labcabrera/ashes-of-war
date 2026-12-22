@@ -1,0 +1,68 @@
+{
+  "id": "german-sd-kfz-10-4",
+  "name": "Sd.Kfz. 10/4",
+  "type": "sp-anti-aircraft",
+  "faction": "german",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Adler",
+    "modelFamily": "Sd.Kfz. 10",
+    "crew": 7,
+    "combatWeightTons": 5.5,
+    "engine": "Maybach HL 38 TRKM",
+    "unitsBuilt": 1054,
+    "productionStart": 1939,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 65,
+      "offRoad": 45
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Unarmoured vehicle. Some had an 8 mm gun shield."
+      },
+      "side": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sd.Kfz._10",
+    "sourceNotes": "Crew, weight and off-road speed: https://www.quartermastersection.com/german/afvs/518/SdKfz104. The entry starts in 1941, when the FlaK 38 was first mounted on this vehicle; it had the FlaK 30 before. The units built are those of one maker, Adler: no total is known."
+  },
+  "game": {
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-2cm-flak-38",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "anti-air",
+      "open-topped",
+      "half-track",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

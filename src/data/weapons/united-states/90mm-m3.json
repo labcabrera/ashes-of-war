@@ -1,0 +1,74 @@
+{
+  "id": "united-states-90mm-m3",
+  "name": "90 mm M3",
+  "type": "hard",
+  "faction": "united-states",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 90,
+    "barrelLength": "L/55",
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 853
+    },
+    "typicalAmmunition": [
+      "M82 APC",
+      "M77 AP",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=M36_90_mm_Gun_Motor_Carriage",
+    "sourceNotes": "Barrel length: https://en.wikipedia.org/wiki/90_mm_gun_M1/M2/M3.",
+    "notes": "Gun of the M36, derived from an anti-aircraft gun. It was the first American tank gun able to face heavy German tanks.",
+    "ammunition": {
+      "apcbc": {
+        "name": "M82",
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 500,
+            "penetrationMM": 111
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 103
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 93
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 86
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/15/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/15/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -3,
+        "characteristics": [
+          "area-4"
+        ]
+      }
+    ]
+  }
+}

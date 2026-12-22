@@ -8,6 +8,12 @@
   "faction": "german",
   "from": 1939,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 5,
+    "sourceUrl": "https://bayonetstrength.uk/GermanArmy/GerInfBn/Org%20of%20the%20German%20Inf%20Bn%201938-45.pdf",
+    "sourceNotes": "Medical NCO and four stretcher-bearers of a rifle company."
+  },
   "game": {
     "cost": 8,
     "keywords": [

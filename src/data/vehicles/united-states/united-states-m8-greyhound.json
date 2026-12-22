@@ -1,0 +1,77 @@
+{
+  "id": "united-states-m8-greyhound",
+  "name": "M8 Greyhound",
+  "type": "mechanised",
+  "roles": [
+    "reconnaissance"
+  ],
+  "faction": "united-states",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Ford",
+    "modelFamily": "M8",
+    "crew": 4,
+    "combatWeightTons": 7.89,
+    "engine": "Hercules JXD, 110 hp",
+    "unitsBuilt": 8523,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 89,
+      "offRoad": 48
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 19,
+        "inclinationDeg": 45
+      },
+      "side": {
+        "thicknessMM": 9.53,
+        "inclinationDeg": 22
+      },
+      "rear": {
+        "thicknessMM": 9.53,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M8_Greyhound"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "united-states-37mm-m6",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "united-states-browning-m2hb",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "radio",
+      "reconnaissance"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

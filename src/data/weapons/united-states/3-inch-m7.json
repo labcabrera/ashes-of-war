@@ -1,0 +1,95 @@
+{
+  "id": "united-states-3-inch-m7",
+  "name": "3-inch M7",
+  "type": "hard",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 76.2,
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 792
+    },
+    "typicalAmmunition": [
+      "M62 APCBC",
+      "M79 AP",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=M10_3-inch_Gun_Motor_Carriage",
+    "notes": "Gun of the M10 tank destroyer, with the same ammunition as the towed M5. It struggled against the front of the Panther.",
+    "ammunition": {
+      "apcbc": {
+        "name": "M62",
+        "projectileWeightKg": 7,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 124
+          },
+          {
+            "rangeM": 250,
+            "penetrationMM": 121
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 115
+          },
+          {
+            "rangeM": 750,
+            "penetrationMM": 109
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 103
+          },
+          {
+            "rangeM": 1250,
+            "penetrationMM": 98
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 93
+          },
+          {
+            "rangeM": 1750,
+            "penetrationMM": 88
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 84
+          }
+        ],
+        "sourceUrl": "https://en.wikipedia.org/wiki/3-inch_gun_M5",
+        "sourceNotes": "Table of the towed M5 against rolled armour, which fires the same ammunition at the same velocity."
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -2,
+        "characteristics": [
+          "area-3"
+        ]
+      }
+    ]
+  }
+}

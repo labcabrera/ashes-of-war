@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Alkett / Deutsche Eisenwerke",
     "modelFamily": "Sturmpanzer IV",
@@ -17,7 +17,7 @@
     "productionEnd": 1945,
     "speedKmh": {
       "road": 40,
-      "offRoad": 15,
+      "offRoad": 24,
       "sustainedMarch": 20
     },
     "armor": {
@@ -28,12 +28,11 @@
       },
       "side": {
         "thicknessMM": 50,
-        "inclinationDeg": 0,
-        "notes": "Superstructure sides; hull sides retained the standard 30mm."
+        "inclinationDeg": 15
       },
       "rear": {
-        "thicknessMM": 20,
-        "inclinationDeg": 10
+        "thicknessMM": 30,
+        "inclinationDeg": 0
       },
       "exposed": {
         "thicknessMM": 15,
@@ -41,7 +40,8 @@
         "notes": "Superstructure and hull roof."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Sturmpanzer_IV"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Sturmpanzer_IV",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Sturmpanzer_IV."
   },
   "game": {
     "resourceCosts": {

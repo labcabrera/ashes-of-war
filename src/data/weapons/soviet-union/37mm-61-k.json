@@ -1,0 +1,49 @@
+{
+  "id": "soviet-union-37mm-61-k",
+  "name": "37 mm 61-K",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "caliberMM": 37,
+    "barrelLength": "L/67",
+    "mounting": [
+      "towed"
+    ],
+    "muzzleVelocityMps": {
+      "ap": 880,
+      "aa": 880
+    },
+    "typicalAmmunition": [
+      "Frag-T",
+      "AP-T"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/37_mm_automatic_air_defense_gun_M1939_(61-K)",
+    "notes": "Standard Soviet light anti-aircraft gun, also used against ground targets and light armour."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "ap",
+        "name": "AP",
+        "shots": 5,
+        "ballistic": 1,
+        "rangeModifier": "25/12/-1",
+        "armourPenetration": 6
+      },
+      {
+        "id": "aa",
+        "name": "AA",
+        "shots": 5,
+        "ballistic": 2,
+        "rangeModifier": "25/20/-1",
+        "armourPenetration": 2,
+        "characteristics": [
+          "anti-aircraft"
+        ]
+      }
+    ]
+  }
+}

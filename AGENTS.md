@@ -65,12 +65,19 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   historical data.
 - Hand-written game values are balanced by the owner: do not invent or rebalance them; ask when one is missing.
 - Never fill historical data from memory. Cite it in `sourceUrl`, or in `sourceNotes` for single values.
-- Angles are measured from vertical: 0 is a vertical plate.
+- WikiTanks (wikitanks.com) prevails for armoured vehicles, anti-tank guns and aircraft. Use another source only for
+  what it does not give, such as sustained march speeds, and name it in `sourceNotes`. Keep a value inside a range it gives.
+- Angles are measured from vertical: 0 is a vertical plate. WikiTanks measures from horizontal: convert them.
+- Each side of a vehicle is the plate of its superstructure or casemate, or that of the hull when it is thicker. Never
+  use the turret, mantlet or glacis.
 - `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
   Review that diff before accepting it with `pnpm run test:run -u`.
-- After changing the ruleset, raise its `version`.
+- After changing the ruleset, or data that changes the cost of published units, raise the ruleset `version`: lists made
+  before show a notice.
 - `roles` say what a unit can do in a company and never change how it plays; rules go in `keywords`. The list of roles
   is `UNIT_ROLES`. Infantry must have at least one.
+- Infantry needs its real composition in `historical` (`members` may differ from the game) and, except medics, weapons
+  that already existed in its first year.
 - Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
   only for exceptions. `draft` marks companies the owner has not reviewed.
 - `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.

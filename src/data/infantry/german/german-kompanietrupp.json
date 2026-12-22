@@ -8,6 +8,12 @@
   "faction": "german",
   "from": 1939,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 12,
+    "sourceUrl": "http://www.niehorster.org/011_germany/44_organ/43-11-01/kstn_0131n.html",
+    "sourceNotes": "Company headquarters section of December 1943: 12 men with 3 submachine guns. The unit has 10 members and 2 submachine guns in the game."
+  },
   "game": {
     "cost": 10,
     "movement": {
@@ -33,12 +39,12 @@
     "weapons": [
       {
         "id": "german-mp-40",
-        "count": 5,
+        "count": 2,
         "type": "normal"
       },
       {
         "id": "german-mauser-kar-98k",
-        "count": 5,
+        "count": 8,
         "type": "normal"
       }
     ],

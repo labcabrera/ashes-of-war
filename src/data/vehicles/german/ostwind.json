@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1944,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Deutsche Eisenwerke / Ostbau Sagan",
     "modelFamily": "Panzer IV",
@@ -41,7 +41,8 @@
         "notes": "Open-topped turret roof, fully exposing the gun crew to overhead fire and air attack."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Flakpanzer_IV"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Flakpanzer_IV_%C3%96stwind",
+    "sourceNotes": "Values that WikiTanks does not give, such as the off-road speed: https://en.wikipedia.org/wiki/Flakpanzer_IV."
   },
   "game": {
     "resourceCosts": {
@@ -53,6 +54,11 @@
         "id": "german-37mm-flak-43",
         "count": 1,
         "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
       }
     ],
     "keywords": [

@@ -5,7 +5,7 @@
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "caliberMM": 76,
     "barrelLength": "L/41.5",
@@ -23,7 +23,37 @@
       "OF-350 HE"
     ],
     "sourceUrl": "https://en.wikipedia.org/wiki/F-34_tank_gun",
-    "notes": "The definitive wartime 76.2mm tank gun, fitted to the T-34 from late 1941 and to the early KV-1S. Its longer barrel gave a marked improvement in armour penetration over the L-11 and F-32, and it remained in mass production until the T-34-85 introduced the larger 85mm gun."
+    "notes": "The definitive wartime 76.2mm tank gun, fitted to the T-34 from late 1941 and to the early KV-1S. Its longer barrel gave a marked improvement in armour penetration over the L-11 and F-32, and it remained in mass production until the T-34-85 introduced the larger 85mm gun.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-350B",
+        "projectileWeightKg": 6.5,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 86
+          },
+          {
+            "rangeM": 300,
+            "penetrationMM": 81
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 75
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 68
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 62
+          }
+        ],
+        "sourceUrl": "https://wikitanks.com/index.php?title=T-34"
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -32,8 +62,7 @@
         "name": "APCBC",
         "shots": 1,
         "ballistic": 2,
-        "rangeModifier": "50/10/-1",
-        "armourPenetration": 9
+        "rangeModifier": "50/10/-1"
       },
       {
         "id": "he",

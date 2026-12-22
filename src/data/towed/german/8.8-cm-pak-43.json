@@ -5,16 +5,17 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "Krupp / Rheinmetall-Borsig",
     "modelFamily": "PaK 43",
     "crew": 8,
-    "combatWeightTons": 4.4,
+    "combatWeightTons": 3.65,
     "unitsBuilt": 2098,
     "productionStart": 1943,
     "productionEnd": 1945,
-    "sourceUrl": "https://en.wikipedia.org/wiki/8.8_cm_PaK_43"
+    "sourceUrl": "https://wikitanks.com/index.php?title=8,8_cm_PaK_43",
+    "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/8.8_cm_PaK_43."
   },
   "game": {
     "cost": 42,

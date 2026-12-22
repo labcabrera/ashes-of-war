@@ -1,0 +1,67 @@
+{
+  "id": "soviet-union-ba-64",
+  "name": "BA-64",
+  "type": "mechanised",
+  "roles": [
+    "reconnaissance"
+  ],
+  "faction": "soviet-union",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "GAZ",
+    "modelFamily": "BA-64",
+    "crew": 2,
+    "combatWeightTons": 2.4,
+    "engine": "GAZ-MM, 50 hp",
+    "unitsBuilt": 9110,
+    "productionStart": 1942,
+    "productionEnd": 1946,
+    "speedKmh": {
+      "road": 80,
+      "offRoad": 22
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 12,
+        "inclinationDeg": 0
+      },
+      "side": {
+        "thicknessMM": 9,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 9,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=BA-64",
+    "sourceNotes": "Plates and off-road speed: https://www.quartermastersection.com/russian/afvs/801/BA-64. It gives no slopes, so the plates are recorded as vertical."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 3
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-dt",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "reconnaissance"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

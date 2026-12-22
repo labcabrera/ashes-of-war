@@ -6,10 +6,16 @@
     "armoured-infantry"
   ],
   "faction": "german",
-  "from": 1939,
+  "from": 1942,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 10,
+    "sourceUrl": "http://niehorster.org/011_germany/44_organ/43-11-01/kstn_1114c%28gp%29.html",
+    "sourceNotes": "Armoured squad of November 1943, with its two vehicle crewmen; it also had a Panzerschreck. The name dates from 1942: https://en.wikipedia.org/wiki/Panzergrenadier."
+  },
   "game": {
-    "cost": 11,
+    "cost": 12,
     "movement": {
       "tactical": {
         "road": 10,
@@ -33,7 +39,7 @@
     "weapons": [
       {
         "id": "german-mg-34-42",
-        "count": 1,
+        "count": 2,
         "type": "normal"
       },
       {

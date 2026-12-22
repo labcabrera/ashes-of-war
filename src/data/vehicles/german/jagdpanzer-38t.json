@@ -1,0 +1,67 @@
+{
+  "id": "german-jagdpanzer-38t",
+  "name": "Jagdpanzer 38(t) Hetzer",
+  "type": "tank-destroyer",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "BMM / Škoda",
+    "modelFamily": "Jagdpanzer 38(t)",
+    "crew": 4,
+    "combatWeightTons": 15.75,
+    "engine": "Praga EPA AC/2, 160 PS",
+    "unitsBuilt": 2827,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 16
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 60,
+        "inclinationDeg": 60
+      },
+      "side": {
+        "thicknessMM": 20,
+        "inclinationDeg": 40
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 15
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Roof and floor."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=Jagdpanzer_38(t)"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 8
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

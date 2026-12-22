@@ -1,0 +1,57 @@
+{
+  "id": "soviet-union-37mm-61-k",
+  "name": "37 mm 61-K",
+  "type": "towed-anti-aircraft",
+  "faction": "soviet-union",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "modelFamily": "61-K",
+    "crew": 8,
+    "combatWeightTons": 2.1,
+    "unitsBuilt": 20000,
+    "productionStart": 1939,
+    "productionEnd": 1945,
+    "sourceUrl": "https://en.wikipedia.org/wiki/37_mm_automatic_air_defense_gun_M1939_(61-K)"
+  },
+  "game": {
+    "cost": 18,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "dash": {
+        "road": 12,
+        "crossCountry": 9,
+        "rough": 5
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-37mm-61-k",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "keywords": [
+      "anti-air"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "united-states-m18-hellcat",
+  "name": "M18 Hellcat",
+  "type": "tank-destroyer",
+  "faction": "united-states",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "manufacturer": "Buick",
+    "modelFamily": "M18",
+    "crew": 5,
+    "combatWeightTons": 17.7,
+    "engine": "Continental R-975 C4, 400 hp",
+    "unitsBuilt": 2507,
+    "productionStart": 1943,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 89,
+      "offRoad": 32
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 13,
+        "inclinationDeg": 38
+      },
+      "side": {
+        "thicknessMM": 13,
+        "inclinationDeg": 23
+      },
+      "rear": {
+        "thicknessMM": 13,
+        "inclinationDeg": 13
+      },
+      "exposed": {
+        "thicknessMM": 0,
+        "inclinationDeg": 0,
+        "notes": "Open-topped."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=M18_Hellcat",
+    "sourceNotes": "WikiTanks gives an off-road speed of 8 to 32 km/h."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-76mm-m1",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m2hb",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

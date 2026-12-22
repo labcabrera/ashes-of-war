@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "movement": {
     "paces": { "tactical": 0.45, "cruise": 0.8, "dash": 1 },
     "roughFactor": 0.5

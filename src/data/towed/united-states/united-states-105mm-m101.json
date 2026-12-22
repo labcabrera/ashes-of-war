@@ -1,0 +1,54 @@
+{
+  "id": "united-states-105mm-m101",
+  "name": "105 mm M101",
+  "type": "towed-artillery",
+  "faction": "united-states",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "modelFamily": "M2A1 / M101",
+    "combatWeightTons": 2.26,
+    "unitsBuilt": 10200,
+    "productionStart": 1941,
+    "productionEnd": 1953,
+    "sourceUrl": "https://en.wikipedia.org/wiki/M101_howitzer",
+    "sourceNotes": "Known during the war as the M2A1."
+  },
+  "game": {
+    "cost": 21,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "dash": {
+        "road": 12,
+        "crossCountry": 9,
+        "rough": 5
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "united-states-105mm-m2a1",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

@@ -8,6 +8,12 @@
   "faction": "german",
   "from": 1939,
   "to": 1945,
+  "reviewedAt": "2026-12-22",
+  "historical": {
+    "members": 14,
+    "sourceUrl": "http://niehorster.org/011_germany/39_organ_army/kstn_0711(R).htm",
+    "sourceNotes": "Section of the engineer company of 1939: a leader, 4 machine gunners with one weapon and 9 engineers. The unit keeps 10 members in the game."
+  },
   "game": {
     "cost": 13,
     "movement": {
@@ -30,6 +36,18 @@
     "resourceCosts": {
       "logistics": 10
     },
+    "weapons": [
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "german-mauser-kar-98k",
+        "count": 9,
+        "type": "normal"
+      }
+    ],
     "resilience": 3,
     "recover": 3,
     "morale": 4,

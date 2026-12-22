@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1943,
   "to": 1945,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "FAMO",
     "modelFamily": "Panzer II",
@@ -17,21 +17,21 @@
     "productionEnd": 1944,
     "speedKmh": {
       "road": 40,
-      "offRoad": 18,
+      "offRoad": 20,
       "sustainedMarch": 25
     },
     "armor": {
       "front": {
-        "thicknessMM": 18,
-        "inclinationDeg": 8
+        "thicknessMM": 30,
+        "inclinationDeg": 15
       },
       "side": {
-        "thicknessMM": 8,
+        "thicknessMM": 15,
         "inclinationDeg": 0
       },
       "rear": {
-        "thicknessMM": 8,
-        "inclinationDeg": 0
+        "thicknessMM": 15,
+        "inclinationDeg": 19
       },
       "exposed": {
         "thicknessMM": 5,
@@ -39,7 +39,8 @@
         "notes": "Open-topped fighting compartment housing the 10.5cm leFH 18 howitzer."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Wespe"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Wespe",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Wespe."
   },
   "game": {
     "resourceCosts": {

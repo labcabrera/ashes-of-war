@@ -5,7 +5,7 @@
   "faction": "german",
   "from": 1939,
   "to": 1942,
-  "reviewedAt": "2026-06-10",
+  "reviewedAt": "2026-12-22",
   "historical": {
     "manufacturer": "ČKD (BMM)",
     "modelFamily": "Panzer 38(t)",
@@ -17,13 +17,13 @@
     "productionEnd": 1939,
     "speedKmh": {
       "road": 42,
-      "offRoad": 20,
+      "offRoad": 15,
       "sustainedMarch": 28
     },
     "armor": {
       "front": {
         "thicknessMM": 25,
-        "inclinationDeg": 12
+        "inclinationDeg": 17
       },
       "side": {
         "thicknessMM": 15,
@@ -31,7 +31,7 @@
       },
       "rear": {
         "thicknessMM": 15,
-        "inclinationDeg": 8
+        "inclinationDeg": 12
       },
       "exposed": {
         "thicknessMM": 8,
@@ -39,7 +39,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_38(t)"
+    "sourceUrl": "https://wikitanks.com/index.php?title=Panzer_38%28t%29",
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/Panzer_38(t)."
   },
   "game": {
     "resourceCosts": {
