@@ -16,13 +16,13 @@
 
 ## 3. Browser tests: CI
 
-- [ ] 3.1 Add the parallel `e2e` job with the browser installation and the report as an artifact on failure; verify a green run on GitHub
+- [x] 3.1 Add the parallel `e2e` job with the browser installation and the report as an artifact on failure; verify a green run on GitHub
 
 ## 4. Commit messages
 
-- [ ] 4.1 Add commitlint, the hook and `prepare`; verify that "Added a unit" is rejected, "feat: added a unit" and merges are accepted, and `pnpm install` works without git
-- [ ] 4.2 Check the new commits of each push and pull request in CI; verify locally with a valid range, an invalid one and a new branch
-- [ ] 4.3 Document the types and their effect on the version in `AGENTS.md` and `README.md`; verify that the examples pass commitlint
+- [x] 4.1 Add commitlint, the hook and `prepare`; verify that "Added a unit" is rejected, "feat: added a unit" and merges are accepted, and `pnpm install` works without git
+- [x] 4.2 Check the new commits of each push and pull request in CI; verify locally with a valid range, an invalid one and a new branch
+- [x] 4.3 Document the types and their effect on the version in `AGENTS.md` and `README.md`; verify that the examples pass commitlint
 
 ## 5. Releases
 

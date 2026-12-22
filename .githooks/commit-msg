@@ -1,0 +1,8 @@
+#!/bin/sh
+# Checks the commit message. `pnpm install` makes git use this folder.
+commitlint="$(git rev-parse --show-toplevel)/node_modules/.bin/commitlint"
+if [ ! -x "$commitlint" ]; then
+  echo "Run 'pnpm install' first: the commit message cannot be checked." >&2
+  exit 1
+fi
+exec "$commitlint" --edit "$1"

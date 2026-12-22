@@ -97,6 +97,20 @@ pnpm run test:e2e e2e/armies.spec.ts --project phone   # one file, one size
 pnpm exec playwright show-report
 ```
 
+## Commit Messages
+
+Messages follow [Conventional Commits](https://www.conventionalcommits.org), in English and starting in lower case.
+A git hook that `pnpm install` sets up checks them, and so does CI. The type decides the next version:
+
+| Type | Use it for | Version |
+| --- | --- | --- |
+| `feat` | Something new for players: features, units, rules | Minor: 0.2.0 → 0.3.0 |
+| `fix`, `perf`, `revert` | Corrections, also of data and texts | Patch: 0.2.0 → 0.2.1 |
+| `docs`, `test`, `ci`, `build`, `refactor`, `style`, `chore` | What players do not notice | None |
+
+Add `!` for incompatible changes, such as `feat!: changed the format of exported lists`: they raise the minor number
+until 1.0.0. A scope is optional: `fix(balance): lowered the cost of the Tiger I`.
+
 ## Game Data and Balance
 
 Each catalogue entry under `src/data` keeps its historical data (`historical`) apart from the game values set
