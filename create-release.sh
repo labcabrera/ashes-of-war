@@ -4,13 +4,13 @@ set -euo pipefail
 usage() {
   cat <<'USAGE'
 Usage:
-  npm run create-release -- <version> [--no-finish]
+  pnpm run create-release <version> [--no-finish]
 
 Examples:
-  npm run create-release -- 0.2.0
-  npm run create-release -- v0.2.0 --no-finish
+  pnpm run create-release 0.2.0
+  pnpm run create-release v0.2.0 --no-finish
 
-Creates a git-flow release, updates the npm package version, runs quality checks,
+Creates a git-flow release, updates the package version, runs quality checks,
 commits the version bump, and finishes the release unless --no-finish is provided.
 USAGE
 }
@@ -52,7 +52,7 @@ require_command() {
 }
 
 require_command git
-require_command npm
+require_command pnpm
 
 if ! git flow version >/dev/null 2>&1; then
   echo "git-flow is required. Install git-flow and initialize this repository before creating a release." >&2
@@ -66,12 +66,12 @@ fi
 
 git flow release start "$release_version"
 
-npm version "$release_version" --no-git-tag-version
-npm run lint
-npm run test:run
-npm run build
+pnpm version "$release_version" --no-git-tag-version
+pnpm run lint
+pnpm run test:run
+pnpm run build
 
-git add package.json package-lock.json
+git add package.json pnpm-lock.yaml
 git commit -m "chore: prepare release v$release_version"
 
 if [[ "$finish_release" == "true" ]]; then

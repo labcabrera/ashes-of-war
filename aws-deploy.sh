@@ -5,7 +5,7 @@ set -a
 source .env.aws
 set +a
 
-npm run build
+pnpm run build
 
 S3_TARGET="s3://$S3_BUCKET"
 

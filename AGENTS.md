@@ -2,7 +2,7 @@
 
 Ashes of War: public companion web app for a World War II miniatures wargame. It holds the game rules, a
 wiki, a catalogue of units, weapons and companies, and an army builder. The rules are still being
-designed, so rules, formulas and game values change often. See `README.adoc` for an overview.
+designed, so rules, formulas and game values change often. See `README.md` for an overview.
 
 ## Hard constraints
 
@@ -12,14 +12,17 @@ designed, so rules, formulas and game values change often. See `README.adoc` for
 
 ## Commands
 
+Use Node.js 26 (`.nvmrc`) and pnpm. Do not use npm or add a `package-lock.json`.
+Pass script arguments without `--`: pnpm forwards it to the script.
+
 ```bash
-npm ci               # install dependencies
-npm run dev          # dev server on http://localhost:5173
-npm run lint         # ESLint
-npm run test:run     # Vitest, single run (npm test starts watch mode)
-npx vitest run tests/hooks/armies.migration.test.ts   # one file
-npm run build        # type check (tsc -b) and production bundle
-npm run update:game-data -- --dry-run   # list entries whose derived values are out of date
+pnpm install          # install dependencies
+pnpm run dev          # dev server on http://localhost:5173
+pnpm run lint         # ESLint
+pnpm run test:run     # Vitest, single run (pnpm test starts watch mode)
+pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
+pnpm run build        # type check (tsc -b) and production bundle
+pnpm run update:game-data --dry-run   # list entries whose derived values are out of date
 ```
 
 Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
@@ -28,8 +31,8 @@ Only run these when explicitly asked:
 
 - `aws-deploy.sh`: empties the production bucket before uploading.
 - `create-release.sh`: git-flow release; commits, merges and tags.
-- `npm run update:game-data` without `--dry-run` or `--check`: rewrites vehicle and towed JSON files.
-- `npm run set:unit-resilience`: resets `resilience` to 3 on every unit.
+- `pnpm run update:game-data` without `--dry-run` or `--check`: rewrites vehicle and towed JSON files.
+- `pnpm run set:unit-resilience`: resets `resilience` to 3 on every unit.
 
 ## Where things live
 
