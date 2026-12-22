@@ -28,6 +28,7 @@ import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
+import UnitImage from '../components/units/UnitImage';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { areComparableUnits, unitComparisonCategory } from '../utils/unitComparison';
 import { formatInches } from '../utils/profileFormat';
@@ -74,15 +75,16 @@ function comparisonRows(unit: Unit, t: ReturnType<typeof useTranslation>['t']): 
 function UnitHeader({ unit }: { unit: Unit }) {
   const { t } = useTranslation();
   return (
-    <Paper sx={{ p: 2.5, height: '100%' }}>
-      <Stack spacing={1.5}>
+    <Paper sx={{ height: '100%', overflow: 'hidden' }}>
+      <UnitImage unit={unit} sx={{ height: { xs: 150, sm: 220 } }} />
+      <Stack spacing={1.5} sx={{ p: 2 }}>
         <Typography variant="h5" component="h2">
           {unit.name}
         </Typography>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <Chip label={t(`units.types.${unit.type}`)} color="secondary" />
           <Chip label={t(`factions.${unit.faction}`, unit.faction)} />
-          <Chip label={`${unit.cost} pts`} variant="outlined" />
+          <Chip label={`${unit.cost} ${t('units.sidebar.costUnit')}`} variant="outlined" />
           <Chip label={`${unit.from}-${unit.to}`} variant="outlined" />
         </Stack>
       </Stack>
@@ -108,13 +110,19 @@ function SummaryTable({ left, right }: { left: Unit; right: Unit }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {labels.map((label) => (
-              <TableRow key={label}>
-                <TableCell sx={{ fontWeight: 700 }}>{label}</TableCell>
-                <TableCell>{leftRows.find(([rowLabel]) => rowLabel === label)?.[1] ?? '-'}</TableCell>
-                <TableCell>{rightRows.find(([rowLabel]) => rowLabel === label)?.[1] ?? '-'}</TableCell>
-              </TableRow>
-            ))}
+            {labels.map((label) => {
+              const values = [leftRows, rightRows].map((rows) => rows.find(([rowLabel]) => rowLabel === label)?.[1] ?? '-');
+              // What differs stands out.
+              const isEqual = values[0] === values[1];
+              return (
+                <TableRow key={label}>
+                  <TableCell>{label}</TableCell>
+                  {values.map((value, index) => (
+                    <TableCell key={index} sx={isEqual ? { color: 'text.secondary' } : { fontWeight: 700 }}>{value}</TableCell>
+                  ))}
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </TableContainer>

@@ -22,3 +22,6 @@ export const photoCardSx = {
 
 /** Name shared by the photograph of a card and that of its profile. index.css animates it. */
 export const travellingPhotoSx = { viewTransitionName: 'photo' } as const;
+
+/** Entrance of the elements of a list. The animation is in index.css. */
+export const riseSx = (index: number) => ({ animation: `rise ${motion.slow} ${Math.min(index, 11) * 30}ms backwards` });

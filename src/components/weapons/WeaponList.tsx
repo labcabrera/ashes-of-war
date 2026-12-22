@@ -7,7 +7,6 @@ import {
   Card,
   CardActionArea,
   CardContent,
-  CardMedia,
   Chip,
   Paper,
   Table,
@@ -18,8 +17,10 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Photo from '../common/Photo';
+import { photoCardSx } from '../common/photoCard';
+import TravellingPhoto from '../common/TravellingPhoto';
 import type { Weapon } from '../../domain/types';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../../utils/images';
 
@@ -28,36 +29,6 @@ interface Props {
   selectedId: string | null;
   viewMode: 'cards' | 'table';
   onSelect: (weapon: Weapon) => void;
-}
-
-const FACTION_FLAGS: Record<string, string> = {
-  german: factionFlagUrl('german'),
-  'soviet-union': factionFlagUrl('soviet-union'),
-  'united-states': factionFlagUrl('united-states'),
-};
-
-function WeaponCardMedia({ weaponId, flagUrl }: { weaponId: string; flagUrl: string | undefined }) {
-  const [topImageUrl, setTopImageUrl] = useState(weaponImageUrl(weaponId) ?? flagUrl);
-
-  if (!topImageUrl) return null;
-
-  const isFlag = topImageUrl === flagUrl;
-
-  return (
-    <CardMedia
-      component="img"
-      height={isFlag ? 100 : 140}
-      image={topImageUrl}
-      alt=""
-      aria-hidden="true"
-      onError={() => flagUrl && setTopImageUrl(flagUrl)}
-      sx={{
-        objectFit: isFlag ? 'contain' : 'cover',
-        p: isFlag ? 1.5 : 0,
-        bgcolor: 'background.default',
-      }}
-    />
-  );
 }
 
 export default function WeaponList({ weapons, selectedId, viewMode, onSelect }: Props) {
@@ -114,36 +85,29 @@ export default function WeaponList({ weapons, selectedId, viewMode, onSelect }: 
         gap: 2.5,
       }}
     >
-      {weapons.map((weapon) => {
-        const faction = weaponFactionId(weapon.id) ?? '';
-        const flagUrl = FACTION_FLAGS[faction];
-        const factionLabel = t(`factions.${faction}`, faction);
+      {weapons.map((weapon, index) => {
+        const faction = weaponFactionId(weapon.id);
+        const factionLabel = faction && t(`factions.${faction}`, faction);
         return (
-          <Card
-            key={weapon.id}
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              border: 2,
-              borderColor: selectedId === weapon.id ? 'secondary.main' : 'transparent',
-              transition: 'border-color 0.2s',
-            }}
-          >
+          <TravellingPhoto key={weapon.id} index={index} to={`/weapons/${encodeURIComponent(weapon.id)}`}>
+          <Card sx={photoCardSx}>
             <CardActionArea
               onClick={() => onSelect(weapon)}
               aria-pressed={selectedId === weapon.id}
-              sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: 1 }}
+              sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', height: '100%' }}
             >
-              <WeaponCardMedia weaponId={weapon.id} flagUrl={flagUrl} />
+              <Box sx={{ width: '100%', overflow: 'hidden' }}>
+                <Photo src={weaponImageUrl(weapon.id)} faction={faction} sx={{ height: 150 }} />
+              </Box>
               <CardContent sx={{ flex: 1, p: 2, '&:last-child': { pb: 2 } }}>
-                <Typography variant="h6" sx={{ fontWeight: 600, fontSize: '1rem', mb: 1.5 }}>
+                <Typography variant="h6" component="h3" sx={{ mb: 1.5 }}>
                   {weapon.name}
                 </Typography>
                 <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', alignItems: 'center' }}>
-                  {flagUrl && (
+                  {faction && (
                     <Box
                       component="img"
-                      src={flagUrl}
+                      src={factionFlagUrl(faction)}
                       alt={factionLabel}
                       title={factionLabel}
                       sx={{ height: 20, width: 'auto', borderRadius: 0.5, flexShrink: 0 }}
@@ -159,6 +123,7 @@ export default function WeaponList({ weapons, selectedId, viewMode, onSelect }: 
               </CardContent>
             </CardActionArea>
           </Card>
+          </TravellingPhoto>
         );
       })}
     </Box>

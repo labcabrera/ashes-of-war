@@ -448,8 +448,8 @@ export default function UnitList({ units, viewMode, groupByType = false, onSelec
         gap: 2.5,
       }}
     >
-      {units.map((unit) => (
-        <TravellingPhoto key={unit.id} to={`/units/${encodeURIComponent(unit.id)}`}>
+      {units.map((unit, index) => (
+        <TravellingPhoto key={unit.id} index={index} to={`/units/${encodeURIComponent(unit.id)}`}>
           <UnitCard unit={unit} onClick={() => onSelect(unit)} />
         </TravellingPhoto>
       ))}

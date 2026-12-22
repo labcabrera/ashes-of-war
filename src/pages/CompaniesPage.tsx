@@ -89,8 +89,8 @@ export default function CompaniesPage() {
                 gap: 2.5,
               }}
             >
-              {companies.map((company) => (
-                <TravellingPhoto key={company.id} to={`/companies/${encodeURIComponent(company.id)}`}>
+              {companies.map((company, index) => (
+                <TravellingPhoto key={company.id} index={index} to={`/companies/${encodeURIComponent(company.id)}`}>
                   <CompanyCard
                     company={company}
                     onClick={() =>

@@ -17,9 +17,9 @@
 
 ## 3. Catalogue, profiles and dialogs
 
-- [ ] 3.1 Give units, weapons and companies the new cards, with their entrance and their reaction to the pointer and focus; verify that nothing is drawn over a unit
-- [ ] 3.2 Rebuild the head of the unit profile around the photograph, with large figures and movement bars; verify with a small photograph, a large one and one without photograph
-- [ ] 3.3 Adapt tables, filters, the comparison and the weapon profile; verify on both sizes without horizontal overflow
+- [x] 3.1 Give units, weapons and companies the new cards, with their entrance and their reaction to the pointer and focus; verify that nothing is drawn over a unit
+- [x] 3.2 Rebuild the head of the unit profile around the photograph, with large figures and movement bars; verify with a small photograph, a large one and one without photograph
+- [x] 3.3 Adapt tables, filters, the comparison and the weapon profile; verify on both sizes without horizontal overflow
 
 ## 4. Army builder
 

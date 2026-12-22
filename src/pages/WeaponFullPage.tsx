@@ -5,13 +5,11 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
-  Avatar,
   Box,
   Button,
   Chip,
   Container,
   Link as MuiLink,
-  Paper,
   Stack,
   Table,
   TableBody,
@@ -28,8 +26,11 @@ import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ScienceIcon from '@mui/icons-material/Science';
-import SpeedIcon from '@mui/icons-material/Speed';
 import { useParams } from 'react-router-dom';
+import Figures from '../components/common/Figures';
+import Photo from '../components/common/Photo';
+import { travellingPhotoSx } from '../components/common/photoCard';
+import ProfileHead from '../components/common/ProfileHead';
 import Section from '../components/common/Section';
 import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
@@ -38,7 +39,7 @@ import type { Unit, UnitWeapon, Weapon } from '../domain/types';
 import { useCatalogueLink } from '../hooks/useCatalogueParams';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
-import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../utils/images';
+import { weaponFactionId, weaponImageUrl } from '../utils/images';
 
 const weapons = allWeapons;
 const units = allUnits;
@@ -54,11 +55,6 @@ function unitWeaponCount(unit: Unit, weaponId: string) {
 
 function formatRate(min: number, max: number) {
   return min === max ? String(min) : `${min}-${max}`;
-}
-
-function weaponImageFallback(weapon: Weapon) {
-  const faction = weaponFactionId(weapon.id);
-  return faction ? factionFlagUrl(faction) : undefined;
 }
 
 function SourceJsonSection({ source }: { source: unknown }) {
@@ -325,10 +321,9 @@ export default function WeaponFullPage() {
   }
 
   const catalogueEntry = weaponEntriesById.get(weapon.id);
+  const historical = catalogueEntry?.historical;
   const description = getDescription('weapons', weapon.id, i18n.resolvedLanguage);
   const faction = weaponFactionId(weapon.id);
-  const factionLabel = faction ? t(`factions.${faction}`, faction) : undefined;
-  const imageUrl = weaponImageUrl(weapon.id) ?? weaponImageFallback(weapon);
 
   return (
     <Container maxWidth="lg">
@@ -337,47 +332,26 @@ export default function WeaponFullPage() {
       </Button>
 
       <Stack spacing={3}>
-        <Paper sx={{ overflow: 'hidden' }}>
-          <Box
-            sx={{
-              minHeight: 260,
-              bgcolor: 'primary.dark',
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: 'minmax(280px, 0.9fr) minmax(0, 1.4fr)' },
-            }}
-          >
-            <Avatar
-              variant="rounded"
-              src={imageUrl}
-              alt={weapon.name}
-              sx={{
-                width: '100%',
-                height: { xs: 260, md: '100%' },
-                borderRadius: 0,
-                bgcolor: 'primary.dark',
-                '& img': { objectFit: imageUrl === weaponImageFallback(weapon) ? 'contain' : 'cover', p: imageUrl === weaponImageFallback(weapon) ? 4 : 0 },
-              }}
-            >
-              <GpsFixedIcon sx={{ fontSize: 144, color: 'secondary.main' }} />
-            </Avatar>
-            <Box sx={{ p: { xs: 3, md: 4 }, color: 'primary.contrastText' }}>
-              <Typography variant="h1" sx={{ mb: 2 }}>
-                {weapon.name}
-              </Typography>
-              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                <Chip label={t(`weapons.types.${weapon.type}`)} />
-                <Chip label={t('weapons.profileCount', { count: weapon.profiles.length })} color="secondary" />
-                {factionLabel && <Chip label={factionLabel} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }} />}
-                {catalogueEntry?.historical.caliberMM !== undefined && (
-                  <Chip label={`${catalogueEntry.historical.caliberMM} mm`} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }} />
-                )}
-                {catalogueEntry?.historical.barrelLength && (
-                  <Chip label={catalogueEntry.historical.barrelLength} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }} />
-                )}
-              </Stack>
-            </Box>
-          </Box>
-        </Paper>
+        <ProfileHead
+          title={weapon.name}
+          faction={faction}
+          facts={[
+            faction && t(`factions.${faction}`, faction),
+            t(`weapons.types.${weapon.type}`),
+            historical?.caliberMM === undefined ? undefined : `${historical.caliberMM} mm`,
+            historical?.barrelLength,
+          ]}
+          photo={<Photo src={weaponImageUrl(weapon.id)} faction={faction} whole sx={travellingPhotoSx} />}
+        >
+          {weapon.rateOfFirePerMinute && (
+            <Figures
+              figures={(['combat', 'theoretical'] as const).map((rate) => ({
+                label: `${t('weapons.rateOfFire')}, ${t(`weapons.${rate}`).toLocaleLowerCase()}`,
+                value: formatRate(weapon.rateOfFirePerMinute![rate].min, weapon.rateOfFirePerMinute![rate].max),
+              }))}
+            />
+          )}
+        </ProfileHead>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1.2fr) minmax(0, 0.8fr)' }, gap: 3, alignItems: 'start' }}>
           <Stack spacing={3}>
@@ -385,22 +359,6 @@ export default function WeaponFullPage() {
             <HistoricalSection weapon={weapon} />
           </Stack>
           <Stack spacing={3}>
-            {weapon.rateOfFirePerMinute && (
-              <Section title={t('weapons.rateOfFire')} icon={SpeedIcon}>
-                <Typography variant="h5" component="p">
-                  {t('weapons.combat')}: {formatRate(
-                    weapon.rateOfFirePerMinute.combat.min,
-                    weapon.rateOfFirePerMinute.combat.max,
-                  )}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {t('weapons.theoretical')}: {formatRate(
-                    weapon.rateOfFirePerMinute.theoretical.min,
-                    weapon.rateOfFirePerMinute.theoretical.max,
-                  )}
-                </Typography>
-              </Section>
-            )}
             <CarriedBySection weapon={weapon} />
           </Stack>
         </Box>

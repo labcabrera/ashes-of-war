@@ -10,11 +10,11 @@ import CompanyDiagram from '../components/companies/CompanyDiagram';
 import { typeDiagram } from '../components/companies/typeDiagram';
 import UnitTypeIcon from '../components/symbols/UnitTypeIcon';
 import UnitImage from '../components/units/UnitImage';
+import ProfileHead from '../components/common/ProfileHead';
 import { travellingPhotoSx } from '../components/common/photoCard';
 import { allCompanies, allUnits } from '../data/catalogue';
 import { companySummary } from '../domain/army/summary';
 import { useCatalogueLink } from '../hooks/useCatalogueParams';
-import { factionFlagUrl } from '../utils/images';
 
 export default function CompanyDetailPage() {
   const { t } = useTranslation();
@@ -43,36 +43,29 @@ export default function CompanyDetailPage() {
         {t('companies.back')}
       </Button>
 
-      <Paper sx={{ mb: 2, overflow: 'hidden', display: { md: 'grid' }, gridTemplateColumns: 'minmax(0, 1fr) 420px' }}>
-        <Box sx={{ p: { xs: 2, md: 3 } }}>
-          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            <Box sx={{ display: 'grid', p: 1, flexShrink: 0, bgcolor: 'background.default' }}>
-              <UnitTypeIcon type={company.classification} size={56} />
-            </Box>
-            <Typography variant="h1" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-              {company.name}
-            </Typography>
-          </Stack>
-          <Stack direction="row" useFlexGap sx={{ mt: 2, alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
-            <Box component="img" src={factionFlagUrl(company.faction)} alt="" sx={{ height: 20, width: 30, objectFit: 'cover' }} />
-            <Typography>
-              {t(`factions.${company.faction}`)} · {t(`units.types.${company.classification}`)}
-            </Typography>
-          </Stack>
-          <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: '70ch' }}>
+      <ProfileHead
+        title={company.name}
+        faction={company.faction}
+        facts={[t(`factions.${company.faction}`), t(`units.types.${company.classification}`)]}
+        photo={cover && <UnitImage unit={cover} whole sx={{ ...travellingPhotoSx, maxHeight: { xs: 220, md: 300 } }} />}
+      >
+        <Stack direction="row" spacing={2} sx={{ mt: 2.5 }}>
+          <Box sx={{ display: 'grid', placeItems: 'center', alignSelf: 'flex-start', p: 1, flexShrink: 0, bgcolor: 'background.default' }}>
+            <UnitTypeIcon type={company.classification} size={52} />
+          </Box>
+          <Typography color="text.secondary" sx={{ maxWidth: '65ch' }}>
             {t(`companies.catalogue.${company.id}.description`)}
           </Typography>
-        </Box>
-        {cover && <UnitImage unit={cover} sx={{ height: { xs: 200, md: '100%' }, maxHeight: 280, ...travellingPhotoSx }} />}
-      </Paper>
+        </Stack>
+      </ProfileHead>
 
       {company.draft && (
-        <Alert severity="info" sx={{ mb: 2 }}>
+        <Alert severity="info" sx={{ mt: 2 }}>
           {t('companies.draftNotice')}
         </Alert>
       )}
 
-      <Paper sx={{ p: 2 }}>
+      <Paper sx={{ p: 2, mt: 2 }}>
         <CompanyDiagram title={company.name} items={typeDiagram(company, t)} />
       </Paper>
     </Container>
