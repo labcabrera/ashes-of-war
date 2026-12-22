@@ -12,7 +12,11 @@ beforeEach(() => i18n.changeLanguage('en'));
 afterAll(() => i18n.changeLanguage('en'));
 const show = (id: string) => {
   const company = companiesById.get(id)!;
-  return render(<CompanyDiagram title={company.name} items={typeDiagram(company, i18n.t)} />);
+  return render(
+    <DisplaySettingsProvider>
+      <CompanyDiagram title={company.name} items={typeDiagram(company, i18n.t)} />
+    </DisplaySettingsProvider>,
+  );
 };
 
 it('tells mandatory and optional boxes apart with text as well as colour', () => {
@@ -49,6 +53,8 @@ it.each(['en', 'es'])('shows every company in %s, as a draft', async (language) 
     );
     expect(screen.queryAllByText(i18n.t('companies.draftNotice'))).toHaveLength(company.draft ? 1 : 0);
     expect(container.textContent).not.toMatch(/(companies|units)\./);
+    // Its type is shown with the symbol of the diagrams.
+    expect(container.querySelector(`[data-symbol="${company.classification}"]`)).not.toBeNull();
     unmount();
   }
 });

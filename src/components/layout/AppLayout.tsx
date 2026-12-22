@@ -16,7 +16,14 @@ export default function AppLayout() {
       {/* The ground is part of the layout, so the printable list stays white. */}
       <Box
         aria-hidden
-        sx={{ position: 'fixed', inset: 0, zIndex: -1, background: 'url("/images/map.svg") center / cover' }}
+        sx={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: -1,
+          // The drawing is a mask, so that its lines take the colour of the theme.
+          bgcolor: ({ colours }) => colours.edge,
+          mask: 'url("/images/map.svg") center / cover',
+        }}
       />
       <AppHeader />
       {state === 'loading' && <LoadingLine />}

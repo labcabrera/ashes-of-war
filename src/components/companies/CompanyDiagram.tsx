@@ -2,13 +2,13 @@
  * CompanyDiagram - the structure of a company as a tree of connected boxes. It is a nested list, so
  * its hierarchy also reaches screen readers. Used for company types and for the companies of a list.
  */
-import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import { Box, ButtonBase, Stack, Typography, useTheme } from '@mui/material';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Unit } from '../../domain/types';
-import { colours, motion, slotStyles, veil } from '../../theme';
+import { motion } from '../../theme';
 import UnitImage from '../units/UnitImage';
 import NatoSymbol, { type SymbolId } from '../symbols/NatoSymbol';
 
@@ -32,13 +32,15 @@ export interface DiagramItem {
   children?: DiagramItem[];
 }
 
-const LINE = `2px solid ${colours.blue}`;
+/** Line that joins the boxes. */
+const useLine = () => `2px solid ${useTheme().colours.blue}`;
 
 const contentKey = ({ key, unit }: DiagramItem) => `${key} ${unit?.id}`;
 const allItems = (items: DiagramItem[]): DiagramItem[] => items.flatMap((item) => [item, ...allItems(item.children ?? [])]);
 
 function DiagramBox({ item, isNew }: { item: DiagramItem; isNew: boolean }) {
   const { t } = useTranslation();
+  const { colours, slotStyles, veil } = useTheme();
   const { title, details, symbol, symbolLabel, mandatory, problem, onClick, actions, anchor, unit } = item;
   const isMissing = problem?.severity === 'error';
   const text = (
@@ -118,6 +120,7 @@ interface BranchProps {
 }
 
 function Branch({ items, initial, isTop = false, continues = false }: BranchProps) {
+  const line = useLine();
   if (items.length === 0) return null;
   return (
     <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, pl: isTop ? { xs: 2.5, md: 0 } : 2.5 }}>
@@ -130,9 +133,9 @@ function Branch({ items, initial, isTop = false, continues = false }: BranchProp
             pt: 1,
             // Vertical line down to the next box, and a short one to this box.
             '&::before, &::after': { content: '""', position: 'absolute', left: -12 },
-            '&::before': { top: 0, bottom: 0, borderLeft: LINE, transformOrigin: 'top', animation: `grow-down ${motion.slow} backwards` },
+            '&::before': { top: 0, bottom: 0, borderLeft: line, transformOrigin: 'top', animation: `grow-down ${motion.slow} backwards` },
             '&:last-of-type::before': continues ? { bottom: { xs: 0, md: 'auto' }, height: { md: 32 } } : { bottom: 'auto', height: 32 },
-            '&::after': { top: 32, width: 12, borderTop: LINE, transformOrigin: 'left', animation: `grow ${motion.quick} 0.2s backwards` },
+            '&::after': { top: 32, width: 12, borderTop: line, transformOrigin: 'left', animation: `grow ${motion.quick} 0.2s backwards` },
           }}
         >
           <DiagramBox item={item} isNew={Boolean(item.unit) && !initial.has(contentKey(item))} />
@@ -150,6 +153,8 @@ interface Props {
 
 export default function CompanyDiagram({ title, items }: Props) {
   const { t } = useTranslation();
+  const { slotStyles } = useTheme();
+  const line = useLine();
   const [initial] = useState(() => new Set(allItems(items).map(contentKey)));
   const slots = items.filter(({ children }) => !children);
   // Slots of the company itself share the first column, so that its groups fit side by side.
@@ -177,7 +182,7 @@ export default function CompanyDiagram({ title, items }: Props) {
         <Box sx={{ width: { md: 'max-content' }, minWidth: { md: '100%' } }}>
           <Typography
             component="p"
-            sx={{ display: 'inline-block', px: 2, py: 0.75, typography: 'h6', border: LINE, borderRadius: 1 }}
+            sx={{ display: 'inline-block', px: 2, py: 0.75, typography: 'h6', border: line, borderRadius: 1 }}
           >
             {title}
           </Typography>
@@ -192,8 +197,8 @@ export default function CompanyDiagram({ title, items }: Props) {
                   pl: { md: 2.5 },
                   // Line along the top that joins the columns, and down to the boxes of each one.
                   '&::before, &::after': { content: { xs: 'none', md: '""' }, position: 'absolute', left: 8 },
-                  '&::before': { top: index === 0 ? 0 : 16, height: index === 0 ? 32 : 16, borderLeft: LINE, transformOrigin: 'top', animation: `grow-down ${motion.quick} backwards` },
-                  '&::after': { top: 16, right: -10, borderTop: index < columns.length - 1 ? LINE : 0, transformOrigin: 'left', animation: `grow ${motion.slow} backwards` },
+                  '&::before': { top: index === 0 ? 0 : 16, height: index === 0 ? 32 : 16, borderLeft: line, transformOrigin: 'top', animation: `grow-down ${motion.quick} backwards` },
+                  '&::after': { top: 16, right: -10, borderTop: index < columns.length - 1 ? line : 0, transformOrigin: 'left', animation: `grow ${motion.slow} backwards` },
                 }}
               >
                 <Branch items={column} initial={initial} isTop continues={index < columns.length - 1} />

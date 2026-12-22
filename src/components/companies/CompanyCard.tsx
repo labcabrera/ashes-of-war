@@ -7,10 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { allUnits } from '../../data/catalogue';
 import { companySummary } from '../../domain/army/summary';
 import type { CompanyType } from '../../domain/types';
-import { colours } from '../../theme';
 import { factionFlagUrl } from '../../utils/images';
 import { photoCardSx } from '../common/photoCard';
-import UnitTypeIcon from '../symbols/UnitTypeIcon';
+import NatoSymbol from '../symbols/NatoSymbol';
 import UnitImage from '../units/UnitImage';
 
 interface Props {
@@ -36,12 +35,12 @@ export default function CompanyCard({ company, year, onClick }: Props) {
             sx={{
               position: 'absolute',
               inset: 0,
-              background: `linear-gradient(180deg, transparent 20%, ${colours.panel} 92%)`,
+              background: ({ palette }) => `linear-gradient(180deg, transparent 20%, ${palette.background.paper} 92%)`,
             }}
           />
           <Stack direction="row" spacing={1.25} sx={{ position: 'absolute', left: 12, right: 12, bottom: 8, alignItems: 'center' }}>
             <Box sx={{ display: 'grid', placeItems: 'center', p: 0.5, borderRadius: 0.5, bgcolor: 'background.default' }}>
-              <UnitTypeIcon type={company.classification} size={36} />
+              <NatoSymbol symbol={company.classification} width={36} />
             </Box>
             <Box sx={{ minWidth: 0 }}>
               <Typography component="h3" sx={{ typography: 'h6', overflowWrap: 'anywhere' }}>

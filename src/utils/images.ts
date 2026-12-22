@@ -1,4 +1,4 @@
-import type { FactionId, UnitType } from '../domain/types';
+import type { FactionId } from '../domain/types';
 
 export function factionFlagUrl(faction: FactionId) {
   // Germany is shown with the cross of its vehicles, not with its flag.
@@ -7,10 +7,6 @@ export function factionFlagUrl(faction: FactionId) {
 
 export function unitImageUrl(faction: FactionId, unitId: string) {
   return `/images/units/${faction}/${unitId}.jpg`;
-}
-
-export function unitTypeIconUrl(type: UnitType) {
-  return `/images/unit-types/${type}.png`;
 }
 
 export function weaponFactionId(weaponId: string): FactionId | undefined {

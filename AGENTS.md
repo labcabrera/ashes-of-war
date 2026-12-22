@@ -132,9 +132,13 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 
 - TypeScript is strict, with `noUncheckedIndexedAccess`: indexed access may be `undefined`.
 - Function components with a default export. Style with MUI `sx` and the tokens in `src/theme.ts`.
-- `src/theme.ts` decides colours, typefaces and movement: use palette names or its constants, never fixed colours.
-  `tests/theme.test.ts` checks that they are readable. Red is for actions and what is missing; blue for links, focus and
-  what is mandatory. A colour is never the only sign of a state.
+- `src/theme.ts` decides colours, typefaces and movement, with three `themes` (`german`, `soviet`, `allied`) that only
+  differ in their colours. Use palette names, or `colours`, `slotStyles` and `veil` from `useTheme`, never fixed colours.
+  `tests/theme.test.ts` checks that every theme is readable. In all of them red is for actions and what is missing, and
+  blue for links, focus and what is mandatory. A colour is never the only sign of a state.
+- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user (`aow:display-settings`) and applies it. Tests of
+  components that read those colours need its `DisplaySettingsProvider`.
+- Unit types are always shown with `NatoSymbol`.
 - Every page has one `h1`, from `PageHeading` or with the `h1` variant. Panels of a profile use `Section`.
 - Nothing is drawn over the photographs of units. Germany is shown with the cross of its vehicles
   (`public/images/factions/german.svg`), never with its flag.

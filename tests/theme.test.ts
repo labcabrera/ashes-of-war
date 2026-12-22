@@ -1,15 +1,17 @@
 import { existsSync } from 'node:fs';
-import { getContrastRatio } from '@mui/material/styles';
+import { getContrastRatio, getLuminance, type Theme } from '@mui/material/styles';
 import { describe, expect, it } from 'vitest';
 import factionsData from '../src/data/factions/factions.json';
 import type { FactionId } from '../src/domain/types';
-import theme, { colours, slotStyles } from '../src/theme';
+import { DEFAULT_THEME, THEME_IDS, themes } from '../src/theme';
 import { factionFlagUrl } from '../src/utils/images';
 
-const backgrounds = [colours.ground, colours.panel, ...Object.values(slotStyles).map(({ bgcolor }) => bgcolor)];
-const { palette } = theme;
+const signalsOf = ({ palette }: Theme) => [palette.primary, palette.info, palette.error, palette.warning, palette.success].map(({ main }) => main);
 
-describe('colours', () => {
+describe.each(THEME_IDS)('colours of the %s theme', (id) => {
+  const { palette, colours, slotStyles } = themes[id];
+  const backgrounds = [colours.ground, colours.panel, colours.raised, ...Object.values(slotStyles).map(({ bgcolor }) => bgcolor)];
+
   it.each(Object.entries({
     text: palette.text.primary,
     secondary: palette.text.secondary,
@@ -32,6 +34,15 @@ describe('colours', () => {
     for (const colour of [colours.edge, colours.blue]) {
       for (const background of backgrounds) expect(getContrastRatio(colour, background)).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it('is darker than the look before the themes', () => {
+    expect(getLuminance(colours.ground)).toBeLessThan(getLuminance('#1b211a'));
+    expect(getLuminance(colours.panel)).toBeLessThan(getLuminance('#283025'));
+  });
+
+  it('keeps the meaning of the colours', () => {
+    expect(signalsOf(themes[id])).toEqual(signalsOf(themes[DEFAULT_THEME]));
   });
 });
 

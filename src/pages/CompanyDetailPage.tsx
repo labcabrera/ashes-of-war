@@ -8,7 +8,7 @@ import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import CompanyDiagram from '../components/companies/CompanyDiagram';
 import { typeDiagram } from '../components/companies/typeDiagram';
-import UnitTypeIcon from '../components/symbols/UnitTypeIcon';
+import NatoSymbol from '../components/symbols/NatoSymbol';
 import UnitImage from '../components/units/UnitImage';
 import ProfileHead from '../components/common/ProfileHead';
 import { travellingPhotoSx } from '../components/common/photoCard';
@@ -51,7 +51,7 @@ export default function CompanyDetailPage() {
       >
         <Stack direction="row" spacing={2} sx={{ mt: 2.5 }}>
           <Box sx={{ display: 'grid', placeItems: 'center', alignSelf: 'flex-start', p: 1, flexShrink: 0, bgcolor: 'background.default' }}>
-            <UnitTypeIcon type={company.classification} size={52} />
+            <NatoSymbol symbol={company.classification} width={52} />
           </Box>
           <Typography color="text.secondary" sx={{ maxWidth: '65ch' }}>
             {t(`companies.catalogue.${company.id}.description`)}

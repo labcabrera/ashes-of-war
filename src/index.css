@@ -3,11 +3,6 @@
   box-sizing: border-box;
 }
 
-:focus-visible {
-  outline: 3px solid #8cc0e4;
-  outline-offset: 2px;
-}
-
 @keyframes rise {
   from {
     opacity: 0;

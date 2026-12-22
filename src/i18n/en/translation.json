@@ -88,12 +88,11 @@
     "romania": "Romania",
     "china": "China"
   },
-  "display": {
-    "select": "Configure display",
-    "unitTypeIcons": {
-      "pictogram": "Illustrated icons",
-      "nato": "NATO symbols"
-    }
+  "theme": {
+    "select": "Choose theme",
+    "german": "Germans",
+    "soviet": "Soviets",
+    "allied": "Allies"
   },
   "footer": {
     "project": {

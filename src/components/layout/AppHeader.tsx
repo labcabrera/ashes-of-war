@@ -1,5 +1,5 @@
 /**
- * AppHeader — top navigation bar with route links and language switcher.
+ * AppHeader — top navigation bar with route links, theme menu and language switcher.
  * Navigation: Rules, Units, Companies, Army Builder, Campaign, Wiki.
  * The title links to the home page.
  * Language switcher persists selection to localStorage key "aow:i18n-locale".
@@ -22,12 +22,11 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import LanguageIcon from '@mui/icons-material/Language';
-import SettingsIcon from '@mui/icons-material/Settings';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from '../../theme';
 import { LOCALE_KEY } from '../../i18n';
-import { useDisplaySettings, UnitTypeIconStyle } from '../../hooks/useDisplaySettings';
+import ThemeMenu from './ThemeMenu';
 
 const NAV_LINKS = [
   { to: '/rules/introduction', label: 'nav.rules', end: false },
@@ -40,10 +39,8 @@ const NAV_LINKS = [
 
 export default function AppHeader() {
   const { t, i18n } = useTranslation();
-  const { unitTypeIconStyle, setUnitTypeIconStyle } = useDisplaySettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [languageAnchor, setLanguageAnchor] = useState<null | HTMLElement>(null);
-  const [settingsAnchor, setSettingsAnchor] = useState<null | HTMLElement>(null);
 
   const handleLanguage = (newLang: string) => {
     i18n.changeLanguage(newLang);
@@ -119,35 +116,7 @@ export default function AppHeader() {
 
         <Box sx={{ flexGrow: 1 }} />
 
-        <IconButton
-          color="inherit"
-          onClick={(event) => setSettingsAnchor(event.currentTarget)}
-          aria-label={t('display.select')}
-          aria-controls={settingsAnchor ? 'display-settings-menu' : undefined}
-          aria-haspopup="menu"
-          aria-expanded={settingsAnchor ? 'true' : undefined}
-        >
-          <SettingsIcon />
-        </IconButton>
-        <Menu
-          id="display-settings-menu"
-          anchorEl={settingsAnchor}
-          open={Boolean(settingsAnchor)}
-          onClose={() => setSettingsAnchor(null)}
-        >
-          {(['pictogram', 'nato'] as UnitTypeIconStyle[]).map((style) => (
-            <MenuItem
-              key={style}
-              selected={unitTypeIconStyle === style}
-              onClick={() => {
-                setUnitTypeIconStyle(style);
-                setSettingsAnchor(null);
-              }}
-            >
-              {t(`display.unitTypeIcons.${style}`)}
-            </MenuItem>
-          ))}
-        </Menu>
+        <ThemeMenu />
 
         <IconButton
           color="inherit"

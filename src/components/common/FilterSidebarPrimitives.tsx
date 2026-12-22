@@ -18,11 +18,11 @@ export function FilterSection({ title, children }: { title: string; children: Re
       elevation={0}
       square
       sx={{
-        bgcolor: 'transparent',
+        // Opaque: the lines of the map would mix with the options.
+        bgcolor: 'background.paper',
         '&:before': { display: 'none' },
-        borderBottom: 1,
-        borderColor: 'divider',
-        '&:last-of-type': { borderBottom: 0 },
+        // Each section shares its top line with the one above.
+        '&:not(:first-of-type)': { borderTop: 0 },
       }}
     >
       <AccordionSummary
