@@ -10,9 +10,9 @@
 
 ## 2. Domain and schemas
 
-- [ ] 2.1 Add Zod and define schemas for entries, companies, army types and the ruleset in `src/domain/schema`, with inferred types; verify tests accept valid entries and reject each invalid case of the `historical-catalogue` spec
-- [ ] 2.2 Create `src/data/ruleset.json` with the initial values from design.md; verify it passes its schema
-- [ ] 2.3 Add a lint rule that forbids React, MUI and `src/components` imports in `src/domain`; verify a temporary violation is reported
+- [x] 2.1 Add Zod and define schemas for entries, companies, army types and the ruleset in `src/domain/schema`, with inferred types; verify tests accept valid entries and reject each invalid case of the `historical-catalogue` spec
+- [x] 2.2 Create `src/data/ruleset.json` with the initial values from design.md; verify it passes its schema
+- [x] 2.3 Add a lint rule that forbids React, MUI and `src/components` imports in `src/domain`; verify a temporary violation is reported
 
 ## 3. Movement and armour from the ruleset
 

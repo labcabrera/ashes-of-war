@@ -1,0 +1,156 @@
+import { describe, expect, it } from 'vitest';
+import ruleset from '../../src/data/ruleset.json';
+import { rulesetSchema } from '../../src/domain/schema/ruleset';
+import { validateCatalogue, type CatalogueSource } from '../../src/domain/schema/validate';
+
+const meta = { faction: 'german', from: 1942, to: 1945, reviewedAt: '2026-06-10' };
+const checks = { resilience: 3, recover: 3, morale: 4 };
+const movement = Object.fromEntries(
+  ['tactical', 'cruise', 'dash'].map((pace) => [pace, { road: 3, crossCountry: 2, rough: 1 }]),
+);
+const plate = { thicknessMM: 80, inclinationDeg: 10 };
+const sourceUrl = 'https://example.org/tank';
+
+const infantry = {
+  ...meta,
+  id: 'german-squad',
+  name: 'Squad',
+  type: 'infantry',
+  reviewedAt: undefined,
+  game: { ...checks, cost: 11, hitPoints: 3, movement, members: 10, baseCount: 2, weapons: [{ id: 'gun', count: 1, type: 'normal' }] },
+};
+const vehicle = {
+  ...meta,
+  id: 'german-tank',
+  name: 'Tank',
+  type: 'tank',
+  historical: {
+    combatWeightTons: 24,
+    productionStart: 1942,
+    productionEnd: 1943,
+    speedKmh: { road: 38, offRoad: 16 },
+    armor: { front: plate, side: plate, rear: plate, exposed: plate },
+    sourceUrl,
+  },
+  game: { ...checks, cost: 32, hitPoints: 8 },
+};
+const towed = {
+  ...meta,
+  id: 'german-pak',
+  name: 'PaK',
+  type: 'towed-anti-tank',
+  historical: { combatWeightTons: 1.5, sourceUrl },
+  game: { ...checks, cost: 24, hitPoints: 8, movement, casualtiesThreshold: 3 },
+};
+const weapon = {
+  ...meta,
+  id: 'gun',
+  name: 'Gun',
+  type: 'hard',
+  historical: { sourceUrl },
+  game: { profiles: [{ id: 'ap', name: 'AP', shots: 1, hitOn: 4, rangeModifier: '50/20/-1', armourPenetration: 9 }] },
+};
+const company = {
+  id: 'german-company',
+  name: 'Company',
+  faction: 'german',
+  classification: 'infantry',
+  description: 'A company.',
+  rules: [{ id: 'hq', role: 'captain', label: 'HQ', unitType: 'infantry', unitId: 'german-squad', min: 1, max: 1 }],
+};
+
+const valid: CatalogueSource = {
+  infantry: [infantry],
+  vehicles: [vehicle],
+  towed: [towed],
+  weapons: [weapon],
+  companies: [company],
+  armyTypes: [{ id: 'early', name: 'Early', description: 'Early war', pointBudget: 180, resourcePools: [] }],
+  ruleset,
+};
+const without = (value: object, key: string) => Object.fromEntries(Object.entries(value).filter(([k]) => k !== key));
+
+const errorsOf = (change: Partial<CatalogueSource>) => validateCatalogue({ ...valid, ...change });
+
+describe('catalogue schemas', () => {
+  it('rejects a stored copy of a calculated value', () => {
+    const facing = { value: 8 };
+    const errors = errorsOf({
+      vehicles: [{ ...vehicle, game: { ...vehicle.game, armor: { front: facing, side: facing, rear: facing, exposed: facing }, movement } }],
+    });
+
+    expect(errors).toContainEqual(expect.stringMatching(/^german-tank: .*armor/));
+    expect(errors).toContain('german-tank: game.movement is calculated and must not be stored');
+  });
+
+  it('requires by hand what cannot be calculated', () => {
+    const slow = { ...vehicle, historical: without(vehicle.historical, 'speedKmh') };
+    expect(errorsOf({ vehicles: [slow] })).toContain('german-tank: game.movement is required because it is not calculated');
+  });
+
+  it('reports every problem together', () => {
+    const errors = errorsOf({
+      towed: [{ ...towed, game: without(towed.game, 'cost') }],
+      companies: [{ ...company, rules: [{ ...company.rules[0], unitId: 'german-nobody' }] }],
+    });
+
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        'german-pak: game.cost is required because it is not calculated',
+        'german-company: rules refer to unknown unit "german-nobody"',
+      ]),
+    );
+  });
+
+  it('requires a source and a review date for historical data', () => {
+    expect(errorsOf({ weapons: [{ ...weapon, historical: {} }] })).toContainEqual(expect.stringMatching(/^gun: historical.sourceUrl/));
+    expect(errorsOf({ weapons: [{ ...weapon, reviewedAt: undefined }] })).toContain('gun: reviewedAt is required with historical data');
+  });
+
+  it('rejects a unit available before it was built', () => {
+    const early = { ...vehicle, historical: { ...vehicle.historical, productionStart: 1944, productionEnd: 1945 } };
+    expect(errorsOf({ vehicles: [early] })).toContain('german-tank: from must lie within the production years');
+  });
+
+  it('rejects an exception without a reason or for a value that is not calculated', () => {
+    const noReason = { ...vehicle, overrides: { toHit: { value: 4 } } };
+    expect(errorsOf({ vehicles: [noReason] })).toContainEqual(expect.stringMatching(/^german-tank: overrides.toHit.reason/));
+
+    const notCalculated = { ...infantry, overrides: { cost: { value: 4, reason: 'Playtest' } } };
+    expect(errorsOf({ infantry: [notCalculated] })).toContain('german-squad: overrides.cost replaces a value that is not calculated');
+  });
+
+  it('rejects unknown weapons, repeated ids and plates measured from horizontal', () => {
+    const armed = { ...infantry, game: { ...infantry.game, weapons: [{ id: 'missing', count: 1, type: 'normal' }] } };
+    expect(errorsOf({ infantry: [armed] })).toContain('german-squad: game.weapons.0.id refers to unknown weapon "missing"');
+    expect(errorsOf({ infantry: [infantry, infantry] })).toContain('german-squad: id is repeated');
+
+    const vertical = { ...vehicle.historical.armor, side: { thicknessMM: 90, inclinationDeg: 90 } };
+    expect(errorsOf({ vehicles: [{ ...vehicle, historical: { ...vehicle.historical, armor: vertical } }] })).toContainEqual(
+      expect.stringMatching(/^german-tank: historical.armor.side.inclinationDeg/),
+    );
+  });
+
+  it('checks penetration tables', () => {
+    const withTable = (ammunition: object, profile = weapon.game.profiles[0]!) => ({
+      ...weapon,
+      historical: { sourceUrl, ammunition: { ap: ammunition } },
+      game: { profiles: [profile] },
+    });
+    const table = [{ rangeM: 100, penetrationMM: 132 }, { rangeM: 500, penetrationMM: 110 }];
+
+    expect(errorsOf({ weapons: [withTable({ penetrationTable: table })] })).toEqual([
+      'gun: historical.ammunition.ap.penetrationAngleDeg is required with a table',
+      'gun: game.profiles.0.armourPenetration is calculated and must not be stored',
+    ]);
+  });
+
+  it('accepts the published ruleset and rejects incomplete ones', () => {
+    expect(rulesetSchema.safeParse(ruleset).success).toBe(true);
+    expect(rulesetSchema.safeParse(without(ruleset, 'armour')).success).toBe(false);
+  });
+
+  it('accepts valid entries of every kind', () => {
+    expect(validateCatalogue(valid)).toEqual([]);
+  });
+});

@@ -23,3 +23,10 @@ Errors noticed and **not** changed, because they need a decision or a better sou
 - M3 Stuart: front plate stored as 51 mm at 16 degrees; afvdatabase.com gives 38 mm at 17.
 - Shermans: roof stored as 25 mm; afvdatabase.com gives 19 mm.
 - IS-2: front plate stored as vertical, so it is weaker (12) than the IS-1 (14).
+
+## 2. Domain and schemas
+
+- Zod only runs in the tests and on the balance page. The lists the interface needs (`values.ts`) do not import it.
+- Inclinations must be below 90 degrees, which would have caught the IS-1 error.
+- `reviewedAt` is required only with historical data: infantry has none, and no date was invented for it.
+- Vehicles need a weight, since it decides how easy they are to hit.

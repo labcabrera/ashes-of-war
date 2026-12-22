@@ -24,5 +24,27 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    // The domain is shared by the app, the scripts and the tests, so it stays free of UI code.
+    files: ['src/domain/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(react|@mui|@emotion|i18next)',
+              message: 'src/domain must not depend on UI libraries.',
+            },
+            {
+              regex: '(^|/)(components|pages|hooks|data|i18n)(/|$)',
+              message: 'src/domain must not depend on the rest of the app.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': ['error', 'window', 'document', 'localStorage'],
+    },
   }
 );

@@ -1,0 +1,60 @@
+/**
+ * Schema of the ruleset: every coefficient used to turn historical data into game values.
+ */
+import { z } from 'zod';
+import { nonNegative, positiveInt } from './common.ts';
+import { FACTION_IDS } from './values.ts';
+
+const positive = z.number().positive();
+
+/** Resources granted for every 100 points of an army. */
+const resourceRates = z.strictObject({ fuel: nonNegative, logistics: nonNegative, intelligence: nonNegative });
+
+export const rulesetSchema = z.strictObject({
+  version: z.string().regex(/^\d+\.\d+\.\d+$/, 'must be a version such as 1.2.0'),
+  movement: z.strictObject({
+    /** Inches per km/h at each pace. */
+    paces: z.strictObject({ tactical: positive, cruise: positive, dash: positive }),
+    /** Rough ground movement as a fraction of cross-country movement. */
+    roughFactor: positive.max(1),
+  }),
+  /** Millimetres of vertical plate per point, for both armour and penetration. */
+  armour: z.strictObject({ mmPerPoint: positive }),
+  penetration: z.strictObject({
+    metresPerInch: positive,
+    /** Inches at which the base value is measured. */
+    baseDistance: positiveInt,
+    /** The distance step is rounded to a multiple of this many inches. */
+    stepRounding: positiveInt,
+    modifier: z.int().max(-1),
+  }),
+  toHit: z.strictObject({
+    infantry: positiveInt,
+    towed: positiveInt,
+    aircraft: positiveInt,
+    /** The first band whose weight is not exceeded applies. */
+    vehicleBands: z
+      .array(z.strictObject({ maxTons: positive, value: positiveInt }))
+      .refine((bands) => bands.every((band, i) => i === 0 || band.maxTons > bands[i - 1]!.maxTons), {
+        message: 'must be sorted by weight',
+      }),
+    /** Vehicles heavier than every band. */
+    heavierVehicles: positiveInt,
+  }),
+  hitPoints: z.strictObject({ base: positiveInt, tonsPerPoint: positive, max: positiveInt }),
+  /** Points added to the cost of a vehicle for each point of the value. */
+  cost: z.strictObject({
+    base: z.number(),
+    frontArmour: nonNegative,
+    sideArmour: nonNegative,
+    penetration: nonNegative,
+    movement: nonNegative,
+    hitPoints: nonNegative,
+  }),
+  resources: z.strictObject({
+    common: resourceRates,
+    factions: z.partialRecord(z.enum(FACTION_IDS), resourceRates),
+  }),
+});
+
+export type Ruleset = z.infer<typeof rulesetSchema>;
