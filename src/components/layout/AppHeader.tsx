@@ -29,7 +29,7 @@ import { LOCALE_KEY } from '../../i18n';
 import ThemeMenu from './ThemeMenu';
 
 const NAV_LINKS = [
-  { to: '/rules/introduction', label: 'nav.rules', end: false },
+  { to: '/rules', label: 'nav.rules', end: false },
   { to: '/units', label: 'nav.units', end: false },
   { to: '/companies', label: 'nav.companies', end: false },
   { to: '/army-builder', label: 'nav.armyBuilder', end: false },

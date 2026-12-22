@@ -3,6 +3,7 @@
  */
 import { Box, Button, List, ListItemButton, ListItemText, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { useCurrentInView } from '../../hooks/useCurrentInView';
 import { WikiArticle } from '../../types/wiki';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 export default function WikiArticleList({ articles, selectedId, onSelect, variant = 'list' }: Props) {
   const { t } = useTranslation();
+  const railRef = useCurrentInView(selectedId);
 
   if (variant === 'rail') {
     return (
@@ -21,7 +23,7 @@ export default function WikiArticleList({ articles, selectedId, onSelect, varian
         <Typography variant="overline" sx={{ px: 0.5, display: 'block' }}>
           {t('wiki.articles')}
         </Typography>
-        <Box sx={{ overflowX: 'auto', pb: 0.5 }}>
+        <Box ref={railRef} sx={{ overflowX: 'auto', pb: 0.5 }}>
           <Stack direction="row" spacing={1} sx={{ minWidth: 'max-content' }}>
             {articles.map((article) => (
               <Button
@@ -29,6 +31,7 @@ export default function WikiArticleList({ articles, selectedId, onSelect, varian
                 variant={article.id === selectedId ? 'contained' : 'outlined'}
                 color={article.id === selectedId ? 'secondary' : 'inherit'}
                 size="small"
+                aria-current={article.id === selectedId ? 'page' : undefined}
                 onClick={() => onSelect(article.id)}
                 sx={{ minHeight: 40, whiteSpace: 'nowrap', px: 1.5 }}
               >

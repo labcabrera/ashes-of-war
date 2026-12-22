@@ -30,6 +30,7 @@ import type { Army, ArmyNode } from '../domain/army/types';
 import { PACES, TERRAINS } from '../domain/schema/values';
 import type { Unit } from '../domain/types';
 import { useArmyList } from '../hooks/useArmyList';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
 const paper = createTheme({
@@ -157,6 +158,7 @@ function UnitProfile({ unit }: { unit: Unit }) {
 
 function PrintedArmy({ army }: { army: Army }) {
   const { t } = useTranslation();
+  usePageTitle(army.name);
   const { totalPoints, spentPoints, resources } = armyBudget(army, unitsById, ruleset);
   const units = [...new Set(army.nodes.map(({ unitId }) => unitId))].flatMap((id) => unitsById.get(id ?? '') ?? []);
 

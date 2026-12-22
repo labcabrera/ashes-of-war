@@ -33,6 +33,10 @@ export const chapterFile = ({ files }: RulesChapter, language: string) =>
 export const articleFile = ({ files }: WikiArticle, language: string) =>
   language === 'en' && files.en ? files.en : files.es;
 
+export type TextLanguage = 'en' | 'es';
+/** Language of a text, which is not always the one of the user. Its folder says so. */
+export const fileLanguage = (file: string): TextLanguage => (file.includes('/es/') ? 'es' : 'en');
+
 /** Load what a page needs before opening it. If something fails, the page itself says so. */
 export async function preloadChapter(path: string[], language: string) {
   const { chapters } = JSON.parse(await loadContent(RULES_INDEX)) as RulesIndex;

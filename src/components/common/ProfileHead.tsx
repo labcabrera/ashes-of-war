@@ -4,6 +4,7 @@
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import type { FactionId } from '../../domain/types';
+import { usePageTitle } from '../../hooks/usePageTitle';
 import { factionFlagUrl } from '../../utils/images';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export default function ProfileHead({ title, faction, facts, photo, children }: Props) {
+  usePageTitle(title);
   return (
     <Paper
       component="section"

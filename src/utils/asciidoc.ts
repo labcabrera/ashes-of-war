@@ -46,6 +46,8 @@ export const asciidocSx = {
   // ── Headings ───────────────────────────────────────────────────────────────
   // h1 = document title (= in AsciiDoc)
   '& h1, & h2, & h3': { overflowWrap: 'anywhere' },
+  // Room for what stays at the top: the header and, on a phone, the list of chapters.
+  '& h2, & h3, & h4, & h5': { scrollMarginTop: { xs: 176, md: 84 } },
   '& h1': { typography: 'h1', mt: 0, mb: 2.5 },
   // h2 = top-level section (==): strong visual break between major rule sections
   '& h2': { typography: 'h2', fontSize: { sm: '2rem' }, mt: 5, mb: 1.75, pt: 2, borderTop: '3px solid', borderTopColor: 'secondary.main' },

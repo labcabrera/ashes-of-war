@@ -56,6 +56,10 @@
       "caution-caption": "Caution",
       "warning-caption": "Warning"
     },
+    "onlyIn": {
+      "es": "This text is only available in Spanish for now.",
+      "en": "This text is only available in English for now."
+    },
     "loading": "Loading…",
     "error": "An error occurred.",
     "comingSoon": "Coming soon",

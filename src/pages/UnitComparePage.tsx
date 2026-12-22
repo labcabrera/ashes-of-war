@@ -26,6 +26,7 @@ import { useParams, useLocation } from 'react-router-dom';
 import Section from '../components/common/Section';
 import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
 import UnitImage from '../components/units/UnitImage';
@@ -268,6 +269,7 @@ export default function UnitComparePage() {
   const left = unitsById.get(unitId ?? '');
   const right = unitsById.get(compareUnitId ?? '');
   const isValidComparison = Boolean(left && right && areComparableUnits(left, right));
+  usePageTitle(left && right && isValidComparison ? `${left.name} / ${right.name}` : undefined);
 
   if (!left || !right || !isValidComparison) {
     return (

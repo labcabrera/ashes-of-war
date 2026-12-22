@@ -10,6 +10,9 @@ import { useNavigate } from 'react-router-dom';
  * attached as soon as the node enters the DOM, even when the element is
  * rendered conditionally after an async fetch.
  *
+ * Links to a section of the same page go through the router too: the browser gives all of them the same
+ * history key, and the position saved for it would undo the jump.
+ *
  * Links are marked by the Asciidoctor postprocessor registered in
  * `src/utils/asciidoc.ts` for hrefs that start with `/`.
  */
@@ -26,12 +29,13 @@ export function useRouterLinks<T extends HTMLElement = HTMLDivElement>() {
       if (!node) return;
 
       const handleClick = (e: MouseEvent) => {
-        const anchor = (e.target as Element).closest<HTMLAnchorElement>('a[data-router-link]');
+        const anchor = (e.target as Element).closest<HTMLAnchorElement>('a[data-router-link], a[href^="#"]');
         if (!anchor) return;
         const href = anchor.getAttribute('href');
-        if (href) {
+        const opensElsewhere = e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
+        if (href && !opensElsewhere) {
           e.preventDefault();
-          navigate(href, { viewTransition: true });
+          navigate(href, { viewTransition: !href.startsWith('#') });
         }
       };
 

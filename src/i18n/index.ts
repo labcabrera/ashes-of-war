@@ -12,6 +12,11 @@ import esTranslation from './es/translation.json';
 
 const LOCALE_KEY = 'aow:i18n-locale';
 
+// For screen readers and the translator of the browser. Also called for the first language.
+i18n.on('languageChanged', () => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? 'en';
+});
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)

@@ -3,10 +3,12 @@
  */
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { usePageTitle } from '../hooks/usePageTitle';
 import MapArrows from '../components/common/MapArrows';
 
 export default function CampaignPage() {
   const { t } = useTranslation();
+  usePageTitle(t('campaign.title'));
   return (
     <Box sx={{ minHeight: '60vh', display: 'grid', placeContent: 'center', justifyItems: 'center', textAlign: 'center' }}>
       <MapArrows sx={{ width: 'min(80vw, 560px)', mb: 4 }} />

@@ -3,6 +3,7 @@
  */
 import { Box, Stack, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
+import { usePageTitle } from '../../hooks/usePageTitle';
 
 interface Props {
   title: string;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export default function PageHeading({ title, intro, children }: Props) {
+  usePageTitle(title);
   return (
     <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center', mb: 2.5 }}>
       <Box sx={{ flex: '1 1 260px', minWidth: 0 }}>
