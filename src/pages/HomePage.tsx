@@ -8,7 +8,7 @@ import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import ShieldIcon from '@mui/icons-material/Shield';
 import TableRowsIcon from '@mui/icons-material/TableRows';
 import type { SvgIconComponent } from '@mui/icons-material';
-import { Link as RouterLink } from 'react-router-dom';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import { unitImageUrl } from '../utils/images';
 
@@ -18,7 +18,7 @@ export default function HomePage() {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ mx: { xs: -2, md: -2 }, mt: -2 }}>
+    <Box sx={{ mx: { xs: -1.25, sm: -2 }, mt: { xs: -1.25, sm: -2 } }}>
       <Box
         sx={{
           minHeight: { xs: 340, md: 420 },
@@ -54,10 +54,10 @@ export default function HomePage() {
               {t('home.hero.lead')}
             </Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-              <Button component={RouterLink} to="/rules/introduction" variant="contained" size="large" startIcon={<AutoStoriesIcon />}>
+              <Button component={PageLink} to="/rules/introduction" variant="contained" size="large" startIcon={<AutoStoriesIcon />}>
                 {t('home.hero.primaryAction')}
               </Button>
-              <Button component={RouterLink} to="/units" variant="contained" size="large" startIcon={<MilitaryTechIcon />}>
+              <Button component={PageLink} to="/units" variant="contained" size="large" startIcon={<MilitaryTechIcon />}>
                 {t('home.hero.secondaryAction')}
               </Button>
             </Stack>
@@ -157,10 +157,10 @@ export default function HomePage() {
               </Typography>
             </Box>
             <Stack direction={{ xs: 'column', sm: 'row', md: 'column' }} spacing={1.25}>
-              <Button component={RouterLink} to="/army-builder" variant="contained">
+              <Button component={PageLink} to="/army-builder" variant="contained">
                 {t('home.next.armyBuilder')}
               </Button>
-              <Button component={RouterLink} to="/wiki" variant="outlined">
+              <Button component={PageLink} to="/wiki" variant="outlined">
                 {t('home.next.wiki')}
               </Button>
             </Stack>

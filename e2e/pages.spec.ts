@@ -84,3 +84,19 @@ for (const language of ['en', 'es'] satisfies Language[]) {
     });
   });
 }
+
+test('no page is wider than a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const wide: string[] = [];
+  for (const address of [
+    '/', '/units', '/units?view=table', '/units?tab=weapons&view=table', '/units/german-tiger-i', '/companies',
+    '/units/german-tiger-i/compare/soviet-union-is-2', '/weapons/german-kwk-36-l56', '/companies/german-infantry-company',
+    '/army-builder', '/balance', '/campaign', '/wiki', '/wiki/german-companies', '/rules/introduction',
+  ]) {
+    await page.goto(address);
+    await page.getByRole('main').getByRole('heading').first().waitFor();
+    const excess = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (excess > 0) wide.push(`${address}: ${excess}px`);
+  }
+  expect(wide).toEqual([]);
+});

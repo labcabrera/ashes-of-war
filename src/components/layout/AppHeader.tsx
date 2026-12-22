@@ -87,6 +87,7 @@ export default function AppHeader() {
         <Typography
           variant="h6"
           component={NavLink}
+          viewTransition
           to="/"
           sx={{
             mr: { xs: 0.5, md: 2 },
@@ -104,6 +105,7 @@ export default function AppHeader() {
             <Button
               key={to}
               component={NavLink}
+          viewTransition
               to={to}
               end={end}
               color="inherit"
@@ -184,6 +186,7 @@ export default function AppHeader() {
               <ListItemButton
                 key={to}
                 component={NavLink}
+          viewTransition
                 to={to}
                 end={end}
                 onClick={() => setMobileMenuOpen(false)}

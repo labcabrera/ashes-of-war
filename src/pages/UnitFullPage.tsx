@@ -5,7 +5,6 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
-  Avatar,
   Box,
   Button,
   Chip,
@@ -27,9 +26,7 @@ import BookmarksIcon from '@mui/icons-material/Bookmarks';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import DataObjectIcon from '@mui/icons-material/DataObject';
 import DescriptionIcon from '@mui/icons-material/Description';
-import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import FlightIcon from '@mui/icons-material/Flight';
 import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import GroupsIcon from '@mui/icons-material/Groups';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
@@ -40,34 +37,21 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import { useState } from 'react';
-import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Section from '../components/common/Section';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
+import UnitImage from '../components/units/UnitImage';
+import { travellingPhotoSx } from '../components/common/photoCard';
 import UnitExceptions from '../components/units/UnitExceptions';
 import { allUnits, unitEntriesById, unitsById, weaponsById } from '../data/catalogue';
-import type { ArmorFacing, Unit, UnitType, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
+import type { ArmorFacing, Unit, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
-import { unitImageUrl } from '../utils/images';
-import { useCatalogueAddress } from '../hooks/useCatalogueParams';
+import { useCatalogueLink } from '../hooks/useCatalogueParams';
 import { formatInches } from '../utils/profileFormat';
 import { formatUnitKeyword } from '../utils/unitKeywords';
-
-const UNIT_ICONS = {
-  infantry: MilitaryTechIcon,
-  tank: DirectionsCarIcon,
-  'tank-destroyer': DirectionsCarIcon,
-  'assault-gun': DirectionsCarIcon,
-  'sp-artillery': GpsFixedIcon,
-  'sp-anti-aircraft': GpsFixedIcon,
-  mechanised: DirectionsCarIcon,
-  motorised: DirectionsCarIcon,
-  'towed-artillery': GpsFixedIcon,
-  'towed-anti-tank': GpsFixedIcon,
-  'towed-anti-aircraft': GpsFixedIcon,
-  aircraft: FlightIcon,
-} satisfies Record<UnitType, typeof MilitaryTechIcon>;
 
 function getWeapon(assignment: UnitWeapon) {
   return weaponsById.get(assignment.id);
@@ -114,7 +98,7 @@ function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'space-between' }}>
               <Box>
                 <Button
-                  component={RouterLink}
+                  component={PageLink}
                   to={weaponHref(assignment.id)}
                   endIcon={<OpenInNewIcon fontSize="small" />}
                   sx={{ justifyContent: 'flex-start', textTransform: 'none', px: 0, fontWeight: 700 }}
@@ -414,17 +398,16 @@ function SourceJsonSection({ source }: { source: unknown }) {
 export default function UnitFullPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const catalogueAddress = useCatalogueAddress();
+  const catalogueLink = useCatalogueLink('/units');
   const { state } = useLocation();
   const { unitId } = useParams();
   const [compareDialogOpen, setCompareDialogOpen] = useState(false);
   const unit = unitsById.get(unitId ?? '');
-  const UnitIcon = unit ? UNIT_ICONS[unit.type] : MilitaryTechIcon;
 
   if (!unit) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h1">{t('units.detail.notFound')}</Typography>
@@ -441,7 +424,7 @@ export default function UnitFullPage() {
   return (
     <Container maxWidth="lg">
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'space-between', mb: 2 }}>
-        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Button
@@ -465,20 +448,7 @@ export default function UnitFullPage() {
               gridTemplateColumns: { xs: '1fr', md: 'minmax(280px, 0.9fr) minmax(0, 1.4fr)' },
             }}
           >
-            <Avatar
-              variant="rounded"
-              src={unitImageUrl(unit.faction, unit.id)}
-              alt={unit.name}
-              sx={{
-                width: '100%',
-                height: { xs: 260, md: '100%' },
-                borderRadius: 0,
-                bgcolor: 'primary.dark',
-                '& img': { objectFit: 'cover' },
-              }}
-            >
-              <UnitIcon sx={{ fontSize: 144, color: 'secondary.main' }} />
-            </Avatar>
+            <UnitImage unit={unit} sx={{ height: { xs: 260, md: '100%' }, ...travellingPhotoSx }} />
             <Box sx={{ p: { xs: 3, md: 4 }, color: 'primary.contrastText' }}>
               <Typography variant="h1" sx={{ mb: 2 }}>
                 {unit.name}
@@ -495,7 +465,7 @@ export default function UnitFullPage() {
 
         <UnitProfileSection unit={unit} />
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '0.85fr 1.15fr' }, gap: 3, alignItems: 'start' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 0.85fr) minmax(0, 1.15fr)' }, gap: 3, alignItems: 'start' }}>
           <Stack spacing={3}>
             <Section title={t('units.detail.movement.title')} icon={SpeedIcon}>
               <TableContainer>
@@ -582,7 +552,7 @@ export default function UnitFullPage() {
         onClose={() => setCompareDialogOpen(false)}
         onView={(target) => {
           setCompareDialogOpen(false);
-          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`, { state });
+          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`, { state, viewTransition: true });
         }}
       />
     </Container>

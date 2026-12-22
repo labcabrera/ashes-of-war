@@ -22,7 +22,7 @@ const UNITS_PER_PAGE = 48;
 import CloseIcon from '@mui/icons-material/Close';
 import GridViewIcon from '@mui/icons-material/GridView';
 import TableRowsIcon from '@mui/icons-material/TableRows';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { weaponsById } from '../data/catalogue';
 import PageHeading from '../components/common/PageHeading';
@@ -35,7 +35,7 @@ import UnitSortControl from '../components/units/UnitSortControl';
 import WeaponFilterChips from '../components/weapons/WeaponFilterChips';
 import WeaponFilterSidebar from '../components/weapons/WeaponFilterSidebar';
 import WeaponList from '../components/weapons/WeaponList';
-import type { NumericRange } from '../hooks/useCatalogueParams';
+import { useProfileState, type NumericRange } from '../hooks/useCatalogueParams';
 import type { Unit, Weapon } from '../domain/types';
 
 type CatalogueTab = 'units' | 'weapons';
@@ -49,7 +49,7 @@ const yearRange = (
 export default function UnitsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const location = useLocation();
+  const profileState = useProfileState();
   const theme = useTheme();
   const isSidebarVisible = useMediaQuery(theme.breakpoints.up('md'));
   const [searchParams, setSearchParams] = useSearchParams();
@@ -71,7 +71,7 @@ export default function UnitsPage() {
     if (key !== 'page') next.delete('page');
     if (value) next.set(key, value);
     else next.delete(key);
-    setSearchParams(next, { flushSync: true });
+    setSearchParams(next, { flushSync: true, preventScrollReset: key !== 'page' });
   }
 
   // Units and weapons have different filters, so only the view is kept.
@@ -79,15 +79,15 @@ export default function UnitsPage() {
     const next = new URLSearchParams();
     if (value === 'weapons') next.set('tab', value);
     if (viewMode === 'table') next.set('view', viewMode);
-    setSearchParams(next);
+    setSearchParams(next, { preventScrollReset: true });
   }
 
   function handleWeaponSelect(weapon: Weapon) {
-    navigate(`/weapons/${encodeURIComponent(weapon.id)}`, { state: { catalogue: location.search } });
+    navigate(`/weapons/${encodeURIComponent(weapon.id)}`, { state: profileState, viewTransition: true });
   }
 
   function handleUnitSelect(unit: Unit) {
-    navigate(`/units/${encodeURIComponent(unit.id)}`, { state: { catalogue: location.search } });
+    navigate(`/units/${encodeURIComponent(unit.id)}`, { state: profileState, viewTransition: true });
   }
 
   const sidebarProps = {

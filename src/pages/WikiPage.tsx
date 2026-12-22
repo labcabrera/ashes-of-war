@@ -1,29 +1,19 @@
 /**
  * WikiPage displays the indexed collection of historical reference articles.
  */
-import { useEffect, useState } from 'react';
 import { Box, Paper, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageHeading from '../components/common/PageHeading';
 import WikiArticleList from '../components/wiki/WikiArticleList';
-import { WikiIndex } from '../types/wiki';
+import { useJsonContent } from '../hooks/useContent';
+import type { WikiIndex } from '../types/wiki';
+import { WIKI_INDEX } from '../utils/content';
 
 export default function WikiPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [index, setIndex] = useState<WikiIndex | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch('/content/wiki/index.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<WikiIndex>;
-      })
-      .then((data) => setIndex(data))
-      .catch(() => setError(true));
-  }, []);
+  const { data: index, failed: error } = useJsonContent<WikiIndex>(WIKI_INDEX);
 
   return (
     <Box>
@@ -33,7 +23,7 @@ export default function WikiPage() {
           <WikiArticleList
             articles={index.articles}
             selectedId={null}
-            onSelect={(id) => navigate(`/wiki/${id}`)}
+            onSelect={(id) => navigate(`/wiki/${id}`, { viewTransition: true })}
           />
         ) : (
           <Typography sx={{ p: 2 }} color={error ? 'error' : 'text.secondary'}>

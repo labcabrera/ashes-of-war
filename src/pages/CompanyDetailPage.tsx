@@ -1,25 +1,31 @@
 /**
  * CompanyDetailPage renders one static company template.
  */
-import { Alert, Box, Button, Chip, Container, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Container, Paper, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import CompanyDiagram from '../components/companies/CompanyDiagram';
 import { typeDiagram } from '../components/companies/typeDiagram';
 import UnitTypeIcon from '../components/symbols/UnitTypeIcon';
-import { allCompanies } from '../data/catalogue';
+import UnitImage from '../components/units/UnitImage';
+import { travellingPhotoSx } from '../components/common/photoCard';
+import { allCompanies, allUnits } from '../data/catalogue';
+import { companySummary } from '../domain/army/summary';
+import { useCatalogueLink } from '../hooks/useCatalogueParams';
 import { factionFlagUrl } from '../utils/images';
 
 export default function CompanyDetailPage() {
   const { t } = useTranslation();
   const { companyId } = useParams();
+  const catalogueLink = useCatalogueLink('/companies');
   const company = allCompanies.find((entry) => entry.id === companyId);
 
   if (!company) {
     return (
       <Container maxWidth="md">
-        <Button component={RouterLink} to="/companies" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('companies.back')}
         </Button>
         <Paper sx={{ p: 4, textAlign: 'center' }}>
@@ -29,53 +35,35 @@ export default function CompanyDetailPage() {
     );
   }
 
+  const { cover } = companySummary(company, allUnits);
+
   return (
     <Container maxWidth="xl">
-      <Button component={RouterLink} to="/companies" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('companies.back')}
       </Button>
 
-      <Paper sx={{ p: { xs: 2, md: 3 }, mb: 2 }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
-          <Box
-            sx={{
-              width: 92,
-              height: 92,
-              display: 'grid',
-              placeItems: 'center',
-              borderRadius: 1,
-              bgcolor: 'background.default',
-              border: '1px solid',
-              borderColor: 'divider',
-              p: 1,
-            }}
-          >
-            <UnitTypeIcon type={company.classification} size={72} />
-          </Box>
-          <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h1">
+      <Paper sx={{ mb: 2, overflow: 'hidden', display: { md: 'grid' }, gridTemplateColumns: 'minmax(0, 1fr) 420px' }}>
+        <Box sx={{ p: { xs: 2, md: 3 } }}>
+          <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+            <Box sx={{ display: 'grid', p: 1, flexShrink: 0, bgcolor: 'background.default' }}>
+              <UnitTypeIcon type={company.classification} size={56} />
+            </Box>
+            <Typography variant="h1" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
               {company.name}
             </Typography>
-            <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', rowGap: 1 }}>
-              <Chip
-                avatar={
-                  <Box
-                    component="img"
-                    src={factionFlagUrl(company.faction)}
-                    alt=""
-                    aria-hidden="true"
-                    sx={{ objectFit: 'cover' }}
-                  />
-                }
-                label={t(`factions.${company.faction}`)}
-              />
-              <Chip label={t(`units.types.${company.classification}`)} color="secondary" />
-            </Stack>
-          </Box>
-        </Stack>
-        <Typography color="text.secondary" sx={{ mt: 2 }}>
-          {t(`companies.catalogue.${company.id}.description`)}
-        </Typography>
+          </Stack>
+          <Stack direction="row" useFlexGap sx={{ mt: 2, alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+            <Box component="img" src={factionFlagUrl(company.faction)} alt="" sx={{ height: 20, width: 30, objectFit: 'cover' }} />
+            <Typography>
+              {t(`factions.${company.faction}`)} · {t(`units.types.${company.classification}`)}
+            </Typography>
+          </Stack>
+          <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: '70ch' }}>
+            {t(`companies.catalogue.${company.id}.description`)}
+          </Typography>
+        </Box>
+        {cover && <UnitImage unit={cover} sx={{ height: { xs: 200, md: '100%' }, maxHeight: 280, ...travellingPhotoSx }} />}
       </Paper>
 
       {company.draft && (

@@ -29,12 +29,13 @@ import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ScienceIcon from '@mui/icons-material/Science';
 import SpeedIcon from '@mui/icons-material/Speed';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Section from '../components/common/Section';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import { allUnits, allWeapons, weaponEntriesById } from '../data/catalogue';
 import type { Unit, UnitWeapon, Weapon } from '../domain/types';
-import { useCatalogueAddress } from '../hooks/useCatalogueParams';
+import { useCatalogueLink } from '../hooks/useCatalogueParams';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../utils/images';
@@ -273,7 +274,7 @@ function CarriedBySection({ weapon }: { weapon: Weapon }) {
           {weaponUnits.map(({ unit, count }) => (
             <Button
               key={unit.id}
-              component={RouterLink}
+              component={PageLink}
               to={`/units/${encodeURIComponent(unit.id)}`}
               variant="text"
               size="small"
@@ -307,7 +308,7 @@ function CarriedBySection({ weapon }: { weapon: Weapon }) {
 }
 
 export default function WeaponFullPage() {
-  const catalogueAddress = useCatalogueAddress('/units?tab=weapons');
+  const catalogueLink = useCatalogueLink('/units?tab=weapons');
   const { t, i18n } = useTranslation();
   const { weaponId } = useParams();
   const weapon = weapons.find((candidate) => candidate.id === weaponId);
@@ -315,7 +316,7 @@ export default function WeaponFullPage() {
   if (!weapon) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h1">{t('weapons.detail.title')}</Typography>
@@ -331,7 +332,7 @@ export default function WeaponFullPage() {
 
   return (
     <Container maxWidth="lg">
-      <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('units.detail.backToCatalogue')}
       </Button>
 
@@ -378,7 +379,7 @@ export default function WeaponFullPage() {
           </Box>
         </Paper>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.2fr 0.8fr' }, gap: 3, alignItems: 'start' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1.2fr) minmax(0, 0.8fr)' }, gap: 3, alignItems: 'start' }}>
           <Stack spacing={3}>
             <WeaponProfilesSection weapon={weapon} />
             <HistoricalSection weapon={weapon} />

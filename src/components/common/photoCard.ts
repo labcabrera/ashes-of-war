@@ -19,3 +19,6 @@ export const photoCardSx = {
   },
   '&:hover img.photo, &:focus-within img.photo': { transform: 'scale(1.05)' },
 } as const;
+
+/** Name shared by the photograph of a card and that of its profile. index.css animates it. */
+export const travellingPhotoSx = { viewTransitionName: 'photo' } as const;

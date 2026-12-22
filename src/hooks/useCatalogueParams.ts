@@ -2,7 +2,7 @@
  * useCatalogueParams - reads and writes the catalogue search in the page address, which is its
  * only state. Unknown values are ignored.
  */
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams, type Location } from 'react-router-dom';
 
 type ParamValue = string | number | readonly string[] | undefined;
 
@@ -46,13 +46,33 @@ export function useCatalogueParams() {
         }
       }
       // Without flushSync the page lags behind, and a quick second change would undo this one.
-      setParams(next, { replace, flushSync: true });
+      setParams(next, { replace, flushSync: true, preventScrollReset: true });
     },
   };
 }
 
-/** Address of the catalogue as the user left it, passed along when opening a profile. */
-export function useCatalogueAddress(fallback = '/units'): string {
-  const state = useLocation().state as { catalogue?: unknown } | null;
-  return typeof state?.catalogue === 'string' ? `/units${state.catalogue}` : fallback;
+interface PageState {
+  /** Address of the list as the user left it, passed along when opening a profile. */
+  catalogue?: unknown;
+  /** Position of that list on the screen. */
+  catalogueScroll?: string;
+  /** Position to restore in a page opened with a link. */
+  scroll?: string;
+}
+
+/** Identifies the position of a page. Going back to a list with its link restores it, as the browser does. */
+export const scrollKey = ({ key, state }: Location): string => (state as PageState | null)?.scroll ?? key;
+
+/** What a list passes to the profiles it opens, for `useCatalogueLink`. */
+export function useProfileState(): PageState {
+  const location = useLocation();
+  return { catalogue: location.pathname + location.search, catalogueScroll: scrollKey(location) };
+}
+
+/** Link of a profile to the list it was opened from. */
+export function useCatalogueLink(fallback: string): { to: string; state?: PageState } {
+  const state = useLocation().state as PageState | null;
+  return typeof state?.catalogue === 'string'
+    ? { to: state.catalogue, state: { scroll: state.catalogueScroll } }
+    : { to: fallback };
 }

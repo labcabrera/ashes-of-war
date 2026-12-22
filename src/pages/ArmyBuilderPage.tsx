@@ -7,8 +7,9 @@ import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import FileUploadIcon from '@mui/icons-material/FileUpload';
 import PrintIcon from '@mui/icons-material/Print';
 import { useState, type ChangeEvent } from 'react';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
-import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import ArmyBudgetBar from '../components/army/ArmyBudgetBar';
 import ArmyEditor from '../components/army/ArmyEditor';
 import ArmySaveManager from '../components/army/ArmySaveManager';
@@ -32,7 +33,7 @@ export default function ArmyBuilderPage() {
   const [messageOpen, setMessageOpen] = useState(false);
 
   const army = armies.find(({ id }) => id === searchParams.get('army'));
-  const openArmy = (id?: string) => setSearchParams(id ? { army: id } : {}, { replace: true });
+  const openArmy = (id?: string) => setSearchParams(id ? { army: id } : {}, { replace: true, preventScrollReset: true });
 
   function notify(severity: Severity, key: string) {
     setMessage({ severity, key });
@@ -79,7 +80,7 @@ export default function ArmyBuilderPage() {
           <>
             {army && (
               <>
-                <Button component={RouterLink} to={`/army-builder/print/${army.id}`} size="small" startIcon={<PrintIcon />}>
+                <Button component={PageLink} to={`/army-builder/print/${army.id}`} size="small" startIcon={<PrintIcon />}>
                   {t('army.print.button')}
                 </Button>
                 <Button size="small" startIcon={<FileDownloadIcon />} onClick={() => list.exportArmy(army)}>

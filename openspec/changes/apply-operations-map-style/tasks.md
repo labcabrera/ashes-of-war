@@ -10,10 +10,10 @@
 
 ## 2. Page changes
 
-- [ ] 2.1 Load the routes through the router, with a loading line; verify that opening each section for the first time shows no spinner on the whole screen
-- [ ] 2.2 Animate page changes and restore the scroll position; verify with browser tests that profiles open at the top, that going back returns to the same units and that filters do not move the page
-- [ ] 2.3 Make the photograph travel between the card and the profile of units and companies; verify in both directions, also with the keyboard
-- [ ] 2.4 Switch everything off when less motion is requested; verify with a browser test in that mode
+- [x] 2.1 Load the routes through the router, with a loading line; verify that opening each section for the first time shows no spinner on the whole screen
+- [x] 2.2 Animate page changes and restore the scroll position; verify with browser tests that profiles open at the top, that going back returns to the same units and that filters do not move the page
+- [x] 2.3 Make the photograph travel between the card and the profile of units and companies; verify in both directions, also with the keyboard
+- [x] 2.4 Switch everything off when less motion is requested; verify with a browser test in that mode
 
 ## 3. Catalogue, profiles and dialogs
 

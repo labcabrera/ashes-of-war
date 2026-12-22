@@ -3,7 +3,7 @@
  */
 import { Box, Button, Container, Divider, Link, Stack, Typography } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import { Link as RouterLink } from 'react-router-dom';
+import PageLink from '../common/PageLink';
 import { useTranslation } from 'react-i18next';
 
 const INTERNAL_LINKS = [
@@ -58,7 +58,7 @@ export default function AppFooter() {
               {INTERNAL_LINKS.map((link) => (
                 <Button
                   key={link.to}
-                  component={RouterLink}
+                  component={PageLink}
                   to={link.to}
                   size="small"
                   sx={{ justifyContent: 'flex-start', px: 0, textTransform: 'none' }}

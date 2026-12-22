@@ -22,8 +22,9 @@ import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
-import { Link as RouterLink, useParams, useLocation } from 'react-router-dom';
+import { useParams, useLocation } from 'react-router-dom';
 import Section from '../components/common/Section';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
@@ -244,7 +245,7 @@ function WeaponsComparison({ left, right }: { left: Unit; right: Unit }) {
   const { t } = useTranslation();
   return (
     <Section title={t('units.detail.weapons')} icon={GpsFixedIcon}>
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' }, gap: 2 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
         <UnitWeapons unit={left} />
         <UnitWeapons unit={right} />
       </Box>
@@ -263,7 +264,7 @@ export default function UnitComparePage() {
   if (!left || !right || !isValidComparison) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to={unitId ? `/units/${encodeURIComponent(unitId)}` : '/units'} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} to={unitId ? `/units/${encodeURIComponent(unitId)}` : '/units'} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h1">{t('units.compare.notFound')}</Typography>
@@ -273,7 +274,7 @@ export default function UnitComparePage() {
 
   return (
     <Container maxWidth="xl">
-      <Button component={RouterLink} to={`/units/${encodeURIComponent(left.id)}`} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={PageLink} to={`/units/${encodeURIComponent(left.id)}`} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('units.detail.backToCatalogue')}
       </Button>
 

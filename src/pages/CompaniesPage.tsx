@@ -8,13 +8,16 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PageHeading from '../components/common/PageHeading';
+import TravellingPhoto from '../components/common/TravellingPhoto';
 import CompanyCard from '../components/companies/CompanyCard';
 import CompanyFilterSidebar from '../components/companies/CompanyFilterSidebar';
+import { useProfileState } from '../hooks/useCatalogueParams';
 import { useCompanyData } from '../hooks/useCompanyData';
 
 export default function CompaniesPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const profileState = useProfileState();
   const theme = useTheme();
   const isSidebarVisible = useMediaQuery(theme.breakpoints.up('md'));
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
@@ -87,11 +90,14 @@ export default function CompaniesPage() {
               }}
             >
               {companies.map((company) => (
-                <CompanyCard
-                  key={company.id}
-                  company={company}
-                  onClick={() => navigate(`/companies/${encodeURIComponent(company.id)}`)}
-                />
+                <TravellingPhoto key={company.id} to={`/companies/${encodeURIComponent(company.id)}`}>
+                  <CompanyCard
+                    company={company}
+                    onClick={() =>
+                      navigate(`/companies/${encodeURIComponent(company.id)}`, { state: profileState, viewTransition: true })
+                    }
+                  />
+                </TravellingPhoto>
               ))}
             </Box>
           ) : (

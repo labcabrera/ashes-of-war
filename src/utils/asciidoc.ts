@@ -33,10 +33,12 @@ export function convertToHtml(source: string): string {
  */
 export const asciidocSx = {
   color: 'text.primary',
+  overflowWrap: 'break-word',
   fontSize: { xs: '1.06rem', sm: '1.12rem' },
   lineHeight: 1.75,
   // ── Headings ───────────────────────────────────────────────────────────────
   // h1 = document title (= in AsciiDoc)
+  '& h1, & h2, & h3': { overflowWrap: 'anywhere' },
   '& h1': { typography: 'h1', mt: 0, mb: 2.5 },
   // h2 = top-level section (==): strong visual break between major rule sections
   '& h2': { typography: 'h2', fontSize: { sm: '2rem' }, mt: 5, mb: 1.75, pt: 2, borderTop: '3px solid', borderTopColor: 'secondary.main' },
@@ -73,6 +75,8 @@ export const asciidocSx = {
     fontSize: '0.98rem',
     '& code': { bgcolor: 'transparent', px: 0, py: 0 },
   },
+  // Wide tables scroll on their own on a phone.
+  '& table.tableblock': { display: { xs: 'block', md: 'table' }, overflowX: 'auto' },
   '& table': { borderCollapse: 'collapse', width: '100%', mb: 2.5, fontSize: '0.98rem' },
   '& td, & th': { border: 1, borderColor: 'divider', p: '8px 12px', verticalAlign: 'top' },
   '& th': { fontWeight: 700, bgcolor: 'background.default' },
