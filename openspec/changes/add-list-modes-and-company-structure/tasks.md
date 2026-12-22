@@ -36,4 +36,4 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Run `make check`, open every page in both languages without errors and load a list saved by 0.1.2 in the browser
+- [x] 5.1 Run `make check`, open every page in both languages without errors and load a list saved by 0.1.2 in the browser
