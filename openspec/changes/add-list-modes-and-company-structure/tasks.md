@@ -20,10 +20,10 @@
 
 ## 3. Symbols and diagram
 
-- [ ] 3.1 Draw the symbols for every type and role with their text equivalents; test that none is missing or repeated and review them on one page
-- [ ] 3.2 Use them for the NATO setting and delete the old PNG files; verify that no page requests a missing image
-- [ ] 3.3 Build the diagram and use it in the company pages, with the draft notice; test mandatory, optional and nested boxes
-- [ ] 3.4 Check the diagram on a phone width, with the keyboard, in greyscale and with the largest company; verify with screenshots
+- [x] 3.1 Draw the symbols for every type and role with their text equivalents; test that none is missing or repeated and review them on one page
+- [x] 3.2 Use them for the NATO setting and delete the old PNG files; verify that no page requests a missing image
+- [x] 3.3 Build the diagram and use it in the company pages, with the draft notice; test mandatory, optional and nested boxes
+- [x] 3.4 Check the diagram on a phone width, with the keyboard, in greyscale and with the largest company; verify with screenshots
 
 ## 4. Army builder
 

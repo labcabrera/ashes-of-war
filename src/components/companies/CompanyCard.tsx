@@ -1,12 +1,12 @@
 /**
  * CompanyCard displays a company catalogue entry.
  */
-import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Tooltip, Typography } from '@mui/material';
+import { Box, Card, CardActionArea, CardContent, Chip, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import type { CompanyType } from '../../domain/types';
 import { factionColor } from '../../utils/factionColors';
-import { factionFlagUrl, unitTypeIconUrl } from '../../utils/images';
-import { useDisplaySettings } from '../../hooks/useDisplaySettings';
+import { factionFlagUrl } from '../../utils/images';
+import UnitTypeIcon from '../symbols/UnitTypeIcon';
 
 interface Props {
   company: CompanyType;
@@ -15,10 +15,9 @@ interface Props {
 
 export default function CompanyCard({ company, onClick }: Props) {
   const { t } = useTranslation();
-  const { unitTypeIconStyle } = useDisplaySettings();
   const factionLabel = t(`factions.${company.faction}`, company.faction);
   const requiredRules = company.rules.filter((rule) => rule.min > 0).length;
-  const supportRules = company.rules.filter((rule) => rule.role === 'support').length;
+  const optionalRules = company.rules.filter((rule) => rule.min === 0).length;
 
   return (
     <Card
@@ -49,13 +48,7 @@ export default function CompanyCard({ company, onClick }: Props) {
       >
         <Box sx={{ position: 'relative', overflow: 'hidden' }}>
           <Box sx={{ height: 150, display: 'grid', placeItems: 'center', bgcolor: 'rgba(10, 12, 10, 0.68)' }}>
-            <CardMedia
-              component="img"
-              image={unitTypeIconUrl(company.classification, unitTypeIconStyle)}
-              alt=""
-              aria-hidden="true"
-              sx={{ width: 118, height: 118, objectFit: 'contain', filter: 'drop-shadow(0 8px 8px rgba(0,0,0,0.5))' }}
-            />
+            <UnitTypeIcon type={company.classification} size={118} />
           </Box>
           <Chip
             label={t(`units.types.${company.classification}`)}
@@ -98,7 +91,8 @@ export default function CompanyCard({ company, onClick }: Props) {
 
           <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mt: 'auto' }}>
             <Chip label={t('companies.cards.required', { count: requiredRules })} size="small" variant="outlined" />
-            <Chip label={t('companies.cards.support', { count: supportRules })} size="small" variant="outlined" />
+            <Chip label={t('companies.cards.optional', { count: optionalRules })} size="small" variant="outlined" />
+            {company.draft && <Chip label={t('companies.draft')} size="small" color="warning" variant="outlined" />}
           </Box>
         </CardContent>
       </CardActionArea>

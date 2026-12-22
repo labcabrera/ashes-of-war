@@ -101,6 +101,8 @@ to something that fits in the page. On narrow screens the tree becomes an indent
 Mandatory boxes have a solid border and their colour; optional ones a dashed border and another. An empty mandatory
 slot in the builder adds the error colour, an icon and text. Colours come from the theme.
 
+The slots of the company itself share the first column, so that its groups fit side by side.
+
 One component draws both views. The catalogue shows the type ("2-3" on repeated boxes); the builder shows the real
 groups and positions, with a button to add optional ones.
 

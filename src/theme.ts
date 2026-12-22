@@ -12,6 +12,13 @@ import { createTheme } from '@mui/material/styles';
 //                900: '#380808' },
 // };
 
+/** Boxes of the company diagrams. The border style tells them apart as well, for those who cannot see the colours. */
+export const slotStyles = {
+  mandatory: { bgcolor: '#24404f', border: '2px solid #7fa9bf' },
+  optional: { bgcolor: '#373320', border: '2px dashed #a8955a' },
+  missing: { bgcolor: '#3a1a1a', border: '2px solid #e0817b' },
+} as const;
+
 const theme = createTheme({
   palette: {
     mode: 'dark',
