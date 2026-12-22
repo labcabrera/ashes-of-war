@@ -3,7 +3,7 @@
 ## 1. Safety net and data corrections
 
 - [x] 1.1 Save a snapshot of every current unit and weapon game value as a test fixture; verify a test compares it with the loaded catalogue
-- [ ] 1.2 Track `.github` and add a workflow with Node.js 26 and pnpm that runs lint, tests and build on pushes and pull requests; verify the commands pass locally and the workflow run is green once pushed
+- [x] 1.2 Track `.github` and add a workflow with Node.js 26 and pnpm that runs lint, tests and build on pushes and pull requests; verify the commands pass locally and the workflow run is green once pushed
 - [x] 1.3 Complete weight, speeds, crew, production dates and source for the six US vehicles, citing each source; verify none of these fields is missing
 - [x] 1.4 Correct the frontal slope of the IS-1 with a cited source; verify the value in the entry matches the source
 - [x] 1.5 Correct service years that disagree with production (Panzer IV A, B/C and D, Tiger II, Kradschützen) and review Tiger I, which starts in 1944 but was produced from 1942; verify with a test that `from` lies within production years
