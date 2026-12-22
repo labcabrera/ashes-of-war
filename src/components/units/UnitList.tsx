@@ -30,13 +30,14 @@ import SpeedIcon from '@mui/icons-material/Speed';
 import WarehouseIcon from '@mui/icons-material/Warehouse';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Fragment, useMemo, useState } from 'react';
+import PageLink from '../common/PageLink';
 import { useTranslation } from 'react-i18next';
-import { Link as RouterLink } from 'react-router-dom';
 import type { Unit, UnitWeapon } from '../../domain/types';
 import { weaponsById } from '../../data/catalogue';
 import { factionFlagUrl } from '../../utils/images';
 import { formatUnitKeyword } from '../../utils/unitKeywords';
 import WeaponProfilesTable from '../weapons/WeaponProfilesTable';
+import TravellingPhoto from '../common/TravellingPhoto';
 import UnitCard from './UnitCard';
 
 interface Props {
@@ -177,7 +178,7 @@ function WeaponsCell({ unit }: { unit: Unit }) {
       {assignments.map((assignment, index) => (
         <Link
           key={`${assignment.type}-${assignment.id}-${index}`}
-          component={RouterLink}
+          component={PageLink}
           to={weaponHref(assignment.id)}
           underline="hover"
           color="secondary.light"
@@ -315,8 +316,6 @@ export default function UnitList({ units, viewMode, groupByType = false, onSelec
                       bgcolor: 'action.hover',
                       color: 'secondary.main',
                       fontWeight: 700,
-                      letterSpacing: '0.04em',
-                      textTransform: 'uppercase',
                     }}
                   >
                     {group.label}
@@ -449,12 +448,10 @@ export default function UnitList({ units, viewMode, groupByType = false, onSelec
         gap: 2.5,
       }}
     >
-      {units.map((unit) => (
-        <UnitCard
-          key={unit.id}
-          unit={unit}
-          onClick={() => onSelect(unit)}
-        />
+      {units.map((unit, index) => (
+        <TravellingPhoto key={unit.id} index={index} to={`/units/${encodeURIComponent(unit.id)}`}>
+          <UnitCard unit={unit} onClick={() => onSelect(unit)} />
+        </TravellingPhoto>
       ))}
     </Box>
   );

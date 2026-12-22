@@ -1,4 +1,95 @@
-/* Global CSS resets — component styles are handled by MUI CssBaseline. */
+/* Global rules. The look of the components is decided in theme.ts. */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid #8cc0e4;
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.06);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Page changes: the header stays, the photograph travels and the rest fades. */
+header.MuiAppBar-root {
+  view-transition-name: header;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+
+::view-transition-group(photo) {
+  overflow: hidden;
+}
+
+::view-transition-old(photo),
+::view-transition-new(photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(header) {
+  z-index: 1;
+}
+
+/* Movement is switched off for those who ask for it, in every component at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

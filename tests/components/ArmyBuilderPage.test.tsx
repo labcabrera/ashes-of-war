@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { allUnits, companiesById, ruleset } from '../../src/data/catalogue';
 import { addCompany, createArmy, fillSlot } from '../../src/domain/army/edit';
 import { catalogue } from '../../src/data/catalogue';
+import { armyProblems } from '../../src/domain/army/company';
+import { unitFitsSlot } from '../../src/domain/army/slots';
 import type { Army } from '../../src/domain/army/types';
 import { DisplaySettingsProvider } from '../../src/hooks/useDisplaySettings';
 import { ARMIES_KEY } from '../../src/hooks/useArmyList';
@@ -147,6 +149,22 @@ describe('a list of companies', () => {
     click('Remove: Rifle platoon 3');
     fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
     expect(units()).toHaveLength(0);
+  });
+
+  it('says what is missing, and when nothing is', () => {
+    const { unmount } = open(companies);
+    expect(screen.getByText(/mandatory units are missing/)).toBeInTheDocument();
+    unmount();
+
+    let complete = companies;
+    for (let problem = armyProblems(complete, catalogue)[0]; problem; problem = armyProblems(complete, catalogue)[0]) {
+      const { parentId, rule } = problem.position;
+      const unit = allUnits.find((candidate) => unitFitsSlot(candidate, rule, 'german') && candidate.from <= 1943 && candidate.to >= 1943);
+      complete = fillSlot(complete, { parentId, slotId: rule.id }, unit!.id, catalogue);
+    }
+    open(complete);
+    expect(screen.getByText('The companies have all their mandatory units.')).toBeInTheDocument();
+    expect(screen.queryByText(/missing/)).toBeNull();
   });
 
   it('warns about a unit that does not fit', () => {

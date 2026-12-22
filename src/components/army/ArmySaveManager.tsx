@@ -34,7 +34,7 @@ export default function ArmySaveManager({ armies, selectedId, onSelect, onCreate
 
   return (
     <Box>
-      <Typography variant="subtitle2" gutterBottom>
+      <Typography variant="h5" component="h2" gutterBottom>
         {t('army.save.title')}
       </Typography>
       <Button variant="contained" fullWidth onClick={onCreate} sx={{ mb: 1 }}>

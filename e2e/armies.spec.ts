@@ -93,3 +93,22 @@ test('the missing units lead to their slot, and the printable list names them', 
   await expect(page.getByText('Unit missing')).toHaveCount(5);
   await expect(page.getByRole('navigation')).toHaveCount(0);
 });
+
+test('a new unit drops into its slot and the points count up to the exact total', async ({ page }) => {
+  await createList(page, 'Count', 'Companies');
+  await page.getByRole('button', { name: 'Add company' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Panzerkompanie/ }).click();
+  await page.getByRole('button', { name: /Unit missing/ }).first().click();
+  const add = page.getByRole('dialog').getByRole('button', { name: /^Add / }).first();
+  const cost = Number(/(\d+) pts/i.exec(await add.innerText())?.[1]);
+  await page.evaluate(() => {
+    const dropped: string[] = [];
+    Object.assign(window, { dropped });
+    document.addEventListener('animationstart', ({ animationName }) => animationName === 'drop' && dropped.push(animationName));
+  });
+  await add.click();
+  await expect(page.getByRole('status')).toHaveText(new RegExp(`Points: ${cost} /`));
+  // The figure that is seen, which counts.
+  await expect(page.locator('[aria-hidden]').getByText(String(cost), { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { dropped: string[] }).dropped)).toEqual(['drop']);
+});

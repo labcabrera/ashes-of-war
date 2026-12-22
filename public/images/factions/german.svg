@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="600" height="400">
+  <!-- Straight-armed cross painted on German vehicles, on field grey. -->
+  <path fill="#6b7266" d="M0 0h60v40H0z"/>
+  <path fill="#f4f1e6" d="M24 4h12v10h10v12H36v10H24V26H14V14h10z"/>
+  <path fill="#14161a" d="M26.500 4h7v12.500H46v7H33.500V36h-7V23.500H14v-7h12.500z"/>
+</svg>

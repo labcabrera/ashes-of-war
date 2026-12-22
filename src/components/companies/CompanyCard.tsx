@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { allUnits } from '../../data/catalogue';
 import { companySummary } from '../../domain/army/summary';
 import type { CompanyType } from '../../domain/types';
+import { colours } from '../../theme';
 import { factionFlagUrl } from '../../utils/images';
 import { photoCardSx } from '../common/photoCard';
 import UnitTypeIcon from '../symbols/UnitTypeIcon';
@@ -35,15 +36,15 @@ export default function CompanyCard({ company, year, onClick }: Props) {
             sx={{
               position: 'absolute',
               inset: 0,
-              background: 'linear-gradient(180deg, rgba(13,17,21,0.1) 25%, rgba(26,28,32,0.85) 68%, #1a1c20 100%)',
+              background: `linear-gradient(180deg, transparent 20%, ${colours.panel} 92%)`,
             }}
           />
           <Stack direction="row" spacing={1.25} sx={{ position: 'absolute', left: 12, right: 12, bottom: 8, alignItems: 'center' }}>
-            <Box sx={{ display: 'grid', placeItems: 'center', p: 0.5, borderRadius: 0.5, bgcolor: 'rgba(13,17,21,0.75)' }}>
+            <Box sx={{ display: 'grid', placeItems: 'center', p: 0.5, borderRadius: 0.5, bgcolor: 'background.default' }}>
               <UnitTypeIcon type={company.classification} size={36} />
             </Box>
             <Box sx={{ minWidth: 0 }}>
-              <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.88rem', lineHeight: 1.2, overflowWrap: 'anywhere' }}>
+              <Typography component="h3" sx={{ typography: 'h6', overflowWrap: 'anywhere' }}>
                 {company.name}
               </Typography>
               <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
@@ -60,7 +61,7 @@ export default function CompanyCard({ company, year, onClick }: Props) {
               size="small"
               color="warning"
               variant="outlined"
-              sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(13,17,21,0.8)' }}
+              sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'background.default' }}
             />
           )}
         </Box>

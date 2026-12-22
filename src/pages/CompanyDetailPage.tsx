@@ -1,25 +1,31 @@
 /**
  * CompanyDetailPage renders one static company template.
  */
-import { Alert, Box, Button, Chip, Container, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Container, Paper, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import CompanyDiagram from '../components/companies/CompanyDiagram';
 import { typeDiagram } from '../components/companies/typeDiagram';
 import UnitTypeIcon from '../components/symbols/UnitTypeIcon';
-import { allCompanies } from '../data/catalogue';
-import { factionFlagUrl } from '../utils/images';
+import UnitImage from '../components/units/UnitImage';
+import ProfileHead from '../components/common/ProfileHead';
+import { travellingPhotoSx } from '../components/common/photoCard';
+import { allCompanies, allUnits } from '../data/catalogue';
+import { companySummary } from '../domain/army/summary';
+import { useCatalogueLink } from '../hooks/useCatalogueParams';
 
 export default function CompanyDetailPage() {
   const { t } = useTranslation();
   const { companyId } = useParams();
+  const catalogueLink = useCatalogueLink('/companies');
   const company = allCompanies.find((entry) => entry.id === companyId);
 
   if (!company) {
     return (
       <Container maxWidth="md">
-        <Button component={RouterLink} to="/companies" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('companies.back')}
         </Button>
         <Paper sx={{ p: 4, textAlign: 'center' }}>
@@ -29,62 +35,37 @@ export default function CompanyDetailPage() {
     );
   }
 
+  const { cover } = companySummary(company, allUnits);
+
   return (
     <Container maxWidth="xl">
-      <Button component={RouterLink} to="/companies" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('companies.back')}
       </Button>
 
-      <Paper sx={{ p: { xs: 2, md: 3 }, mb: 2 }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
-          <Box
-            sx={{
-              width: 92,
-              height: 92,
-              display: 'grid',
-              placeItems: 'center',
-              borderRadius: 1,
-              bgcolor: 'rgba(10, 12, 10, 0.68)',
-              border: '1px solid',
-              borderColor: 'divider',
-              p: 1,
-            }}
-          >
-            <UnitTypeIcon type={company.classification} size={72} />
+      <ProfileHead
+        title={company.name}
+        faction={company.faction}
+        facts={[t(`factions.${company.faction}`), t(`units.types.${company.classification}`)]}
+        photo={cover && <UnitImage unit={cover} whole sx={{ ...travellingPhotoSx, maxHeight: { xs: 220, md: 300 } }} />}
+      >
+        <Stack direction="row" spacing={2} sx={{ mt: 2.5 }}>
+          <Box sx={{ display: 'grid', placeItems: 'center', alignSelf: 'flex-start', p: 1, flexShrink: 0, bgcolor: 'background.default' }}>
+            <UnitTypeIcon type={company.classification} size={52} />
           </Box>
-          <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h4" sx={{ fontWeight: 800 }}>
-              {company.name}
-            </Typography>
-            <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', rowGap: 1 }}>
-              <Chip
-                avatar={
-                  <Box
-                    component="img"
-                    src={factionFlagUrl(company.faction)}
-                    alt=""
-                    aria-hidden="true"
-                    sx={{ objectFit: 'cover' }}
-                  />
-                }
-                label={t(`factions.${company.faction}`)}
-              />
-              <Chip label={t(`units.types.${company.classification}`)} color="secondary" />
-            </Stack>
-          </Box>
+          <Typography color="text.secondary" sx={{ maxWidth: '65ch' }}>
+            {t(`companies.catalogue.${company.id}.description`)}
+          </Typography>
         </Stack>
-        <Typography color="text.secondary" sx={{ mt: 2 }}>
-          {t(`companies.catalogue.${company.id}.description`)}
-        </Typography>
-      </Paper>
+      </ProfileHead>
 
       {company.draft && (
-        <Alert severity="info" sx={{ mb: 2 }}>
+        <Alert severity="info" sx={{ mt: 2 }}>
           {t('companies.draftNotice')}
         </Alert>
       )}
 
-      <Paper sx={{ p: 2 }}>
+      <Paper sx={{ p: 2, mt: 2 }}>
         <CompanyDiagram title={company.name} items={typeDiagram(company, t)} />
       </Paper>
     </Container>

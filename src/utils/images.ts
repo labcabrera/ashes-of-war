@@ -1,7 +1,8 @@
 import type { FactionId, UnitType } from '../domain/types';
 
 export function factionFlagUrl(faction: FactionId) {
-  return `/images/factions/${faction}.jpg`;
+  // Germany is shown with the cross of its vehicles, not with its flag.
+  return `/images/factions/${faction}.${faction === 'german' ? 'svg' : 'jpg'}`;
 }
 
 export function unitImageUrl(faction: FactionId, unitId: string) {

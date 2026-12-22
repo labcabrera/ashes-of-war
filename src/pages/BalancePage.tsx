@@ -4,6 +4,7 @@
  */
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { useMemo, useState, type ChangeEvent } from 'react';
+import PageHeading from '../components/common/PageHeading';
 import { useTranslation } from 'react-i18next';
 import ChangesTable from '../components/balance/ChangesTable';
 import RulesetEditor from '../components/balance/RulesetEditor';
@@ -46,9 +47,7 @@ export default function BalancePage() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('balance.title')}
-      </Typography>
+      <PageHeading title={t('balance.title')} />
       <Alert severity="info" sx={{ mb: 2 }}>
         {t('balance.description')}
       </Alert>

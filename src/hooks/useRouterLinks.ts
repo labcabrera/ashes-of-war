@@ -31,7 +31,7 @@ export function useRouterLinks<T extends HTMLElement = HTMLDivElement>() {
         const href = anchor.getAttribute('href');
         if (href) {
           e.preventDefault();
-          navigate(href);
+          navigate(href, { viewTransition: true });
         }
       };
 
