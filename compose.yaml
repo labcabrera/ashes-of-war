@@ -1,0 +1,18 @@
+# Local execution only. The application has no backend, so it needs no other services.
+services:
+  web:
+    build: .
+    image: ashes-of-war:local
+    profiles: [application]
+    ports:
+      - "127.0.0.1:${APP_WEB_PORT:-8090}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_interval: 1s
+      start_period: 10s

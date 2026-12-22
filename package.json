@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "report:balance": "node scripts/report-balance.ts",
-    "create-release": "bash create-release.sh"
+    "create-release": "bash scripts/create-release.sh"
   },
   "dependencies": {
     "@asciidoctor/core": "^3.0.4",

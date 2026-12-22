@@ -51,10 +51,21 @@ The local application is served by Vite, usually at:
 http://localhost:5173
 ```
 
+The `Makefile` wraps these and the other usual commands: `make help` lists them.
+
+To run the production bundle in Docker, without Node.js or pnpm:
+
+```bash
+make compose-up     # http://localhost:8090
+make compose-down
+```
+
+`compose.yaml` defines a single service, in the `application` profile. To use another port, copy `.env.example` to `.env`
+and change `APP_WEB_PORT`. Docker is only for local use: the application is deployed as static files.
+
 ## Quality Checks
 
-`make` lists shortcuts for the usual commands. `make check` runs the three checks below, and `make -j3 check` runs them
-at once.
+`make check` runs the three checks below, and `make -j3 check` runs them at once.
 
 Run the test suite:
 

@@ -4,8 +4,10 @@
 .vite
 .vscode
 dist
+coverage
 node_modules
 /specs
+.env
 .env.aws
 
 design/*.md

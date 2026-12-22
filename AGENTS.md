@@ -25,14 +25,16 @@ pnpm run build        # type check (tsc -b) and production bundle
 pnpm run report:balance HEAD   # list game values that differ from a git revision
 ```
 
-`make` lists shortcuts for these commands; `make check` runs lint, tests and build.
+`make help` lists the Makefile targets. The usual ones are `make build`, `make lint`, `make test`, `make check` (the three of
+them), `make dev-serve` and `make compose-up` (production bundle in Docker). The Makefile only wraps pnpm, Docker and
+`scripts/`: keep its sections and name prefixes, and put longer logic in a script.
 
 Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
 
 Only run these when explicitly asked:
 
-- `aws-deploy.sh` (`make deploy`): empties the production bucket before uploading.
-- `create-release.sh` (`make release`): git-flow release; commits, merges and tags.
+- `scripts/aws-deploy.sh` (`make release-deploy`): empties the production bucket before uploading.
+- `scripts/create-release.sh` (`make release-create`): git-flow release; commits, merges and tags.
 
 ## Where things live
 
