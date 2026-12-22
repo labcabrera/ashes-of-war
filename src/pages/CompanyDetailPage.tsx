@@ -44,7 +44,7 @@ export default function CompanyDetailPage() {
               display: 'grid',
               placeItems: 'center',
               borderRadius: 1,
-              bgcolor: 'rgba(10, 12, 10, 0.68)',
+              bgcolor: 'background.default',
               border: '1px solid',
               borderColor: 'divider',
               p: 1,
@@ -53,7 +53,7 @@ export default function CompanyDetailPage() {
             <UnitTypeIcon type={company.classification} size={72} />
           </Box>
           <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h4" sx={{ fontWeight: 800 }}>
+            <Typography variant="h1">
               {company.name}
             </Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', rowGap: 1 }}>

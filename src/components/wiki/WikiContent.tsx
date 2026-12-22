@@ -3,7 +3,7 @@
  * Asciidoctor.js library.
  */
 import { useEffect, useState } from 'react';
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress, Paper, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { WikiArticle } from '../../types/wiki';
 import { convertToHtml, asciidocSx } from '../../utils/asciidoc';
@@ -53,8 +53,8 @@ export default function WikiContent({ article }: Props) {
   const html = convertToHtml(state.content);
 
   return (
-    <Box component="article" sx={{ maxWidth: 900, px: { xs: 1, sm: 2 }, pb: 4 }}>
+    <Paper component="article" sx={{ maxWidth: 1000, px: { xs: 2, md: 4 }, py: { xs: 2.5, md: 4 } }}>
       <Box ref={contentRef} sx={asciidocSx} dangerouslySetInnerHTML={{ __html: html }} />
-    </Box>
+    </Paper>
   );
 }

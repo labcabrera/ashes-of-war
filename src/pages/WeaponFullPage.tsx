@@ -29,8 +29,8 @@ import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ScienceIcon from '@mui/icons-material/Science';
 import SpeedIcon from '@mui/icons-material/Speed';
-import { type ReactNode } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
+import Section from '../components/common/Section';
 import { useTranslation } from 'react-i18next';
 import { allUnits, allWeapons, weaponEntriesById } from '../data/catalogue';
 import type { Unit, UnitWeapon, Weapon } from '../domain/types';
@@ -60,24 +60,6 @@ function weaponImageFallback(weapon: Weapon) {
   return faction ? factionFlagUrl(faction) : undefined;
 }
 
-function Section({ title, icon: Icon, children }: { title: string; icon: typeof MilitaryTechIcon; children: ReactNode }) {
-  return (
-    <Paper sx={{ p: { xs: 2, sm: 2.5 } }}>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{ alignItems: 'center', mb: 2, pb: 1, borderBottom: 1, borderColor: 'divider' }}
-      >
-        <Icon sx={{ fontSize: 20, color: 'secondary.main' }} />
-        <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {title}
-        </Typography>
-      </Stack>
-      {children}
-    </Paper>
-  );
-}
-
 function SourceJsonSection({ source }: { source: unknown }) {
   const { t } = useTranslation();
   const sourceJson = JSON.stringify(source, null, 2);
@@ -91,7 +73,7 @@ function SourceJsonSection({ source }: { source: unknown }) {
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <DataObjectIcon sx={{ fontSize: 20, color: 'secondary.main' }} />
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <Typography variant="h2" sx={{ fontSize: '1.5rem' }}>
             {t('units.detail.sourceJson')}
           </Typography>
         </Stack>
@@ -336,7 +318,7 @@ export default function WeaponFullPage() {
         <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
-        <Typography variant="h4">{t('weapons.detail.title')}</Typography>
+        <Typography variant="h1">{t('weapons.detail.title')}</Typography>
       </Container>
     );
   }
@@ -378,7 +360,7 @@ export default function WeaponFullPage() {
               <GpsFixedIcon sx={{ fontSize: 144, color: 'secondary.main' }} />
             </Avatar>
             <Box sx={{ p: { xs: 3, md: 4 }, color: 'primary.contrastText' }}>
-              <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>
+              <Typography variant="h1" sx={{ mb: 2 }}>
                 {weapon.name}
               </Typography>
               <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
@@ -404,7 +386,7 @@ export default function WeaponFullPage() {
           <Stack spacing={3}>
             {weapon.rateOfFirePerMinute && (
               <Section title={t('weapons.rateOfFire')} icon={SpeedIcon}>
-                <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                <Typography variant="h5" component="p">
                   {t('weapons.combat')}: {formatRate(
                     weapon.rateOfFirePerMinute.combat.min,
                     weapon.rateOfFirePerMinute.combat.max,

@@ -1,4 +1,20 @@
-/* Global CSS resets — component styles are handled by MUI CssBaseline. */
+/* Global rules. The look of the components is decided in theme.ts. */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 3px solid #8cc0e4;
+  outline-offset: 2px;
+}
+
+/* Movement is switched off for those who ask for it, in every component at once. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

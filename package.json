@@ -24,6 +24,8 @@
     "@asciidoctor/core": "^3.0.4",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@mui/icons-material": "^9.0.1",
     "@mui/material": "^9.0.1",
     "i18next": "^26.2.0",

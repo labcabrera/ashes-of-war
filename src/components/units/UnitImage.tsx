@@ -16,6 +16,7 @@ export default function UnitImage({ unit, sx }: { unit: Unit; sx?: SxProps }) {
   return (
     <Box
       component="img"
+      className="photo"
       src={isFlag ? factionFlagUrl(unit.faction) : photo}
       alt=""
       loading="lazy"
@@ -26,7 +27,7 @@ export default function UnitImage({ unit, sx }: { unit: Unit; sx?: SxProps }) {
         bgcolor: 'background.default',
         ...(isFlag
           ? { objectFit: 'contain', p: 1 }
-          : { objectFit: 'cover', objectPosition: 'center 40%', filter: 'sepia(0.45) saturate(0.85) contrast(1.05) brightness(0.92)' }),
+          : { objectFit: 'cover', objectPosition: 'center 40%', filter: 'sepia(0.35) contrast(1.05)' }),
         ...(sx as object),
       }}
     />

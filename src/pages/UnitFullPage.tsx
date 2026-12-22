@@ -39,8 +39,9 @@ import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt';
 import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import Section from '../components/common/Section';
 import { useTranslation } from 'react-i18next';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
 import UnitExceptions from '../components/units/UnitExceptions';
@@ -91,25 +92,6 @@ function armorRows(armorProfile: NonNullable<Unit['armor']>): Array<[string, Arm
 
 function checkValue(value?: number) {
   return value === undefined ? '-' : `${value}+`;
-}
-
-/** Card-like container for a labeled group of unit details. */
-function Section({ title, icon: Icon, children }: { title: string; icon: typeof MilitaryTechIcon; children: ReactNode }) {
-  return (
-    <Paper sx={{ p: { xs: 2, sm: 2.5 } }}>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{ alignItems: 'center', mb: 2, pb: 1, borderBottom: 1, borderColor: 'divider' }}
-      >
-        <Icon sx={{ fontSize: 20, color: 'secondary.main' }} />
-        <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {title}
-        </Typography>
-      </Stack>
-      {children}
-    </Paper>
-  );
 }
 
 function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
@@ -398,7 +380,7 @@ function SourceJsonSection({ source }: { source: unknown }) {
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <DataObjectIcon sx={{ fontSize: 20, color: 'secondary.main' }} />
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <Typography variant="h2" sx={{ fontSize: '1.5rem' }}>
             {t('units.detail.sourceJson')}
           </Typography>
         </Stack>
@@ -445,7 +427,7 @@ export default function UnitFullPage() {
         <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
-        <Typography variant="h4">{t('units.detail.notFound')}</Typography>
+        <Typography variant="h1">{t('units.detail.notFound')}</Typography>
       </Container>
     );
   }
@@ -498,7 +480,7 @@ export default function UnitFullPage() {
               <UnitIcon sx={{ fontSize: 144, color: 'secondary.main' }} />
             </Avatar>
             <Box sx={{ p: { xs: 3, md: 4 }, color: 'primary.contrastText' }}>
-              <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>
+              <Typography variant="h1" sx={{ mb: 2 }}>
                 {unit.name}
               </Typography>
               <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>

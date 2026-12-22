@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Box, Paper, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHeading from '../components/common/PageHeading';
 import WikiArticleList from '../components/wiki/WikiArticleList';
 import { WikiIndex } from '../types/wiki';
 
@@ -26,12 +27,7 @@ export default function WikiPage() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('wiki.title')}
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>
-        {t('wiki.description')}
-      </Typography>
+      <PageHeading title={t('wiki.title')} intro={t('wiki.description')} />
       <Paper sx={{ maxWidth: 460, overflow: 'hidden' }}>
         {index ? (
           <WikiArticleList

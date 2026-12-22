@@ -315,8 +315,6 @@ export default function UnitList({ units, viewMode, groupByType = false, onSelec
                       bgcolor: 'action.hover',
                       color: 'secondary.main',
                       fontWeight: 700,
-                      letterSpacing: '0.04em',
-                      textTransform: 'uppercase',
                     }}
                   >
                     {group.label}

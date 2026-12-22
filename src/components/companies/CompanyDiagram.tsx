@@ -8,7 +8,7 @@ import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Unit } from '../../domain/types';
-import { slotStyles } from '../../theme';
+import { colours, slotStyles, veil } from '../../theme';
 import UnitImage from '../units/UnitImage';
 import NatoSymbol, { type SymbolId } from '../symbols/NatoSymbol';
 
@@ -32,8 +32,7 @@ export interface DiagramItem {
   children?: DiagramItem[];
 }
 
-const LINE = '2px solid';
-const lineColour = 'primary.main';
+const LINE = `2px solid ${colours.blue}`;
 
 function DiagramBox({ item }: { item: DiagramItem }) {
   const { t } = useTranslation();
@@ -63,13 +62,12 @@ function DiagramBox({ item }: { item: DiagramItem }) {
       {unit && (
         <Box sx={{ position: 'relative', height: 76, overflow: 'hidden', '& img': { transition: 'transform 0.3s ease' } }}>
           <UnitImage unit={unit} sx={{ height: '100%' }} />
-          <Box sx={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 -28px 24px -12px rgba(13,17,21,0.75)' }} />
-          <Box sx={{ position: 'absolute', left: 6, bottom: 6, display: 'grid', p: 0.4, borderRadius: 0.5, bgcolor: 'rgba(13,17,21,0.8)' }}>
+          <Box sx={{ position: 'absolute', left: 6, bottom: 6, display: 'grid', p: 0.4, borderRadius: 0.5, bgcolor: veil }}>
             {symbol && <NatoSymbol symbol={symbol} width={30} label={symbolLabel} />}
           </Box>
           <Typography
             variant="caption"
-            sx={{ position: 'absolute', right: 6, bottom: 6, px: 0.75, borderRadius: 0.5, fontWeight: 700, bgcolor: 'rgba(13,17,21,0.8)' }}
+            sx={{ position: 'absolute', right: 6, bottom: 6, px: 0.75, borderRadius: 0.5, fontWeight: 700, bgcolor: veil }}
           >
             {unit.cost} {t('units.sidebar.costUnit')}
           </Typography>
@@ -90,7 +88,7 @@ function DiagramBox({ item }: { item: DiagramItem }) {
         width: { xs: '100%', md: 200 },
         borderRadius: 1,
         scrollMarginTop: 96,
-        '&:focus-within': { boxShadow: '0 0 0 2px #edf0ec' },
+        '&:focus-within': { boxShadow: `0 0 0 3px ${colours.blue}` },
       }}
     >
       {onClick ? (
@@ -101,7 +99,7 @@ function DiagramBox({ item }: { item: DiagramItem }) {
         content
       )}
       {actions && (
-        <Box sx={{ position: 'absolute', top: 4, right: 4, borderRadius: '50%', bgcolor: 'rgba(13,17,21,0.7)' }}>{actions}</Box>
+        <Box sx={{ position: 'absolute', top: 4, right: 4, borderRadius: '50%', bgcolor: veil }}>{actions}</Box>
       )}
     </Box>
   );
@@ -120,7 +118,7 @@ function Branch({ items, isTop = false, continues = false }: { items: DiagramIte
             position: 'relative',
             pt: 1,
             // Vertical line down to the next box, and a short one to this box.
-            '&::before, &::after': { content: '""', position: 'absolute', left: -12, borderColor: lineColour },
+            '&::before, &::after': { content: '""', position: 'absolute', left: -12 },
             '&::before': { top: 0, bottom: 0, borderLeft: LINE },
             '&:last-of-type::before': continues ? { bottom: { xs: 0, md: 'auto' }, height: { md: 32 } } : { bottom: 'auto', height: 32 },
             '&::after': { top: 32, width: 12, borderTop: LINE },
@@ -166,9 +164,8 @@ export default function CompanyDiagram({ title, items }: Props) {
       >
         <Box sx={{ width: { md: 'max-content' }, minWidth: { md: '100%' } }}>
           <Typography
-            variant="subtitle2"
             component="p"
-            sx={{ display: 'inline-block', px: 2, py: 1, fontWeight: 800, border: LINE, borderColor: lineColour, borderRadius: 1 }}
+            sx={{ display: 'inline-block', px: 2, py: 0.75, typography: 'h6', border: LINE, borderRadius: 1 }}
           >
             {title}
           </Typography>
@@ -182,7 +179,7 @@ export default function CompanyDiagram({ title, items }: Props) {
                   pt: { md: 4 },
                   pl: { md: 2.5 },
                   // Line along the top that joins the columns, and down to the boxes of each one.
-                  '&::before, &::after': { content: { xs: 'none', md: '""' }, position: 'absolute', left: 8, borderColor: lineColour },
+                  '&::before, &::after': { content: { xs: 'none', md: '""' }, position: 'absolute', left: 8 },
                   '&::before': { top: index === 0 ? 0 : 16, height: index === 0 ? 32 : 16, borderLeft: LINE },
                   '&::after': { top: 16, right: -10, borderTop: index < columns.length - 1 ? LINE : 0 },
                 }}

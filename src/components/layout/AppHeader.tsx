@@ -1,7 +1,7 @@
 /**
  * AppHeader — top navigation bar with route links and language switcher.
  * Navigation: Rules, Units, Companies, Army Builder, Campaign, Wiki.
- * The "AoW" title links to the home page.
+ * The title links to the home page.
  * Language switcher persists selection to localStorage key "aow:i18n-locale".
  */
 import { useState } from 'react';
@@ -25,6 +25,7 @@ import LanguageIcon from '@mui/icons-material/Language';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { motion } from '../../theme';
 import { LOCALE_KEY } from '../../i18n';
 import { useDisplaySettings, UnitTypeIconStyle } from '../../hooks/useDisplaySettings';
 
@@ -52,20 +53,22 @@ export default function AppHeader() {
 
   const navButtonSx = {
     justifyContent: 'flex-start',
-    borderRadius: 0,
-    fontWeight: 700,
-    letterSpacing: '0.04em',
+    fontSize: '1.15rem',
     color: 'text.secondary',
-    '&.active': {
-      color: 'secondary.light',
-      borderBottom: '2px solid',
-      borderColor: 'secondary.light',
-      bgcolor: 'rgba(159, 176, 170, 0.08)',
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      left: 8,
+      right: 8,
+      bottom: 2,
+      height: 3,
+      bgcolor: 'primary.main',
+      transform: 'scaleX(0)',
+      transformOrigin: 'left',
+      transition: `transform ${motion.quick}`,
     },
-    '&:hover': {
-      bgcolor: 'rgba(159, 176, 170, 0.1)',
-      color: 'text.primary',
-    },
+    '&.active, &:hover': { color: 'text.primary', bgcolor: 'transparent' },
+    '&.active::after, &:hover::after': { transform: 'scaleX(1)' },
   };
 
   return (
@@ -87,14 +90,13 @@ export default function AppHeader() {
           to="/"
           sx={{
             mr: { xs: 0.5, md: 2 },
-            fontWeight: 900,
-            letterSpacing: '0.08em',
-            color: 'secondary.light',
+            fontSize: '1.6rem',
+            color: 'text.primary',
             textDecoration: 'none',
             whiteSpace: 'nowrap',
           }}
         >
-          AoW
+          Ashes of War
         </Typography>
 
         <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' } }}>
@@ -175,7 +177,7 @@ export default function AppHeader() {
       <Drawer open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)}>
         <Box sx={{ width: 290, pt: 1 }} role="navigation" aria-label={t('nav.menu')}>
           <Typography variant="h6" sx={{ px: 2, py: 1, fontWeight: 700 }}>
-            AoW
+            Ashes of War
           </Typography>
           <List>
             {NAV_LINKS.map(({ to, label, end }) => (

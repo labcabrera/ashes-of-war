@@ -25,6 +25,7 @@ import TableRowsIcon from '@mui/icons-material/TableRows';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { weaponsById } from '../data/catalogue';
+import PageHeading from '../components/common/PageHeading';
 import { useUnitData } from '../hooks/useUnitData';
 import { useWeaponData } from '../hooks/useWeaponData';
 import UnitFilterSidebar from '../components/units/UnitFilterSidebar';
@@ -133,9 +134,7 @@ export default function UnitsPage() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('catalogue.title')}
-      </Typography>
+      <PageHeading title={t('catalogue.title')} />
 
       <Box
         sx={{

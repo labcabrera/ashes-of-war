@@ -2,11 +2,11 @@
 
 ## 1. Emblems and base
 
-- [ ] 1.1 Draw `german.svg`, use it from `factionFlagUrl` and delete the JPG; verify with a test that every faction has its emblem, and by eye in cards, tables, filters, profiles and dialogs
-- [ ] 1.2 Add the typefaces and the new theme (colours, headings, buttons, tabs, chips, tables, forms, dialogs); verify the contrast of the pairs in use with a unit test and that no page requests other servers
-- [ ] 1.3 Add the ground with contour lines, the header, the footer and the browser icon; verify on both sizes and that the printable list stays white
-- [ ] 1.4 Move the fixed colours of the components to the theme and add `PageHeading` to every page; verify that every page has one `h1` with the same style
-- [ ] 1.5 Update `AGENTS.md` with the tokens, headings and emblems; verify that it names existing files
+- [x] 1.1 Draw `german.svg`, use it from `factionFlagUrl` and delete the JPG; verify with a test that every faction has its emblem, and by eye in cards, tables, filters, profiles and dialogs
+- [x] 1.2 Add the typefaces and the new theme (colours, headings, buttons, tabs, chips, tables, forms, dialogs); verify the contrast of the pairs in use with a unit test and that no page requests other servers
+- [x] 1.3 Add the ground with contour lines, the header, the footer and the browser icon; verify on both sizes and that the printable list stays white
+- [x] 1.4 Move the fixed colours of the components to the theme and add `PageHeading` to every page; verify that every page has one `h1` with the same style
+- [x] 1.5 Update `AGENTS.md` with the tokens, headings and emblems; verify that it names existing files
 
 ## 2. Page changes
 

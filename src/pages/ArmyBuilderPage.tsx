@@ -13,6 +13,7 @@ import ArmyBudgetBar from '../components/army/ArmyBudgetBar';
 import ArmyEditor from '../components/army/ArmyEditor';
 import ArmySaveManager from '../components/army/ArmySaveManager';
 import ArmySettingsDialog from '../components/army/ArmySettingsDialog';
+import PageHeading from '../components/common/PageHeading';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import { ruleset, unitsById } from '../data/catalogue';
 import { armyBudget } from '../domain/army/budget';
@@ -73,10 +74,7 @@ export default function ArmyBuilderPage() {
 
   return (
     <Box>
-      <Stack direction="row" useFlexGap sx={{ mb: 2, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ flexGrow: 1 }}>
-          {t('army.title')}
-        </Typography>
+      <PageHeading title={t('army.title')}>
         {!list.isBlocked && (
           <>
             {army && (
@@ -110,7 +108,7 @@ export default function ArmyBuilderPage() {
             </Button>
           </>
         )}
-      </Stack>
+      </PageHeading>
 
       {unreadableNotice}
       {list.saveFailed && (

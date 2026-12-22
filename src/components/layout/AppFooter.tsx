@@ -39,7 +39,7 @@ export default function AppFooter() {
           }}
         >
           <Box>
-            <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+            <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
               {t('footer.project.title')}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
@@ -51,7 +51,7 @@ export default function AppFooter() {
           </Box>
 
           <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+            <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
               {t('footer.links.title')}
             </Typography>
             <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
@@ -81,7 +81,7 @@ export default function AppFooter() {
           </Box>
 
           <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+            <Typography variant="h6" component="h2" sx={{ mb: 1 }}>
               {t('footer.legal.title')}
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

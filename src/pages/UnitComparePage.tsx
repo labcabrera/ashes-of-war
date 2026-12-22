@@ -16,7 +16,6 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import type { ReactNode } from 'react';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import GpsFixedIcon from '@mui/icons-material/GpsFixed';
@@ -24,6 +23,7 @@ import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import { Link as RouterLink, useParams, useLocation } from 'react-router-dom';
+import Section from '../components/common/Section';
 import { useTranslation } from 'react-i18next';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
@@ -70,26 +70,12 @@ function comparisonRows(unit: Unit, t: ReturnType<typeof useTranslation>['t']): 
   return rows;
 }
 
-function Section({ title, icon: Icon, children }: { title: string; icon: typeof CompareArrowsIcon; children: ReactNode }) {
-  return (
-    <Paper sx={{ p: { xs: 2, sm: 2.5 } }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2, pb: 1, borderBottom: 1, borderColor: 'divider' }}>
-        <Icon sx={{ fontSize: 20, color: 'secondary.light' }} />
-        <Typography variant="subtitle1" sx={{ fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {title}
-        </Typography>
-      </Stack>
-      {children}
-    </Paper>
-  );
-}
-
 function UnitHeader({ unit }: { unit: Unit }) {
   const { t } = useTranslation();
   return (
     <Paper sx={{ p: 2.5, height: '100%' }}>
       <Stack spacing={1.5}>
-        <Typography variant="h5" sx={{ fontWeight: 850 }}>
+        <Typography variant="h5" component="h2">
           {unit.name}
         </Typography>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
@@ -212,7 +198,7 @@ function WeaponAssignment({ assignment }: { assignment: UnitWeapon }) {
     <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1.25 }}>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'space-between', mb: weapon ? 1 : 0 }}>
         <Box>
-          <Typography sx={{ fontWeight: 800 }}>
+          <Typography sx={{ fontWeight: 700 }}>
             {assignment.count} x {weapon?.name ?? assignment.id}
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -238,7 +224,7 @@ function UnitWeapons({ unit }: { unit: Unit }) {
 
   return (
     <Paper sx={{ p: { xs: 2, sm: 2.5 }, height: '100%' }}>
-      <Typography variant="h6" sx={{ fontWeight: 800, mb: 1 }}>
+      <Typography variant="h6" component="h3" sx={{ mb: 1 }}>
         {unit.name}
       </Typography>
       {assignments.length === 0 ? (
@@ -280,7 +266,7 @@ export default function UnitComparePage() {
         <Button component={RouterLink} to={unitId ? `/units/${encodeURIComponent(unitId)}` : '/units'} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
-        <Typography variant="h4">{t('units.compare.notFound')}</Typography>
+        <Typography variant="h1">{t('units.compare.notFound')}</Typography>
       </Container>
     );
   }
@@ -293,10 +279,10 @@ export default function UnitComparePage() {
 
       <Stack spacing={3}>
         <Box>
-          <Typography variant="overline" color="secondary.light" sx={{ fontWeight: 800 }}>
+          <Typography variant="overline" color="secondary.main">
             {t(`units.compare.categories.${unitComparisonCategory(left)}`)}
           </Typography>
-          <Typography variant="h3" sx={{ fontWeight: 850 }}>
+          <Typography variant="h1">
             {t('units.compare.title')}
           </Typography>
         </Box>

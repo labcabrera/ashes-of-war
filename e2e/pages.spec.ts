@@ -1,5 +1,5 @@
 /**
- * Opens every page in both languages. The addresses come from the data, so new entries are covered.
+ * Opens every page in both languages, and checks what all of them share. The addresses come from the data, so new entries are covered.
  */
 import { globSync, readFileSync } from 'node:fs';
 import { expect, test, type Language } from './fixtures';
@@ -44,6 +44,12 @@ for (const language of ['en', 'es'] satisfies Language[]) {
       test(`pages from ${index * BATCH + 1} to ${index * BATCH + batch.length}`, async ({ page, pageErrors }) => {
         test.setTimeout(90_000);
         const problems: string[] = [];
+        const styles = new Set<string>();
+        // Everything a page needs comes with the application.
+        await page.route((url) => url.hostname !== 'localhost', (route) => {
+          problems.push(`request to ${route.request().url()}`);
+          return route.abort();
+        });
         for (const address of batch) {
           await page.goto(address);
           const text = await page
@@ -60,10 +66,20 @@ for (const language of ['en', 'es'] satisfies Language[]) {
           // The server answers with the application itself when a content file is missing.
           if (/<!doctype html/i.test(String(text))) problems.push(`${address}: missing content`);
           if (/not found|no encontrad/i.test(String(text))) problems.push(`${address}: not found`);
+          const headings = await page.evaluate(() =>
+            Array.from(document.querySelectorAll('main h1'), (heading) => {
+              const { fontFamily, fontSize, fontWeight } = getComputedStyle(heading);
+              return [fontFamily, fontSize, fontWeight].join(' ');
+            }),
+          );
+          if (headings.length !== 1) problems.push(`${address}: ${headings.length} main headings`);
+          // The home page is the cover, with a larger title.
+          else if (address !== '/') styles.add(headings[0]!);
           // Taken out, so that they are reported once and with their address.
           problems.push(...pageErrors.splice(0).map((error) => `${address}: ${error}`));
         }
         expect(problems).toEqual([]);
+        expect(styles.size, 'styles of the main headings').toBeLessThanOrEqual(1);
       });
     });
   });

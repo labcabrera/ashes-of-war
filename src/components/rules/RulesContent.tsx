@@ -6,6 +6,7 @@ import {
   Box,
   CircularProgress,
   Link,
+  Paper,
   Typography,
 } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
@@ -72,7 +73,7 @@ export default function RulesContent({ chapter, basePath }: Props) {
   }
 
   return (
-    <Box sx={{ width: '100%', maxWidth: { md: 960, lg: 1280, xl: 1520 }, px: 2, pb: 4 }}>
+    <Paper sx={{ maxWidth: 1100, px: { xs: 2, md: 4 }, py: { xs: 2.5, md: 4 } }}>
       <Box ref={contentRef} sx={asciidocSx} dangerouslySetInnerHTML={{ __html: html }} />
       {chapter.children && chapter.children.length > 0 && (
         <Box sx={{ mt: 3 }}>
@@ -90,6 +91,6 @@ export default function RulesContent({ chapter, basePath }: Props) {
           </Box>
         </Box>
       )}
-    </Box>
+    </Paper>
   );
 }

@@ -64,7 +64,6 @@ export default function RulesChapterPage() {
             maxHeight: 'calc(100vh - 98px)',
             overflow: 'auto',
             borderRadius: 0.75,
-            boxShadow: '0 14px 28px rgba(0,0,0,0.28)',
           }}
         >
           {sidebar}

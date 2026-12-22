@@ -7,6 +7,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHeading from '../components/common/PageHeading';
 import CompanyCard from '../components/companies/CompanyCard';
 import CompanyFilterSidebar from '../components/companies/CompanyFilterSidebar';
 import { useCompanyData } from '../hooks/useCompanyData';
@@ -39,12 +40,7 @@ export default function CompaniesPage() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('companies.title')}
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>
-        {t('companies.subtitle')}
-      </Typography>
+      <PageHeading title={t('companies.title')} intro={t('companies.subtitle')} />
 
       <Box
         sx={{

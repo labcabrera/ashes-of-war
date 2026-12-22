@@ -10,6 +10,11 @@ import AppFooter from './AppFooter';
 export default function AppLayout() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {/* The ground is part of the layout, so the printable list stays white. */}
+      <Box
+        aria-hidden
+        sx={{ position: 'fixed', inset: 0, zIndex: -1, background: 'url("/images/map.svg") center / cover' }}
+      />
       <AppHeader />
       <Box component="main" sx={{ flex: 1, p: { xs: 1.25, sm: 2 } }}>
         <Outlet />
