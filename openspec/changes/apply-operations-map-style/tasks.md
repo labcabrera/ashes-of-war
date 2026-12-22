@@ -29,13 +29,13 @@
 
 ## 5. Home and other pages
 
-- [ ] 5.1 Build the new home page with the map, the photograph and the arrows; verify on both sizes and with less motion
-- [ ] 5.2 Restyle the rules, the wiki index as cards and the campaign page; verify the longest chapter and a table on a phone
+- [x] 5.1 Build the new home page with the map, the photograph and the arrows; verify on both sizes and with less motion
+- [x] 5.2 Restyle the rules, the wiki index as cards and the campaign page; verify the longest chapter and a table on a phone
 
 ## 6. Final check
 
-- [ ] 6.1 Run lint, unit tests, build and browser tests; verify that game values and saved armies do not change
-- [ ] 6.2 Review screenshots of every page on both sizes next to the previous ones; verify that there is no overflow, overlap or text without translation
+- [x] 6.1 Run lint, unit tests, build and browser tests; verify that game values and saved armies do not change
+- [x] 6.2 Review screenshots of every page on both sizes next to the previous ones; verify that there is no overflow, overlap or text without translation
 
 ## Workflow follow-up
 
