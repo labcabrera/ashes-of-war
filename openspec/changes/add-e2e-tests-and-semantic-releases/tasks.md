@@ -26,11 +26,11 @@
 
 ## 5. Releases
 
-- [ ] 5.1 Add semantic-release and `release.config.js`; verify in a temporary clone that `feat` gives 0.2.0, `fix` 0.1.3, an incompatible change 0.2.0 and `docs` no version
-- [ ] 5.2 Add `make release-preview`; verify it shows the version and the notes without creating a tag
-- [ ] 5.3 Add the release job, only on `master` and after all the others; verify that it is skipped on `develop`
-- [ ] 5.4 Remove `create-release.sh`, its script and `make release-create`, set the version in `package.json` to `0.0.0-development`, and update `README.md` and `AGENTS.md`; verify that no reference to them is left
-- [ ] 5.5 Add the empty `feat` commit that describes the work since 0.1.2; verify that the preview gives 0.2.0 and includes it
+- [x] 5.1 Add semantic-release and `release.config.js`; verify in a temporary clone that `feat` gives 0.2.0, `fix` 0.1.3, an incompatible change 0.2.0 and `docs` no version
+- [x] 5.2 Add `make release-preview`; verify it shows the version and the notes without creating a tag
+- [x] 5.3 Add the release job, only on `master` and after all the others; verify that it is skipped on `develop`
+- [x] 5.4 Remove `create-release.sh`, its script and `make release-create`, set the version in `package.json` to `0.0.0-development`, and update `README.md` and `AGENTS.md`; verify that no reference to them is left
+- [x] 5.5 Add the empty `feat` commit that describes the work since 0.1.2; verify that the preview gives 0.2.0 and includes it
 
 ## Workflow follow-up
 

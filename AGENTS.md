@@ -36,7 +36,7 @@ Lint, tests and build must pass before a change is done, and the browser tests t
 Only run these when explicitly asked:
 
 - `scripts/aws-deploy.sh` (`make release-deploy`): empties the production bucket before uploading.
-- `scripts/create-release.sh` (`make release-create`): git-flow release; commits, merges and tags.
+- Merging into `master` or pushing it: CI publishes a new version. `make release-preview` shows it without publishing.
 
 ## Where things live
 
@@ -132,6 +132,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Commit messages follow Conventional Commits, starting in lower case (`feat: added unit search`). `feat` and `fix` are
   for what players notice, game data and rules included, and they reach the release notes: write them for players.
   Use `docs`, `test`, `ci`, `build`, `refactor` or `chore` for the rest. The table is in `README.md`.
-- git-flow: work on `develop`; releases merge into `master`, which can be far behind.
+- Work on `develop`. Merging it into `master`, with a merge commit, makes CI create the version, tag and notes with
+  semantic-release (`release.config.js`). Never create tags or change `version` in `package.json` by hand.
+- When a version changes the saved army format, add a list saved by it to `e2e/saved`. Never edit the existing ones.
 - OpenSpec (`openspec/`) is used for spec-driven changes: propose, apply, archive. Use it for new features
   and for behaviour or data-model changes; small fixes and content edits don't need it.

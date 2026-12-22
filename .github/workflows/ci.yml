@@ -58,3 +58,25 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  # Creates the tag and the notes of a new version, if the commits call for one. It does not deploy.
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [commits, check, e2e]
+    runs-on: ubuntu-latest
+    concurrency: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

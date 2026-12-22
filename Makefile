@@ -4,7 +4,6 @@
 IMAGE_NAME ?= ashes-of-war
 IMAGE_TAG  ?= local
 BALANCE_REF ?= HEAD
-RELEASE_VERSION ?=
 
 ##@ General
 
@@ -84,10 +83,9 @@ balance-report: ## List the game values that differ from BALANCE_REF
 
 ##@ Release
 
-.PHONY: release-create release-deploy
-release-create: ## Create the git-flow release RELEASE_VERSION into master
-	@test -n "$(RELEASE_VERSION)" || { echo "RELEASE_VERSION is not set" >&2; exit 1; }
-	pnpm run create-release $(RELEASE_VERSION)
+.PHONY: release-preview release-deploy
+release-preview: ## Show the version and notes that merging into master would create
+	bash scripts/release-preview.sh
 
 release-deploy: ## Empty the production bucket and upload the application (asks first)
 	@printf 'This empties the production bucket before uploading. Type "deploy" to continue: '; \

@@ -1,7 +1,7 @@
 {
   "name": "ashes-of-war",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.0.0-development",
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {
@@ -18,8 +18,7 @@
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "report:balance": "node scripts/report-balance.ts",
-    "create-release": "bash scripts/create-release.sh"
+    "report:balance": "node scripts/report-balance.ts"
   },
   "dependencies": {
     "@asciidoctor/core": "^3.0.4",

@@ -111,6 +111,21 @@ A git hook that `pnpm install` sets up checks them, and so does CI. The type dec
 Add `!` for incompatible changes, such as `feat!: changed the format of exported lists`: they raise the minor number
 until 1.0.0. A scope is optional: `fix(balance): lowered the cost of the Tiger I`.
 
+## Releases
+
+Merging `develop` into `master` creates the version. If every check passes, GitHub Actions calculates the number from
+the commits, creates the tag and publishes the notes in GitHub Releases. Nothing else needs changing: `version` in
+`package.json` is not the real one.
+
+```bash
+make release-preview                       # version and notes that the merge would create
+git switch master && git merge --no-ff develop
+git push origin master
+```
+
+Use a merge commit: squashing loses the types of the commits. A new version does not change the published site;
+`make release-deploy` does.
+
 ## Game Data and Balance
 
 Each catalogue entry under `src/data` keeps its historical data (`historical`) apart from the game values set
