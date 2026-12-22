@@ -37,6 +37,7 @@ import ProfileHead from '../components/common/ProfileHead';
 import Section from '../components/common/Section';
 import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
+import KeywordChips from '../components/keywords/KeywordChips';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
 import UnitImage from '../components/units/UnitImage';
 import { travellingPhotoSx } from '../components/common/photoCard';
@@ -48,7 +49,6 @@ import { getDescription } from '../i18n/descriptions';
 import { useCatalogueLink } from '../hooks/useCatalogueParams';
 import { motion } from '../theme';
 import { formatInches } from '../utils/profileFormat';
-import { formatUnitKeyword } from '../utils/unitKeywords';
 
 const SPEEDS = ['tactical', 'cruise', 'dash'] as const;
 const TERRAINS = ['road', 'crossCountry', 'rough'] as const;
@@ -450,11 +450,7 @@ export default function UnitFullPage() {
 
             {unit.keywords && unit.keywords.length > 0 && (
               <Section title={t('units.detail.keywords')} icon={BookmarksIcon}>
-                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                  {unit.keywords.map((keyword) => (
-                    <Chip key={keyword} label={formatUnitKeyword(keyword, t)} color="warning" />
-                  ))}
-                </Stack>
+                <KeywordChips keywords={unit.keywords} />
               </Section>
             )}
           </Stack>

@@ -29,6 +29,7 @@ import { useTranslation } from 'react-i18next';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
+import KeywordChips from '../components/keywords/KeywordChips';
 import UnitImage from '../components/units/UnitImage';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { areComparableUnits, unitComparisonCategory } from '../utils/unitComparison';
@@ -93,6 +94,8 @@ function UnitHeader({ unit }: { unit: Unit }) {
   );
 }
 
+const KeywordCell = ({ unit }: { unit: Unit }) => (unit.keywords?.length ? <KeywordChips keywords={unit.keywords} /> : '-');
+
 function SummaryTable({ left, right }: { left: Unit; right: Unit }) {
   const { t } = useTranslation();
   const leftRows = comparisonRows(left, t);
@@ -119,7 +122,11 @@ function SummaryTable({ left, right }: { left: Unit; right: Unit }) {
                 <TableRow key={label}>
                   <TableCell>{label}</TableCell>
                   {values.map((value, index) => (
-                    <TableCell key={index} sx={isEqual ? { color: 'text.secondary' } : { fontWeight: 700 }}>{value}</TableCell>
+                    <TableCell key={index} sx={isEqual ? { color: 'text.secondary' } : { fontWeight: 700 }}>
+                      {label === t('units.detail.keywords')
+                        ? <KeywordCell unit={index === 0 ? left : right} />
+                        : value}
+                    </TableCell>
                   ))}
                 </TableRow>
               );

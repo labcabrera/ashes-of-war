@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import rules from '../../public/content/rules/index.json';
 import wiki from '../../public/content/wiki/index.json';
 import i18n from '../../src/i18n';
-import { convertToHtml, sectionsOf } from '../../src/utils/asciidoc';
+import { convertToHtml, ruleOf, sectionsOf } from '../../src/utils/asciidoc';
 import { articleEntries, chapterEntries, neighbours } from '../../src/utils/content';
 
 const chapters = chapterEntries(rules.chapters, 'es');
@@ -45,4 +45,17 @@ it('numbers the sections as the article does, without its own list of contents',
   expect(convertToHtml(source, i18n.t)).not.toContain('id="toc"');
   expect(sections(source)[0]?.title).toBe('1. Alcance');
   expect(sections(readFileSync('public/content/rules/en/unit-types.adoc', 'utf8')).length).toBeGreaterThan(5);
+});
+
+it('takes one entry of a text, without what is marked as TODO', () => {
+  const html = convertToHtml(
+    '= Title\n\n[#full]\n== Full X\n\nText.\n\nNOTE: A note.\n\n[#mixed]\n== Mixed\n\nDone.\n\nTODO: finish\n\nNOTE: TODO review\n\n[#empty]\n== Empty\n\nTODO\n',
+    i18n.t,
+  );
+  expect(ruleOf(html, 'full')).toMatchObject({ title: 'Full X', html: expect.stringMatching(/Text\.[^]*A note\./) });
+  expect(ruleOf(html, 'full')!.html).not.toContain('Full X');
+  expect(ruleOf(html, 'mixed')!.html).toContain('Done.');
+  expect(ruleOf(html, 'mixed')!.html).not.toMatch(/TODO|admonition/);
+  expect(ruleOf(html, 'empty')).toEqual({ title: 'Empty', html: '' });
+  expect(ruleOf(html, 'missing')).toBeUndefined();
 });

@@ -36,6 +36,14 @@ describe('filterUnits', () => {
     expect(found({ weapon: 'kwk-36' })).toEqual(['tiger']);
   });
 
+  it('finds a keyword whatever its value', () => {
+    const carriers = ['transport-10', 'transport-12', 'radio'].map((keyword) => unit({ id: keyword, name: keyword, keywords: [keyword] }));
+    const carrying = (...keywords: string[]) => filterUnits(carriers, { ...none, keywords }).map(({ id }) => id);
+    expect(carrying('transport')).toEqual(['transport-10', 'transport-12']);
+    expect(carrying('radio', 'transport')).toHaveLength(3);
+    expect(carrying('trans')).toEqual([]);
+  });
+
   it('combines the remaining filters', () => {
     expect(found({ name: ' TIGER ' })).toEqual(['tiger']);
     expect(found({ factions: ['german'], costMax: 20 })).toEqual(['panzer-ii']);

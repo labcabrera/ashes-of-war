@@ -120,6 +120,17 @@
     "about": "Created as an open rules system for strategy-game fans and Second World War history enthusiasts.",
     "copyright": "© {{year}} Ashes of War"
   },
+  "keywordDialog": {
+    "value": "In this unit, X is {{value}}.",
+    "noValue": "The value of X in this unit is not defined yet.",
+    "ruleName": "In the rules: {{name}}",
+    "pending": "The rule of this keyword is still to be written.",
+    "error": "The rule could not be loaded. Close this window and try again.",
+    "ofUnit": "Keywords of the unit",
+    "back": "Back to the previous one",
+    "inRules": "See in the rules",
+    "units": "Units with this keyword"
+  },
   "reading": {
     "sections": "On this page",
     "previous": "Previous",
@@ -313,8 +324,7 @@
       "rare": "Rare",
       "independent": "Independent",
       "hq": "HQ",
-      "hqWithValue": "HQ ({{value}})",
-      "sectionCommand": "Section Command ({{command}}/{{radius}})",
+      "section-command": "Section Command",
       "air-support": "Air Support",
       "anti-air": "Anti-Air",
       "half-track": "Half-track",
@@ -324,8 +334,7 @@
       "indirect-fire": "Indirect Fire",
       "reconnaissance": "Reconnaissance",
       "sniper": "Sniper",
-      "transport-10": "Transport (10)",
-      "transport-12": "Transport (12)"
+      "transport": "Transport"
     },
     "weaponMounts": {
       "normal": "Normal",

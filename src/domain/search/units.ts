@@ -2,11 +2,13 @@
  * Unit search: which units match a set of filters and in what order they are listed.
  */
 import { usualPenetration } from '../ruleset/derive.ts';
+import { keywordFamily } from '../keywords.ts';
 import type { Unit, UnitKeyword, UnitType, Weapon } from '../types.ts';
 import { matchesCatalogueFilters, type CatalogueFilters } from './filters.ts';
 
 export interface UnitFilters extends CatalogueFilters<UnitType> {
   /** Units with any of them. */
+  /** Without their value: `transport` finds every capacity. */
   keywords: UnitKeyword[];
   /** Id of a weapon the unit carries. */
   weapon?: string;
@@ -27,7 +29,7 @@ export function filterUnits(units: Unit[], filters: UnitFilters): Unit[] {
   return units.filter(
     (unit) =>
       matchesCatalogueFilters(unit, filters) &&
-      (keywords.length === 0 || keywords.some((keyword) => unit.keywords?.includes(keyword))) &&
+      (keywords.length === 0 || keywords.some((family) => unit.keywords?.some((keyword) => keywordFamily(keyword) === family))) &&
       (!weapon || Boolean(unit.weapons?.some(({ id }) => id === weapon))) &&
       unit.cost >= costMin &&
       unit.cost <= costMax,

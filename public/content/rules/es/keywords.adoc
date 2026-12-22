@@ -17,7 +17,7 @@ NOTE: Pendiente de revisión. Considerar modelo de despliegue fuera del tablero 
 
 Estas unidades tendrán capacidades para transmitir a las unidades de artillería las coordenadas de los objetivos enemigos.
 
-NOTE: No sólo es suficiente que puedan transmitir las coordenadas, también se requiere que una unidad con la keyword de HQ autorice dicha acción.
+NOTE: No sólo es suficiente que puedan transmitir las coordenadas, también se requiere que una unidad con la keyword de <<hq,HQ>> autorice dicha acción.
 
 [#bunker]
 
@@ -40,10 +40,10 @@ Las armas con este perfil tendrán una penalización de -X a su tirada de impact
 
 TODO
 
-[#hidden]
+[#hq]
 == HQ
 
-Estas unidades actúan como los lideres de cada compañía. TODO: link a cadena de mando.
+Estas unidades actúan como los lideres de cada compañía. Consulta link:/rules/chain-of-command[Cadena de mando].
 
 [#medic]
 == Medic
@@ -68,19 +68,21 @@ Al disparar la unidad, si el número de unos en la tirada de impacto es igual o 
 
 Las unidades con esta palabra clave pueden comunicarse a distancia con otras unidades aliadas para coordinar ataques, solicitar apoyo o compartir información sobre el campo de batalla. Estas unidades pueden ser oficiales de mando, operadores de radio o cualquier unidad equipada con un dispositivo de comunicación. Esto mejora la capacidad de mando y organización al no tener que depender de la línea de visión directa para transmitir órdenes o información entre unidades.
 
-Alguna características del juego como por ejemplo solicitar apoyo de artillería requieren que la unidad tenga esta palabra clave para poder realizar esa acción.
+Alguna características del juego como por ejemplo <<artillery-observer,solicitar apoyo de artillería>> requieren que la unidad tenga esta palabra clave para poder realizar esa acción.
 
 [#rare]
 == Rare
 
 Estas unidades son extremadamente raras y difíciles de encontrar en el campo de batalla. Representan modelos de vehículos de los que se produjeron pocas unidades como el _Sturmtiger_ o unidades de élite que se emplearon en cantidades limitadas durante la guerra.
 
+[#reconnaissance]
 == Recon X
 
 _Algunas unidades están especializadas en el reconocimiento y la obtención de información sobre el enemigo, lo que les permite revelar la posición de unidades enemigas ocultas o proporcionar información valiosa sobre el terreno._
 
 Estas unidades pueden desplegarse fuera del área de despliegue hasta X pulgadas de este.
 
+[#slow-fire]
 == Slow Fire X
 
 Después de disparar la unidad no podrá volver a hacerlo hasta pasados X turnos.
@@ -100,7 +102,7 @@ Las unidades de este tipo no pueden moverse por si mismas, sólo ajustar el áng
 
 Este vehículo puede transportar hasta X unidades de infantería. Estas unidades pueden ser transportadas a través del tablero y desplegadas en cualquier lugar dentro del alcance de movimiento del vehículo. Esto representa la capacidad de transportar tropas de manera rápida y segura a través del campo de batalla, lo que les permite realizar ataques sorpresa o evacuar unidades en peligro.
 
-[#unreliable]
+[#low-reliability]
 == Unreliable X
 
 _Representa la escasa fiabilidad de algunos vehículos para realizar maniobras a velocidades elevadas._

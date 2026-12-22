@@ -1,8 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { unitsById } from '../../src/data/catalogue';
 import i18n from '../../src/i18n';
+import { formatUnitKeyword } from '../../src/utils/unitKeywords';
 import UnitComparePage from '../../src/pages/UnitComparePage';
 import UnitFullPage from '../../src/pages/UnitFullPage';
 
@@ -25,6 +26,22 @@ describe('unit pages', () => {
     open(`/units/${tiger!.id}`);
     expect(screen.getByText('To-hit').parentElement?.parentElement).toHaveTextContent(`To-hit${tiger!.toHit}`);
     expect(screen.getByRole('cell', { name: /^12 24\// })).toBeInTheDocument();
+  });
+
+  it('opens the keywords of each unit, in the profile and in the comparison', async () => {
+    const { keywords = [] } = tiger!;
+    open(`/units/${tiger!.id}`);
+    fireEvent.click(screen.getByRole('button', { name: formatUnitKeyword(keywords[0]!, i18n.t) }));
+    expect(screen.getByRole('dialog')).toHaveAccessibleName(formatUnitKeyword(keywords[0]!, i18n.t));
+    cleanup();
+
+    open(`/units/${tiger!.id}/compare/${sherman!.id}`);
+    const cells = within(screen.getByRole('cell', { name: i18n.t('units.detail.keywords') }).closest('tr')!).getAllByRole('cell');
+    expect([cells[1]!, cells[2]!].map((cell) => within(cell).getAllByRole('button').map(({ textContent }) => textContent))).toEqual(
+      [tiger!, sherman!].map((unit) => unit.keywords!.map((keyword) => formatUnitKeyword(keyword, i18n.t))),
+    );
+    fireEvent.click(within(cells[2]!).getAllByRole('button')[0]!);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('compares to-hit', () => {

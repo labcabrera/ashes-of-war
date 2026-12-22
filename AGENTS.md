@@ -126,6 +126,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Spanish is the reference language for the rules. Chapters without an English version list the Spanish file as `en`.
 - Rules and wiki share `src/components/reading`. The list of sections of a page comes from its `h2` and `h3` headings
   (`sectionsOf`), and the order of `index.json` is the reading order. The `:toc:` of the files is ignored.
+- The dialog of a unit keyword shows its entry in `rules/es/keywords.adoc`: the section whose anchor is the keyword
+  without its value (`[#transport]` for `transport-10`). Blocks with `TODO` are hidden, and an entry with nothing else is
+  shown as pending. `tests/data/keywords.test.ts` lists the ones without a rule.
 - Links starting with `/` inside AsciiDoc become client-side navigation (`src/utils/asciidoc.ts`,
   `useRouterLinks`).
 - The HTML is injected unsanitised, so only pass content from this repository to `convertToHtml`.

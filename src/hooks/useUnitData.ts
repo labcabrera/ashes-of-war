@@ -4,14 +4,14 @@
  */
 import { useMemo } from 'react';
 import { allUnits, allWeapons, weaponsById } from '../data/catalogue';
+import { keywordFamily } from '../domain/keywords';
 import { countByType } from '../domain/search/filters';
 import { filterUnits, sortUnits, UNIT_SORT_KEYS, type UnitFilters, type UnitSort } from '../domain/search/units';
 import { type FactionId, UNIT_TYPES, type UnitKeyword, type UnitType } from '../domain/types';
 import { rangeOf, useCatalogueParams } from './useCatalogueParams';
 
-const availableKeywords = [...new Set(allUnits.flatMap((unit) => unit.keywords ?? []))]
-  .filter((keyword) => !/^transport-\d+$/.test(keyword))
-  .sort();
+/** Families of keywords: every transport capacity is the same option. */
+export const availableKeywords = [...new Set(allUnits.flatMap((unit) => (unit.keywords ?? []).map(keywordFamily)))].sort();
 const availableFactions = [...new Set(allUnits.map((unit) => unit.faction))].sort();
 const carriedIds = new Set(allUnits.flatMap((unit) => (unit.weapons ?? []).map(({ id }) => id)));
 const availableWeapons = allWeapons
