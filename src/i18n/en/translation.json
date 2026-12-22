@@ -6,6 +6,7 @@
     "units": "Units",
     "armyBuilder": "Army Builder",
     "companies": "Companies",
+    "maps": "Maps",
     "campaign": "Campaign",
     "wiki": "Wiki"
   },
@@ -108,6 +109,7 @@
       "rules": "Rules",
       "units": "Unit catalogue",
       "armyBuilder": "Army builder",
+      "maps": "Maps",
       "wiki": "Historical wiki",
       "source": "Source code",
       "balance": "Balance lab (design tool)"
@@ -119,6 +121,141 @@
     },
     "about": "Created as an open rules system for strategy-game fans and Second World War history enthusiasts.",
     "copyright": "© {{year}} Ashes of War"
+  },
+  "maps": {
+    "title": "Maps",
+    "intro": "Tables for your battles, with terrain that affects movement, cover and sight.",
+    "ready": "Ready-made maps",
+    "own": "Your maps",
+    "empty": "You have no maps yet. Create one, or copy a ready-made map.",
+    "new": "New map",
+    "name": "Name",
+    "width": "Width (inches)",
+    "height": "Height (inches)",
+    "create": "Create",
+    "defaultName": "New map",
+    "copyName": "{{name}} (copy)",
+    "copy": "Copy",
+    "copyToEdit": "Copy to edit",
+    "open": "Open",
+    "export": "Export",
+    "exportAll": "Export all",
+    "import": "Import",
+    "delete": "Delete",
+    "back": "All the maps",
+    "actions": "Actions of {{name}}",
+    "size": "{{width}} × {{height}} inches",
+    "notFound": "Map not found",
+    "notFoundHint": "It may have been deleted, or saved in another browser.",
+    "smallScreen": "To edit the map, open it on a larger screen.",
+    "readOnly": "This map cannot be changed. Make a copy to edit it.",
+    "deleteTitle": "Delete the map?",
+    "deleteText": "\"{{name}}\" will be deleted from this browser. This cannot be undone.",
+    "importSuccess_one": "Map imported.",
+    "importSuccess_other": "{{count}} maps imported.",
+    "importPartial_one": "{{count}} map of the file could not be read. The others were imported.",
+    "importPartial_other": "{{count}} maps of the file could not be read. The others were imported.",
+    "importError": "The file has no maps that can be read.",
+    "saveFailed": "The last change could not be saved in the browser. Export the map so as not to lose it.",
+    "unreadableStore": "The saved maps are from another version and cannot be read. Nothing will be saved until you discard them.",
+    "unreadableMaps_one": "{{count}} saved map cannot be read.",
+    "unreadableMaps_other": "{{count}} saved maps cannot be read.",
+    "download": "Download",
+    "discard": "Discard",
+    "discardTitle": "Discard the unreadable maps?",
+    "discardText": "They will be deleted from this browser. Download them first if you want to keep them.",
+    "legend": "Legend",
+    "openGround": "Open ground",
+    "ownEffects": "With effects of their own",
+    "scale": "Grid of 6 inches. 1 inch is 25 metres.",
+    "zones": {
+      "0": "Deployment zone A",
+      "1": "Deployment zone B"
+    },
+    "zoneOverlap": "The deployment zones overlap.",
+    "kinds": {
+      "woods": "Woods",
+      "building": "Building",
+      "ruins": "Ruins",
+      "hill": "Hill",
+      "wall": "Wall",
+      "trench": "Trench",
+      "crater": "Crater",
+      "river": "River",
+      "road": "Road",
+      "bridge": "Bridge"
+    },
+    "movement": {
+      "road": "Road",
+      "crossCountry": "Cross-country",
+      "rough": "Rough",
+      "impassable": "Impassable"
+    },
+    "cover": {
+      "none": "No cover",
+      "light": "Light cover",
+      "heavy": "Heavy cover",
+      "fortified": "Fortified"
+    },
+    "sight": {
+      "true": "Blocks sight",
+      "false": "Does not block sight"
+    },
+    "editor": {
+      "tools": "Tools",
+      "add": "Add terrain",
+      "canvas": "Table",
+      "elements": "Elements",
+      "noElements": "The table is empty. Add terrain from the buttons above it.",
+      "settings": "Table",
+      "chosen": "Chosen",
+      "none": "Choose an element or a zone, on the table or in the list.",
+      "undo": "Undo",
+      "redo": "Redo",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "snap": "Whole inches",
+      "x": "X",
+      "y": "Y",
+      "elementWidth": "Width",
+      "elementHeight": "Height",
+      "angle": "Angle (°)",
+      "point": "Point {{number}}",
+      "addPoint": "Add a point after point {{number}}",
+      "deletePoint": "Delete point {{number}}",
+      "movementLabel": "Movement",
+      "coverLabel": "Cover",
+      "blocksSight": "Blocks sight",
+      "changedEffects": "Its effects differ from those of its kind.",
+      "resetEffects": "Original effects",
+      "front": "Bring to front",
+      "forward": "Bring forward",
+      "backward": "Send backward",
+      "backOrder": "Send to back",
+      "duplicate": "Duplicate",
+      "keys": "Arrows move what is chosen. R turns it, Del deletes it, Ctrl+Z undoes and Ctrl+D duplicates.",
+      "position": "{{name}}: {{x}}, {{y}}",
+      "deleted": "{{name}} deleted",
+      "full": "The map has as many elements as it can have."
+    },
+    "presets": {
+      "open-fields": {
+        "name": "Open fields",
+        "description": "Hills and woods at the edges and little cover in the middle. Long lines of fire."
+      },
+      "crossroads": {
+        "name": "Village at a crossroads",
+        "description": "Two roads meet among houses, walls and ruins."
+      },
+      "river-crossing": {
+        "name": "River crossing",
+        "description": "A river divides the table, with two bridges to cross it."
+      },
+      "defended-line": {
+        "name": "Defended line",
+        "description": "Side A defends trenches in front of two hills. Side B attacks over broken ground."
+      }
+    }
   },
   "keywordDialog": {
     "value": "In this unit, X is {{value}}.",

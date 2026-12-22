@@ -45,7 +45,7 @@ Only run these when explicitly asked:
 | `src/App.tsx`, `src/pages` | Router and route-level views |
 | `src/components/<area>` | Components grouped by feature |
 | `src/hooks` | State, filters and persistence |
-| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists). No React, DOM or app imports |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists), `map` (maps and terrain). No React, DOM or app imports |
 | `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
@@ -112,6 +112,23 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `normalizeArmy` and `normalizeNode` copy known fields only: add new fields there or they are lost on load.
 - Renaming a published company id leaves its units without structure; renaming a slot id moves them elsewhere.
 - Limits and company problems only inform. They never prevent saving.
+
+## Maps
+
+- `src/domain/map` has the format (`types`, `schema`), the terrain at a point (`geometry`), the changes (`edit`), undo
+  (`history`) and what is saved (`store`). Distances are in inches from the top left corner, without squares.
+- The last element of a map is at the front. It decides the movement where several overlap; for cover the best one
+  counts, and any of them can block sight.
+- `src/data/terrain.json` has the effects of each kind. They are a draft of the owner: do not change them without asking.
+  An element stores only the effects that differ from its kind.
+- Ready-made maps are in `src/data/maps`, one JSON file each, with their texts in both translation files, under
+  `maps.presets.<id>`. New files are picked up automatically.
+- Key `aow:maps`, read and written by `src/hooks/useMaps.ts`, apart from the lists. As with them, maps that cannot be read
+  are kept in `unreadable`, and data of an unknown version blocks saving, until the user discards them.
+- Any change to the saved format needs a bump of `MAPS_SCHEMA_VERSION`, a migration and a test. Tightening `mapSchema` or
+  `LIMITS`, or removing a kind of terrain, can make maps that are valid today unreadable.
+- Kinds of terrain are told apart by shape or pattern, not only by colour, and never look like a NATO symbol.
+- The editor needs 900 pixels. Everything it does with the pointer is also possible with the keyboard.
 
 ## Text and content
 

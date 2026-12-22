@@ -1,0 +1,32 @@
+{
+  "id": "defended-line",
+  "width": 72,
+  "height": 48,
+  "elements": [
+    {"id": "hill-1", "kind": "hill", "x": 16, "y": 10, "width": 20, "height": 11, "angle": 0},
+    {"id": "hill-2", "kind": "hill", "x": 54, "y": 9, "width": 20, "height": 10, "angle": 0},
+    {"id": "road-1", "kind": "road", "width": 3, "points": [{"x": 37, "y": 0}, {"x": 35, "y": 14}, {"x": 36, "y": 30}, {"x": 33, "y": 48}]},
+    {"id": "trench-1", "kind": "trench", "x": 15, "y": 17.5, "width": 14, "height": 2, "angle": 0},
+    {"id": "trench-2", "kind": "trench", "x": 28, "y": 18.5, "width": 8, "height": 2, "angle": 20},
+    {"id": "trench-3", "kind": "trench", "x": 46, "y": 18, "width": 10, "height": 2, "angle": 350},
+    {"id": "trench-4", "kind": "trench", "x": 59, "y": 16.5, "width": 12, "height": 2, "angle": 0},
+    {"id": "building-1", "kind": "building", "x": 29.5, "y": 8, "width": 5, "height": 4, "angle": 0},
+    {"id": "building-2", "kind": "building", "x": 41.5, "y": 8, "width": 5, "height": 4, "angle": 0},
+    {"id": "ruins-1", "kind": "ruins", "x": 42, "y": 13.5, "width": 4, "height": 3, "angle": 0},
+    {"id": "wall-1", "kind": "wall", "x": 22, "y": 24, "width": 8, "height": 1, "angle": 0},
+    {"id": "wall-2", "kind": "wall", "x": 50, "y": 24, "width": 8, "height": 1, "angle": 0},
+    {"id": "crater-1", "kind": "crater", "x": 12, "y": 25, "width": 3, "height": 3, "angle": 0},
+    {"id": "crater-2", "kind": "crater", "x": 29, "y": 27, "width": 3, "height": 3, "angle": 0},
+    {"id": "crater-3", "kind": "crater", "x": 42, "y": 26, "width": 3, "height": 3, "angle": 0},
+    {"id": "crater-4", "kind": "crater", "x": 60, "y": 25, "width": 3, "height": 3, "angle": 0},
+    {"id": "crater-5", "kind": "crater", "x": 50, "y": 31, "width": 3, "height": 3, "angle": 0},
+    {"id": "woods-1", "kind": "woods", "x": 9, "y": 35, "width": 12, "height": 8, "angle": 10},
+    {"id": "woods-2", "kind": "woods", "x": 62, "y": 35, "width": 13, "height": 8, "angle": 350},
+    {"id": "woods-3", "kind": "woods", "x": 23, "y": 38, "width": 7, "height": 6, "angle": 0},
+    {"id": "ruins-2", "kind": "ruins", "x": 45, "y": 37, "width": 5, "height": 4, "angle": 10}
+  ],
+  "zones": [
+    {"x": 0, "y": 0, "width": 72, "height": 20},
+    {"x": 0, "y": 38, "width": 72, "height": 10}
+  ]
+}

@@ -1,6 +1,6 @@
 /**
  * AppHeader — top navigation bar with route links, theme menu and language switcher.
- * Navigation: Rules, Units, Companies, Army Builder, Campaign, Wiki.
+ * Navigation: Rules, Units, Companies, Army Builder, Maps, Campaign, Wiki.
  * The title links to the home page.
  * Language switcher persists selection to localStorage key "aow:i18n-locale".
  */
@@ -28,11 +28,15 @@ import { motion } from '../../theme';
 import { LOCALE_KEY } from '../../i18n';
 import ThemeMenu from './ThemeMenu';
 
+/** From this width the links fit in both languages. Below, they are in a menu. */
+const WIDE = '@media (min-width: 960px)';
+
 const NAV_LINKS = [
   { to: '/rules', label: 'nav.rules', end: false },
   { to: '/units', label: 'nav.units', end: false },
   { to: '/companies', label: 'nav.companies', end: false },
   { to: '/army-builder', label: 'nav.armyBuilder', end: false },
+  { to: '/maps', label: 'nav.maps', end: false },
   { to: '/campaign', label: 'nav.campaign', end: false },
   { to: '/wiki', label: 'nav.wiki', end: false },
 ];
@@ -50,6 +54,7 @@ export default function AppHeader() {
 
   const navButtonSx = {
     justifyContent: 'flex-start',
+    minWidth: 0,
     fontSize: '1.15rem',
     color: 'text.secondary',
     '&::after': {
@@ -76,7 +81,7 @@ export default function AppHeader() {
           edge="start"
           onClick={() => setMobileMenuOpen(true)}
           aria-label={t('nav.menu')}
-          sx={{ display: { xs: 'inline-flex', md: 'none' } }}
+          sx={{ [WIDE]: { display: 'none' } }}
         >
           <MenuIcon />
         </IconButton>
@@ -87,7 +92,8 @@ export default function AppHeader() {
           viewTransition
           to="/"
           sx={{
-            mr: { xs: 0.5, md: 2 },
+            mr: 0.5,
+            [WIDE]: { mr: 2 },
             fontSize: '1.6rem',
             color: 'text.primary',
             textDecoration: 'none',
@@ -97,7 +103,7 @@ export default function AppHeader() {
           Ashes of War
         </Typography>
 
-        <Stack direction="row" spacing={0.5} sx={{ display: { xs: 'none', md: 'flex' } }}>
+        <Stack direction="row" spacing={0.5} sx={{ display: 'none', [WIDE]: { display: 'flex' } }}>
           {NAV_LINKS.map(({ to, label, end }) => (
             <Button
               key={to}

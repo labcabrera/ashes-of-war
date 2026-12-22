@@ -6,6 +6,7 @@
     "units": "Unidades",
     "armyBuilder": "Constructor de Ejércitos",
     "companies": "Compañías",
+    "maps": "Mapas",
     "campaign": "Campaña",
     "wiki": "Wiki"
   },
@@ -108,6 +109,7 @@
       "rules": "Reglamento",
       "units": "Catálogo de unidades",
       "armyBuilder": "Constructor de ejércitos",
+      "maps": "Mapas",
       "wiki": "Wiki histórica",
       "source": "Código fuente",
       "balance": "Laboratorio de balance (diseño)"
@@ -119,6 +121,141 @@
     },
     "about": "Creado como sistema de reglas abierto para aficionados a los juegos de estrategia y a la historia de la Segunda Guerra Mundial.",
     "copyright": "© {{year}} Ashes of War"
+  },
+  "maps": {
+    "title": "Mapas",
+    "intro": "Mesas para tus partidas, con terreno que afecta al movimiento, la cobertura y la visión.",
+    "ready": "Mapas preparados",
+    "own": "Tus mapas",
+    "empty": "Aún no tienes mapas. Crea uno o copia un mapa preparado.",
+    "new": "Nuevo mapa",
+    "name": "Nombre",
+    "width": "Ancho (pulgadas)",
+    "height": "Alto (pulgadas)",
+    "create": "Crear",
+    "defaultName": "Nuevo mapa",
+    "copyName": "{{name}} (copia)",
+    "copy": "Copiar",
+    "copyToEdit": "Copiar para editar",
+    "open": "Abrir",
+    "export": "Exportar",
+    "exportAll": "Exportar todos",
+    "import": "Importar",
+    "delete": "Eliminar",
+    "back": "Todos los mapas",
+    "actions": "Acciones de {{name}}",
+    "size": "{{width}} × {{height}} pulgadas",
+    "notFound": "Mapa no encontrado",
+    "notFoundHint": "Puede que se haya eliminado o que se guardara en otro navegador.",
+    "smallScreen": "Para editar el mapa, ábrelo en una pantalla más grande.",
+    "readOnly": "Este mapa no se puede modificar. Haz una copia para editarlo.",
+    "deleteTitle": "¿Eliminar el mapa?",
+    "deleteText": "«{{name}}» se eliminará de este navegador. No se puede deshacer.",
+    "importSuccess_one": "Mapa importado.",
+    "importSuccess_other": "{{count}} mapas importados.",
+    "importPartial_one": "{{count}} mapa del archivo no se ha podido leer. Los demás se han importado.",
+    "importPartial_other": "{{count}} mapas del archivo no se han podido leer. Los demás se han importado.",
+    "importError": "El archivo no contiene mapas que se puedan leer.",
+    "saveFailed": "El último cambio no se ha podido guardar en el navegador. Exporta el mapa para no perderlo.",
+    "unreadableStore": "Los mapas guardados son de otra versión y no se pueden leer. No se guardará nada hasta que los descartes.",
+    "unreadableMaps_one": "{{count}} mapa guardado no se puede leer.",
+    "unreadableMaps_other": "{{count}} mapas guardados no se pueden leer.",
+    "download": "Descargar",
+    "discard": "Descartar",
+    "discardTitle": "¿Descartar los mapas que no se pueden leer?",
+    "discardText": "Se eliminarán de este navegador. Descárgalos antes si quieres conservarlos.",
+    "legend": "Leyenda",
+    "openGround": "Campo abierto",
+    "ownEffects": "Con efectos propios",
+    "scale": "Cuadrícula de 6 pulgadas. 1 pulgada son 25 metros.",
+    "zones": {
+      "0": "Zona de despliegue A",
+      "1": "Zona de despliegue B"
+    },
+    "zoneOverlap": "Las zonas de despliegue se solapan.",
+    "kinds": {
+      "woods": "Bosque",
+      "building": "Edificio",
+      "ruins": "Ruinas",
+      "hill": "Colina",
+      "wall": "Muro",
+      "trench": "Trinchera",
+      "crater": "Cráter",
+      "river": "Río",
+      "road": "Carretera",
+      "bridge": "Puente"
+    },
+    "movement": {
+      "road": "Carretera",
+      "crossCountry": "Campo a través",
+      "rough": "Difícil",
+      "impassable": "Infranqueable"
+    },
+    "cover": {
+      "none": "Sin cobertura",
+      "light": "Cobertura ligera",
+      "heavy": "Cobertura pesada",
+      "fortified": "Atrincherado"
+    },
+    "sight": {
+      "true": "Tapa la visión",
+      "false": "No tapa la visión"
+    },
+    "editor": {
+      "tools": "Herramientas",
+      "add": "Añadir terreno",
+      "canvas": "Mesa",
+      "elements": "Elementos",
+      "noElements": "La mesa está vacía. Añade terreno con los botones de encima.",
+      "settings": "Mesa",
+      "chosen": "Seleccionado",
+      "none": "Elige un elemento o una zona, en la mesa o en la lista.",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "snap": "Pulgadas enteras",
+      "x": "X",
+      "y": "Y",
+      "elementWidth": "Ancho",
+      "elementHeight": "Alto",
+      "angle": "Ángulo (°)",
+      "point": "Punto {{number}}",
+      "addPoint": "Añadir un punto después del punto {{number}}",
+      "deletePoint": "Eliminar el punto {{number}}",
+      "movementLabel": "Movimiento",
+      "coverLabel": "Cobertura",
+      "blocksSight": "Tapa la visión",
+      "changedEffects": "Sus efectos no son los de su tipo.",
+      "resetEffects": "Efectos originales",
+      "front": "Traer al frente",
+      "forward": "Adelantar",
+      "backward": "Retrasar",
+      "backOrder": "Enviar al fondo",
+      "duplicate": "Duplicar",
+      "keys": "Las flechas mueven lo seleccionado. R lo gira, Supr lo elimina, Ctrl+Z deshace y Ctrl+D duplica.",
+      "position": "{{name}}: {{x}}, {{y}}",
+      "deleted": "{{name}} eliminado",
+      "full": "El mapa ya tiene todos los elementos que admite."
+    },
+    "presets": {
+      "open-fields": {
+        "name": "Campo abierto",
+        "description": "Colinas y bosques en los bordes y poca cobertura en el centro. Líneas de tiro largas."
+      },
+      "crossroads": {
+        "name": "Aldea en un cruce",
+        "description": "Dos carreteras se cruzan entre casas, muros y ruinas."
+      },
+      "river-crossing": {
+        "name": "Paso del río",
+        "description": "Un río divide la mesa, con dos puentes para cruzarlo."
+      },
+      "defended-line": {
+        "name": "Línea defendida",
+        "description": "El bando A defiende unas trincheras delante de dos colinas. El bando B ataca por terreno roto."
+      }
+    }
   },
   "keywordDialog": {
     "value": "En esta unidad, X es {{value}}.",

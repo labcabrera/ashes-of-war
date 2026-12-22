@@ -10,6 +10,7 @@ const INTERNAL_LINKS = [
   { to: '/rules', label: 'footer.links.rules' },
   { to: '/units', label: 'footer.links.units' },
   { to: '/army-builder', label: 'footer.links.armyBuilder' },
+  { to: '/maps', label: 'footer.links.maps' },
   { to: '/wiki', label: 'footer.links.wiki' },
   { to: '/balance', label: 'footer.links.balance' },
 ];

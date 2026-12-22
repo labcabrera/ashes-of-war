@@ -1,0 +1,15 @@
+{
+  "status": "draft",
+  "kinds": {
+    "woods": { "movement": "rough", "cover": "light", "blocksSight": true },
+    "building": { "movement": "rough", "cover": "heavy", "blocksSight": true },
+    "ruins": { "movement": "rough", "cover": "heavy", "blocksSight": false },
+    "hill": { "movement": "rough", "cover": "none", "blocksSight": true },
+    "wall": { "movement": "rough", "cover": "light", "blocksSight": false },
+    "trench": { "movement": "rough", "cover": "fortified", "blocksSight": false },
+    "crater": { "movement": "rough", "cover": "light", "blocksSight": false },
+    "bridge": { "movement": "road", "cover": "none", "blocksSight": false },
+    "road": { "movement": "road", "cover": "none", "blocksSight": false },
+    "river": { "movement": "impassable", "cover": "none", "blocksSight": false }
+  }
+}
