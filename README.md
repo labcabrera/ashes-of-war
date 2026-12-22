@@ -53,6 +53,9 @@ http://localhost:5173
 
 ## Quality Checks
 
+`make` lists shortcuts for the usual commands. `make check` runs the three checks below, and `make -j3 check` runs them
+at once.
+
 Run the test suite:
 
 ```bash

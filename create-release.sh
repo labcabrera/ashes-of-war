@@ -59,6 +59,12 @@ if ! git flow version >/dev/null 2>&1; then
   exit 1
 fi
 
+if [[ "$(git config gitflow.branch.master)" != "master" || "$(git config gitflow.branch.develop)" != "develop" ]]; then
+  echo "git-flow must release from develop into master. Configure this clone with:" >&2
+  echo "  git config gitflow.branch.master master && git config gitflow.branch.develop develop && git flow init -d" >&2
+  exit 1
+fi
+
 if [[ -n "$(git status --porcelain)" ]]; then
   echo "Working tree must be clean before creating a release." >&2
   exit 1
@@ -79,7 +85,7 @@ if [[ "$finish_release" == "true" ]]; then
 
   echo "Release v$release_version created."
   echo "Review the result and push the updated branches and tags:"
-  echo "  git push origin develop main --tags"
+  echo "  git push origin develop master --tags"
 else
   echo "Release branch created and version bump committed."
   echo "Finish it manually with:"

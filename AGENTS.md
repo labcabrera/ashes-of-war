@@ -25,12 +25,14 @@ pnpm run build        # type check (tsc -b) and production bundle
 pnpm run report:balance HEAD   # list game values that differ from a git revision
 ```
 
+`make` lists shortcuts for these commands; `make check` runs lint, tests and build.
+
 Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
 
 Only run these when explicitly asked:
 
-- `aws-deploy.sh`: empties the production bucket before uploading.
-- `create-release.sh`: git-flow release; commits, merges and tags.
+- `aws-deploy.sh` (`make deploy`): empties the production bucket before uploading.
+- `create-release.sh` (`make release`): git-flow release; commits, merges and tags.
 
 ## Where things live
 
@@ -110,6 +112,6 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 
 ## Workflow
 
-- git-flow: work on `develop`; releases merge into `main`, which can be far behind.
+- git-flow: work on `develop`; releases merge into `master`, which can be far behind.
 - OpenSpec (`openspec/`) is used for spec-driven changes: propose, apply, archive. Use it for new features
   and for behaviour or data-model changes; small fixes and content edits don't need it.
