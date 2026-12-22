@@ -1,57 +1,102 @@
 /**
- * Checks a company against the type it follows. A rule with children describes a group, such as
- * a section, so units fill the innermost rules and the limits of the groups multiply theirs.
+ * Structure of a company of a list: the groups and slots of its type with the units that fill
+ * them, and what is wrong with it.
  */
-import type { CompanyType, CompanyUnitRule, Unit } from '../types.ts';
-import type { Army, ArmyNode } from './types.ts';
+import type { CompanyGroup, CompanyRule, CompanySlot, CompanyType, Unit } from '../types.ts';
+import { isAvailable, unitFitsSlot } from './slots.ts';
+import type { Army, ArmyNode, Catalogue } from './types.ts';
 
-export interface CompanySlot {
-  id: string;
-  unitType: CompanyUnitRule['unitType'];
-  unitId?: string;
-  min: number;
-  max: number;
+/** One place for one unit. */
+export interface SlotPosition {
+  kind: 'slot';
+  rule: CompanySlot;
+  /** Company or group it belongs to. */
+  parentId: string;
+  /** Position among those of its rule, from 1. */
+  number: number;
+  mandatory: boolean;
+  node?: ArmyNode;
+  /** Why the unit should not be there. The slot is kept as it is. */
+  misfit?: 'role' | 'year';
 }
 
-export interface SlotCheck extends CompanySlot {
-  count: number;
-  status: 'missing' | 'ok' | 'exceeded';
+export interface GroupPosition {
+  kind: 'group';
+  rule: CompanyGroup;
+  parentId: string;
+  number: number;
+  mandatory: boolean;
+  node: ArmyNode;
+  /** Whether the company still has enough groups without one of these. */
+  removable: boolean;
+  children: StructureItem[];
 }
 
-export function companySlots(rules: CompanyUnitRule[], groupMin = 1, groupMax = 1): CompanySlot[] {
-  return rules.flatMap(({ id, unitType, unitId, min, max, children }) => {
-    const limits = { min: min * groupMin, max: max * groupMax };
-    return children?.length ? companySlots(children, limits.min, limits.max) : [{ id, unitType, unitId, ...limits }];
+/** An optional group that can still be added. */
+export interface GroupVacancy {
+  kind: 'vacancy';
+  rule: CompanyGroup;
+  parentId: string;
+}
+
+export type StructureItem = SlotPosition | GroupPosition | GroupVacancy;
+
+export function companyStructure(
+  army: Pick<Army, 'nodes' | 'year'>,
+  parentId: string,
+  type: CompanyType,
+  units: ReadonlyMap<string, Unit>,
+  rules: CompanyRule[] = type.rules,
+): StructureItem[] {
+  return rules.flatMap((rule): StructureItem[] => {
+    const members = army.nodes.filter((node) => node.parentId === parentId && node.slotId === rule.id);
+    if (rule.children) {
+      return [
+        ...members.map((node, index): GroupPosition => ({
+          kind: 'group',
+          rule,
+          parentId,
+          number: index + 1,
+          mandatory: index < rule.min,
+          node,
+          removable: members.length > rule.min,
+          children: companyStructure(army, node.id, type, units, rule.children),
+        })),
+        ...(members.length < rule.max ? [{ kind: 'vacancy' as const, rule, parentId }] : []),
+      ];
+    }
+    return Array.from({ length: rule.max }, (_, index): SlotPosition => {
+      const node = members[index];
+      const unit = units.get(node?.unitId ?? '');
+      const fits = !node || (unit && unitFitsSlot(unit, rule, type.faction));
+      const misfit = !fits ? 'role' : unit && !isAvailable(unit, army.year) ? 'year' : undefined;
+      return { kind: 'slot', rule, parentId, number: index + 1, mandatory: index < rule.min, node, misfit };
+    });
   });
 }
 
-export const unitFitsSlot = (unit: Unit, slot: CompanySlot): boolean =>
-  slot.unitId ? unit.id === slot.unitId : unit.type === slot.unitType;
-
-/** The company a node belongs to, or the node itself if it is one. */
-export function companyOf(army: Army, nodeId: string): ArmyNode | undefined {
-  let node = army.nodes.find(({ id }) => id === nodeId);
-  while (node && node.kind !== 'company') {
-    const { parentId } = node;
-    node = army.nodes.find(({ id }) => id === parentId);
-  }
-  return node;
+export interface CompanyProblem {
+  position: SlotPosition;
+  /** Groups the slot is in, from the outermost. */
+  path: GroupPosition[];
+  reason: 'missing' | 'role' | 'year';
 }
 
-export function checkCompany(army: Army, companyId: string, type: CompanyType): SlotCheck[] {
-  const units = army.nodes.filter((node) => node.kind === 'unit' && companyOf(army, node.id)?.id === companyId);
-  return companySlots(type.rules).map((slot) => {
-    const count = units
-      .filter(({ slotId }) => slotId === slot.id)
-      .reduce((sum, { quantity = 1 }) => sum + quantity, 0);
-    return { ...slot, count, status: count < slot.min ? 'missing' : count > slot.max ? 'exceeded' : 'ok' };
+export function structureProblems(items: StructureItem[], path: GroupPosition[] = []): CompanyProblem[] {
+  return items.flatMap((item): CompanyProblem[] => {
+    if (item.kind === 'group') return structureProblems(item.children, [...path, item]);
+    if (item.kind === 'vacancy') return [];
+    const reason = item.mandatory && !item.node ? 'missing' : item.misfit;
+    return reason ? [{ position: item, path, reason }] : [];
   });
 }
 
-/** Slot suggested for a new unit: one below its minimum, else one with room, else any it fits. */
-export function suggestSlot(army: Army, companyId: string, type: CompanyType, unit: Unit): string | undefined {
-  const slots = checkCompany(army, companyId, type).filter((slot) => unitFitsSlot(unit, slot));
-  const slot =
-    slots.find(({ count, min }) => count < min) ?? slots.find(({ count, max }) => count < max) ?? slots[0];
-  return slot?.id;
+/** Problems of every company of a list, in order. Free companies have none. */
+export function armyProblems(army: Army, { units, companies }: Catalogue) {
+  return army.nodes.flatMap((company) => {
+    const type = companies.get(company.companyTypeId ?? '');
+    return type
+      ? structureProblems(companyStructure(army, company.id, type, units)).map((problem) => ({ ...problem, company, type }))
+      : [];
+  });
 }

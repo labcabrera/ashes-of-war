@@ -1,31 +1,34 @@
 /**
- * Limits, company checks and changes of an army.
+ * Limits, company structure and changes of an army.
  */
 import { describe, expect, it } from 'vitest';
 import { companiesById, ruleset, unitsById } from '../../../src/data/catalogue';
 import { armyBudget } from '../../../src/domain/army/budget';
-import { checkCompany, companySlots } from '../../../src/domain/army/company';
+import { armyProblems, companyStructure, type GroupPosition } from '../../../src/domain/army/company';
 import {
-  addFormation, addUnit, changeSettings, copyArmy, createArmy, deleteNode, updateNode,
+  addCompany, addGroup, addUnit, changeSettings, copyArmy, createArmy, deleteNode, fillSlot, toCompanies, updateNode,
 } from '../../../src/domain/army/edit';
-import type { Army } from '../../../src/domain/army/types';
+import type { Army, ArmyMode } from '../../../src/domain/army/types';
 import type { FactionId } from '../../../src/domain/types';
 
 const catalogue = { units: unitsById, companies: companiesById };
-const infantryCompany = 'german-infantry-company';
-const squad = 'german-panzergrenadier-squad';
-const army = (faction: FactionId, pointBudget = 1000) => createArmy(faction, { name: 'Force', pointBudget });
+const infantry = companiesById.get('german-infantry-company')!;
+const squad = 'german-wehrmacht-grenadier-squad';
+const army = (faction: FactionId, pointBudget = 1000, mode: ArmyMode = 'free') =>
+  createArmy(faction, { name: 'Force', pointBudget }, mode);
 const limits = (value: Army) => armyBudget(value, unitsById, ruleset).resources.map(({ max }) => max);
-const rootId = ({ nodes }: Army) => nodes[0]!.id;
+const freeId = ({ nodes }: Army) => nodes[1]!.id;
 const last = ({ nodes }: Army) => nodes[nodes.length - 1]!;
 
-function withCompany(companyTypeId?: string) {
-  const start = army('german');
-  const value = addFormation(start, rootId(start), { kind: 'company', label: 'Company', companyTypeId });
-  return { value, companyId: last(value).id };
+function withCompany(type = infantry) {
+  const value = addCompany(army('german', 1000, 'companies'), type);
+  const companyId = value.nodes[1]!.id;
+  const sections = (current: Army) =>
+    companyStructure(current, companyId, type, unitsById).filter((item): item is GroupPosition => item.kind === 'group');
+  return { value, companyId, sections };
 }
-const statuses = (value: Army, companyId: string, typeId = infantryCompany) =>
-  Object.fromEntries(checkCompany(value, companyId, companiesById.get(typeId)!).map(({ id, count, status }) => [id, [count, status]]));
+const missing = (value: Army) => armyProblems(value, catalogue).filter(({ reason }) => reason === 'missing')
+  .map(({ position, path }) => [...path.map(({ number }) => number), position.rule.id].join('/'));
 
 describe('armyBudget', () => {
   it('scales the resource limits with the points', () => {
@@ -40,8 +43,8 @@ describe('armyBudget', () => {
 
   it('marks exceeded points and resources', () => {
     const start = army('german', 60);
-    const one = addUnit(start, rootId(start), 'german-tiger-i', catalogue);
-    const two = updateNode(one, last(one).id, { label: 'Tigers', quantity: 5 }, catalogue);
+    const one = addUnit(start, freeId(start), 'german-tiger-i', catalogue);
+    const two = updateNode(one, last(one).id, { label: 'Tigers', quantity: 5 });
     const budget = armyBudget(two, unitsById, ruleset);
     expect(budget.spentPoints).toBe(unitsById.get('german-tiger-i')!.cost * 5);
     expect(budget.pointsExceeded).toBe(true);
@@ -50,65 +53,101 @@ describe('armyBudget', () => {
   });
 });
 
-describe('checkCompany', () => {
-  it('shows a mandatory slot without units as missing', () => {
-    const { value, companyId } = withCompany(infantryCompany);
-    expect(statuses(value, companyId)).toMatchObject({ 'company-hq': [0, 'missing'], 'machine-gun-support': [0, 'ok'] });
+describe('companies', () => {
+  it('start with their mandatory groups and report every mandatory slot', () => {
+    const { value, sections } = withCompany();
+    expect(sections(value)).toHaveLength(2);
+    expect(missing(value)).toEqual(['company-hq', '1/rifle-squads', '1/rifle-squads', '2/rifle-squads', '2/rifle-squads']);
   });
 
-  it('fills the slots that are below their minimum first and reports the ones above the maximum', () => {
-    const { value, companyId } = withCompany(infantryCompany);
+  it('start with nested mandatory groups', () => {
+    const { value } = withCompany(companiesById.get('german-panzergrenadier-company')!);
+    expect(missing(value).filter((slot) => slot.endsWith('/panzergrenadier-squad'))).toHaveLength(4);
+  });
+
+  it('check each group on its own', () => {
+    const { value, sections } = withCompany();
+    const [first] = sections(value);
     let result = value;
-    for (let index = 0; index < 4; index += 1) result = addUnit(result, companyId, squad, catalogue);
-    expect(statuses(result, companyId)).toMatchObject({
-      'company-hq': [1, 'ok'], 'rifle-sections': [1, 'ok'], 'rifle-squads': [2, 'ok'],
-    });
-    const hq = result.nodes.find(({ slotId }) => slotId === 'company-hq')!;
-    result = updateNode(result, hq.id, { label: hq.label, quantity: 2, slotId: hq.slotId }, catalogue);
-    expect(statuses(result, companyId)['company-hq']).toEqual([2, 'exceeded']);
+    for (let index = 0; index < 5; index += 1) {
+      result = fillSlot(result, { parentId: first!.node.id, slotId: 'rifle-squads' }, squad, catalogue);
+    }
+    expect(result.nodes.filter(({ kind }) => kind === 'unit')).toHaveLength(3);
+    expect(missing(result)).toEqual(['company-hq', '2/rifle-squads', '2/rifle-squads']);
   });
 
-  it('multiplies the limits of a slot by those of its groups', () => {
-    const slots = companySlots(companiesById.get('german-panzergrenadier-company')!.rules);
-    expect(slots.find(({ id }) => id === 'section-command-stand')).toMatchObject({ min: 2, max: 3 });
-    expect(slots.find(({ id }) => id === 'panzergrenadier-squad')).toMatchObject({ min: 4, max: 9 });
-    expect(slots.find(({ id }) => id === 'squad-transport')).toMatchObject({ min: 0, max: 9 });
+  it('are complete when only optional slots are empty', () => {
+    const { value, companyId, sections } = withCompany();
+    let result = fillSlot(value, { parentId: companyId, slotId: 'company-hq' }, 'german-kompanietrupp', catalogue);
+    for (const { node } of sections(value)) {
+      for (let index = 0; index < 2; index += 1) result = fillSlot(result, { parentId: node.id, slotId: 'rifle-squads' }, squad, catalogue);
+    }
+    expect(armyProblems(result, catalogue)).toEqual([]);
   });
 
-  it('gives no slot in a company without a type, and places the units when it gets one', () => {
+  it('get optional groups up to the maximum, with their mandatory slots empty', () => {
+    const { value, companyId, sections } = withCompany();
+    const third = addGroup(value, companyId, 'rifle-sections', catalogue);
+    expect(missing(third).filter((slot) => slot === '3/rifle-squads')).toHaveLength(2);
+    expect(sections(value).every(({ removable }) => !removable)).toBe(true);
+    expect(sections(third).every(({ removable }) => removable)).toBe(true);
+    expect(addGroup(third, companyId, 'rifle-sections', catalogue)).toBe(third);
+    expect(addGroup(value, companyId, 'company-hq', catalogue)).toBe(value);
+  });
+
+  it('warn about a unit that does not qualify or was not available', () => {
     const { value, companyId } = withCompany();
-    const one = addUnit(addUnit(value, companyId, squad, catalogue), companyId, 'german-tiger-i', catalogue);
-    expect(one.nodes.map(({ slotId }) => slotId)).toEqual([undefined, undefined, undefined, undefined]);
-    const typed = updateNode(one, companyId, { label: 'Company', companyTypeId: infantryCompany }, catalogue);
-    expect(typed.nodes.map(({ slotId }) => slotId)).toEqual([undefined, undefined, 'company-hq', undefined]);
-    expect(one.nodes[2]?.slotId).toBeUndefined();
+    const reasons = (unitId: string, year?: number) =>
+      armyProblems({ ...fillSlot(value, { parentId: companyId, slotId: 'company-hq' }, unitId, catalogue), year }, catalogue)
+        .map(({ reason }) => reason).filter((reason) => reason !== 'missing');
+    expect(reasons('german-sniper-01')).toEqual(['role']);
+    expect(reasons('german-kompanietrupp')).toEqual([]);
+    expect(reasons('german-kompanietrupp', 1900)).toEqual(['year']);
+  });
+
+  it('replace the unit of a slot', () => {
+    const { value, companyId } = withCompany();
+    const slot = { parentId: companyId, slotId: 'company-medic' };
+    const one = fillSlot(value, slot, 'german-sanitatsunteroffizier', catalogue);
+    const two = fillSlot(one, { ...slot, replacedId: last(one).id }, 'german-sniper-01', catalogue);
+    expect(two.nodes).toHaveLength(one.nodes.length);
+    expect(last(two)).toMatchObject({ id: last(one).id, unitId: 'german-sniper-01' });
+  });
+
+  it('only take units directly when they are free', () => {
+    const { value, companyId } = withCompany();
+    expect(addUnit(value, companyId, squad, catalogue)).toBe(value);
+    const free = addCompany(value);
+    const filled = addUnit(free, last(free).id, 'german-sniper-01', catalogue);
+    expect(last(filled)).toMatchObject({ unitId: 'german-sniper-01', quantity: 1 });
+    expect(armyProblems(filled, catalogue)).toHaveLength(armyProblems(value, catalogue).length);
   });
 });
 
 describe('changes', () => {
   it('raises the quantity when the same unit is added again', () => {
     const start = army('german');
-    const twice = addUnit(addUnit(start, rootId(start), squad, catalogue), rootId(start), squad, catalogue);
-    expect(twice.nodes.slice(1)).toMatchObject([{ unitId: squad, quantity: 2 }]);
+    const twice = addUnit(addUnit(start, freeId(start), squad, catalogue), freeId(start), squad, catalogue);
+    expect(twice.nodes.slice(2)).toMatchObject([{ unitId: squad, quantity: 2 }]);
   });
 
-  it('never puts anything below a unit', () => {
+  it('turns a free list into one of companies without touching its units', () => {
     const start = army('german');
-    const value = addUnit(start, rootId(start), squad, catalogue);
-    expect(addUnit(value, last(value).id, squad, catalogue)).toBe(value);
-    expect(addFormation(value, last(value).id, { kind: 'section', label: 'S' })).toBe(value);
+    expect(addCompany(start, infantry)).toBe(start);
+    const filled = addUnit(start, freeId(start), squad, catalogue);
+    const changed = toCompanies(filled);
+    expect(changed).toEqual({ ...filled, mode: 'companies' });
+    expect(addCompany(changed, infantry).nodes.length).toBeGreaterThan(changed.nodes.length);
   });
 
   it('deletes an element with everything below it, but not the army', () => {
     const { value, companyId } = withCompany();
-    const full = addUnit(value, companyId, squad, catalogue);
-    expect(deleteNode(full, companyId).nodes).toHaveLength(1);
-    expect(deleteNode(full, rootId(full))).toBe(full);
+    expect(deleteNode(value, companyId).nodes).toHaveLength(1);
+    expect(deleteNode(value, value.nodes[0]!.id)).toBe(value);
   });
 
   it('copies an army with new ids and the same structure', () => {
-    const { value, companyId } = withCompany();
-    const original = addUnit(value, companyId, squad, catalogue);
+    const { value: original } = withCompany();
     const copy = copyArmy(original, 'Copy');
     const originalIds = new Set(original.nodes.map(({ id }) => id));
     expect(copy.nodes.some(({ id }) => originalIds.has(id))).toBe(false);
@@ -118,6 +157,6 @@ describe('changes', () => {
 
   it('changes name, points and year together', () => {
     const changed = changeSettings(army('german'), { name: 'New', pointBudget: 750.5, year: 1941 });
-    expect(changed).toMatchObject({ name: 'New', pointBudget: 750, year: 1941, nodes: [{ label: 'New' }] });
+    expect(changed).toMatchObject({ name: 'New', pointBudget: 750, year: 1941, nodes: [{ label: 'New' }, {}] });
   });
 });

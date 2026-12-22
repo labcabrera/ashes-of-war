@@ -12,11 +12,11 @@
 
 ## 2. List model and conversion
 
-- [ ] 2.1 Add `mode`, free companies and groups to the army types and edits; test creating, filling, emptying, adding and removing groups
-- [ ] 2.2 Check each group on its own and list the missing slots and wrong units; test the scenarios of the spec
-- [ ] 2.3 Convert versions 1 to 4 to version 5; test every scenario, huge quantities and equal units and points before and after
-- [ ] 2.4 Verify copies, exports, imports and backups with version 5 and with files from 0.1.1 and 0.1.2
-- [ ] 2.5 Update the saved armies section of `AGENTS.md`; verify it matches the code
+- [x] 2.1 Add `mode`, free companies and groups to the army types and edits; test creating, filling, emptying, adding and removing groups
+- [x] 2.2 Check each group on its own and list the missing slots and wrong units; test the scenarios of the spec
+- [x] 2.3 Convert versions 1 to 4 to version 5; test every scenario, huge quantities and equal units and points before and after
+- [x] 2.4 Verify copies, exports, imports and backups with version 5 and with files from 0.1.1 and 0.1.2
+- [x] 2.5 Update the saved armies section of `AGENTS.md`; verify it matches the code
 
 ## 3. Symbols and diagram
 

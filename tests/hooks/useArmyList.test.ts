@@ -46,13 +46,13 @@ describe('armies from release 0.1.1', () => {
     expect(unit.resourceCosts?.fuel).toBeGreaterThan(0);
     expect(budget.resources[0]).toMatchObject({ key: 'fuel', spent: unit.resourceCosts!.fuel! * 2, max: 139 });
     expect(army.rulesetVersion).toBeUndefined();
-    expect(stored()).toMatchObject({ _version: 4, armies: [{ nodes: [{}, { unitId: 'soviet-union-is-2' }] }] });
+    expect(stored()).toMatchObject({ _version: 5, armies: [{ mode: 'free', nodes: [{}, {}, { unitId: 'soviet-union-is-2' }] }] });
   });
 
   it('resolve renamed units in imported files', async () => {
     const result = open();
     await act(() => result.current.importFile(jsonFile({ _version: 2, ...armyWithUnit('panzergrenadier-squad', 3) })));
-    expect(result.current.armies[0]?.nodes[1]).toMatchObject({ unitId: 'german-panzergrenadier-squad', quantity: 3 });
+    expect(result.current.armies[0]?.nodes[2]).toMatchObject({ unitId: 'german-panzergrenadier-squad', quantity: 3 });
   });
 });
 
@@ -63,7 +63,7 @@ describe('ruleset version', () => {
     expect(result.current.armies[0]?.rulesetVersion).toBe('0.0.1');
     act(() => void result.current.duplicateArmy(result.current.armies[0]!, 'Copy'));
     expect(result.current.armies[1]).toMatchObject({ name: 'Copy', rulesetVersion: '0.0.1' });
-    act(() => result.current.addUnit('army', 'root', 'soviet-union-is-2'));
+    act(() => result.current.addUnit('army', result.current.armies[0]!.nodes[1]!.id, 'soviet-union-is-2'));
     expect(result.current.armies[0]?.rulesetVersion).toBe(ruleset.version);
   });
 });
@@ -74,12 +74,12 @@ describe('failed saves', () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('full', 'QuotaExceededError');
     });
-    act(() => void result.current.createArmy('german', settings));
+    act(() => void result.current.createArmy('german', settings, 'free'));
     expect(result.current.saveFailed).toBe(true);
     expect(result.current.armies).toHaveLength(1);
 
     setItem.mockRestore();
-    act(() => void result.current.createArmy('german', settings));
+    act(() => void result.current.createArmy('german', settings, 'free'));
     expect(result.current.saveFailed).toBe(false);
     expect(stored().armies).toHaveLength(2);
   });
@@ -89,7 +89,7 @@ describe('backup', () => {
   it('adds its lists to the existing ones', async () => {
     const result = open();
     act(() => {
-      for (const name of ['A', 'B', 'C']) result.current.createArmy('german', { ...settings, name });
+      for (const name of ['A', 'B', 'C']) result.current.createArmy('german', { ...settings, name }, 'companies');
     });
     act(() => result.current.exportAll());
     const backup = vi.mocked(downloadJson).mock.calls[0]![1];
@@ -119,21 +119,21 @@ describe('unreadable stored data', () => {
     localStorage.setItem(ARMIES_KEY, text);
     const result = open();
     expect(result.current.isBlocked).toBe(true);
-    act(() => void result.current.createArmy('german', settings));
+    act(() => void result.current.createArmy('german', settings, 'free'));
     expect(localStorage.getItem(ARMIES_KEY)).toBe(text);
 
     act(() => result.current.downloadUnreadable());
     expect(downloadText).toHaveBeenCalledWith(expect.any(String), text);
     act(() => result.current.discardUnreadable());
     expect(result.current.isBlocked).toBe(false);
-    expect(stored()).toEqual({ _version: 4, armies: [] });
+    expect(stored()).toEqual({ _version: 5, armies: [] });
   });
 
   it('in one list does not affect the others and survives edits', () => {
     store({ _version: 3, armies: [armyWithUnit('soviet-union-is-2', 1), { id: 'broken' }] });
     const result = open();
     expect(result.current.unreadableCount).toBe(1);
-    act(() => result.current.addUnit('army', 'root', 'soviet-union-is-2'));
+    act(() => result.current.addUnit('army', result.current.armies[0]!.nodes[1]!.id, 'soviet-union-is-2'));
     expect(stored().unreadable).toEqual([{ id: 'broken' }]);
     act(() => result.current.discardUnreadable());
     expect(stored().unreadable).toBeUndefined();

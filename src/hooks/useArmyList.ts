@@ -3,16 +3,17 @@
  * reads and writes them, and reports what could not be read or saved.
  */
 import { useEffect, useRef, useState } from 'react';
-import { companiesById, ruleset, unitsById } from '../data/catalogue';
+import { catalogue, companiesById, ruleset } from '../data/catalogue';
 import * as edit from '../domain/army/edit';
 import { ARMIES_SCHEMA_VERSION, migrateArmiesStore, readArmyFile, type ArmiesStore } from '../domain/army/store';
-import type { Army, FormationKind } from '../domain/army/types';
+import type { Army, ArmyMode } from '../domain/army/types';
 import type { FactionId } from '../domain/types';
+import i18n from '../i18n';
 import { downloadJson, downloadText } from '../utils/files';
 
 export const ARMIES_KEY = 'aow:armies';
 
-const catalogue = { units: unitsById, companies: companiesById };
+const migrationContext = () => ({ ...catalogue, unassignedLabel: i18n.t('army.company.unassigned') });
 const emptyStore: ArmiesStore = { _version: ARMIES_SCHEMA_VERSION, armies: [] };
 
 interface State {
@@ -25,7 +26,7 @@ function readStorage(): State {
   const text = localStorage.getItem(ARMIES_KEY);
   if (text === null) return { store: emptyStore };
   try {
-    const store = migrateArmiesStore(JSON.parse(text));
+    const store = migrateArmiesStore(JSON.parse(text), migrationContext());
     if (store) return { store };
   } catch {
     // Not JSON: handled as any other unreadable data.
@@ -87,8 +88,8 @@ export function useArmyList() {
     unreadableCount: state.store.unreadable?.length ?? 0,
     isBlocked: state.blockedText !== undefined,
 
-    createArmy(faction: FactionId, settings: edit.ArmySettings): Army {
-      const army = { ...edit.createArmy(faction, settings), rulesetVersion: ruleset.version };
+    createArmy(faction: FactionId, settings: edit.ArmySettings, mode: ArmyMode): Army {
+      const army = { ...edit.createArmy(faction, settings, mode), rulesetVersion: ruleset.version };
       add([army]);
       return army;
     },
@@ -102,15 +103,17 @@ export function useArmyList() {
 
     changeSettings: (armyId: string, settings: edit.ArmySettings) =>
       change(armyId, (army) => edit.changeSettings(army, settings)),
-    addFormation: (
-      armyId: string,
-      parentId: string,
-      formation: { kind: FormationKind; label: string; companyTypeId?: string },
-    ) => change(armyId, (army) => edit.addFormation(army, parentId, formation)),
-    addUnit: (armyId: string, parentId: string, unitId: string) =>
-      change(armyId, (army) => edit.addUnit(army, parentId, unitId, catalogue)),
+    toCompanies: (armyId: string) => change(armyId, edit.toCompanies),
+    addCompany: (armyId: string, companyTypeId?: string) =>
+      change(armyId, (army) => edit.addCompany(army, companiesById.get(companyTypeId ?? ''))),
+    addGroup: (armyId: string, parentId: string, slotId: string) =>
+      change(armyId, (army) => edit.addGroup(army, parentId, slotId, catalogue)),
+    fillSlot: (armyId: string, slot: Parameters<typeof edit.fillSlot>[1], unitId: string) =>
+      change(armyId, (army) => edit.fillSlot(army, slot, unitId, catalogue)),
+    addUnit: (armyId: string, companyId: string, unitId: string) =>
+      change(armyId, (army) => edit.addUnit(army, companyId, unitId, catalogue)),
     updateNode: (armyId: string, nodeId: string, changes: edit.NodeChanges) =>
-      change(armyId, (army) => edit.updateNode(army, nodeId, changes, catalogue)),
+      change(armyId, (army) => edit.updateNode(army, nodeId, changes)),
     deleteNode: (armyId: string, nodeId: string) => change(armyId, (army) => edit.deleteNode(army, nodeId)),
 
     exportArmy: (army: Army) => downloadJson(fileName(army.name), { _version: ARMIES_SCHEMA_VERSION, ...army }),
@@ -118,7 +121,7 @@ export function useArmyList() {
       downloadJson('ashes-of-war.aow.json', { _version: ARMIES_SCHEMA_VERSION, armies: latest.current.store.armies }),
     /** Adds the armies of a file. Rejects when it has none that can be read. */
     async importFile(file: File): Promise<{ imported: Army[]; rejected: number }> {
-      const contents = readArmyFile(JSON.parse(await file.text()));
+      const contents = readArmyFile(JSON.parse(await file.text()), migrationContext());
       if (!contents || contents.armies.length === 0) throw new Error('No readable armies');
       const imported = contents.armies.map((army) => edit.copyArmy(army));
       add(imported);
