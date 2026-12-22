@@ -14,9 +14,12 @@ help: ## Show the available targets
 
 ##@ Build
 
-.PHONY: install build lint format check clean create-image
+.PHONY: install install-browsers build lint format check clean create-image
 install: ## Install the dependencies
 	pnpm install
+
+install-browsers: ## Download the browser of the browser tests
+	pnpm exec playwright install chromium
 
 build: ## Check the types and build the production bundle
 	pnpm run build
@@ -29,19 +32,22 @@ format: ## Fix the style problems that ESLint can correct
 
 check: lint test build ## Run lint, tests and build (-j3 runs them at once)
 
-clean: ## Remove the build output and the coverage report
-	rm -rf dist coverage
+clean: ## Remove the build output and the test reports
+	rm -rf dist coverage playwright-report test-results
 
 create-image: ## Build the container image
 	docker build --tag $(IMAGE_NAME):$(IMAGE_TAG) .
 
 ##@ Testing
 
-.PHONY: test test-unit test-watch test-coverage
+.PHONY: test test-unit test-e2e test-watch test-coverage
 test: test-unit ## Run the standard build verification tests
 
 test-unit: ## Run the unit tests
 	pnpm run test:run
+
+test-e2e: ## Build the application and run the browser tests
+	pnpm run test:e2e
 
 test-watch: ## Run the unit tests on every change
 	pnpm run test

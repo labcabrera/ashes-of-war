@@ -5,6 +5,8 @@
 .vscode
 dist
 coverage
+playwright-report
+test-results
 node_modules
 /specs
 .env

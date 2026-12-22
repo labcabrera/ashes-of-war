@@ -21,6 +21,7 @@ pnpm run dev          # dev server on http://localhost:5173
 pnpm run lint         # ESLint
 pnpm run test:run     # Vitest, single run (pnpm test starts watch mode)
 pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
+pnpm run test:e2e     # browser tests of the production bundle (make install-browsers first)
 pnpm run build        # type check (tsc -b) and production bundle
 pnpm run report:balance HEAD   # list game values that differ from a git revision
 ```
@@ -29,7 +30,8 @@ pnpm run report:balance HEAD   # list game values that differ from a git revisio
 them), `make dev-serve` and `make compose-up` (production bundle in Docker). The Makefile only wraps pnpm, Docker and
 `scripts/`: keep its sections and name prefixes, and put longer logic in a script.
 
-Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
+Lint, tests and build must pass before a change is done, and the browser tests too if it affects pages or saved armies.
+`e2e/pages.spec.ts` takes its addresses from the data: new entries need no test. Vitest does not type check; the build does.
 
 Only run these when explicitly asked:
 
@@ -48,6 +50,7 @@ Only run these when explicitly asked:
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
 | `tests/` | Vitest tests |
+| `e2e/` | Playwright browser tests, on desktop and phone sizes |
 
 ## Game data
 

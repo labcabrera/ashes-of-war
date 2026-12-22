@@ -2,9 +2,9 @@
 
 ## 1. Browser tests: setup
 
-- [ ] 1.1 Add `@playwright/test`, `playwright.config.ts` (`desktop` and `phone`, own server, trace on failure) and one test of the home page; verify it passes on both and leaves no server running
-- [ ] 1.2 Limit Vitest to `tests/` and include `e2e` in type checking; verify `make check` runs the same unit tests as before, a type error in `e2e` fails the build, and the Docker image still builds
-- [ ] 1.3 Add `test:e2e`, `make test-e2e` and `make install-browsers`, ignore and clean the reports, and document them in `README.md` and `AGENTS.md`; verify each documented command
+- [x] 1.1 Add `@playwright/test`, `playwright.config.ts` (`desktop` and `phone`, own server, trace on failure) and one test of the home page; verify it passes on both and leaves no server running
+- [x] 1.2 Limit Vitest to `tests/` and include `e2e` in type checking; verify `make check` runs the same unit tests as before, a type error in `e2e` fails the build, and the Docker image still builds
+- [x] 1.3 Add `test:e2e`, `make test-e2e` and `make install-browsers`, ignore and clean the reports, and document them in `README.md` and `AGENTS.md`; verify each documented command
 
 ## 2. Browser tests: coverage
 

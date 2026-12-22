@@ -85,6 +85,18 @@ Build the production bundle:
 pnpm run build
 ```
 
+### Browser tests
+
+Playwright opens the production bundle in Chromium, on desktop and phone sizes. The tests are in `e2e/`, and are not
+part of `make check`.
+
+```bash
+make install-browsers   # once, and after updating Playwright
+make test-e2e
+pnpm run test:e2e e2e/armies.spec.ts --project phone   # one file, one size
+pnpm exec playwright show-report
+```
+
 ## Game Data and Balance
 
 Each catalogue entry under `src/data` keeps its historical data (`historical`) apart from the game values set
