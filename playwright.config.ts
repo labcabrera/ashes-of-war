@@ -4,6 +4,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+// Not dist/, which another build may be writing at the same time.
+const OUTPUT = 'node_modules/.tmp/e2e';
 const isCI = !!process.env.CI;
 
 export default defineConfig({
@@ -24,7 +26,7 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: 'pages.spec.ts' },
   ],
   webServer: {
-    command: `vite build --logLevel error && vite preview --port ${PORT} --strictPort`,
+    command: `vite build --logLevel error --outDir ${OUTPUT} && vite preview --outDir ${OUTPUT} --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     timeout: 120_000,
     // Never test whatever else is using the port.
