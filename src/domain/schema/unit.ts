@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { calculatedFields } from '../ruleset/calculated.ts';
 import { countInt, d6Target, meta, nonNegative, override, positiveInt, source, text, year } from './common.ts';
-import { ARMOURED_TYPES, RESOURCE_KEYS, TOWED_TYPES, VEHICLE_TYPES, WEAPON_MOUNTS } from './values.ts';
+import { ARMOURED_TYPES, RESOURCE_KEYS, TOWED_TYPES, UNIT_ROLES, VEHICLE_TYPES, WEAPON_MOUNTS } from './values.ts';
 
 const pace = z.strictObject({ road: nonNegative, crossCountry: nonNegative, rough: nonNegative });
 export const movementSchema = z.strictObject({ tactical: pace, cruise: pace, dash: pace });
@@ -64,9 +64,13 @@ const built = {
   ...source,
 };
 
+const roles = z.array(z.enum(UNIT_ROLES)).min(1);
+
 const infantryShape = z.strictObject({
   ...meta,
   type: z.literal('infantry'),
+  /** The type says nothing about what infantry does, so its role is required. */
+  roles,
   historical: z.strictObject({ members: positiveInt.optional(), ...source }).optional(),
   game: z.strictObject({ ...game, members: positiveInt, baseCount: positiveInt }),
   overrides,
@@ -75,6 +79,7 @@ const infantryShape = z.strictObject({
 const vehicleShape = z.strictObject({
   ...meta,
   type: z.enum(VEHICLE_TYPES),
+  roles: roles.optional(),
   historical: z.strictObject({
     ...built,
     combatWeightTons: z.number().positive(),
@@ -91,6 +96,7 @@ const vehicleShape = z.strictObject({
 const towedShape = z.strictObject({
   ...meta,
   type: z.enum(TOWED_TYPES),
+  roles: roles.optional(),
   historical: z.strictObject({ ...built, combatWeightTons: z.number().positive() }),
   game: z.strictObject({ ...game, casualtiesThreshold: positiveInt }),
   overrides,

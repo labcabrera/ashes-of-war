@@ -4,11 +4,12 @@
  */
 import { v4 as uuidv4 } from 'uuid';
 import type { FactionId } from '../types.ts';
+import { arrangeArmy, type MigrationContext } from './arrange.ts';
 import { DEFAULT_POINT_BUDGET } from './budget.ts';
 import type { Army, ArmyNode } from './types.ts';
 import { resolveUnitId } from './unit-ids.ts';
 
-export const ARMIES_SCHEMA_VERSION = 4;
+export const ARMIES_SCHEMA_VERSION = 5;
 
 /** Army types offered until version 2, whose armies did not store their faction. */
 const LEGACY_ARMY_TYPE_FACTIONS: Readonly<Record<string, FactionId>> = {
@@ -31,7 +32,8 @@ interface LegacyArmy {
   savedAt?: string;
 }
 
-const nodeKinds: ReadonlySet<unknown> = new Set(['army', 'company', 'platoon', 'section', 'unit']);
+/** Until version 4 groups were platoons and sections, with a name instead of a slot. */
+const nodeKinds: ReadonlySet<unknown> = new Set(['army', 'company', 'group', 'platoon', 'section', 'unit']);
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
 
@@ -97,12 +99,14 @@ function normalizeNode({ id, kind, label, parentId, unitId, quantity, slotId, co
   if (kind === 'unit') {
     return { id, kind, label, parentId, unitId: resolveUnitId(unitId ?? ''), quantity, slotId: optionalText(slotId) };
   }
+  if (kind === 'group') return { id, kind, label, parentId, slotId: optionalText(slotId) };
   return { id, kind, label, parentId, companyTypeId: optionalText(companyTypeId) };
 }
 
-function normalizeArmy(army: Army): Army {
+function normalizeArmy(army: Army, isCurrent: boolean, context: MigrationContext): Army {
   const { id, name, armyTypeId, faction, pointBudget, year, rulesetVersion, nodes, savedAt } = army;
-  return {
+  const mode = isCurrent ? (army.mode === 'companies' ? 'companies' : 'free') : undefined;
+  const normalized = {
     id,
     name,
     armyTypeId,
@@ -113,10 +117,11 @@ function normalizeArmy(army: Army): Army {
     nodes: nodes.map(normalizeNode),
     savedAt: optionalText(savedAt) ?? new Date().toISOString(),
   };
+  return arrangeArmy(normalized, mode, context);
 }
 
 /** Version 1 stored a plain list of units: they go into a single company. */
-function fromLegacyArmy({ id, name, armyTypeId, units, savedAt }: LegacyArmy): Army {
+function fromLegacyArmy({ id, name, armyTypeId, units, savedAt }: LegacyArmy): Omit<Army, 'mode'> {
   const rootId = uuidv4();
   const companyId = uuidv4();
   return {
@@ -125,7 +130,7 @@ function fromLegacyArmy({ id, name, armyTypeId, units, savedAt }: LegacyArmy): A
     armyTypeId,
     nodes: [
       { id: rootId, kind: 'army', label: name, parentId: null },
-      { id: companyId, kind: 'company', label: 'Imported company', parentId: rootId },
+      { id: companyId, kind: 'company', label: '', parentId: rootId },
       ...units.flatMap(({ unitId, quantity }): ArmyNode[] =>
         typeof unitId === 'string' && typeof quantity === 'number' && quantity > 0
           ? [{ id: uuidv4(), kind: 'unit', label: '', parentId: companyId, unitId, quantity }]
@@ -137,24 +142,24 @@ function fromLegacyArmy({ id, name, armyTypeId, units, savedAt }: LegacyArmy): A
 }
 
 /** Returns undefined when the data as a whole is not an army store of a known version. */
-export function migrateArmiesStore(raw: unknown): ArmiesStore | undefined {
+export function migrateArmiesStore(raw: unknown, context: MigrationContext): ArmiesStore | undefined {
   if (!isObject(raw) || !Array.isArray(raw.armies)) return undefined;
   const { _version: version, armies: stored } = raw;
   const isLegacy = version === 1;
-  if (!isLegacy && version !== 2 && version !== 3 && version !== ARMIES_SCHEMA_VERSION) return undefined;
+  if (!isLegacy && version !== 2 && version !== 3 && version !== 4 && version !== ARMIES_SCHEMA_VERSION) return undefined;
 
   const armies: Army[] = [];
   const unreadable: unknown[] = Array.isArray(raw.unreadable) ? [...raw.unreadable] : [];
   for (const value of stored as unknown[]) {
     const army = isLegacy && isLegacyArmy(value) ? fromLegacyArmy(value) : value;
-    if (isArmy(army)) armies.push(normalizeArmy(army));
+    if (isArmy(army)) armies.push(normalizeArmy(army, version === ARMIES_SCHEMA_VERSION, context));
     else unreadable.push(value);
   }
   return { _version: ARMIES_SCHEMA_VERSION, armies, ...(unreadable.length > 0 && { unreadable }) };
 }
 
 /** Reads an exported file: one army, or a backup with several. */
-export function readArmyFile(raw: unknown): ArmiesStore | undefined {
+export function readArmyFile(raw: unknown, context: MigrationContext): ArmiesStore | undefined {
   if (!isObject(raw)) return undefined;
-  return migrateArmiesStore(Array.isArray(raw.armies) ? raw : { _version: raw._version, armies: [raw] });
+  return migrateArmiesStore(Array.isArray(raw.armies) ? raw : { _version: raw._version, armies: [raw] }, context);
 }

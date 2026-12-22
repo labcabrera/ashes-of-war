@@ -2,6 +2,9 @@
   "id": "german-kradschutzen",
   "name": "Kradschützen",
   "type": "motorised",
+  "roles": [
+    "reconnaissance"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

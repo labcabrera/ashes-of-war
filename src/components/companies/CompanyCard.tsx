@@ -1,106 +1,91 @@
 /**
- * CompanyCard displays a company catalogue entry.
+ * CompanyCard - a company type with the photograph of its main unit. Used in the catalogue and to
+ * add a company to a list, whose year decides the unit and the minimum points.
  */
-import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Tooltip, Typography } from '@mui/material';
+import { Box, Card, CardActionArea, Chip, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { allUnits } from '../../data/catalogue';
+import { companySummary } from '../../domain/army/summary';
 import type { CompanyType } from '../../domain/types';
-import { factionColor } from '../../utils/factionColors';
-import { factionFlagUrl, unitTypeIconUrl } from '../../utils/images';
-import { useDisplaySettings } from '../../hooks/useDisplaySettings';
+import { factionFlagUrl } from '../../utils/images';
+import { photoCardSx } from '../common/photoCard';
+import UnitTypeIcon from '../symbols/UnitTypeIcon';
+import UnitImage from '../units/UnitImage';
 
 interface Props {
   company: CompanyType;
+  year?: number;
   onClick: () => void;
 }
 
-export default function CompanyCard({ company, onClick }: Props) {
+export default function CompanyCard({ company, year, onClick }: Props) {
   const { t } = useTranslation();
-  const { unitTypeIconStyle } = useDisplaySettings();
-  const factionLabel = t(`factions.${company.faction}`, company.faction);
-  const requiredRules = company.rules.filter((rule) => rule.min > 0).length;
-  const supportRules = company.rules.filter((rule) => rule.role === 'support').length;
+  const { cover, mandatoryUnits, minimumPoints } = companySummary(company, allUnits, year);
 
   return (
-    <Card
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        backgroundColor: '#1a1c20',
-        backgroundImage: [
-          'radial-gradient(ellipse at 12% 15%, rgba(184,152,92,0.10) 0%, transparent 38%)',
-          'radial-gradient(ellipse at 88% 8%, rgba(140,112,64,0.08) 0%, transparent 35%)',
-          'repeating-linear-gradient(115deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px)',
-        ].join(', '),
-        paddingTop: 0,
-        border: '1px solid #4a4030',
-        boxShadow: 'inset 0 0 24px rgba(0,0,0,0.55)',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
-        '&:hover': {
-          transform: 'translateY(-4px)',
-          boxShadow: 'inset 0 0 24px rgba(0,0,0,0.55), 0 8px 18px rgba(0,0,0,0.45)',
-          borderColor: 'secondary.main',
-        },
-      }}
-    >
+    <Card sx={photoCardSx}>
       <CardActionArea
         onClick={onClick}
-        sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', flex: 1 }}
+        sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
       >
-        <Box sx={{ position: 'relative', overflow: 'hidden' }}>
-          <Box sx={{ height: 150, display: 'grid', placeItems: 'center', bgcolor: 'rgba(10, 12, 10, 0.68)' }}>
-            <CardMedia
-              component="img"
-              image={unitTypeIconUrl(company.classification, unitTypeIconStyle)}
-              alt=""
-              aria-hidden="true"
-              sx={{ width: 118, height: 118, objectFit: 'contain', filter: 'drop-shadow(0 8px 8px rgba(0,0,0,0.5))' }}
-            />
-          </Box>
-          <Chip
-            label={t(`units.types.${company.classification}`)}
-            size="small"
-            color="secondary"
-            sx={{ position: 'absolute', top: 8, right: 8, fontWeight: 700 }}
+        <Box sx={{ position: 'relative', overflow: 'hidden', height: 170 }}>
+          {cover && <UnitImage unit={cover} sx={{ height: '100%' }} />}
+          {/* Darkens the photograph towards the name, which is written over it. */}
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, rgba(13,17,21,0.1) 25%, rgba(26,28,32,0.85) 68%, #1a1c20 100%)',
+            }}
           />
+          <Stack direction="row" spacing={1.25} sx={{ position: 'absolute', left: 12, right: 12, bottom: 8, alignItems: 'center' }}>
+            <Box sx={{ display: 'grid', placeItems: 'center', p: 0.5, borderRadius: 0.5, bgcolor: 'rgba(13,17,21,0.75)' }}>
+              <UnitTypeIcon type={company.classification} size={36} />
+            </Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography component="h3" sx={{ fontWeight: 700, fontSize: '0.88rem', lineHeight: 1.2, overflowWrap: 'anywhere' }}>
+                {company.name}
+              </Typography>
+              <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                <Box component="img" src={factionFlagUrl(company.faction)} alt="" sx={{ height: 12, width: 18, objectFit: 'cover' }} />
+                <Typography variant="caption">
+                  {t(`factions.${company.faction}`)} · {t(`units.types.${company.classification}`)}
+                </Typography>
+              </Stack>
+            </Box>
+          </Stack>
+          {company.draft && (
+            <Chip
+              label={t('companies.draft')}
+              size="small"
+              color="warning"
+              variant="outlined"
+              sx={{ position: 'absolute', top: 8, right: 8, bgcolor: 'rgba(13,17,21,0.8)' }}
+            />
+          )}
         </Box>
-        <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1, p: 2, '&:last-child': { pb: 2 } }}>
-          <Tooltip title={company.name}>
-            <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.2, fontSize: '1rem' }}>
-              {company.name}
-            </Typography>
-          </Tooltip>
-
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Box
-              component="img"
-              src={factionFlagUrl(company.faction)}
-              alt=""
-              aria-hidden="true"
-              sx={{ height: 18, width: 26, objectFit: 'cover', borderRadius: 0.5, flexShrink: 0 }}
-            />
-            <Typography variant="body2" color="text.secondary" noWrap>
-              {factionLabel}
-            </Typography>
-            <Box
-              aria-hidden="true"
-              sx={{ ml: 'auto', width: 10, height: 10, borderRadius: '50%', bgcolor: factionColor(company.faction), flexShrink: 0 }}
-            />
-          </Box>
-
+        <Stack spacing={1.5} sx={{ flex: 1, p: 1.5, pt: 1 }}>
           <Typography
             variant="body2"
             color="text.secondary"
-            sx={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+            sx={{ display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
           >
             {t(`companies.catalogue.${company.id}.description`)}
           </Typography>
-
-          <Box sx={{ display: 'flex', gap: 0.75, flexWrap: 'wrap', mt: 'auto' }}>
-            <Chip label={t('companies.cards.required', { count: requiredRules })} size="small" variant="outlined" />
-            <Chip label={t('companies.cards.support', { count: supportRules })} size="small" variant="outlined" />
-          </Box>
-        </CardContent>
+          <Stack direction="row" useFlexGap sx={{ gap: 0.75, flexWrap: 'wrap', mt: 'auto !important', pt: 1.5 }}>
+            <Chip label={t('companies.cards.mandatory', { count: mandatoryUnits })} size="small" variant="outlined" />
+            <Chip
+              label={
+                minimumPoints === undefined
+                  ? t('companies.cards.unavailable', { year })
+                  : t('companies.cards.minimumPoints', { points: minimumPoints })
+              }
+              size="small"
+              variant="outlined"
+              color={minimumPoints === undefined ? 'warning' : undefined}
+            />
+          </Stack>
+        </Stack>
       </CardActionArea>
     </Card>
   );

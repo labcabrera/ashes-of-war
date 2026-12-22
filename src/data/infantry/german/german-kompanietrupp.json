@@ -2,6 +2,9 @@
   "id": "german-kompanietrupp",
   "name": "Kompanietrupp (HQ)",
   "type": "infantry",
+  "roles": [
+    "command"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

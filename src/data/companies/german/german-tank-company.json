@@ -1,0 +1,56 @@
+{
+  "id": "german-tank-company",
+  "name": "Panzerkompanie",
+  "faction": "german",
+  "classification": "tank",
+  "draft": true,
+  "rules": [
+    {
+      "id": "command-tank",
+      "min": 1,
+      "max": 1,
+      "accepts": {
+        "types": [
+          "tank"
+        ]
+      }
+    },
+    {
+      "id": "tank-platoons",
+      "min": 2,
+      "max": 3,
+      "children": [
+        {
+          "id": "platoon-tanks",
+          "min": 3,
+          "max": 5,
+          "accepts": {
+            "types": [
+              "tank"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reconnaissance-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "reconnaissance"
+        ]
+      }
+    },
+    {
+      "id": "anti-aircraft-support",
+      "min": 0,
+      "max": 2,
+      "accepts": {
+        "types": [
+          "sp-anti-aircraft"
+        ]
+      }
+    }
+  ]
+}

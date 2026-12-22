@@ -3,48 +3,95 @@
   "name": "Infanteriekompanie",
   "faction": "german",
   "classification": "infantry",
+  "draft": true,
   "rules": [
     {
       "id": "company-hq",
-      "role": "captain",
-      "unitType": "infantry",
       "min": 1,
-      "max": 1
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "command"
+        ]
+      }
     },
     {
       "id": "rifle-sections",
-      "role": "section",
-      "unitType": "infantry",
-      "min": 1,
-      "max": 3
-    },
-    {
-      "id": "rifle-squads",
-      "role": "squad",
-      "unitType": "infantry",
       "min": 2,
-      "max": 4
+      "max": 3,
+      "children": [
+        {
+          "id": "rifle-squads",
+          "min": 2,
+          "max": 3,
+          "accepts": {
+            "roles": [
+              "rifle"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "machine-gun-support",
-      "role": "support",
-      "unitType": "infantry",
       "min": 0,
-      "max": 2
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "machine-gun"
+        ]
+      }
+    },
+    {
+      "id": "mortar-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "mortar"
+        ]
+      }
+    },
+    {
+      "id": "anti-tank-team",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "anti-tank"
+        ]
+      }
     },
     {
       "id": "anti-tank-support",
-      "role": "support",
-      "unitType": "tank-destroyer",
       "min": 0,
-      "max": 1
+      "max": 1,
+      "accepts": {
+        "types": [
+          "towed-anti-tank",
+          "tank-destroyer"
+        ]
+      }
     },
     {
       "id": "artillery-support",
-      "role": "support",
-      "unitType": "towed-artillery",
       "min": 0,
-      "max": 1
+      "max": 1,
+      "accepts": {
+        "types": [
+          "towed-artillery"
+        ]
+      }
+    },
+    {
+      "id": "company-medic",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "medic"
+        ]
+      }
     }
   ]
 }

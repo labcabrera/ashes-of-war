@@ -2,6 +2,9 @@
   "id": "german-pionier-squad",
   "name": "Wehrmacht Pionier Squad",
   "type": "infantry",
+  "roles": [
+    "engineer"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

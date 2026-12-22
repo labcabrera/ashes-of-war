@@ -8,7 +8,7 @@ import {
   weaponEntries,
 } from '../../src/data/catalogue';
 import { validateCatalogue } from '../../src/domain/schema/validate';
-import type { CompanyUnitRule } from '../../src/domain/types';
+import type { CompanyRule } from '../../src/domain/types';
 import i18n from '../../src/i18n';
 
 it('has no errors in any entry, company or the ruleset', () => {
@@ -25,7 +25,7 @@ it('has no errors in any entry, company or the ruleset', () => {
 });
 
 it('has the texts of every company in both languages', () => {
-  const ids = (rules: CompanyUnitRule[]): string[] => rules.flatMap((rule) => [rule.id, ...ids(rule.children ?? [])]);
+  const ids = (rules: CompanyRule[]): string[] => rules.flatMap((rule) => [rule.id, ...ids(rule.children ?? [])]);
   const keys = allCompanies.flatMap(({ id, rules }) => [
     `companies.catalogue.${id}.description`,
     ...ids(rules).map((slot) => `companies.catalogue.${id}.slots.${slot}`),

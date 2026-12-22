@@ -2,6 +2,9 @@
   "id": "soviet-union-rifle-squad",
   "name": "Red Army Rifle Squad",
   "type": "infantry",
+  "roles": [
+    "rifle"
+  ],
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,

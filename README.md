@@ -85,6 +85,47 @@ Build the production bundle:
 pnpm run build
 ```
 
+### Browser tests
+
+Playwright opens the production bundle in Chromium, on desktop and phone sizes. The tests are in `e2e/`, and are not
+part of `make check`.
+
+```bash
+make install-browsers   # once, and after updating Playwright
+make test-e2e
+pnpm run test:e2e e2e/armies.spec.ts --project phone   # one file, one size
+pnpm exec playwright show-report
+```
+
+## Commit Messages
+
+Messages follow [Conventional Commits](https://www.conventionalcommits.org), in English and starting in lower case.
+A git hook that `pnpm install` sets up checks them, and so does CI. The type decides the next version:
+
+| Type | Use it for | Version |
+| --- | --- | --- |
+| `feat` | Something new for players: features, units, rules | Minor: 0.2.0 → 0.3.0 |
+| `fix`, `perf`, `revert` | Corrections, also of data and texts | Patch: 0.2.0 → 0.2.1 |
+| `docs`, `test`, `ci`, `build`, `refactor`, `style`, `chore` | What players do not notice | None |
+
+Add `!` for incompatible changes, such as `feat!: changed the format of exported lists`: they raise the minor number
+until 1.0.0. A scope is optional: `fix(balance): lowered the cost of the Tiger I`.
+
+## Releases
+
+Merging `develop` into `master` creates the version. If every check passes, GitHub Actions calculates the number from
+the commits, creates the tag and publishes the notes in GitHub Releases. Nothing else needs changing: `version` in
+`package.json` is not the real one.
+
+```bash
+make release-preview                       # version and notes that the merge would create
+git switch master && git merge --no-ff develop
+git push origin master
+```
+
+Use a merge commit: squashing loses the types of the commits. A new version does not change the published site;
+`make release-deploy` does.
+
 ## Game Data and Balance
 
 Each catalogue entry under `src/data` keeps its historical data (`historical`) apart from the game values set
@@ -118,6 +159,16 @@ After reviewing the changes, accept them with:
 ```bash
 pnpm run test:run -u
 ```
+
+### Companies
+
+A company type (`src/data/companies/<faction>/`) is made of groups and slots, mandatory up to `min` and optional up to
+`max`. A slot does not list units: it says which roles or types it accepts, and any unit of the faction that has them fits.
+
+- To make a new unit available to companies, give it its `roles`. No company needs to change.
+- `tests/fixtures/company-slots.txt` lists the units that fit each slot. Update it with `pnpm run test:run -u` and review
+  the diff.
+- Company names and slot names are in both `translation.json` files, under `companies.catalogue`.
 
 ## Architecture Notes
 

@@ -342,6 +342,21 @@
       "penetration": "Mejor penetración",
       "ascending": "Ascendente",
       "descending": "Descendente"
+    },
+    "roles": {
+      "command": "Mando",
+      "rifle": "Fusileros",
+      "assault": "Asalto",
+      "armoured-infantry": "Infantería mecanizada",
+      "airborne": "Paracaidistas",
+      "machine-gun": "Ametralladora",
+      "mortar": "Mortero",
+      "anti-tank": "Anticarro portátil",
+      "sniper": "Francotirador",
+      "engineer": "Ingenieros",
+      "medic": "Sanitario",
+      "reconnaissance": "Reconocimiento",
+      "transport": "Transporte"
     }
   },
   "weapons": {
@@ -410,31 +425,21 @@
     },
     "units": {
       "selectTitle": "Añadir unidades",
-      "add": "Añadir unidad",
       "inYear": "Unidades disponibles en {{year}}",
       "addNamed": "Añadir {{name}}",
-      "inElement": "{{count}} en este elemento"
+      "inElement": "{{count}} en la compañía",
+      "none": "Añade la primera unidad de la lista.",
+      "more": "Una más: {{name}}",
+      "fewer": "Una menos: {{name}}",
+      "noneOffered": "Ninguna unidad adecuada estaba disponible en {{year}}."
     },
     "graph": {
-      "title": "Estructura de mando",
-      "instructions": "Usa el árbol para organizar el ejército. Cada elemento de mando permite añadir unidades debajo; el ejército también permite añadir nuevas formaciones.",
-      "createPrompt": "Crea o selecciona un ejército para comenzar su estructura jerárquica.",
-      "navigation": "Árbol de navegación",
-      "addFormation": "Añadir formación subordinada",
       "edit": "Modificar",
       "label": "Nombre del elemento",
-      "formationType": "Tipo de formación",
       "quantity": "Cantidad",
       "deleteTitle": "Eliminar elemento",
-      "deletePrompt": "Se eliminará este elemento y toda su estructura subordinada.",
       "unknownUnit": "Unidad no disponible",
-      "kinds": {
-        "army": "Ejército",
-        "company": "Compañía",
-        "platoon": "Pelotón",
-        "section": "Sección",
-        "unit": "Unidad"
-      }
+      "createPrompt": "Crea o selecciona una lista para empezar."
     },
     "save": {
       "title": "Listas guardadas",
@@ -477,13 +482,18 @@
       "changed": "Esta lista se editó por última vez con otros valores del juego, así que sus puntos pueden haber cambiado. Los puntos mostrados son los actuales."
     },
     "company": {
-      "type": "Tipo de compañía",
-      "noType": "Sin tipo",
-      "slot": "Puesto",
-      "noSlot": "Sin puesto",
-      "missing": "Por debajo del mínimo de {{min}}",
-      "exceededSlot": "Por encima del máximo de {{max}}",
-      "ok": "Entre {{min}} y {{max}}"
+      "add": "Añadir compañía",
+      "free": "Compañía libre",
+      "freeDescription": "Admite cualquier unidad de la facción, sin estructura.",
+      "none": "Añade la primera compañía de la lista.",
+      "unassigned": "Sin asignar",
+      "complete": "Completa",
+      "incomplete": "Incompleta",
+      "choose": "elegir unidad",
+      "addGroup": "Añadir: {{name}}",
+      "removeGroupPrompt": "Se quitará «{{name}}» con todas sus unidades.",
+      "deletePrompt": "Se eliminará «{{name}}» con todas sus unidades.",
+      "unknownType": "Este tipo de compañía ya no existe. Sus unidades se conservan sin estructura."
     },
     "print": {
       "button": "Vista para imprimir",
@@ -491,6 +501,24 @@
       "back": "Volver a la lista",
       "notFound": "Esta lista no está guardada en este navegador.",
       "profiles": "Perfiles de las unidades"
+    },
+    "mode": {
+      "label": "Modo de la lista",
+      "free": "Libre",
+      "companies": "Compañías",
+      "freeDescription": "Una lista de unidades, sin estructura.",
+      "companiesDescription": "Una o más compañías con puestos que cubrir.",
+      "convert": "Pasar a compañías",
+      "convertHelp": "Las unidades actuales pasan a una compañía libre. No se puede volver al modo libre."
+    },
+    "problems": {
+      "missing": "Falta esta unidad",
+      "role": "{{unit}} no encaja en este puesto",
+      "year": "{{unit}} no estaba disponible en el año de la lista",
+      "missingCount_one": "Falta {{count}} unidad obligatoria:",
+      "missingCount_other": "Faltan {{count}} unidades obligatorias:",
+      "misfitCount_one": "Hay {{count}} unidad que no debería estar en su puesto:",
+      "misfitCount_other": "Hay {{count}} unidades que no deberían estar en su puesto:"
     }
   },
   "companies": {
@@ -500,8 +528,10 @@
     "notFound": "Compañía no encontrada.",
     "back": "Volver a compañías",
     "cards": {
-      "required": "{{count}} requeridas",
-      "support": "{{count}} apoyos"
+      "mandatory_one": "{{count}} unidad obligatoria",
+      "mandatory_other": "{{count}} unidades obligatorias",
+      "minimumPoints": "desde {{points}} pts",
+      "unavailable": "incompleta en {{year}}"
     },
     "sidebar": {
       "filters": "Filtros",
@@ -510,46 +540,85 @@
       "faction": "Facción",
       "allFactions": "Todas las facciones"
     },
-    "roles": {
-      "captain": "Capitán",
-      "section": "Secciones",
-      "squad": "Escuadras",
-      "support": "Apoyos"
-    },
-    "rules": {
-      "min": "Mínimo",
-      "max": "Máximo"
-    },
     "catalogue": {
       "german-panzergrenadier-company": {
         "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega mando, escuadras de panzergranaderos y transporte opcional.",
         "slots": {
-          "company-hq": "Mando de compañía",
-          "company-command-stand": "Peana de mando de compañía",
-          "company-medic-stand": "Peana sanitaria",
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
+          "company-medic-stand": "Sanitario",
           "panzergrenadier-sections": "Sección de panzergranaderos",
-          "section-command-stand": "Peana de mando de sección",
+          "section-command-stand": "Mando de sección",
           "panzergrenadier-squad-group": "Escuadra",
           "panzergrenadier-squad": "Escuadra de panzergranaderos",
-          "squad-transport": "Transporte o semioruga de transporte",
-          "hmg-support": "Peanas de HMG",
-          "8cm-mortar-support": "Peanas de mortero de 8 cm",
-          "towed-anti-tank-support": "Equipo antitanque remolcado",
-          "towed-anti-aircraft-support": "Antiaéreo remolcado"
+          "squad-transport": "Transporte",
+          "hmg-support": "Ametralladora pesada",
+          "8cm-mortar-support": "Mortero",
+          "towed-anti-tank-support": "Cañón anticarro",
+          "towed-anti-aircraft-support": "Cañón antiaéreo"
         }
       },
       "german-infantry-company": {
-        "description": "Compañía de infantería alemana organizada alrededor de un mando de compañía, secciones de fusileros, escuadras de infantería y elementos de apoyo orgánico o agregado.",
+        "description": "Compañía de infantería alemana con un mando, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
           "company-hq": "Mando de compañía",
-          "rifle-sections": "Secciones de fusileros",
-          "rifle-squads": "Escuadras de fusileros",
-          "machine-gun-support": "Ametralladoras",
-          "anti-tank-support": "Cazacarros",
-          "artillery-support": "Artillería"
+          "rifle-sections": "Sección de fusileros",
+          "rifle-squads": "Escuadra de fusileros",
+          "machine-gun-support": "Ametralladora",
+          "mortar-support": "Mortero",
+          "anti-tank-team": "Equipo anticarro",
+          "anti-tank-support": "Cañón anticarro o cazacarros",
+          "artillery-support": "Artillería",
+          "company-medic": "Sanitario"
+        }
+      },
+      "german-tank-company": {
+        "description": "Compañía de carros alemana con un carro de mando, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro",
+          "reconnaissance-support": "Reconocimiento",
+          "anti-aircraft-support": "Antiaéreo autopropulsado"
+        }
+      },
+      "soviet-union-rifle-company": {
+        "description": "Compañía de fusileros soviética con dos o tres secciones y armas de apoyo. Todavía no tiene mando, porque el catálogo no incluye esa unidad.",
+        "slots": {
+          "rifle-platoons": "Sección de fusileros",
+          "rifle-squads": "Escuadra de fusileros",
+          "machine-gun-support": "Ametralladora",
+          "anti-tank-support": "Cañón anticarro",
+          "assault-support": "Escuadra de asalto",
+          "sniper-support": "Francotirador",
+          "company-medic": "Sanitario"
+        }
+      },
+      "soviet-union-tank-company": {
+        "description": "Compañía de carros soviética con un carro de mando, dos o tres secciones y un cañón autopropulsado de apoyo.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro",
+          "self-propelled-support": "Cañón de asalto o cazacarros"
+        }
+      },
+      "united-states-tank-company": {
+        "description": "Compañía de carros estadounidense con un carro de mando y dos o tres secciones.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro"
         }
       }
-    }
+    },
+    "draft": "Borrador",
+    "draftNotice": "Compañía de ejemplo. Su composición es un borrador y puede cambiar.",
+    "mandatory": "Obligatorio",
+    "optional": "Opcional",
+    "upTo": "hasta {{count}}",
+    "upToMore": "hasta {{count}} más",
+    "structure": "Estructura de {{name}}"
   },
   "campaign": {
     "title": "Campaña",

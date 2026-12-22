@@ -2,6 +2,9 @@
   "id": "german-panzergrenadier-squad",
   "name": "Panzergrenadier Squad",
   "type": "infantry",
+  "roles": [
+    "armoured-infantry"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

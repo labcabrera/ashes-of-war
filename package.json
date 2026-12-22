@@ -1,23 +1,24 @@
 {
   "name": "ashes-of-war",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.0.0-development",
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=26"
   },
   "scripts": {
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
+    "test:e2e": "playwright test",
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "report:balance": "node scripts/report-balance.ts",
-    "create-release": "bash scripts/create-release.sh"
+    "report:balance": "node scripts/report-balance.ts"
   },
   "dependencies": {
     "@asciidoctor/core": "^3.0.4",
@@ -35,7 +36,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
@@ -45,11 +49,13 @@
     "@types/uuid": "^10.0.0",
     "@vitejs/plugin-react": "^4.3.3",
     "@vitest/coverage-v8": "^4.1.7",
+    "conventional-changelog-conventionalcommits": "^10.4.3",
     "eslint": "^10.4.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "jsdom": "^29.1.1",
+    "semantic-release": "^26.0.3",
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.59.4",
     "vite": "^7.3.8",

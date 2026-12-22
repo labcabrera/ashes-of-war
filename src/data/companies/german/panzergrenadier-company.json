@@ -3,69 +3,74 @@
   "name": "Panzergrenadierkompanie",
   "faction": "german",
   "classification": "mechanised",
+  "draft": true,
   "rules": [
     {
       "id": "company-hq",
-      "role": "captain",
-      "unitType": "infantry",
       "min": 1,
       "max": 1,
       "children": [
         {
           "id": "company-command-stand",
-          "role": "captain",
-          "unitType": "infantry",
-          "unitId": "german-kompanietrupp",
           "min": 1,
-          "max": 1
+          "max": 1,
+          "accepts": {
+            "roles": [
+              "command"
+            ]
+          }
         },
         {
           "id": "company-medic-stand",
-          "role": "support",
-          "unitType": "infantry",
-          "unitId": "german-sanitatsunteroffizier",
           "min": 0,
-          "max": 1
+          "max": 1,
+          "accepts": {
+            "roles": [
+              "medic"
+            ]
+          }
         }
       ]
     },
     {
       "id": "panzergrenadier-sections",
-      "role": "section",
-      "unitType": "infantry",
       "min": 2,
       "max": 3,
       "children": [
         {
           "id": "section-command-stand",
-          "role": "section",
-          "unitType": "infantry",
-          "unitId": "german-kompanietrupp",
           "min": 1,
-          "max": 1
+          "max": 1,
+          "accepts": {
+            "roles": [
+              "command"
+            ]
+          }
         },
         {
           "id": "panzergrenadier-squad-group",
-          "role": "squad",
-          "unitType": "infantry",
           "min": 2,
           "max": 3,
           "children": [
             {
               "id": "panzergrenadier-squad",
-              "role": "squad",
-              "unitType": "infantry",
-              "unitId": "german-panzergrenadier-squad",
               "min": 1,
-              "max": 1
+              "max": 1,
+              "accepts": {
+                "roles": [
+                  "armoured-infantry"
+                ]
+              }
             },
             {
               "id": "squad-transport",
-              "role": "support",
-              "unitType": "mechanised",
-              "unitId": "german-sd-kfz-251-1",
               "min": 0,
-              "max": 1
+              "max": 1,
+              "accepts": {
+                "roles": [
+                  "transport"
+                ]
+              }
             }
           ]
         }
@@ -73,34 +78,43 @@
     },
     {
       "id": "hmg-support",
-      "role": "support",
-      "unitType": "infantry",
-      "unitId": "german-mg42-team",
       "min": 0,
-      "max": 2
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "machine-gun"
+        ]
+      }
     },
     {
       "id": "8cm-mortar-support",
-      "role": "support",
-      "unitType": "infantry",
       "min": 0,
-      "max": 2
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "mortar"
+        ]
+      }
     },
     {
       "id": "towed-anti-tank-support",
-      "role": "support",
-      "unitType": "towed-anti-tank",
-      "unitId": "german-7.5-cm-pak-40",
       "min": 0,
-      "max": 2
+      "max": 2,
+      "accepts": {
+        "types": [
+          "towed-anti-tank"
+        ]
+      }
     },
     {
       "id": "towed-anti-aircraft-support",
-      "role": "support",
-      "unitType": "towed-anti-aircraft",
-      "unitId": "german-88mm-flak-36",
       "min": 0,
-      "max": 2
+      "max": 2,
+      "accepts": {
+        "types": [
+          "towed-anti-aircraft"
+        ]
+      }
     }
   ]
 }

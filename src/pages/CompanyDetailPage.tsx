@@ -1,18 +1,18 @@
 /**
  * CompanyDetailPage renders one static company template.
  */
-import { Box, Button, Chip, Container, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Chip, Container, Paper, Stack, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import CompanyStructure from '../components/companies/CompanyStructure';
+import CompanyDiagram from '../components/companies/CompanyDiagram';
+import { typeDiagram } from '../components/companies/typeDiagram';
+import UnitTypeIcon from '../components/symbols/UnitTypeIcon';
 import { allCompanies } from '../data/catalogue';
-import { factionFlagUrl, unitTypeIconUrl } from '../utils/images';
-import { useDisplaySettings } from '../hooks/useDisplaySettings';
+import { factionFlagUrl } from '../utils/images';
 
 export default function CompanyDetailPage() {
   const { t } = useTranslation();
-  const { unitTypeIconStyle } = useDisplaySettings();
   const { companyId } = useParams();
   const company = allCompanies.find((entry) => entry.id === companyId);
 
@@ -38,21 +38,20 @@ export default function CompanyDetailPage() {
       <Paper sx={{ p: { xs: 2, md: 3 }, mb: 2 }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { sm: 'center' } }}>
           <Box
-            component="img"
-            src={unitTypeIconUrl(company.classification, unitTypeIconStyle)}
-            alt=""
-            aria-hidden="true"
             sx={{
               width: 92,
               height: 92,
-              objectFit: 'contain',
+              display: 'grid',
+              placeItems: 'center',
               borderRadius: 1,
               bgcolor: 'rgba(10, 12, 10, 0.68)',
               border: '1px solid',
               borderColor: 'divider',
               p: 1,
             }}
-          />
+          >
+            <UnitTypeIcon type={company.classification} size={72} />
+          </Box>
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography variant="h4" sx={{ fontWeight: 800 }}>
               {company.name}
@@ -79,7 +78,15 @@ export default function CompanyDetailPage() {
         </Typography>
       </Paper>
 
-      <CompanyStructure company={company} />
+      {company.draft && (
+        <Alert severity="info" sx={{ mb: 2 }}>
+          {t('companies.draftNotice')}
+        </Alert>
+      )}
+
+      <Paper sx={{ p: 2 }}>
+        <CompanyDiagram title={company.name} items={typeDiagram(company, t)} />
+      </Paper>
     </Container>
   );
 }

@@ -2,6 +2,9 @@
   "id": "german-sd-kfz-231",
   "name": "Sd.Kfz. 231",
   "type": "mechanised",
+  "roles": [
+    "reconnaissance"
+  ],
   "faction": "german",
   "from": 1937,
   "to": 1943,

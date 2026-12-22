@@ -24,5 +24,7 @@ export const { units: allUnits, weapons: allWeapons } = deriveCatalogue(
 
 export const unitsById = new Map(allUnits.map((unit) => [unit.id, unit]));
 export const weaponsById = new Map(allWeapons.map((weapon) => [weapon.id, weapon]));
+/** What the army logic needs to know. */
+export const catalogue = { units: unitsById, companies: companiesById };
 export const unitEntriesById = new Map(unitEntries.map((entry) => [entry.id, entry]));
 export const weaponEntriesById = new Map(weaponEntries.map((entry) => [entry.id, entry]));

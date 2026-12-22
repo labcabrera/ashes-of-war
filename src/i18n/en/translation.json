@@ -342,6 +342,21 @@
       "penetration": "Best penetration",
       "ascending": "Ascending",
       "descending": "Descending"
+    },
+    "roles": {
+      "command": "Command",
+      "rifle": "Rifle infantry",
+      "assault": "Assault infantry",
+      "armoured-infantry": "Armoured infantry",
+      "airborne": "Airborne infantry",
+      "machine-gun": "Machine gun",
+      "mortar": "Mortar",
+      "anti-tank": "Infantry anti-tank",
+      "sniper": "Sniper",
+      "engineer": "Engineers",
+      "medic": "Medic",
+      "reconnaissance": "Reconnaissance",
+      "transport": "Transport"
     }
   },
   "weapons": {
@@ -410,31 +425,21 @@
     },
     "units": {
       "selectTitle": "Add units",
-      "add": "Add unit",
       "inYear": "Units available in {{year}}",
       "addNamed": "Add {{name}}",
-      "inElement": "{{count}} in this element"
+      "inElement": "{{count}} in the company",
+      "none": "Add the first unit of the list.",
+      "more": "One more: {{name}}",
+      "fewer": "One fewer: {{name}}",
+      "noneOffered": "No suitable unit was available in {{year}}."
     },
     "graph": {
-      "title": "Command Structure",
-      "instructions": "Use the tree to organize the army. Each command element can add units below it; the army can also add new formations.",
-      "createPrompt": "Create or select an army to begin its hierarchical structure.",
-      "navigation": "Navigation tree",
-      "addFormation": "Add subordinate formation",
       "edit": "Edit",
       "label": "Element name",
-      "formationType": "Formation type",
       "quantity": "Quantity",
       "deleteTitle": "Delete element",
-      "deletePrompt": "This element and its full subordinate branch will be deleted.",
       "unknownUnit": "Unavailable unit",
-      "kinds": {
-        "army": "Army",
-        "company": "Company",
-        "platoon": "Platoon",
-        "section": "Section",
-        "unit": "Unit"
-      }
+      "createPrompt": "Create or select a list to begin."
     },
     "save": {
       "title": "Saved lists",
@@ -477,13 +482,18 @@
       "changed": "This list was last edited with other game values, so its points may have changed. The points shown are the current ones."
     },
     "company": {
-      "type": "Company type",
-      "noType": "No type",
-      "slot": "Slot",
-      "noSlot": "No slot",
-      "missing": "Below the minimum of {{min}}",
-      "exceededSlot": "Above the maximum of {{max}}",
-      "ok": "Between {{min}} and {{max}}"
+      "add": "Add company",
+      "free": "Free company",
+      "freeDescription": "Takes any unit of the faction, without structure.",
+      "none": "Add the first company of the list.",
+      "unassigned": "Unassigned",
+      "complete": "Complete",
+      "incomplete": "Incomplete",
+      "choose": "choose unit",
+      "addGroup": "Add: {{name}}",
+      "removeGroupPrompt": "“{{name}}” will be removed with all its units.",
+      "deletePrompt": "“{{name}}” will be deleted with all its units.",
+      "unknownType": "This company type no longer exists. Its units are kept without structure."
     },
     "print": {
       "button": "Printable view",
@@ -491,6 +501,24 @@
       "back": "Back to the list",
       "notFound": "This list is not saved in this browser.",
       "profiles": "Unit profiles"
+    },
+    "mode": {
+      "label": "List mode",
+      "free": "Free",
+      "companies": "Companies",
+      "freeDescription": "A list of units, without structure.",
+      "companiesDescription": "One or more companies with slots to fill.",
+      "convert": "Change to companies",
+      "convertHelp": "The current units go to a free company. It cannot go back to free mode."
+    },
+    "problems": {
+      "missing": "Unit missing",
+      "role": "{{unit}} does not fit this slot",
+      "year": "{{unit}} was not available in the year of the list",
+      "missingCount_one": "{{count}} mandatory unit is missing:",
+      "missingCount_other": "{{count}} mandatory units are missing:",
+      "misfitCount_one": "{{count}} unit should not be in its slot:",
+      "misfitCount_other": "{{count}} units should not be in their slots:"
     }
   },
   "companies": {
@@ -500,8 +528,10 @@
     "notFound": "Company not found.",
     "back": "Back to companies",
     "cards": {
-      "required": "{{count}} required",
-      "support": "{{count}} support"
+      "mandatory_one": "{{count}} mandatory unit",
+      "mandatory_other": "{{count}} mandatory units",
+      "minimumPoints": "from {{points}} pts",
+      "unavailable": "incomplete in {{year}}"
     },
     "sidebar": {
       "filters": "Filters",
@@ -510,46 +540,85 @@
       "faction": "Faction",
       "allFactions": "All factions"
     },
-    "roles": {
-      "captain": "Captain",
-      "section": "Sections",
-      "squad": "Squads",
-      "support": "Support"
-    },
-    "rules": {
-      "min": "Minimum",
-      "max": "Maximum"
-    },
     "catalogue": {
       "german-panzergrenadier-company": {
         "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields a headquarters, panzergrenadier squads and optional transport.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command stand",
-          "company-medic-stand": "Medic stand",
+          "company-command-stand": "Company command",
+          "company-medic-stand": "Medic",
           "panzergrenadier-sections": "Panzergrenadier platoon",
-          "section-command-stand": "Platoon command stand",
+          "section-command-stand": "Platoon command",
           "panzergrenadier-squad-group": "Squad",
           "panzergrenadier-squad": "Panzergrenadier squad",
-          "squad-transport": "Transport or half-track",
-          "hmg-support": "HMG stands",
-          "8cm-mortar-support": "8 cm mortar stands",
-          "towed-anti-tank-support": "Towed anti-tank gun",
-          "towed-anti-aircraft-support": "Towed anti-aircraft gun"
+          "squad-transport": "Transport",
+          "hmg-support": "Heavy machine gun",
+          "8cm-mortar-support": "Mortar",
+          "towed-anti-tank-support": "Anti-tank gun",
+          "towed-anti-aircraft-support": "Anti-aircraft gun"
         }
       },
       "german-infantry-company": {
-        "description": "German infantry company built around a company headquarters, rifle platoons, infantry squads and organic or attached support.",
+        "description": "German infantry company with a headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "rifle-sections": "Rifle platoons",
-          "rifle-squads": "Rifle squads",
-          "machine-gun-support": "Machine guns",
-          "anti-tank-support": "Tank destroyers",
-          "artillery-support": "Artillery"
+          "rifle-sections": "Rifle platoon",
+          "rifle-squads": "Rifle squad",
+          "machine-gun-support": "Machine gun",
+          "mortar-support": "Mortar",
+          "anti-tank-team": "Anti-tank team",
+          "anti-tank-support": "Anti-tank gun or tank destroyer",
+          "artillery-support": "Artillery",
+          "company-medic": "Medic"
+        }
+      },
+      "german-tank-company": {
+        "description": "German tank company with a command tank, two or three platoons, and reconnaissance and anti-aircraft support.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank",
+          "reconnaissance-support": "Reconnaissance",
+          "anti-aircraft-support": "Self-propelled anti-aircraft gun"
+        }
+      },
+      "soviet-union-rifle-company": {
+        "description": "Soviet rifle company with two or three platoons and support weapons. It has no headquarters yet, because the catalogue does not include that unit.",
+        "slots": {
+          "rifle-platoons": "Rifle platoon",
+          "rifle-squads": "Rifle squad",
+          "machine-gun-support": "Machine gun",
+          "anti-tank-support": "Anti-tank gun",
+          "assault-support": "Assault squad",
+          "sniper-support": "Sniper",
+          "company-medic": "Medic"
+        }
+      },
+      "soviet-union-tank-company": {
+        "description": "Soviet tank company with a command tank, two or three platoons and a supporting self-propelled gun.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank",
+          "self-propelled-support": "Assault gun or tank destroyer"
+        }
+      },
+      "united-states-tank-company": {
+        "description": "US tank company with a command tank and two or three platoons.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank"
         }
       }
-    }
+    },
+    "draft": "Draft",
+    "draftNotice": "Example company. Its composition is a draft and may change.",
+    "mandatory": "Mandatory",
+    "optional": "Optional",
+    "upTo": "up to {{count}}",
+    "upToMore": "up to {{count}} more",
+    "structure": "Structure of {{name}}"
   },
   "campaign": {
     "title": "Campaign",

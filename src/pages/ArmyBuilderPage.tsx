@@ -10,7 +10,7 @@ import { useState, type ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useSearchParams } from 'react-router-dom';
 import ArmyBudgetBar from '../components/army/ArmyBudgetBar';
-import ArmyHierarchyEditor from '../components/army/ArmyHierarchyEditor';
+import ArmyEditor from '../components/army/ArmyEditor';
 import ArmySaveManager from '../components/army/ArmySaveManager';
 import ArmySettingsDialog from '../components/army/ArmySettingsDialog';
 import ConfirmDialog from '../components/common/ConfirmDialog';
@@ -157,17 +157,7 @@ export default function ArmyBuilderPage() {
                   <ArmyBudgetBar budget={armyBudget(army, unitsById, ruleset)} />
                 </Paper>
                 <Paper sx={{ p: 2 }}>
-                  <ArmyHierarchyEditor
-                    key={army.id}
-                    army={army}
-                    onEditSettings={() => setSettingsOpen('edit')}
-                    onAddFormation={(parentId, { kind, label, companyTypeId }) =>
-                      list.addFormation(army.id, parentId, { kind, label, companyTypeId })
-                    }
-                    onAddUnit={(parentId, unitId) => list.addUnit(army.id, parentId, unitId)}
-                    onUpdateNode={(nodeId, values) => list.updateNode(army.id, nodeId, values)}
-                    onDeleteNode={(nodeId) => list.deleteNode(army.id, nodeId)}
-                  />
+                  <ArmyEditor key={army.id} army={army} list={list} onEditSettings={() => setSettingsOpen('edit')} />
                 </Paper>
               </>
             ) : (
@@ -183,9 +173,9 @@ export default function ArmyBuilderPage() {
         <ArmySettingsDialog
           army={settingsOpen === 'edit' ? army : undefined}
           onClose={() => setSettingsOpen(null)}
-          onSave={(settings, faction) => {
+          onSave={(settings, faction, mode) => {
             if (settingsOpen === 'edit' && army) list.changeSettings(army.id, settings);
-            else openArmy(list.createArmy(faction, settings).id);
+            else openArmy(list.createArmy(faction, settings, mode).id);
             setSettingsOpen(null);
           }}
         />

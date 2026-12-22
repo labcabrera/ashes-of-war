@@ -24,6 +24,7 @@ export const squad: InfantryEntry = {
   id: 'german-squad',
   name: 'Squad',
   type: 'infantry',
+  roles: ['rifle'],
   faction: 'german',
   from: 1939,
   to: 1945,

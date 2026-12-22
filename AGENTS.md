@@ -21,6 +21,7 @@ pnpm run dev          # dev server on http://localhost:5173
 pnpm run lint         # ESLint
 pnpm run test:run     # Vitest, single run (pnpm test starts watch mode)
 pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
+pnpm run test:e2e     # browser tests of the production bundle (make install-browsers first)
 pnpm run build        # type check (tsc -b) and production bundle
 pnpm run report:balance HEAD   # list game values that differ from a git revision
 ```
@@ -29,12 +30,13 @@ pnpm run report:balance HEAD   # list game values that differ from a git revisio
 them), `make dev-serve` and `make compose-up` (production bundle in Docker). The Makefile only wraps pnpm, Docker and
 `scripts/`: keep its sections and name prefixes, and put longer logic in a script.
 
-Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
+Lint, tests and build must pass before a change is done, and the browser tests too if it affects pages or saved armies.
+`e2e/pages.spec.ts` takes its addresses from the data: new entries need no test. Vitest does not type check; the build does.
 
 Only run these when explicitly asked:
 
 - `scripts/aws-deploy.sh` (`make release-deploy`): empties the production bucket before uploading.
-- `scripts/create-release.sh` (`make release-create`): git-flow release; commits, merges and tags.
+- Merging into `master` or pushing it: CI publishes a new version. `make release-preview` shows it without publishing.
 
 ## Where things live
 
@@ -48,6 +50,7 @@ Only run these when explicitly asked:
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
 | `tests/` | Vitest tests |
+| `e2e/` | Playwright browser tests, on desktop and phone sizes |
 
 ## Game data
 
@@ -66,6 +69,11 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
   Review that diff before accepting it with `pnpm run test:run -u`.
 - After changing the ruleset, raise its `version`.
+- `roles` say what a unit can do in a company and never change how it plays; rules go in `keywords`. The list of roles
+  is `UNIT_ROLES`. Infantry must have at least one.
+- Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
+  only for exceptions. `draft` marks companies the owner has not reviewed.
+- `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.
 - Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
   hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
@@ -80,16 +88,23 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 ## Saved armies
 
 - Key `aow:armies`. `src/hooks/useArmyList.ts` reads and writes it; the logic is in `src/domain/army`: `store`
-  (versions and migrations), `edit` (changes), `budget` (limits) and `company` (slot checks).
+  (versions), `arrange` (conversion to the current structure), `edit` (changes), `budget` (limits), `company` (structure
+  and problems) and `slots` (which units fit).
 - An army is a flat list of nodes linked by `parentId`: exactly one `army` root, no cycles, and `unit` nodes never
-  have children.
+  have children. The structure is army > company > groups > unit.
+- A company without `companyTypeId` is a free company, without slots. A `free` list has exactly one; a list of
+  `companies` can have any number of both kinds.
+- In a company with a type, groups and units store the `slotId` of their rule and each unit takes one place
+  (quantity 1). Free companies use quantities.
+- `arrangeArmy` runs on every load: it adds missing mandatory groups and moves units without a place to another slot or
+  to an "Unassigned" free company. It must never lose a unit or change the points.
 - `migrateArmiesStore` handles both stored data and imported `.aow.json` files. Armies it cannot read are kept in
   `unreadable`, and data of an unknown version blocks saving, until the user discards them. Never drop either.
 - Any change to the persisted shape needs a bump of `ARMIES_SCHEMA_VERSION`, a migration from every earlier
   version, and a test. Tightening `isArmy` or `isNode` can make armies that are valid today unreadable.
 - `normalizeArmy` and `normalizeNode` copy known fields only: add new fields there or they are lost on load.
-- Units store the `slotId` of their company type. Renaming a published company id or slot id breaks that link.
-- Limits and company checks only warn. They never prevent saving.
+- Renaming a published company id leaves its units without structure; renaming a slot id moves them elsewhere.
+- Limits and company problems only inform. They never prevent saving.
 
 ## Text and content
 
@@ -114,6 +129,11 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 
 ## Workflow
 
-- git-flow: work on `develop`; releases merge into `master`, which can be far behind.
+- Commit messages follow Conventional Commits, starting in lower case (`feat: added unit search`). `feat` and `fix` are
+  for what players notice, game data and rules included, and they reach the release notes: write them for players.
+  Use `docs`, `test`, `ci`, `build`, `refactor` or `chore` for the rest. The table is in `README.md`.
+- Work on `develop`. Merging it into `master`, with a merge commit, makes CI create the version, tag and notes with
+  semantic-release (`release.config.js`). Never create tags or change `version` in `package.json` by hand.
+- When a version changes the saved army format, add a list saved by it to `e2e/saved`. Never edit the existing ones.
 - OpenSpec (`openspec/`) is used for spec-driven changes: propose, apply, archive. Use it for new features
   and for behaviour or data-model changes; small fixes and content edits don't need it.

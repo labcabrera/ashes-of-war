@@ -2,6 +2,9 @@
   "id": "soviet-union-zis-5",
   "name": "ZIS-5",
   "type": "mechanised",
+  "roles": [
+    "transport"
+  ],
   "faction": "soviet-union",
   "from": 1939,
   "to": 1945,

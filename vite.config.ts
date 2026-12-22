@@ -13,8 +13,12 @@ export default defineConfig({
     include: ['@asciidoctor/core'],
   },
   test: {
+    // e2e/ holds the browser tests, which Playwright runs.
+    include: ['tests/**/*.test.{ts,tsx}'],
     globals: true,
     environment: 'jsdom',
+    // Role queries over the large tables take several seconds on the CI machine.
+    testTimeout: 15_000,
     setupFiles: './src/test-setup.ts',
     // Node's own localStorage global would hide the one provided by jsdom.
     execArgv: ['--no-experimental-webstorage'],

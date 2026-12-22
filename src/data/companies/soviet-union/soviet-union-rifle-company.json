@@ -1,0 +1,76 @@
+{
+  "id": "soviet-union-rifle-company",
+  "name": "Strelkovaya rota",
+  "faction": "soviet-union",
+  "classification": "infantry",
+  "draft": true,
+  "rules": [
+    {
+      "id": "rifle-platoons",
+      "min": 2,
+      "max": 3,
+      "children": [
+        {
+          "id": "rifle-squads",
+          "min": 2,
+          "max": 3,
+          "accepts": {
+            "roles": [
+              "rifle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "machine-gun-support",
+      "min": 0,
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "machine-gun"
+        ]
+      }
+    },
+    {
+      "id": "anti-tank-support",
+      "min": 0,
+      "max": 2,
+      "accepts": {
+        "types": [
+          "towed-anti-tank"
+        ]
+      }
+    },
+    {
+      "id": "assault-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "assault"
+        ]
+      }
+    },
+    {
+      "id": "sniper-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "sniper"
+        ]
+      }
+    },
+    {
+      "id": "company-medic",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "medic"
+        ]
+      }
+    }
+  ]
+}

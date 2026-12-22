@@ -1,13 +1,11 @@
 /**
- * UnitPickerDialog - finds units for an element of the army. It stays open to add several.
+ * UnitPickerDialog - finds units for a free company or a slot.
  */
 import {
   Box,
   Button,
   Card,
   CardActionArea,
-  CardContent,
-  CardMedia,
   Chip,
   Dialog,
   DialogActions,
@@ -18,40 +16,29 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import CheckIcon from '@mui/icons-material/Check';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { allUnits, weaponsById } from '../../data/catalogue';
 import type { Army } from '../../domain/army/types';
 import { filterUnits, sortUnits } from '../../domain/search/units';
 import { UNIT_TYPES, type Unit, type UnitType } from '../../domain/types';
-import { factionFlagUrl, unitImageUrl } from '../../utils/images';
+import { photoCardSx } from '../common/photoCard';
+import NatoSymbol from '../symbols/NatoSymbol';
+import UnitImage from '../units/UnitImage';
 
 interface Props {
   army: Army;
-  parentId: string;
-  onAdd: (unitId: string) => void;
+  title: string;
+  /** Units that can be chosen, besides those of the faction and year of the list. */
+  fits?: (unit: Unit) => boolean;
+  /** How many of a unit are already there. */
+  countOf: (unitId: string) => number;
+  onPick: (unitId: string) => void;
   onClose: () => void;
 }
 
-function UnitImage({ unit }: { unit: Unit }) {
-  const flagUrl = factionFlagUrl(unit.faction);
-  const [image, setImage] = useState(unit.imageUrl ?? unitImageUrl(unit.faction, unit.id));
-  const isFlag = image === flagUrl;
-
-  return (
-    <CardMedia
-      component="img"
-      height={110}
-      image={image}
-      alt=""
-      loading="lazy"
-      onError={() => setImage(flagUrl)}
-      sx={{ objectFit: isFlag ? 'contain' : 'cover', p: isFlag ? 2 : 0, bgcolor: 'background.default' }}
-    />
-  );
-}
-
-export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Props) {
+export default function UnitPickerDialog({ army, title, fits = () => true, countOf, onPick, onClose }: Props) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [type, setType] = useState<UnitType | ''>('');
@@ -63,21 +50,17 @@ export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Pro
     keywords: [],
     yearFrom: army.year,
     yearTo: army.year,
-  });
+  }).filter(fits);
   const types = UNIT_TYPES.filter((option) => offered.some((unit) => unit.type === option));
   const units = sortUnits(
     filterUnits(offered, { name, factions: [], types: type ? [type] : [], keywords: [] }),
     { key: 'name', descending: false },
     weaponsById,
   );
-  const countOf = (unitId: string) =>
-    army.nodes
-      .filter((node) => node.parentId === parentId && node.unitId === unitId)
-      .reduce((sum, { quantity = 1 }) => sum + quantity, 0);
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="lg">
-      <DialogTitle>{t('army.units.selectTitle')}</DialogTitle>
+      <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -117,34 +100,50 @@ export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Pro
 
         {units.length === 0 && (
           <Typography color="text.secondary" sx={{ p: 3, textAlign: 'center' }}>
-            {t('units.noResults')}
+            {t(offered.length > 0 ? 'units.noResults' : 'army.units.noneOffered', { year: army.year ?? '' })}
           </Typography>
         )}
         <Box
-          sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))', gap: 1.5 }}
+          sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 210px), 1fr))', gap: 1.5, pt: 0.5 }}
         >
           {units.map((unit) => {
             const count = countOf(unit.id);
             return (
-              <Card key={unit.id} variant="outlined" sx={{ borderColor: count > 0 ? 'secondary.main' : undefined }}>
+              <Card key={unit.id} sx={{ ...photoCardSx, ...(count > 0 && { borderColor: 'secondary.main' }) }}>
                 <CardActionArea
-                  onClick={() => onAdd(unit.id)}
+                  onClick={() => onPick(unit.id)}
                   aria-label={t('army.units.addNamed', { name: unit.name })}
                   sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                 >
-                  <UnitImage unit={unit} />
-                  <CardContent sx={{ flex: 1 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                      {unit.name}
-                    </Typography>
-                    <Stack direction="row" spacing={0.75} useFlexGap sx={{ mt: 1, flexWrap: 'wrap' }}>
-                      <Chip size="small" label={t(`units.types.${unit.type}`)} />
-                      <Chip size="small" color="secondary" label={`${unit.cost} ${t('army.budget.points')}`} />
-                      {count > 0 && (
-                        <Chip size="small" color="success" label={t('army.units.inElement', { count })} />
-                      )}
-                    </Stack>
-                  </CardContent>
+                  <Box sx={{ position: 'relative', overflow: 'hidden', height: 130 }}>
+                    <UnitImage unit={unit} sx={{ height: '100%' }} />
+                    <Chip
+                      size="small"
+                      color="secondary"
+                      label={`${unit.cost} ${t('units.sidebar.costUnit')}`}
+                      sx={{ position: 'absolute', top: 6, right: 6, fontWeight: 700 }}
+                    />
+                    {count > 0 && (
+                      <Chip
+                        size="small"
+                        color="success"
+                        icon={<CheckIcon />}
+                        label={t('army.units.inElement', { count })}
+                        sx={{ position: 'absolute', top: 6, left: 6 }}
+                      />
+                    )}
+                  </Box>
+                  <Stack direction="row" spacing={1} sx={{ flex: 1, p: 1.25, alignItems: 'center' }}>
+                    <NatoSymbol symbol={unit.roles?.[0] ?? unit.type} width={36} />
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
+                        {unit.name}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {t(`units.types.${unit.type}`)} · {unit.from}–{unit.to}
+                      </Typography>
+                    </Box>
+                  </Stack>
                 </CardActionArea>
               </Card>
             );

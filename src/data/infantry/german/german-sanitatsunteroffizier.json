@@ -2,6 +2,9 @@
   "id": "german-sanitatsunteroffizier",
   "name": "Sanitätsunteroffizier",
   "type": "infantry",
+  "roles": [
+    "medic"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

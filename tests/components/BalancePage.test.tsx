@@ -9,7 +9,7 @@ import { downloadJson } from '../../src/utils/files';
 
 vi.mock('../../src/utils/files', () => ({ downloadJson: vi.fn() }));
 
-const scale = () => screen.getByRole('spinbutton', { name: 'Millimetres per point' });
+const scale = () => screen.getByLabelText('Millimetres per point', { selector: 'input' });
 const units = () => screen.getByRole('region', { name: 'Units' });
 const importFile = (text: string) =>
   fireEvent.change(screen.getByLabelText('Import', { selector: 'input' }), {
@@ -32,7 +32,7 @@ describe('BalancePage', () => {
     const before = JSON.stringify(allUnits);
     const { unmount } = render(<BalancePage />);
     fireEvent.change(scale(), { target: { value: '20' } });
-    expect(within(units()).getByRole('cell', { name: 'Tiger I' })).toBeInTheDocument();
+    expect(within(units()).getByText('Tiger I', { selector: 'td, th, td *, th *' })).toBeInTheDocument();
     expect(JSON.stringify(allUnits)).toBe(before);
 
     unmount();
