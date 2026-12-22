@@ -1,0 +1,70 @@
+# Spec Delta
+
+## Purpose
+
+Describes the company types players can field, which units qualify for each of their slots and how their structure
+is shown.
+
+## ADDED Requirements
+
+### Requirement: Company types consist of slots and groups
+A company type SHALL consist of slots, filled with units, and groups, which contain slots or other groups. Each one
+has a minimum and a maximum. It is mandatory up to its minimum and optional from there to its maximum.
+
+#### Scenario: Optional third section
+- **WHEN** a company type has between two and three sections
+- **THEN** two sections are mandatory and the third is optional
+
+### Requirement: Units qualify for slots by role or type
+A slot SHALL accept units by role, by type or by both, and a unit MUST meet every criterion the slot states.
+Only units of the faction of the company qualify.
+
+#### Scenario: New unit with a known role
+- **WHEN** a German unit with the role `machine-gun` is added to the catalogue
+- **THEN** it is offered in every German machine-gun slot without editing any company
+
+#### Scenario: Unit with another role
+- **WHEN** a slot accepts the role `command`
+- **THEN** a sniper of the same faction does not qualify
+
+### Requirement: Slots can list exceptions
+A slot SHALL be able to include or exclude particular units by id, regardless of its other criteria.
+
+#### Scenario: Excluded unit
+- **WHEN** a slot accepts tanks and excludes one of them
+- **THEN** every other tank of the faction qualifies and that one does not
+
+### Requirement: Company data is validated
+The checks of the project SHALL fail when a slot has no qualifying unit, when it refers to an unknown unit or when an
+infantry unit has no role. Changes in the units that qualify for each slot MUST be visible in review.
+
+#### Scenario: Slot nobody can fill
+- **WHEN** a slot accepts a role that no unit of its faction has
+- **THEN** the checks fail and name the company and the slot
+
+### Requirement: Company structure is shown as a diagram
+A company type SHALL be shown as a tree of connected boxes. Mandatory and optional boxes MUST differ in colour and
+also in a way that does not depend on colour. The diagram MUST be usable on a phone and with a screen reader.
+
+#### Scenario: Telling slots apart in black and white
+- **WHEN** a company is viewed without colour
+- **THEN** mandatory and optional boxes can still be told apart
+
+### Requirement: Boxes carry a NATO-style symbol
+Every box of the diagram that takes units SHALL show a NATO-style symbol. Each unit type and each infantry role
+MUST have its own symbol, all drawn in the same style and with a text equivalent.
+
+#### Scenario: Infantry slots with different roles
+- **WHEN** a company has headquarters, machine-gun and mortar slots
+- **THEN** each one shows a different symbol
+
+#### Scenario: Slot with a unit
+- **WHEN** a slot that accepts several types holds a unit
+- **THEN** its box shows the symbol of that unit
+
+### Requirement: Draft companies are identified
+Company types whose composition has not been reviewed SHALL be shown as drafts.
+
+#### Scenario: Example company
+- **WHEN** a user opens an example company
+- **THEN** the page says that its composition is a draft
