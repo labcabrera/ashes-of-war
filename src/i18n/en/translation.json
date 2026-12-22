@@ -48,6 +48,14 @@
     }
   },
   "common": {
+    "asciidoc": {
+      "toc-title": "Contents",
+      "note-caption": "Note",
+      "tip-caption": "Tip",
+      "important-caption": "Important",
+      "caution-caption": "Caution",
+      "warning-caption": "Warning"
+    },
     "loading": "Loading…",
     "error": "An error occurred.",
     "comingSoon": "Coming soon",

@@ -28,7 +28,7 @@ export default function RulesContent({ chapter, basePath }: Props) {
 
   const file = chapterFile(chapter, i18n.resolvedLanguage ?? 'en');
   const { content = file ? undefined : '', failed } = useContent(file);
-  const html = useMemo(() => (content ? convertToHtml(content) : ''), [content]);
+  const html = useMemo(() => (content ? convertToHtml(content, t) : ''), [content, t]);
 
   if (failed) {
     return (

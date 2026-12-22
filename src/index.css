@@ -28,6 +28,18 @@
   }
 }
 
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+
 @keyframes grow {
   from {
     transform: scaleX(0);

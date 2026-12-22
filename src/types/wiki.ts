@@ -7,6 +7,8 @@ export interface WikiArticle {
   id: string;
   /** i18n key used to display the article title in navigation. */
   titleKey: string;
+  /** Photograph of its card, already in the application. */
+  imageUrl: string;
   files: {
     es: string;
     en?: string;

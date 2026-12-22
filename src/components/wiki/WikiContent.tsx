@@ -19,7 +19,7 @@ export default function WikiContent({ article }: Props) {
   const { i18n, t } = useTranslation();
   const contentRef = useRouterLinks();
   const { content, failed } = useContent(articleFile(article, i18n.resolvedLanguage ?? 'es'));
-  const html = useMemo(() => (content ? convertToHtml(content) : ''), [content]);
+  const html = useMemo(() => (content ? convertToHtml(content, t) : ''), [content, t]);
 
   if (failed) {
     return <Typography color="error" sx={{ m: 2 }}>{t('common.error')}</Typography>;

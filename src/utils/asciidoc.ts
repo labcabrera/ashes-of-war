@@ -1,4 +1,5 @@
 import Asciidoctor from '@asciidoctor/core';
+import type { TFunction } from 'i18next';
 
 const asciidoctor = Asciidoctor();
 
@@ -20,10 +21,16 @@ asciidoctor.Extensions.register(function () {
  * Asciidoctor.js library. Safe mode is used to restrict potentially dangerous
  * macros; content is expected to be author-controlled static files.
  */
-export function convertToHtml(source: string): string {
+export function convertToHtml(source: string, t: TFunction): string {
+  // Labels that Asciidoctor writes itself, in English by default. A document can still set its own.
+  const labels = Object.fromEntries(
+    ['toc-title', 'note-caption', 'tip-caption', 'important-caption', 'caution-caption', 'warning-caption']
+      .map((name) => [name, `${t(`common.asciidoc.${name}`)}@`]),
+  );
   return asciidoctor.convert(source, {
     safe: 'safe',
-    attributes: { showtitle: true },
+    // Without the icon font, which the application does not have, the labels are written.
+    attributes: { showtitle: true, 'icons!': '', ...labels },
   }) as string;
 }
 

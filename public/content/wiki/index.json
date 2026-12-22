@@ -6,35 +6,40 @@
       "titleKey": "wiki.article.germanCompanies",
       "files": {
         "es": "/content/wiki/es/german-companies.adoc"
-      }
+      },
+      "imageUrl": "/images/units/german/german-panzergrenadier-squad.jpg"
     },
     {
       "id": "soviet-companies",
       "titleKey": "wiki.article.sovietCompanies",
       "files": {
         "es": "/content/wiki/es/soviet-companies.adoc"
-      }
+      },
+      "imageUrl": "/images/units/soviet-union/soviet-union-rifle-squad.jpg"
     },
     {
       "id": "army-composition",
       "titleKey": "wiki.article.armyComposition",
       "files": {
         "es": "/content/wiki/es/army-composition.adoc"
-      }
+      },
+      "imageUrl": "/images/units/soviet-union/soviet-union-t-34-76.jpg"
     },
     {
       "id": "german-army-composition",
       "titleKey": "wiki.article.germanArmy",
       "files": {
         "es": "/content/wiki/es/german-army-composition.adoc"
-      }
+      },
+      "imageUrl": "/images/units/german/german-panther-g.jpg"
     },
     {
       "id": "soviet-army-composition",
       "titleKey": "wiki.article.sovietArmy",
       "files": {
         "es": "/content/wiki/es/soviet-army-composition.adoc"
-      }
+      },
+      "imageUrl": "/images/units/soviet-union/soviet-union-guards-rifle-squad.jpg"
     }
   ]
 }
