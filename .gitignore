@@ -6,7 +6,7 @@
 .vscode
 dist
 node_modules
-specs
+/specs
 .env.aws
 
 design/*.md
