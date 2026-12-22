@@ -22,7 +22,7 @@ pnpm run lint         # ESLint
 pnpm run test:run     # Vitest, single run (pnpm test starts watch mode)
 pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
 pnpm run build        # type check (tsc -b) and production bundle
-pnpm run update:game-data --dry-run   # list entries whose derived values are out of date
+pnpm run report:balance HEAD   # list game values that differ from a git revision
 ```
 
 Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
@@ -31,8 +31,6 @@ Only run these when explicitly asked:
 
 - `aws-deploy.sh`: empties the production bucket before uploading.
 - `create-release.sh`: git-flow release; commits, merges and tags.
-- `pnpm run update:game-data` without `--dry-run` or `--check`: rewrites vehicle and towed JSON files.
-- `pnpm run set:unit-resilience`: resets `resilience` to 3 on every unit.
 
 ## Where things live
 
@@ -41,35 +39,29 @@ Only run these when explicitly asked:
 | `src/App.tsx`, `src/pages` | Router and route-level views |
 | `src/components/<area>` | Components grouped by feature |
 | `src/hooks` | State, filters and persistence; stored-data migrations in `migrations/` |
-| `src/types` | Domain types |
-| `src/data` | Game data, bundled at build time |
-| `src/utils/conversions.ts` | Formulas from historical to game values |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas). No React, DOM or app imports |
+| `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
 | `tests/` | Vitest tests |
 
-The CSV files in the root are reference sheets that the app does not read. `src/data` is the source of truth.
-
 ## Game data
 
 One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use the `FactionId` values
-(`german`, `soviet-union`, `united-states`...).
+(`german`, `soviet-union`, `united-states`...). New files are picked up automatically.
 
-| Kind | Shape |
-| --- | --- |
-| `vehicles`, `towed` | `VehicleCatalogueEntry`: real data in `historical`, game values in `game` |
-| `weapons` | `WeaponCatalogueEntry`: same split |
-| `infantry` | Flat `InfantryUnit`, with no `historical`/`game` split. `InfantryUnitCatalogueEntry` exists but is not used by the data |
-| `companies` | `CompanyType` |
-
-- New files are picked up automatically, except companies, which must be added to
-  `src/data/companies/index.ts`.
-- Components use `allUnits` (`src/data/units`) and `allWeapons`, not the raw entries. A new `game` field
-  reaches the UI only if the adapter (`vehicles/adapter.ts`, `weapons/adapter.ts`) copies it.
-- JSON is not type checked. The tests in `tests/data` validate infantry, vehicles and weapons, so update
-  them along with the types when the model changes. Towed weapons and companies have no such test.
-- `game.movement` and `game.armor` are derived from `historical` by `conversions.ts`. All other game values
-  are balanced by hand: do not invent or rebalance them; ask when one is missing.
+- `historical` holds sourced facts, `game` the values set by hand and `overrides` the exceptions to calculated
+  values, each with a reason. The schemas in `src/domain/schema` define every kind; types are inferred from them.
+- `deriveCatalogue` (`src/domain/ruleset`) calculates the rest with the coefficients of `src/data/ruleset.json`.
+  `calculated.ts` decides which values are calculated for an entry. Never store one of them: validation fails.
+- Components use `allUnits` and `allWeapons` from `src/data/catalogue.ts`; use the raw entries only to show
+  historical data.
+- Hand-written game values are balanced by the owner: do not invent or rebalance them; ask when one is missing.
+- Never fill historical data from memory. Cite it in `sourceUrl`, or in `sourceNotes` for single values.
+- Angles are measured from vertical: 0 is a vertical plate.
+- `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
+  Review that diff before accepting it with `pnpm run test:run -u`.
+- After changing the ruleset, raise its `version`.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
 - Ids start with the faction (`german-...`, `soviet-union-...`) and are the lookup key everywhere: weapon
   references, descriptions and images. File names do not always match the id.
@@ -109,7 +101,6 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - TypeScript is strict, with `noUncheckedIndexedAccess`: indexed access may be `undefined`.
 - Function components with a default export. Style with MUI `sx` and the tokens in `src/theme.ts`.
 - Files usually start with a short block comment stating their purpose. Code and comments are in English.
-- Comments that mention `AGENT.md` refer to the data structure described in this file.
 
 ## Workflow
 

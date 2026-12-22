@@ -4,8 +4,7 @@
  */
 import { Box, Checkbox, FormControlLabel, Slider, TextField, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { WeaponType, WEAPON_TYPES } from '../../types/weapon';
-import type { FactionId } from '../../types/faction';
+import { type FactionId, WEAPON_TYPES, type WeaponType } from '../../domain/types';
 import type { NumericRange } from '../../hooks/useUnitData';
 import { factionColor } from '../../utils/factionColors';
 import { FilterSection, OptionRow, optionRowSx, toggleValue } from '../common/FilterSidebarPrimitives';

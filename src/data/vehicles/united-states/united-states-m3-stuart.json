@@ -41,37 +41,6 @@
   },
   "game": {
     "cost": 16,
-    "movement": {
-      "tactical": {
-        "road": 20,
-        "crossCountry": 13,
-        "rough": 5
-      },
-      "cruise": {
-        "road": 43,
-        "crossCountry": 22,
-        "rough": 10
-      },
-      "dash": {
-        "road": 58,
-        "crossCountry": 30,
-        "rough": 14
-      }
-    },
-    "armor": {
-      "front": {
-        "value": 5
-      },
-      "side": {
-        "value": 3
-      },
-      "rear": {
-        "value": 3
-      },
-      "exposed": {
-        "value": 1
-      }
-    },
     "resourceCosts": {
       "fuel": 3,
       "logistics": 3
@@ -91,9 +60,9 @@
     "keywords": [
       "radio"
     ],
+    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
-    "morale": 4,
-    "hitPoints": 8
+    "morale": 4
   }
 }

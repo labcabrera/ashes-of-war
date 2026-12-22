@@ -3,7 +3,7 @@
  */
 import { Box, Checkbox, FormControlLabel, TextField, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import type { FactionId } from '../../types/faction';
+import type { FactionId } from '../../domain/types';
 import { factionColor } from '../../utils/factionColors';
 import { FilterSection, OptionRow, optionRowSx, toggleValue } from '../common/FilterSidebarPrimitives';
 

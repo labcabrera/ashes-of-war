@@ -71,49 +71,36 @@ Build the production bundle:
 pnpm run build
 ```
 
-## Updating Game Data From Historical Data
+## Game Data and Balance
 
-Some catalogue entries store historical reference data and game-facing values in the same JSON file.
-This is currently used by vehicle-like entries under `src/data/vehicles` and towed weapon entries under `src/data/towed`.
+Each catalogue entry under `src/data` keeps its historical data (`historical`) apart from the game values set
+by hand (`game`). Everything else is calculated when the application loads, using the coefficients in
+`src/data/ruleset.json` and the formulas in `src/domain/ruleset`. No calculated value is stored.
 
-The transformation formulas live in `src/utils/conversions.ts`.
-The update flow recalculates only derived fields:
+- To correct a fact, edit `historical` and cite its source.
+- To change the balance, edit the ruleset and raise its `version`.
+- To make an exception for one entry, add it to `overrides` with a reason:
 
-- `game.movement`, when `historical.speedKmh.road` exists.
-- `game.armor`, when `historical.armor` exists.
+  ```json
+  "overrides": { "cost": { "value": 68, "reason": "Playtest of January 2027" } }
+  ```
 
-Manual balancing data is preserved, including `game.cost`, `game.organizationThreshold`, `game.casualtiesThreshold`, `game.resourceCosts`, `game.weapons`, and `game.keywords`.
-The formulas are intentionally a first draft for content authors; generated values should be reviewed before committing them.
-
-To update the JSON files in place:
+List every game value that changes with respect to a git revision before committing:
 
 ```bash
-pnpm run update:game-data
+pnpm run report:balance HEAD
 ```
 
-To preview the files that would change without writing anything:
+The tests validate all the data and compare the resulting values with `tests/fixtures/catalogue-values.txt`.
+After reviewing the changes, accept them with:
 
 ```bash
-pnpm run update:game-data --dry-run
-```
-
-To use the updater as a consistency check in CI or before a review:
-
-```bash
-pnpm run update:game-data --check
-```
-
-The `--check` mode exits with an error when any derived game data differs from the current historical conversion output.
-After updating data, run the normal validation commands:
-
-```bash
-pnpm run test:run
-pnpm run build
+pnpm run test:run -u
 ```
 
 ## Architecture Notes
 
 Ashes of War is intentionally frontend-only.
-Static game data lives in JSON files under `src/data`, domain types live under `src/types`, and route-level views live under `src/pages`.
+Static game data lives in JSON files under `src/data`, game logic and domain types live under `src/domain`, and route-level views live under `src/pages`.
 
 The army builder persists user-created lists through browser local storage, keeping the application deployable as static assets without server infrastructure.

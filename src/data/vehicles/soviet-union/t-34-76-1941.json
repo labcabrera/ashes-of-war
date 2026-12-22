@@ -44,37 +44,6 @@
   },
   "game": {
     "cost": 39,
-    "movement": {
-      "tactical": {
-        "road": 24,
-        "crossCountry": 18,
-        "rough": 9
-      },
-      "cruise": {
-        "road": 43,
-        "crossCountry": 32,
-        "rough": 16
-      },
-      "dash": {
-        "road": 54,
-        "crossCountry": 41,
-        "rough": 20
-      }
-    },
-    "armor": {
-      "front": {
-        "value": 5
-      },
-      "side": {
-        "value": 2
-      },
-      "rear": {
-        "value": 2
-      },
-      "exposed": {
-        "value": 1
-      }
-    },
     "resourceCosts": {
       "fuel": 5,
       "logistics": 5
@@ -86,9 +55,9 @@
         "type": "turret"
       }
     ],
+    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
-    "morale": 4,
-    "hitPoints": 8
+    "morale": 4
   }
 }

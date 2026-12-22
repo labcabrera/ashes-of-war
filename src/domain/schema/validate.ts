@@ -35,14 +35,15 @@ function companyUnitIds(rules: CompanyUnitRule[]): string[] {
 
 export function validateCatalogue(source: CatalogueSource): string[] {
   const errors: string[] = [];
-  /** Ids are unique across all kinds, since they are the lookup key everywhere. */
-  const seen = new Set<string>();
+  /** Units, weapons and companies are looked up by id separately, so they may share one. */
+  const seen: Record<string, Set<string>> = {};
 
-  const check = <T>(kind: string, schema: z.ZodType<T>, values: unknown[]): T[] => {
+  const check = <T>(kind: 'units' | 'weapons' | 'companies' | 'armyTypes', schema: z.ZodType<T>, values: unknown[]): T[] => {
+    const ids = (seen[kind] ??= new Set());
     return values.flatMap((value, index) => {
       const id = idOf(value, `${kind}[${index}]`);
-      if (seen.has(id)) errors.push(`${id}: id is repeated`);
-      seen.add(id);
+      if (ids.has(id)) errors.push(`${id}: id is repeated`);
+      ids.add(id);
       errors.push(...schemaErrors(schema, value, id));
       const result = schema.safeParse(value);
       return result.success ? [result.data] : [];
@@ -51,9 +52,9 @@ export function validateCatalogue(source: CatalogueSource): string[] {
 
   check('weapons', weaponEntrySchema, source.weapons);
   const units = [
-    ...check('infantry', infantryEntrySchema, source.infantry),
-    ...check('vehicles', vehicleEntrySchema, source.vehicles),
-    ...check('towed', towedEntrySchema, source.towed),
+    ...check('units', infantryEntrySchema, source.infantry),
+    ...check('units', vehicleEntrySchema, source.vehicles),
+    ...check('units', towedEntrySchema, source.towed),
   ];
   const companies = check('companies', companySchema, source.companies);
   check('armyTypes', armyTypeSchema, source.armyTypes);

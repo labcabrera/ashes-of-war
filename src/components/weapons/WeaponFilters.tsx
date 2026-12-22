@@ -3,7 +3,7 @@
  */
 import { Box, TextField } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import type { FactionId } from '../../types/faction';
+import type { FactionId } from '../../domain/types';
 import FactionSelect from '../factions/FactionSelect';
 
 interface Props {

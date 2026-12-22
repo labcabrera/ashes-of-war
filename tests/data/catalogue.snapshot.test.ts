@@ -3,8 +3,7 @@
  * coefficients never goes unnoticed. Review the diff before updating it with `vitest run -u`.
  */
 import { expect, it } from 'vitest';
-import { allUnits } from '../../src/data/units';
-import { allWeapons } from '../../src/data/weapons';
+import { allUnits, allWeapons } from '../../src/data/catalogue';
 
 const byId = <T extends { id: string }>(items: T[]) => [...items].sort((a, b) => a.id.localeCompare(b.id, 'en'));
 

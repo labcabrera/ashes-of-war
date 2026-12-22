@@ -24,23 +24,6 @@
   },
   "game": {
     "cost": 6,
-    "movement": {
-      "tactical": {
-        "road": 27,
-        "crossCountry": 20,
-        "rough": 10
-      },
-      "cruise": {
-        "road": 48,
-        "crossCountry": 36,
-        "rough": 18
-      },
-      "dash": {
-        "road": 60,
-        "crossCountry": 45,
-        "rough": 23
-      }
-    },
     "casualtiesThreshold": 3,
     "resourceCosts": {
       "fuel": 2,
@@ -50,9 +33,9 @@
       "open-topped",
       "transport-12"
     ],
+    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
-    "morale": 4,
-    "hitPoints": 8
+    "morale": 4
   }
 }

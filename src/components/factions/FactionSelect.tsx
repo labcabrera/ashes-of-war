@@ -1,7 +1,7 @@
 import { Box, FormControl, InputLabel, MenuItem, Select, SelectChangeEvent } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import factionsData from '../../data/factions/factions.json';
-import type { Faction, FactionId } from '../../types/faction';
+import type { FactionId } from '../../domain/types';
 import { factionFlagUrl } from '../../utils/images';
 
 interface Props {
@@ -13,6 +13,11 @@ interface Props {
   disabledFactionIds?: FactionId[];
   minWidth?: number;
   size?: 'small' | 'medium';
+}
+
+interface Faction {
+  id: FactionId;
+  label: string;
 }
 
 const factions = factionsData.factions as Faction[];

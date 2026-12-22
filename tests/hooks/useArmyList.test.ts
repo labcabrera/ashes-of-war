@@ -4,7 +4,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import armyTypesData from '../../src/data/army-types/army-types.json';
-import { allUnits } from '../../src/data/units';
+import { allUnits } from '../../src/data/catalogue';
 import { useArmyList } from '../../src/hooks/useArmyList';
 import type { Army, ArmyType } from '../../src/types/army';
 

@@ -3,7 +3,7 @@
  */
 import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Tooltip, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import type { CompanyType } from '../../types/company';
+import type { CompanyType } from '../../domain/types';
 import { factionColor } from '../../utils/factionColors';
 import { factionFlagUrl, unitTypeIconUrl } from '../../utils/images';
 import { useDisplaySettings } from '../../hooks/useDisplaySettings';

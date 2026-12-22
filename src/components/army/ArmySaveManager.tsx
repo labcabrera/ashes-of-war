@@ -21,7 +21,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useTranslation } from 'react-i18next';
 import { Army } from '../../types/army';
-import type { FactionId } from '../../types/faction';
+import type { FactionId } from '../../domain/types';
 import FactionSelect from '../factions/FactionSelect';
 
 interface Props {

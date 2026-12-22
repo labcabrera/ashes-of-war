@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import { useTranslation } from 'react-i18next';
-import type { Unit } from '../../types/unit';
+import type { Unit } from '../../domain/types';
 import { comparableUnits, unitComparisonCategory } from '../../utils/unitComparison';
 
 interface Props {

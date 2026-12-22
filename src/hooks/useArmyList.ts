@@ -5,8 +5,8 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { Army, ArmyBudget, ArmyNode, ArmyNodeKind, ArmyNodePosition, ArmyType } from '../types/army';
-import { Unit } from '../types/unit';
-import type { FactionId } from '../types/faction';
+import type { FactionId, Unit } from '../domain/types';
+import { allUnits } from '../data/catalogue';
 import { useLocalStorage } from './useLocalStorage';
 import {
   ARMIES_SCHEMA_VERSION,
@@ -14,7 +14,6 @@ import {
   isCurrentArmiesStore,
   migrateArmiesStore,
 } from './migrations/armies';
-import { allUnits } from '../data/units';
 
 const ARMIES_KEY = 'aow:armies';
 

@@ -20,7 +20,7 @@ import {
 } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Weapon } from '../../types/weapon';
+import type { Weapon } from '../../domain/types';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../../utils/images';
 
 interface Props {

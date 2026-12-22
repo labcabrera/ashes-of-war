@@ -3,7 +3,7 @@
  */
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import type { CompanySlotRole, CompanyType, CompanyUnitRule } from '../../types/company';
+import type { CompanySlotRole, CompanyType, CompanyUnitRule } from '../../domain/types';
 import { unitTypeIconUrl } from '../../utils/images';
 import { useDisplaySettings } from '../../hooks/useDisplaySettings';
 

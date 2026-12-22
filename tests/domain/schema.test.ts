@@ -141,7 +141,6 @@ describe('catalogue schemas', () => {
 
     expect(errorsOf({ weapons: [withTable({ penetrationTable: table })] })).toEqual([
       'gun: historical.ammunition.ap.penetrationAngleDeg is required with a table',
-      'gun: game.profiles.0.armourPenetration is calculated and must not be stored',
     ]);
   });
 

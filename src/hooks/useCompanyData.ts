@@ -3,9 +3,8 @@
  */
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { allCompanies } from '../data/companies';
-import type { CompanyType } from '../types/company';
-import type { FactionId } from '../types/faction';
+import { allCompanies } from '../data/catalogue';
+import type { CompanyType, FactionId } from '../domain/types';
 
 interface CompanyFilters {
   name: string;

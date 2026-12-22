@@ -1,4 +1,4 @@
-import type { FactionId } from '../types/faction';
+import type { FactionId } from '../domain/types';
 
 const FACTION_COLORS: Record<FactionId, string> = {
   german: '#5b7a9d',

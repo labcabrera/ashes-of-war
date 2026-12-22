@@ -2,7 +2,7 @@
  * Army domain types for Ashes of War.
  * Covers resource pools, army types, individual armies, and budget tracking.
  */
-import type { FactionId } from './faction';
+import type { FactionId } from '../domain/types';
 
 /** A named resource pool that limits how many of a particular resource type can be spent. */
 export interface ResourcePool {

@@ -16,9 +16,7 @@
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "migrate:unit-check-values": "node scripts/migrate-unit-check-values.mjs",
-    "set:unit-resilience": "node scripts/set-unit-resilience.mjs",
-    "update:game-data": "tsc src/utils/conversions.ts --target ES2022 --module ES2022 --moduleResolution bundler --outDir node_modules/.tmp/game-data-conversions --skipLibCheck && node scripts/update-game-data.mjs",
+    "report:balance": "node scripts/report-balance.ts",
     "create-release": "bash create-release.sh"
   },
   "dependencies": {
@@ -41,6 +39,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/uuid": "^10.0.0",

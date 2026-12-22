@@ -25,23 +25,6 @@
   },
   "game": {
     "cost": 12,
-    "movement": {
-      "tactical": {
-        "road": 43,
-        "crossCountry": 32,
-        "rough": 16
-      },
-      "cruise": {
-        "road": 76,
-        "crossCountry": 57,
-        "rough": 29
-      },
-      "dash": {
-        "road": 95,
-        "crossCountry": 71,
-        "rough": 36
-      }
-    },
     "casualtiesThreshold": 3,
     "resourceCosts": {
       "logistics": 5
@@ -61,9 +44,9 @@
     "keywords": [
       "reconnaissance"
     ],
+    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
-    "morale": 4,
-    "hitPoints": 8
+    "morale": 4
   }
 }

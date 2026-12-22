@@ -10,9 +10,9 @@ import ArmySaveManager from '../components/army/ArmySaveManager';
 import ArmyExportImport from '../components/army/ArmyExportImport';
 import ArmyHierarchyEditor from '../components/army/ArmyHierarchyEditor';
 import { Army, ArmyNode, ArmyType } from '../types/army';
-import type { FactionId } from '../types/faction';
+import type { FactionId } from '../domain/types';
+import { allUnits } from '../data/catalogue';
 import armyTypesData from '../data/army-types/army-types.json';
-import { allUnits } from '../data/units';
 
 const allArmyTypes = armyTypesData.armyTypes as unknown as ArmyType[];
 

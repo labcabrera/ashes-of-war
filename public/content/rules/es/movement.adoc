@@ -54,14 +54,14 @@ Terreno que no puede ser atravesado por unidades salvo excepciones muy puntuales
 
 Cada unidad tendrá definido el su perfil los diferentes valores de movimiento expresados en pulgadas para cada tipo de terreno. Por ejemplo, un tanque puede moverse a su velocidad táctica por carretera pero a una velocidad reducida por terreno accidentado.
 
-De este modo en el perfil de una unidad tendremos:
+Por ejemplo, el perfil de un Panzer IV Ausf. G es, en pulgadas:
 
 [cols="1,1,1,1", options="header"]
 |===
 |Velocidad |Road |CC |Rough
-|Tactical |8' |6' |3'
-|Cruise |16' |12' |6'
-|Dash |24' |18' |9'
+|Tactical |17" |7" |4"
+|Cruise |30" |13" |6"
+|Dash |38" |16" |8"
 |===
 
 == Vehículos
@@ -121,7 +121,15 @@ TODO
 
 == Cálculos de la velocidad de movimiento
 
-Los valores de movimiento generalmente se obtendrán a partir de una conversión de la velocidad real aplicando un coeficiente multiplicativo para adaptar las velocidades a la escala de juego en pulgadas.
+El movimiento de los vehículos se calcula a partir de sus velocidades históricas en km/h, multiplicadas por un coeficiente según el tipo de velocidad: 0,45 en _Tactical_, 0,8 en _Cruise_ y 1 en _Dash_. El resultado son pulgadas:
+
+* *Road*: usa la velocidad máxima en carretera.
+* *Cross-Country*: usa la velocidad máxima campo a través.
+* *Rough*: es la mitad del valor de _Cross-Country_.
+
+Por ejemplo, el Panzer IV Ausf. G alcanzaba 38 km/h en carretera y 16 km/h campo a través. En velocidad _Tactical_ mueve 38 × 0,45 = 17" por carretera, 16 × 0,45 = 7" en campo abierto y 4" en terreno accidentado.
+
+La infantería, las armas remolcadas y las aeronaves no se calculan: su movimiento se asigna a mano.
 
 == Ejemplos de velocidades de movimiento reales
 

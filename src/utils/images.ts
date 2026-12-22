@@ -1,5 +1,4 @@
-import type { FactionId } from '../types/faction';
-import type { UnitType } from '../types/unit';
+import type { FactionId, UnitType } from '../domain/types';
 import type { UnitTypeIconStyle } from '../hooks/useDisplaySettings';
 
 export function factionFlagUrl(faction: FactionId) {

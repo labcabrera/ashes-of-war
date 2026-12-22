@@ -4,7 +4,7 @@
  */
 import { v4 as uuidv4 } from 'uuid';
 import { Army, ArmyNode } from '../../types/army';
-import type { FactionId } from '../../types/faction';
+import type { FactionId } from '../../domain/types';
 import armyTypesData from '../../data/army-types/army-types.json';
 import { resolveUnitId } from './unit-ids';
 

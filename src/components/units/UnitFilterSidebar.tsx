@@ -15,8 +15,7 @@ import {
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import { useTranslation } from 'react-i18next';
-import { UnitType, UnitKeyword, UNIT_TYPES } from '../../types/unit';
-import type { FactionId } from '../../types/faction';
+import { type FactionId, UNIT_TYPES, type UnitKeyword, type UnitType } from '../../domain/types';
 import type { NumericRange } from '../../hooks/useUnitData';
 import { factionColor } from '../../utils/factionColors';
 import { formatUnitKeyword } from '../../utils/unitKeywords';

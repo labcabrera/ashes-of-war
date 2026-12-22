@@ -6,7 +6,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CompanyStructure from '../components/companies/CompanyStructure';
-import { allCompanies } from '../data/companies';
+import { allCompanies } from '../data/catalogue';
 import { factionFlagUrl, unitTypeIconUrl } from '../utils/images';
 import { useDisplaySettings } from '../hooks/useDisplaySettings';
 

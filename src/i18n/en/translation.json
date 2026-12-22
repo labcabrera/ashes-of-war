@@ -267,6 +267,11 @@
         "production": "Production",
         "unitsBuilt": "Units built",
         "source": "Source"
+      },
+      "toHit": "To hit",
+      "exceptions": {
+        "title": "Exceptions to the calculated values",
+        "calculated": "calculated: {{value}}"
       }
     },
     "keywords": {

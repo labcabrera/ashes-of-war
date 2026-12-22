@@ -1,7 +1,7 @@
 /**
  * Presentation helpers for dynamic unit rule keywords.
  */
-import type { UnitKeyword } from '../types/unit';
+import type { UnitKeyword } from '../domain/types';
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 

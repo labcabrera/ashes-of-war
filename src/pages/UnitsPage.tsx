@@ -31,10 +31,7 @@ import UnitList from '../components/units/UnitList';
 import WeaponFilterChips from '../components/weapons/WeaponFilterChips';
 import WeaponFilterSidebar from '../components/weapons/WeaponFilterSidebar';
 import WeaponList from '../components/weapons/WeaponList';
-import { Unit } from '../types/unit';
-import { Weapon } from '../types/weapon';
-import type { FactionId } from '../types/faction';
-import { weaponCatalogueEntryToWeapon } from '../data/weapons/adapter';
+import type { FactionId, Unit, Weapon } from '../domain/types';
 
 type CatalogueTab = 'units' | 'weapons';
 type ViewMode = 'cards' | 'table';
@@ -63,7 +60,7 @@ export default function UnitsPage() {
     isOutOfYear,
   } = useUnitData();
   const {
-    weapons: weaponEntries,
+    weapons,
     filters: weaponFilters,
     availableFactions: weaponAvailableFactions,
     yearBounds: weaponYearBounds,
@@ -89,10 +86,6 @@ export default function UnitsPage() {
     return sorted.slice(start, start + UNITS_PER_PAGE);
   }, [units, unitPage, viewMode]);
   const visibleUnits = viewMode === 'table' ? units : paginatedUnits;
-  const visibleWeapons = useMemo(
-    () => weaponEntries.map(weaponCatalogueEntryToWeapon),
-    [weaponEntries],
-  );
 
   function handleTabChange(value: CatalogueTab) {
     setSearchParams(value === 'weapons' ? { tab: 'weapons' } : {});
@@ -257,7 +250,7 @@ export default function UnitsPage() {
               onOpenFilters={isSidebarVisible ? undefined : () => setFilterDrawerOpen(true)}
             />
             <WeaponList
-              weapons={visibleWeapons}
+              weapons={weapons}
               selectedId={null}
               viewMode={viewMode}
               onSelect={handleWeaponSelect}

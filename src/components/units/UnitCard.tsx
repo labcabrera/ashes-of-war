@@ -5,7 +5,7 @@
 import { Box, Card, CardActionArea, CardContent, CardMedia, Chip, Tooltip, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Unit } from '../../types/unit';
+import type { Unit } from '../../domain/types';
 import { factionColor } from '../../utils/factionColors';
 import { factionFlagUrl, unitImageUrl } from '../../utils/images';
 

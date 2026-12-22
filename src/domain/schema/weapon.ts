@@ -103,11 +103,8 @@ export const weaponEntrySchema = weaponShape.superRefine((entry, ctx) => {
     }
   }
 
-  entry.game.profiles.forEach((item, index) => {
+  entry.game.profiles.forEach((item) => {
     const calculated = penetrationRows(entry.historical.ammunition?.[item.id]).length > 0;
-    if (calculated && item.armourPenetration !== undefined) {
-      report(['game', 'profiles', index, 'armourPenetration'], 'is calculated and must not be stored');
-    }
     if (!calculated && entry.overrides?.[item.id]) {
       report(['overrides', item.id], 'replaces a value that is not calculated');
     }

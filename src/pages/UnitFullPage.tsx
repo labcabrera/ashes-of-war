@@ -43,14 +43,10 @@ import { useState, type ReactNode } from 'react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
-import { infantryUnits } from '../data/infantry';
-import { allUnits } from '../data/units';
-import { vehicles } from '../data/vehicles';
-import { towedWeapons } from '../data/towed';
-import { allWeapons } from '../data/weapons';
+import UnitExceptions from '../components/units/UnitExceptions';
+import { allUnits, unitEntriesById, unitsById, weaponsById } from '../data/catalogue';
+import type { ArmorFacing, Unit, UnitType, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
 import { getDescription } from '../i18n/descriptions';
-import type { Armor, Unit, UnitType, UnitWeapon } from '../types/unit';
-import type { VehicleCatalogueEntry } from '../types/vehicle';
 import { unitImageUrl } from '../utils/images';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
@@ -69,15 +65,8 @@ const UNIT_ICONS = {
   aircraft: FlightIcon,
 } satisfies Record<UnitType, typeof MilitaryTechIcon>;
 
-const units = allUnits;
-const weapons = allWeapons;
-const vehicleCatalogue = [...vehicles, ...towedWeapons];
-
-type SourceJson = Record<string, unknown> & { id: string };
-const unitSources = infantryUnits as unknown as SourceJson[];
-
 function getWeapon(assignment: UnitWeapon) {
-  return weapons.find((weapon) => weapon.id === assignment.id);
+  return weaponsById.get(assignment.id);
 }
 
 function weaponLabel(assignment: UnitWeapon) {
@@ -88,7 +77,7 @@ function weaponHref(weaponId: string) {
   return `/weapons/${encodeURIComponent(weaponId)}`;
 }
 
-function armorRows(armorProfile: NonNullable<Unit['armor']>): Array<[string, Armor]> {
+function armorRows(armorProfile: NonNullable<Unit['armor']>): Array<[string, ArmorFacing]> {
   return [
     ['front', armorProfile.front],
     ['side', armorProfile.side],
@@ -296,13 +285,15 @@ function UnitProfileSection({ unit }: { unit: Unit }) {
           ))}
         </Stack>
       )}
+      <UnitExceptions unit={unit} />
     </Section>
   );
 }
 
-function HistoricalSpecsSection({ unit, entry }: { unit: Unit; entry?: VehicleCatalogueEntry }) {
+function HistoricalSpecsSection({ unit, entry }: { unit: Unit; entry?: UnitEntry }) {
   const { t } = useTranslation();
-  const historical = entry?.historical;
+  // Infantry and towed weapons use a subset of the fields of a vehicle.
+  const historical = entry?.historical as Partial<VehicleEntry['historical']> | undefined;
 
   const fields: Array<{ label: string; value: string }> = [];
   if (historical?.crew !== undefined) {
@@ -408,6 +399,11 @@ function HistoricalSpecsSection({ unit, entry }: { unit: Unit; entry?: VehicleCa
           {t('units.detail.historical.source')}
         </Button>
       )}
+      {historical?.sourceNotes && (
+        <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>
+          {historical.sourceNotes}
+        </Typography>
+      )}
     </Section>
   );
 }
@@ -461,7 +457,7 @@ export default function UnitFullPage() {
   const navigate = useNavigate();
   const { unitId } = useParams();
   const [compareDialogOpen, setCompareDialogOpen] = useState(false);
-  const unit = units.find((candidate) => candidate.id === unitId);
+  const unit = unitsById.get(unitId ?? '');
   const UnitIcon = unit ? UNIT_ICONS[unit.type] : MilitaryTechIcon;
 
   if (!unit) {
@@ -476,9 +472,7 @@ export default function UnitFullPage() {
   }
 
   const assignedWeapons = unit.weapons ?? [];
-  const vehicleEntry = vehicleCatalogue.find((vehicle) => vehicle.id === unit.id);
-  const unitSource = unitSources.find((source) => source.id === unit.id);
-  const sourceJson = unitSource ?? vehicleEntry ?? unit;
+  const entry = unitEntriesById.get(unit.id);
   const description =
     getDescription('units', unit.id, i18n.resolvedLanguage) ??
     getDescription('types', unit.type, i18n.resolvedLanguage);
@@ -608,7 +602,7 @@ export default function UnitFullPage() {
           </Stack>
         </Box>
 
-        <HistoricalSpecsSection unit={unit} entry={vehicleEntry} />
+        <HistoricalSpecsSection unit={unit} entry={entry} />
 
         {description && (
           <Section title={t('units.detail.description')} icon={DescriptionIcon}>
@@ -618,12 +612,12 @@ export default function UnitFullPage() {
           </Section>
         )}
 
-        <SourceJsonSection source={sourceJson} />
+        <SourceJsonSection source={entry} />
       </Stack>
       <UnitCompareDialog
         open={compareDialogOpen}
         unit={unit}
-        units={units}
+        units={allUnits}
         onClose={() => setCompareDialogOpen(false)}
         onView={(target) => {
           setCompareDialogOpen(false);

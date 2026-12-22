@@ -34,8 +34,7 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import { useTranslation } from 'react-i18next';
 import ArmyNodeDialog from './ArmyNodeDialog';
 import type { Army, ArmyNode, ArmyNodeKind } from '../../types/army';
-import type { FactionId } from '../../types/faction';
-import type { Unit, UnitType } from '../../types/unit';
+import type { FactionId, Unit, UnitType } from '../../domain/types';
 import { factionFlagUrl, unitImageUrl } from '../../utils/images';
 
 type FormationKind = Exclude<ArmyNodeKind, 'army' | 'unit'>;

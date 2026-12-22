@@ -20,17 +20,14 @@ import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { Unit, UnitWeapon } from '../../types/unit';
-import { Weapon } from '../../types/weapon';
-import { weaponCatalogueEntries } from '../../data/weapons';
+import type { Unit, UnitWeapon, Weapon } from '../../domain/types';
+import { weaponEntriesById } from '../../data/catalogue';
 import { getDescription } from '../../i18n/descriptions';
 
 interface Props {
   weapon: Weapon | null;
   units: Unit[];
 }
-
-const catalogueEntriesById = new Map(weaponCatalogueEntries.map((entry) => [entry.id, entry]));
 
 function weaponAssignments(unit: Unit): UnitWeapon[] {
   return unit.weapons ?? [];
@@ -56,7 +53,7 @@ export default function WeaponDetail({ weapon, units }: Props) {
   const description = weapon
     ? getDescription('weapons', weapon.id, i18n.resolvedLanguage)
     : undefined;
-  const catalogueEntry = weapon ? catalogueEntriesById.get(weapon.id) : undefined;
+  const catalogueEntry = weapon ? weaponEntriesById.get(weapon.id) : undefined;
   const historical = catalogueEntry?.historical;
   const ammunitionEntries = Object.entries(historical?.ammunition ?? {});
   const hasPenetration = Boolean(weapon?.profiles.some((profile) => profile.armourPenetration !== undefined));

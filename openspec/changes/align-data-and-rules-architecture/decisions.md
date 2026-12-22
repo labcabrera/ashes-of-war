@@ -30,3 +30,13 @@ Errors noticed and **not** changed, because they need a decision or a better sou
 - Inclinations must be below 90 degrees, which would have caught the IS-1 error.
 - `reviewedAt` is required only with historical data: infantry has none, and no date was invented for it.
 - Vehicles need a weight, since it decides how easy they are to hit.
+
+## 3. Movement and armour
+
+- **Cross-country movement drops**, as planned: a Panzer IV G goes from 13 to 7 inches at tactical speed. Nothing
+  else changed except road movement of the US vehicles, whose old values were not calculated.
+- **Review: the root CSV files were deleted.** `weapons.csv` had reference rows for guns that are not in the
+  catalogue (US 90 mm M3 and M2HB, British QF 75 mm, 17-pounder and BESA, Soviet DShK and DT). They can be
+  recovered with `git show 6e3f0da:weapons.csv`.
+- The three data scripts were deleted. The balance report cannot read revisions before this group.
+- Aircraft, infantry and towed weapons keep hand-written movement.

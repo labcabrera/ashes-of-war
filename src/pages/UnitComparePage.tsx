@@ -25,10 +25,8 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { allUnits } from '../data/units';
-import { allWeapons } from '../data/weapons';
-import type { Armor, Unit, UnitWeapon } from '../types/unit';
-import type { Weapon } from '../types/weapon';
+import { allUnits, allWeapons } from '../data/catalogue';
+import type { ArmorFacing, Unit, UnitWeapon, Weapon } from '../domain/types';
 import { areComparableUnits, unitComparisonCategory } from '../utils/unitComparison';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
@@ -43,7 +41,7 @@ function weaponById(id: string): Weapon | undefined {
   return weapons.find((weapon) => weapon.id === id);
 }
 
-function armourRows(unit: Unit): Array<[string, Armor | undefined]> {
+function armourRows(unit: Unit): Array<[string, ArmorFacing | undefined]> {
   return [
     ['front', unit.armor?.front],
     ['side', unit.armor?.side],

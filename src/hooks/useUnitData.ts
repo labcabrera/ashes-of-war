@@ -4,9 +4,8 @@
  */
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Unit, UnitType, UnitKeyword, UNIT_TYPES } from '../types/unit';
-import { allUnits } from '../data/units';
-import type { FactionId } from '../types/faction';
+import { type FactionId, UNIT_TYPES, type Unit, type UnitKeyword, type UnitType } from '../domain/types';
+import { allUnits } from '../data/catalogue';
 
 export interface NumericRange {
   min: number;

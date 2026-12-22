@@ -6,8 +6,7 @@ import { Box, Chip } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from 'react-i18next';
-import { UnitType, UnitKeyword } from '../../types/unit';
-import type { FactionId } from '../../types/faction';
+import type { FactionId, UnitKeyword, UnitType } from '../../domain/types';
 import type { NumericRange } from '../../hooks/useUnitData';
 import { formatUnitKeyword } from '../../utils/unitKeywords';
 

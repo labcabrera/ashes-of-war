@@ -32,17 +32,13 @@ import SpeedIcon from '@mui/icons-material/Speed';
 import { type ReactNode } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { allUnits } from '../data/units';
-import { allWeapons, weaponCatalogueEntries } from '../data/weapons';
+import { allUnits, allWeapons, weaponEntriesById } from '../data/catalogue';
+import type { Unit, UnitWeapon, Weapon } from '../domain/types';
 import { getDescription } from '../i18n/descriptions';
-import type { Unit, UnitWeapon } from '../types/unit';
-import type { Weapon } from '../types/weapon';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../utils/images';
 
 const weapons = allWeapons;
 const units = allUnits;
-const catalogueEntriesById = new Map(weaponCatalogueEntries.map((entry) => [entry.id, entry]));
-
 function weaponAssignments(unit: Unit): UnitWeapon[] {
   return unit.weapons ?? [];
 }
@@ -178,7 +174,7 @@ function WeaponProfilesSection({ weapon }: { weapon: Weapon }) {
 
 function HistoricalSection({ weapon }: { weapon: Weapon }) {
   const { t } = useTranslation();
-  const historical = catalogueEntriesById.get(weapon.id)?.historical;
+  const historical = weaponEntriesById.get(weapon.id)?.historical;
   const ammunitionEntries = Object.entries(historical?.ammunition ?? {});
 
   if (!historical) return null;
@@ -384,7 +380,7 @@ export default function WeaponFullPage() {
     );
   }
 
-  const catalogueEntry = catalogueEntriesById.get(weapon.id);
+  const catalogueEntry = weaponEntriesById.get(weapon.id);
   const description = getDescription('weapons', weapon.id, i18n.resolvedLanguage);
   const faction = weaponFactionId(weapon.id);
   const factionLabel = faction ? t(`factions.${faction}`, faction) : undefined;

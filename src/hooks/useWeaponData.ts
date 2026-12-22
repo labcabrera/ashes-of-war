@@ -4,10 +4,8 @@
  */
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { weaponCatalogueEntries } from '../data/weapons';
-import { WeaponType, WEAPON_TYPES } from '../types/weapon';
-import type { WeaponCatalogueEntry } from '../types/weapon-catalogue';
-import type { FactionId } from '../types/faction';
+import { allWeapons } from '../data/catalogue';
+import { type FactionId, WEAPON_TYPES, type Weapon, type WeaponType } from '../domain/types';
 import type { NumericRange } from './useUnitData';
 
 interface WeaponFilters {
@@ -19,7 +17,7 @@ interface WeaponFilters {
 }
 
 interface UseWeaponDataResult {
-  weapons: WeaponCatalogueEntry[];
+  weapons: Weapon[];
   filters: WeaponFilters;
   availableFactions: FactionId[];
   yearBounds: NumericRange;
@@ -29,12 +27,12 @@ interface UseWeaponDataResult {
   setFactions: (factions: FactionId[]) => void;
   setTypes: (types: WeaponType[]) => void;
   setYearRange: (range: [number, number]) => void;
-  isOutOfYear: (weapon: WeaponCatalogueEntry) => boolean;
+  isOutOfYear: (weapon: Weapon) => boolean;
 }
 
-const availableFactions = [...new Set(weaponCatalogueEntries.map((w) => w.faction))].sort() as FactionId[];
+const availableFactions = [...new Set(allWeapons.map((w) => w.faction))].sort() as FactionId[];
 
-const YEAR_BOUNDS: NumericRange = weaponCatalogueEntries.reduce(
+const YEAR_BOUNDS: NumericRange = allWeapons.reduce(
   (bounds, weapon) => ({
     min: Math.min(bounds.min, weapon.from),
     max: Math.max(bounds.max, weapon.to),
@@ -43,7 +41,7 @@ const YEAR_BOUNDS: NumericRange = weaponCatalogueEntries.reduce(
 );
 
 /** Returns whether a weapon matches every filter, optionally ignoring the weapon type filter. */
-function matchesFilters(weapon: WeaponCatalogueEntry, filters: WeaponFilters, skipTypes = false): boolean {
+function matchesFilters(weapon: Weapon, filters: WeaponFilters, skipTypes = false): boolean {
   const normalizedName = filters.name.trim().toLocaleLowerCase();
   if (normalizedName && !weapon.name.toLocaleLowerCase().includes(normalizedName)) return false;
   if (filters.factions.length > 0 && !filters.factions.includes(weapon.faction)) return false;
@@ -71,11 +69,11 @@ export function useWeaponData(): UseWeaponDataResult {
   const setYearRange = ([yearFrom, yearTo]: [number, number]) =>
     setFilters((prev) => ({ ...prev, yearFrom, yearTo }));
 
-  const isOutOfYear = (weapon: WeaponCatalogueEntry): boolean =>
+  const isOutOfYear = (weapon: Weapon): boolean =>
     weapon.to < filters.yearFrom || weapon.from > filters.yearTo;
 
   const weapons = useMemo(() => {
-    return weaponCatalogueEntries
+    return allWeapons
       .filter((weapon) => matchesFilters(weapon, filters))
       .sort((a, b) => {
         const typeA = t(`weapons.types.${a.type}`);
@@ -86,7 +84,7 @@ export function useWeaponData(): UseWeaponDataResult {
   }, [filters, t]);
 
   const { typeCounts, totalCount } = useMemo(() => {
-    const matching = weaponCatalogueEntries.filter((weapon) => matchesFilters(weapon, filters, true));
+    const matching = allWeapons.filter((weapon) => matchesFilters(weapon, filters, true));
     const counts = Object.fromEntries(WEAPON_TYPES.map((type) => [type, 0])) as Record<WeaponType, number>;
     for (const weapon of matching) counts[weapon.type] += 1;
     return { typeCounts: counts, totalCount: matching.length };

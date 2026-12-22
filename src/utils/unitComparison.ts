@@ -1,7 +1,7 @@
 /**
  * Helpers for grouping units that can be compared in the catalogue.
  */
-import type { Unit, UnitType } from '../types/unit';
+import type { Unit, UnitType } from '../domain/types';
 
 export type UnitComparisonCategory = 'infantry' | 'vehicle' | 'towed' | 'aircraft';
 
