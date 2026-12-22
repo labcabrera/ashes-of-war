@@ -49,7 +49,6 @@
   },
   "common": {
     "asciidoc": {
-      "toc-title": "Contents",
       "note-caption": "Note",
       "tip-caption": "Tip",
       "important-caption": "Important",
@@ -121,10 +120,15 @@
     "about": "Created as an open rules system for strategy-game fans and Second World War history enthusiasts.",
     "copyright": "© {{year}} Ashes of War"
   },
+  "reading": {
+    "sections": "On this page",
+    "previous": "Previous",
+    "next": "Next",
+    "notFound": "Text not found",
+    "notFoundHint": "It may have been moved or renamed. Choose another one from the list."
+  },
   "rules": {
-    "title": "Rules",
     "chapters": "Chapters",
-    "selectChapter": "Select a chapter to read",
     "subchapters": "Subchapters",
     "chapter": {
       "introduction": "Introduction",
@@ -153,7 +157,6 @@
     "title": "Historical Wiki",
     "description": "World War II unit and formation structures.",
     "articles": "Articles",
-    "openArticles": "Open Wiki articles",
     "article": {
       "germanCompanies": "German companies",
       "sovietCompanies": "Soviet companies",

@@ -49,7 +49,6 @@
   },
   "common": {
     "asciidoc": {
-      "toc-title": "Contenido",
       "note-caption": "Nota",
       "tip-caption": "Consejo",
       "important-caption": "Importante",
@@ -121,10 +120,15 @@
     "about": "Creado como sistema de reglas abierto para aficionados a los juegos de estrategia y a la historia de la Segunda Guerra Mundial.",
     "copyright": "© {{year}} Ashes of War"
   },
+  "reading": {
+    "sections": "En esta página",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "notFound": "Texto no encontrado",
+    "notFoundHint": "Puede que se haya movido o que tenga otro nombre. Elige otro de la lista."
+  },
   "rules": {
-    "title": "Reglamento",
     "chapters": "Reglamento",
-    "selectChapter": "Selecciona un capítulo para leer",
     "subchapters": "Subcategorías",
     "chapter": {
       "introduction": "Introducción",
@@ -153,7 +157,6 @@
     "title": "Wiki histórica",
     "description": "Estructuras de unidades y formaciones de la Segunda Guerra Mundial.",
     "articles": "Entradas",
-    "openArticles": "Abrir entradas de la wiki",
     "article": {
       "germanCompanies": "Compañías alemanas",
       "sovietCompanies": "Compañías soviéticas",

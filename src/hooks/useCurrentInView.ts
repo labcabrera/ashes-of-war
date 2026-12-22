@@ -1,17 +1,19 @@
 /**
- * useCurrentInView - ref of a row that scrolls sideways, which shows its current element (`aria-current`).
+ * useCurrentInView - ref of a list that scrolls on its own, which keeps its current element (`aria-current`) in sight.
  */
 import { useLayoutEffect, useRef } from 'react';
 
-export function useCurrentInView(current: string | null) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useCurrentInView(current: string | undefined) {
+  const ref = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    const row = ref.current;
-    const element = row?.querySelector('[aria-current]');
-    if (!row || !element) return;
-    // Only the row moves: scrollIntoView would also move the page.
-    const { left, width } = element.getBoundingClientRect();
-    row.scrollLeft += left + width / 2 - (row.getBoundingClientRect().left + row.clientWidth / 2);
+    const list = ref.current;
+    const element = list?.querySelector('[aria-current]');
+    if (!list || !element) return;
+    const box = element.getBoundingClientRect();
+    const { top } = list.getBoundingClientRect();
+    if (box.top >= top && box.bottom <= top + list.clientHeight) return;
+    // Only the list moves: scrollIntoView would also move the page.
+    list.scrollTop += box.top + box.height / 2 - (top + list.clientHeight / 2);
   }, [current]);
   return ref;
 }

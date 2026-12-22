@@ -16,6 +16,23 @@ asciidoctor.Extensions.register(function () {
   });
 });
 
+/** A heading of a text that can be linked: 2 for a section, 3 for a subsection. */
+export interface TextSection {
+  id: string;
+  title: string;
+  level: 2 | 3;
+}
+
+/** The sections of a converted text. */
+export function sectionsOf(html: string): TextSection[] {
+  const headings = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('h2[id], h3[id]');
+  return Array.from(headings, ({ id, textContent, tagName }) => ({
+    id,
+    title: textContent?.trim() ?? '',
+    level: tagName === 'H2' ? 2 : 3,
+  }));
+}
+
 /**
  * Converts an AsciiDoc source string to an HTML string using the official
  * Asciidoctor.js library. Safe mode is used to restrict potentially dangerous
@@ -24,13 +41,14 @@ asciidoctor.Extensions.register(function () {
 export function convertToHtml(source: string, t: TFunction): string {
   // Labels that Asciidoctor writes itself, in English by default. A document can still set its own.
   const labels = Object.fromEntries(
-    ['toc-title', 'note-caption', 'tip-caption', 'important-caption', 'caution-caption', 'warning-caption']
+    ['note-caption', 'tip-caption', 'important-caption', 'caution-caption', 'warning-caption']
       .map((name) => [name, `${t(`common.asciidoc.${name}`)}@`]),
   );
   return asciidoctor.convert(source, {
     safe: 'safe',
     // Without the icon font, which the application does not have, the labels are written.
-    attributes: { showtitle: true, 'icons!': '', ...labels },
+    // The page shows its own list of sections, so the one of the documents is turned off.
+    attributes: { showtitle: true, 'icons!': '', 'toc!': '', ...labels },
   }) as string;
 }
 
@@ -46,8 +64,10 @@ export const asciidocSx = {
   // ── Headings ───────────────────────────────────────────────────────────────
   // h1 = document title (= in AsciiDoc)
   '& h1, & h2, & h3': { overflowWrap: 'anywhere' },
-  // Room for what stays at the top: the header and, on a phone, the list of chapters.
-  '& h2, & h3, & h4, & h5': { scrollMarginTop: { xs: 176, md: 84 } },
+  // Room for what stays at the top: the header and, on narrow screens, the reading bar.
+  '& h2, & h3, & h4, & h5': { scrollMarginTop: { xs: 132, lg: 84 } },
+  // About 75 characters per line: `ch` is the width of a zero, wider than most letters. Tables use the whole panel.
+  '& .paragraph, & .ulist, & .olist, & .dlist, & .admonitionblock, & .listingblock, & .literalblock': { maxWidth: '61ch' },
   '& h1': { typography: 'h1', mt: 0, mb: 2.5 },
   // h2 = top-level section (==): strong visual break between major rule sections
   '& h2': { typography: 'h2', fontSize: { sm: '2rem' }, mt: 5, mb: 1.75, pt: 2, borderTop: '3px solid', borderTopColor: 'secondary.main' },
@@ -88,6 +108,9 @@ export const asciidocSx = {
   '& table.tableblock': { display: { xs: 'block', md: 'table' }, overflowX: 'auto' },
   '& table': { borderCollapse: 'collapse', width: '100%', mb: 2.5, fontSize: '0.98rem' },
   '& td, & th': { border: 1, borderColor: 'divider', p: '8px 12px', verticalAlign: 'top' },
+  // Asciidoctor writes the text of each cell as a paragraph.
+  '& td p': { my: 0 },
+  '& td p + p, & td .paragraph + *': { mt: 1 },
   '& th': { fontWeight: 700, bgcolor: 'background.default' },
   '& tr:nth-of-type(even) td': { bgcolor: 'action.hover' },
   '& hr': { borderColor: 'divider', my: 2 },
@@ -137,20 +160,6 @@ export const asciidocSx = {
   '& .admonitionblock.warning': {
     borderColor: 'error.main',
     '& td.icon': { color: 'error.main' },
-  },
-  '& #toc': {
-    display: 'inline-block',
-    minWidth: 200,
-    bgcolor: 'background.default',
-    border: 1,
-    borderColor: 'divider',
-    borderRadius: 1,
-    p: 2,
-    mb: 3,
-    '& #toctitle': { fontWeight: 700, mb: 1, fontSize: '1rem' },
-    '& ul': { pl: 2, mb: 0 },
-    '& li': { mb: 0.35, lineHeight: 1.55 },
-    '& a': { fontSize: '0.98rem', color: 'text.secondary', textDecoration: 'none', '&:hover': { color: 'info.main', textDecoration: 'underline' } },
   },
   '& .sect1': { mb: 3 },
   '& .sect2': { mb: 2 },

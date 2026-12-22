@@ -31,7 +31,7 @@ const withTexts = (preload: (params: Params, language: string) => Promise<void>)
 const rulesPage = {
   ...page(() => import('./pages/RulesChapterPage')),
   ...withTexts(({ chapterId, subchapterId }, language) =>
-    preloadChapter([chapterId, subchapterId].filter((id) => id !== undefined), language)),
+    preloadChapter([chapterId, subchapterId].filter(Boolean).join('/'), language)),
 };
 const wikiTexts = withTexts(({ articleId }, language) => preloadArticle(articleId, language));
 
