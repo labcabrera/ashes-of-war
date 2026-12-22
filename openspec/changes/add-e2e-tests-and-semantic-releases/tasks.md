@@ -8,11 +8,11 @@
 
 ## 2. Browser tests: coverage
 
-- [ ] 2.1 Test every page in both languages with addresses taken from the data; verify it fails, naming the address, when a translation is removed
-- [ ] 2.2 Test the army builder: both modes, filling a slot with the keyboard, missing units, reload, export and import; verify on both sizes
-- [ ] 2.3 Test saved data with fixtures of 0.1.1, of each later format and of an unknown version; verify units and quantities, and that unknown data is untouched
-- [ ] 2.4 Test the unit search with a shared address, the change of language and the printable list; verify on both sizes
-- [ ] 2.5 Run the whole suite three times in a row; verify that there are no failures or retries, and note its duration
+- [x] 2.1 Test every page in both languages with addresses taken from the data; verify it fails, naming the address, when a translation is removed
+- [x] 2.2 Test the army builder: both modes, filling a slot with the keyboard, missing units, reload, export and import; verify on both sizes
+- [x] 2.3 Test saved data with fixtures of 0.1.1, of each later format and of an unknown version; verify units and quantities, and that unknown data is untouched
+- [x] 2.4 Test the unit search with a shared address, the change of language and the printable list; verify on both sizes
+- [x] 2.5 Run the whole suite three times in a row; verify that there are no failures or retries, and note its duration (about 30 s each on 16 cores)
 
 ## 3. Browser tests: CI
 

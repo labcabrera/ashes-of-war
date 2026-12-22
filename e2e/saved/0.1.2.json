@@ -1,0 +1,88 @@
+{
+  "_version": 4,
+  "armies": [
+    {
+      "id": "saved",
+      "name": "Kursk 0.1.2",
+      "armyTypeId": "custom-german",
+      "faction": "german",
+      "pointBudget": 750,
+      "year": 1943,
+      "nodes": [
+        {
+          "id": "n0",
+          "kind": "army",
+          "label": "Kursk 0.1.2",
+          "parentId": null
+        },
+        {
+          "id": "n1",
+          "parentId": "n0",
+          "kind": "company",
+          "label": "1. Kompanie",
+          "companyTypeId": "german-infantry-company"
+        },
+        {
+          "id": "n2",
+          "parentId": "n1",
+          "kind": "platoon",
+          "label": "1. Zug"
+        },
+        {
+          "id": "n3",
+          "kind": "unit",
+          "label": "Kompanietrupp (HQ)",
+          "parentId": "n1",
+          "unitId": "german-kompanietrupp",
+          "quantity": 1,
+          "slotId": "company-hq"
+        },
+        {
+          "id": "n4",
+          "kind": "unit",
+          "label": "Wehrmacht Grenadier Squad",
+          "parentId": "n2",
+          "unitId": "german-wehrmacht-grenadier-squad",
+          "quantity": 1,
+          "slotId": "rifle-sections"
+        },
+        {
+          "id": "n5",
+          "kind": "unit",
+          "label": "Wehrmacht Grenadier Squad",
+          "parentId": "n2",
+          "unitId": "german-wehrmacht-grenadier-squad",
+          "quantity": 1,
+          "slotId": "rifle-squads"
+        },
+        {
+          "id": "n6",
+          "kind": "unit",
+          "label": "MG42 Team",
+          "parentId": "n1",
+          "unitId": "german-mg42-team",
+          "quantity": 1,
+          "slotId": "rifle-squads"
+        },
+        {
+          "id": "n7",
+          "kind": "unit",
+          "label": "Tiger I",
+          "parentId": "n1",
+          "unitId": "german-tiger-i",
+          "quantity": 1
+        },
+        {
+          "id": "n8",
+          "kind": "unit",
+          "label": "Wehrmacht Sniper Team",
+          "parentId": "n0",
+          "unitId": "german-sniper-01",
+          "quantity": 1
+        }
+      ],
+      "savedAt": "2026-12-22T12:00:00.000Z",
+      "rulesetVersion": "0.2.0"
+    }
+  ]
+}

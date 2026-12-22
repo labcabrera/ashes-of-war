@@ -1,0 +1,67 @@
+{
+  "_version": 2,
+  "armies": [
+    {
+      "id": "saved",
+      "name": "Stalingrad 0.1.1",
+      "armyTypeId": "ussr-stalingrad",
+      "savedAt": "2026-05-30T12:00:00.000Z",
+      "nodes": [
+        {
+          "id": "n0",
+          "kind": "army",
+          "label": "Stalingrad 0.1.1",
+          "parentId": null,
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "company",
+          "label": "Guards",
+          "parentId": "n0",
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "platoon",
+          "label": "First platoon",
+          "parentId": "n1",
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "unit",
+          "label": "Guards spearhead",
+          "parentId": "n2",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "unitId": "soviet-is-2",
+          "quantity": 2
+        },
+        {
+          "id": "n4",
+          "kind": "unit",
+          "label": "Rifles",
+          "parentId": "n0",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "unitId": "soviet-rifle-squad",
+          "quantity": 3
+        }
+      ]
+    }
+  ]
+}
