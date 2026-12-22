@@ -1,0 +1,61 @@
+{
+  "id": "soviet-union-t-34-76-1941",
+  "name": "T-34-76 (1941)",
+  "type": "tank",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1944,
+  "reviewedAt": "2026-06-11",
+  "historical": {
+    "manufacturer": "Plant No. 183 (Kharkiv) / STZ (Stalingrad) / Plant No. 112 (Gorky)",
+    "modelFamily": "T-34",
+    "crew": 4,
+    "combatWeightTons": 28,
+    "engine": "V-2-34 V12 diesel, 500 PS",
+    "unitsBuilt": 3014,
+    "productionStart": 1941,
+    "productionEnd": 1941,
+    "speedKmh": {
+      "road": 54,
+      "offRoad": 22,
+      "sustainedMarch": 40
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 52,
+        "inclinationDeg": 0,
+        "notes": "Sloped glacis plate."
+      },
+      "side": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Hull roof and floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/T-34"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-f-32-76-2",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

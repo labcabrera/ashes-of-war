@@ -1,0 +1,69 @@
+{
+  "id": "german-sd-kfz-231",
+  "name": "Sd.Kfz. 231",
+  "type": "mechanised",
+  "faction": "german",
+  "from": 1937,
+  "to": 1943,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Büssing-NAG",
+    "modelFamily": "Sd.Kfz. 231 (8-Rad)",
+    "crew": 4,
+    "combatWeightTons": 8.3,
+    "engine": "Büssing-NAG L8V-GS, 155 PS",
+    "unitsBuilt": 607,
+    "productionStart": 1936,
+    "productionEnd": 1942,
+    "speedKmh": {
+      "road": 85,
+      "offRoad": 30,
+      "sustainedMarch": 50
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 18,
+        "inclinationDeg": 20
+      },
+      "side": {
+        "thicknessMM": 8,
+        "inclinationDeg": 15
+      },
+      "rear": {
+        "thicknessMM": 10,
+        "inclinationDeg": 15
+      },
+      "exposed": {
+        "thicknessMM": 6,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._231_(8-Rad)"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-38",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "reconnaissance"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

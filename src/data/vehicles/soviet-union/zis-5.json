@@ -1,0 +1,39 @@
+{
+  "id": "soviet-union-zis-5",
+  "name": "ZIS-5",
+  "type": "mechanised",
+  "faction": "soviet-union",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-06-11",
+  "historical": {
+    "manufacturer": "ZIS (Moscow Automobile Plant)",
+    "modelFamily": "ZIS-5",
+    "crew": 2,
+    "combatWeightTons": 3.1,
+    "engine": "ZIS-5 inline-6 petrol, 73 PS",
+    "unitsBuilt": 1000000,
+    "productionStart": 1933,
+    "productionEnd": 1948,
+    "speedKmh": {
+      "road": 60,
+      "offRoad": 25,
+      "sustainedMarch": 45
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/ZIS-5"
+  },
+  "game": {
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 2,
+      "logistics": 2
+    },
+    "keywords": [
+      "open-topped",
+      "transport-12"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

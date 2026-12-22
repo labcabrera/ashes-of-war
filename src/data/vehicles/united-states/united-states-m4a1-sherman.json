@@ -1,0 +1,63 @@
+{
+  "id": "united-states-m4a1-sherman",
+  "name": "M4A1 Sherman",
+  "type": "tank",
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-06-28",
+  "historical": {
+    "manufacturer": "Lima Locomotive Works / Pressed Steel Car / Pacific Car and Foundry / Montreal Locomotive Works",
+    "modelFamily": "M4 Sherman",
+    "crew": 5,
+    "combatWeightTons": 30.3,
+    "engine": "Continental R975 C1, 400 hp",
+    "unitsBuilt": 6281,
+    "productionStart": 1942,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 39,
+      "offRoad": 24,
+      "sustainedMarch": 34
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 51,
+        "inclinationDeg": 56
+      },
+      "side": {
+        "thicknessMM": 38,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 38,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 25,
+        "inclinationDeg": 0
+      }
+    },
+    "sourceUrl": "https://afvdatabase.com/usa/m4sherman.html",
+    "sourceNotes": "Off-road speed is that of the M4, which has the same engine and weight: https://www.quartermastersection.com/american/afvs/160/M4Medium."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-75mm-m3",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

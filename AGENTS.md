@@ -1,0 +1,119 @@
+# AGENTS.md
+
+Ashes of War: public companion web app for a World War II miniatures wargame. It holds the game rules, a
+wiki, a catalogue of units, weapons and companies, and an army builder. The rules are still being
+designed, so rules, formulas and game values change often. See `README.md` for an overview.
+
+## Hard constraints
+
+- Static site only: no backend, user accounts or external services.
+- User data lives only in the browser (`localStorage`). A careless schema change destroys saved armies.
+- The UI is bilingual (English and Spanish).
+
+## Commands
+
+Use Node.js 26 (`.nvmrc`) and pnpm. Do not use npm or add a `package-lock.json`.
+Pass script arguments without `--`: pnpm forwards it to the script.
+
+```bash
+pnpm install          # install dependencies
+pnpm run dev          # dev server on http://localhost:5173
+pnpm run lint         # ESLint
+pnpm run test:run     # Vitest, single run (pnpm test starts watch mode)
+pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
+pnpm run build        # type check (tsc -b) and production bundle
+pnpm run report:balance HEAD   # list game values that differ from a git revision
+```
+
+`make help` lists the Makefile targets. The usual ones are `make build`, `make lint`, `make test`, `make check` (the three of
+them), `make dev-serve` and `make compose-up` (production bundle in Docker). The Makefile only wraps pnpm, Docker and
+`scripts/`: keep its sections and name prefixes, and put longer logic in a script.
+
+Lint, tests and build must pass before a change is done. Vitest does not type check; the build does.
+
+Only run these when explicitly asked:
+
+- `scripts/aws-deploy.sh` (`make release-deploy`): empties the production bucket before uploading.
+- `scripts/create-release.sh` (`make release-create`): git-flow release; commits, merges and tags.
+
+## Where things live
+
+| Path | Contents |
+| --- | --- |
+| `src/App.tsx`, `src/pages` | Router and route-level views |
+| `src/components/<area>` | Components grouped by feature |
+| `src/hooks` | State, filters and persistence |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists). No React, DOM or app imports |
+| `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
+| `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
+| `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
+| `tests/` | Vitest tests |
+
+## Game data
+
+One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use the `FactionId` values
+(`german`, `soviet-union`, `united-states`...). New files are picked up automatically.
+
+- `historical` holds sourced facts, `game` the values set by hand and `overrides` the exceptions to calculated
+  values, each with a reason. The schemas in `src/domain/schema` define every kind; types are inferred from them.
+- `deriveCatalogue` (`src/domain/ruleset`) calculates the rest with the coefficients of `src/data/ruleset.json`.
+  `calculated.ts` decides which values are calculated for an entry. Never store one of them: validation fails.
+- Components use `allUnits` and `allWeapons` from `src/data/catalogue.ts`; use the raw entries only to show
+  historical data.
+- Hand-written game values are balanced by the owner: do not invent or rebalance them; ask when one is missing.
+- Never fill historical data from memory. Cite it in `sourceUrl`, or in `sourceNotes` for single values.
+- Angles are measured from vertical: 0 is a vertical plate.
+- `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
+  Review that diff before accepting it with `pnpm run test:run -u`.
+- After changing the ruleset, raise its `version`.
+- Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
+  hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
+- `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
+- Ids start with the faction (`german-...`, `soviet-union-...`) and are the lookup key everywhere: weapon
+  references, descriptions and images. File names do not always match the id.
+- Saved armies store unit ids, and a unit whose id no longer exists silently stops counting towards the
+  budget. Renaming a published unit id requires an entry in `src/domain/army/unit-ids.ts`. Do not
+  remove one without deciding what happens to existing armies.
+- Weapon images are resolved from the id by `src/utils/images.ts`, which also maps weapon id prefixes to
+  factions. Extend it when adding weapons for another faction.
+
+## Saved armies
+
+- Key `aow:armies`. `src/hooks/useArmyList.ts` reads and writes it; the logic is in `src/domain/army`: `store`
+  (versions and migrations), `edit` (changes), `budget` (limits) and `company` (slot checks).
+- An army is a flat list of nodes linked by `parentId`: exactly one `army` root, no cycles, and `unit` nodes never
+  have children.
+- `migrateArmiesStore` handles both stored data and imported `.aow.json` files. Armies it cannot read are kept in
+  `unreadable`, and data of an unknown version blocks saving, until the user discards them. Never drop either.
+- Any change to the persisted shape needs a bump of `ARMIES_SCHEMA_VERSION`, a migration from every earlier
+  version, and a test. Tightening `isArmy` or `isNode` can make armies that are valid today unreadable.
+- `normalizeArmy` and `normalizeNode` copy known fields only: add new fields there or they are lost on load.
+- Units store the `slotId` of their company type. Renaming a published company id or slot id breaks that link.
+- Limits and company checks only warn. They never prevent saving.
+
+## Text and content
+
+- Never hardcode UI text: use `t()` and add the key to both translation files.
+- Company texts are in both translation files, under `companies.catalogue.<id>`.
+- Unit and weapon texts go in both `descriptions.json` files, keyed by id. Read them with `getDescription`,
+  which falls back to the other language.
+- Rules and wiki pages are AsciiDoc. A new page needs an entry in the section's `index.json` and its
+  `titleKey` in both translation files.
+- Language fallback differs: rules use `files.en` when there is no `es`; wiki uses `files.es` when there is
+  no `en`.
+- Spanish is the reference language for the rules. Chapters without an English version list the Spanish file as `en`.
+- Links starting with `/` inside AsciiDoc become client-side navigation (`src/utils/asciidoc.ts`,
+  `useRouterLinks`).
+- The HTML is injected unsanitised, so only pass content from this repository to `convertToHtml`.
+
+## Code conventions
+
+- TypeScript is strict, with `noUncheckedIndexedAccess`: indexed access may be `undefined`.
+- Function components with a default export. Style with MUI `sx` and the tokens in `src/theme.ts`.
+- Files usually start with a short block comment stating their purpose. Code and comments are in English.
+
+## Workflow
+
+- git-flow: work on `develop`; releases merge into `master`, which can be far behind.
+- OpenSpec (`openspec/`) is used for spec-driven changes: propose, apply, archive. Use it for new features
+  and for behaviour or data-model changes; small fixes and content edits don't need it.

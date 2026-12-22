@@ -1,6 +1,6 @@
 /**
  * AppHeader — top navigation bar with route links and language switcher.
- * Navigation: Rules, Units, Army Builder, Campaign, Wiki.
+ * Navigation: Rules, Units, Companies, Army Builder, Campaign, Wiki.
  * The "AoW" title links to the home page.
  * Language switcher persists selection to localStorage key "aow:i18n-locale".
  */
@@ -22,13 +22,16 @@ import {
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import LanguageIcon from '@mui/icons-material/Language';
+import SettingsIcon from '@mui/icons-material/Settings';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LOCALE_KEY } from '../../i18n';
+import { useDisplaySettings, UnitTypeIconStyle } from '../../hooks/useDisplaySettings';
 
 const NAV_LINKS = [
   { to: '/rules/introduction', label: 'nav.rules', end: false },
   { to: '/units', label: 'nav.units', end: false },
+  { to: '/companies', label: 'nav.companies', end: false },
   { to: '/army-builder', label: 'nav.armyBuilder', end: false },
   { to: '/campaign', label: 'nav.campaign', end: false },
   { to: '/wiki', label: 'nav.wiki', end: false },
@@ -36,8 +39,10 @@ const NAV_LINKS = [
 
 export default function AppHeader() {
   const { t, i18n } = useTranslation();
+  const { unitTypeIconStyle, setUnitTypeIconStyle } = useDisplaySettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [languageAnchor, setLanguageAnchor] = useState<null | HTMLElement>(null);
+  const [settingsAnchor, setSettingsAnchor] = useState<null | HTMLElement>(null);
 
   const handleLanguage = (newLang: string) => {
     i18n.changeLanguage(newLang);
@@ -47,10 +52,19 @@ export default function AppHeader() {
 
   const navButtonSx = {
     justifyContent: 'flex-start',
+    borderRadius: 0,
+    fontWeight: 700,
+    letterSpacing: '0.04em',
+    color: 'text.secondary',
     '&.active': {
-      fontWeight: 700,
+      color: 'secondary.light',
       borderBottom: '2px solid',
-      borderColor: 'secondary.main',
+      borderColor: 'secondary.light',
+      bgcolor: 'rgba(159, 176, 170, 0.08)',
+    },
+    '&:hover': {
+      bgcolor: 'rgba(159, 176, 170, 0.1)',
+      color: 'text.primary',
     },
   };
 
@@ -73,9 +87,9 @@ export default function AppHeader() {
           to="/"
           sx={{
             mr: { xs: 0.5, md: 2 },
-            fontWeight: 700,
-            letterSpacing: 1,
-            color: 'inherit',
+            fontWeight: 900,
+            letterSpacing: '0.08em',
+            color: 'secondary.light',
             textDecoration: 'none',
             whiteSpace: 'nowrap',
           }}
@@ -100,6 +114,36 @@ export default function AppHeader() {
         </Stack>
 
         <Box sx={{ flexGrow: 1 }} />
+
+        <IconButton
+          color="inherit"
+          onClick={(event) => setSettingsAnchor(event.currentTarget)}
+          aria-label={t('display.select')}
+          aria-controls={settingsAnchor ? 'display-settings-menu' : undefined}
+          aria-haspopup="menu"
+          aria-expanded={settingsAnchor ? 'true' : undefined}
+        >
+          <SettingsIcon />
+        </IconButton>
+        <Menu
+          id="display-settings-menu"
+          anchorEl={settingsAnchor}
+          open={Boolean(settingsAnchor)}
+          onClose={() => setSettingsAnchor(null)}
+        >
+          {(['pictogram', 'nato'] as UnitTypeIconStyle[]).map((style) => (
+            <MenuItem
+              key={style}
+              selected={unitTypeIconStyle === style}
+              onClick={() => {
+                setUnitTypeIconStyle(style);
+                setSettingsAnchor(null);
+              }}
+            >
+              {t(`display.unitTypeIcons.${style}`)}
+            </MenuItem>
+          ))}
+        </Menu>
 
         <IconButton
           color="inherit"

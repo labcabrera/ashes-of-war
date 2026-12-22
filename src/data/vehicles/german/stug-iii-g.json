@@ -1,0 +1,64 @@
+{
+  "id": "german-stug-iii-g",
+  "name": "StuG III Ausf. G",
+  "type": "assault-gun",
+  "faction": "german",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Alkett / MIAG",
+    "modelFamily": "StuG III",
+    "crew": 4,
+    "combatWeightTons": 23.9,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 7720,
+    "productionStart": 1942,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 38,
+      "offRoad": 16,
+      "sustainedMarch": 24
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 80,
+        "inclinationDeg": 9,
+        "notes": "Single-piece 80mm glacis plate (some early Ausf. G used 50+30mm appliqué); plus 5mm Schürzen side skirts standoff armour from 1943, not separately modelled."
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 30,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 11,
+        "inclinationDeg": 0,
+        "notes": "Superstructure and hull roof; commander's cupola added from late 1942."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/StuG_III"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

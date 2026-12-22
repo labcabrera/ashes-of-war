@@ -1,12 +1,16 @@
 .agents
 .codex
-.github
 .specify
 .vite
 .vscode
 dist
+coverage
 node_modules
-specs
+/specs
+.env
 .env.aws
+
+design/*.md
+design/*.adoc
 
 initial-notes.adoc

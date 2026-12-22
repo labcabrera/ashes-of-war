@@ -1,0 +1,80 @@
+{
+  "id": "soviet-union-75mm-m3",
+  "name": "75 mm M3 L/40",
+  "type": "hard",
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "caliberMM": 75,
+    "barrelLength": "L/40",
+    "mounting": [
+      "turret"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 619,
+      "he": 460
+    },
+    "typicalAmmunition": [
+      "APCBC M61",
+      "HE M48"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/75_mm_gun_M2/M3",
+    "notes": "American 75mm M3 tank gun, a derivative of the M2 fitted with a longer L/40 barrel. Lend-Leased to the Soviet Union in the M3 Lee/Grant and M4A2 Sherman, supplementing domestic 76mm-armed tanks in Red Army service.",
+    "ammunition": {
+      "apcbc": {
+        "name": "APC M61",
+        "projectileWeightKg": 6.63,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 88
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 81
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 73
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 65
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 59
+          }
+        ],
+        "sourceUrl": "https://en.wikipedia.org/wiki/75_mm_gun_M2%E2%80%93M6",
+        "sourceNotes": "The table says \"90 degrees\", taken as a vertical plate because the 30-degree figures of the same page agree with it."
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "45/10/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "45/10/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -2,
+        "characteristics": [
+          "area-3"
+        ]
+      }
+    ]
+  }
+}

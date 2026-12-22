@@ -1,0 +1,70 @@
+{
+  "id": "german-sturmpanzer-iv",
+  "name": "Sturmpanzer IV (Brummbär)",
+  "type": "assault-gun",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Alkett / Deutsche Eisenwerke",
+    "modelFamily": "Sturmpanzer IV",
+    "crew": 5,
+    "combatWeightTons": 28.2,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 306,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 15,
+      "sustainedMarch": 20
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 100,
+        "inclinationDeg": 40,
+        "notes": "Heavily sloped cast/welded superstructure front, the thickest of any Panzer IV-based vehicle."
+      },
+      "side": {
+        "thicknessMM": 50,
+        "inclinationDeg": 0,
+        "notes": "Superstructure sides; hull sides retained the standard 30mm."
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0,
+        "notes": "Superstructure and hull roof."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sturmpanzer_IV"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-stuh-43",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

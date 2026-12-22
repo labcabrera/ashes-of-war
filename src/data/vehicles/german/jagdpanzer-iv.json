@@ -1,0 +1,64 @@
+{
+  "id": "german-jagdpanzer-iv",
+  "name": "Jagdpanzer IV",
+  "type": "tank-destroyer",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Vomag",
+    "modelFamily": "Panzer IV",
+    "crew": 4,
+    "combatWeightTons": 24,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 1976,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 20,
+      "sustainedMarch": 26
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 60,
+        "inclinationDeg": 50,
+        "notes": "Sloped glacis/casemate front."
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Hull and casemate roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Jagdpanzer_IV"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 8
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-40-l48",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

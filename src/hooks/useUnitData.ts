@@ -1,74 +1,85 @@
 /**
- * useUnitData — loads and caches unit data from the static JSON file.
- * Returns filtered units and filter state setters.
+ * useUnitData - unit search of the catalogue: filters and sorting from the page address, the
+ * matching units and the options to choose from.
  */
-import { useMemo, useState } from 'react';
-import { Unit, UnitType } from '../types/unit';
-import unitsData from '../data/units/units.json';
+import { useMemo } from 'react';
+import { allUnits, allWeapons, weaponsById } from '../data/catalogue';
+import { countByType } from '../domain/search/filters';
+import { filterUnits, sortUnits, UNIT_SORT_KEYS, type UnitFilters, type UnitSort } from '../domain/search/units';
+import { type FactionId, UNIT_TYPES, type UnitKeyword, type UnitType } from '../domain/types';
+import { rangeOf, useCatalogueParams } from './useCatalogueParams';
 
-interface UnitFilters {
-  name: string;
-  factions: string[];
-  types: UnitType[];
-  year: number | '';
-}
+const availableKeywords = [...new Set(allUnits.flatMap((unit) => unit.keywords ?? []))]
+  .filter((keyword) => !/^transport-\d+$/.test(keyword))
+  .sort();
+const availableFactions = [...new Set(allUnits.map((unit) => unit.faction))].sort();
+const carriedIds = new Set(allUnits.flatMap((unit) => (unit.weapons ?? []).map(({ id }) => id)));
+const availableWeapons = allWeapons
+  .filter(({ id }) => carriedIds.has(id))
+  .sort((a, b) => a.name.localeCompare(b.name));
+const weaponIds = availableWeapons.map(({ id }) => id);
+const yearBounds = rangeOf(allUnits, (unit) => unit.from, (unit) => unit.to);
+const costBounds = rangeOf(allUnits, (unit) => unit.cost, (unit) => unit.cost);
 
-interface UseUnitDataResult {
-  units: Unit[];
-  filters: UnitFilters;
-  setName: (name: string) => void;
-  toggleFaction: (faction: string) => void;
-  toggleType: (type: UnitType) => void;
-  setYear: (year: number | '') => void;
-  isOutOfYear: (unit: Unit) => boolean;
-}
+const SORT_VALUES = UNIT_SORT_KEYS.flatMap((key) => [key, `${key}-desc`]);
 
-const allUnits = [...(unitsData.units as unknown as Unit[])].sort((first, second) =>
-  first.name.localeCompare(second.name),
-);
+export function useUnitData() {
+  const params = useCatalogueParams();
+  const { update } = params;
 
-export function useUnitData(): UseUnitDataResult {
-  const [filters, setFilters] = useState<UnitFilters>({
-    name: '',
-    factions: [],
-    types: [],
-    year: '',
-  });
-
-  const setName = (name: string) =>
-    setFilters((prev) => ({ ...prev, name }));
-  const toggleFaction = (faction: string) =>
-    setFilters((prev) => ({
-      ...prev,
-      factions: prev.factions.includes(faction)
-        ? prev.factions.filter((f) => f !== faction)
-        : [...prev.factions, faction],
-    }));
-  const toggleType = (type: UnitType) =>
-    setFilters((prev) => ({
-      ...prev,
-      types: prev.types.includes(type)
-        ? prev.types.filter((t) => t !== type)
-        : [...prev.types, type],
-    }));
-  const setYear = (year: number | '') =>
-    setFilters((prev) => ({ ...prev, year }));
-
-  const isOutOfYear = (unit: Unit): boolean => {
-    if (filters.year === '') return false;
-    return unit.from > filters.year || unit.to < filters.year;
+  const filters: UnitFilters = {
+    name: params.text('name'),
+    factions: params.options('faction', availableFactions),
+    types: params.options('type', UNIT_TYPES),
+    keywords: params.options('keyword', availableKeywords),
+    weapon: params.option('weapon', weaponIds),
+    yearFrom: params.number('from', yearBounds),
+    yearTo: params.number('to', yearBounds),
+    costMin: params.number('minCost', costBounds),
+    costMax: params.number('maxCost', costBounds),
+  };
+  const sortValue = params.option('sort', SORT_VALUES) ?? 'name';
+  const sort: UnitSort = {
+    key: UNIT_SORT_KEYS.find((key) => key === sortValue.replace('-desc', '')) ?? 'name',
+    descending: sortValue.endsWith('-desc'),
   };
 
-  const units = useMemo(() => {
-    const normalizedName = filters.name.trim().toLocaleLowerCase();
+  // The address is the state, so its text identifies the search.
+  const search = JSON.stringify([filters, sort]);
+  const { units, typeCounts, totalCount } = useMemo(() => {
+    const [current, order] = JSON.parse(search) as [UnitFilters, UnitSort];
+    const ofAnyType = filterUnits(allUnits, { ...current, types: [] });
+    return {
+      units: sortUnits(filterUnits(ofAnyType, current), order, weaponsById),
+      typeCounts: countByType(ofAnyType, UNIT_TYPES),
+      totalCount: ofAnyType.length,
+    };
+  }, [search]);
 
-    return allUnits.filter((unit) => {
-      if (normalizedName && !unit.name.toLocaleLowerCase().includes(normalizedName)) return false;
-      if (filters.factions.length > 0 && !filters.factions.includes(unit.faction)) return false;
-      if (filters.types.length > 0 && !filters.types.includes(unit.type)) return false;
-      return true;
-    });
-  }, [filters.name, filters.factions, filters.types]);
-
-  return { units, filters, setName, toggleFaction, toggleType, setYear, isOutOfYear };
+  return {
+    units,
+    filters,
+    sort,
+    availableFactions,
+    availableKeywords,
+    availableWeapons,
+    yearBounds,
+    costBounds,
+    typeCounts,
+    totalCount,
+    setName: (name: string) => update({ name }, { replace: true }),
+    setFactions: (faction: FactionId[]) => update({ faction }),
+    setTypes: (type: UnitType[]) => update({ type }),
+    setKeywords: (keyword: UnitKeyword[]) => update({ keyword }),
+    setWeapon: (weapon?: string) => update({ weapon }),
+    setYearRange: ([from, to]: [number, number]) =>
+      update(
+        { from: from > yearBounds.min ? from : undefined, to: to < yearBounds.max ? to : undefined },
+        { replace: true },
+      ),
+    setCostRange: ([min, max]: [number, number]) =>
+      update({ minCost: min > costBounds.min ? min : undefined, maxCost: max < costBounds.max ? max : undefined }),
+    setSort: ({ key, descending }: UnitSort) =>
+      update({ sort: key === 'name' && !descending ? undefined : `${key}${descending ? '-desc' : ''}` }),
+  };
 }

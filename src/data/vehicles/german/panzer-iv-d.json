@@ -1,0 +1,70 @@
+{
+  "id": "german-panzer-iv-d",
+  "name": "Panzer IV Ausf. D",
+  "type": "tank",
+  "faction": "german",
+  "from": 1939,
+  "to": 1944,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Krupp-Gruson / Vomag",
+    "modelFamily": "Panzer IV",
+    "crew": 5,
+    "combatWeightTons": 20,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 248,
+    "productionStart": 1939,
+    "productionEnd": 1941,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 17,
+      "sustainedMarch": 24
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 30,
+        "inclinationDeg": 12,
+        "notes": "Original 30mm glacis; many were retrofitted with 30mm appliqué plates to reach 60mm during 1940-1941."
+      },
+      "side": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 20,
+        "inclinationDeg": 8
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
+    "sourceNotes": "In combat until early 1944: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_D.html."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-37-l24",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

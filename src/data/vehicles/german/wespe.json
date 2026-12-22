@@ -1,0 +1,64 @@
+{
+  "id": "german-wespe",
+  "name": "Wespe",
+  "type": "sp-artillery",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "FAMO",
+    "modelFamily": "Panzer II",
+    "crew": 5,
+    "combatWeightTons": 11,
+    "engine": "Maybach HL 62 TR, 140 PS",
+    "unitsBuilt": 676,
+    "productionStart": 1943,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 18,
+      "sustainedMarch": 25
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 18,
+        "inclinationDeg": 8
+      },
+      "side": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 5,
+        "inclinationDeg": 0,
+        "notes": "Open-topped fighting compartment housing the 10.5cm leFH 18 howitzer."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Wespe"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-lefh-18",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "rare"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

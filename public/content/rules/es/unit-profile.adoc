@@ -1,0 +1,128 @@
+= Perfiles de unidad
+:toc:
+:toclevels: 3
+:toc-title: Contenido
+
+WARNING: Borrador en desarrollo.
+
+El perfil de una unidad reúne los valores que se utilizan durante la partida para desplegarla, moverla, resolver su resistencia al daño, usar su armamento y aplicar reglas especiales.
+
+== Características
+
+=== Movimiento (Movement)
+
+Este valor indica la velocidad de movimiento en cada tipo de terreno y su velocidad.
+
+Hay tres tipos base de terreno:
+
+- *Carretera*
+- *Campo a través*
+- *Difícil*
+
+Y tres velocidades:
+
+- *Táctico*
+- *Crucero*
+- *Dash*
+
+Algunas unidades no podrán moverse a determinadas velocidades (por ejemplo una pieza ligera de artillería) y otras unidades no podrán moverse en absoluto (un Flak 8.8 emplazado). 
+
+=== Dificultad de impacto (To-Hit)
+
+Resultado total necesario para impactar a la unidad. Depende de su tamaño: 7 para la infantería, las armas remolcadas y las aeronaves, y entre 6 y 3 para los vehículos según su peso. Consulta link:/rules/shooting[Disparo].
+
+=== Resistencia (Resilience)
+
+Resistencia a la pérdida de organización. Este valor estará expresado como X+. Al recibir ataques se deberá tirar un dado por cada efecto del ataque y igualando o superando este número se superará el chequeo. Por cada fallo la unidad acumulará un punto de organización perdida.
+
+=== Recuperación (Recover)
+
+La capacidad de una unidad para recuperar puntos de organización perdidos. Durante la fase de mando se tirará un dado por cada valor de organización perdido, si el resultado es igual o superior al valor de recuperación se recuperará dicho punto.
+
+TODO: Considerar si tirar por cada punto perdido o expresarlo como 3/4+ tirando 3 dados y recuperando el valor con 4+ independientemente de la organización perdida. A priori y sin hacer testing me gusta más el primero ya que hace que la organización se recupere más cuando está en niveles bajos y dificulta llegar a 0. 
+
+=== Puntos de vida (Hit points)
+
+Este valor indica el umbral de daño que puede soportar una unidad antes de considerarse baja. En términos de infantería sería el equivalente a un soldado caído. En terminos de vehículos la cantidad de daño estructural que puede soportar.
+
+Los puntos de vida de los vehículos se calculan con su peso de combate: 4 más 1 por cada 8 toneladas completas, con un máximo de 12. Un Tiger I, de 57 toneladas, tiene 11.
+
+=== Moral (Morale)
+
+Valor que determina la tendencia de una unidad cuando recibe gran número de bajas para no huir o rendirse.
+
+=== Coste (Cost)
+
+Puntos que cuesta incluir la unidad en un ejército. El coste de los vehículos se calcula sumando sus valores con estos pesos:
+
+[cols="3,1", options="header"]
+|===
+|Valor |Puntos
+|Blindaje frontal |x 1
+|Blindaje lateral |x 0,5
+|Penetración de su mejor arma con munición habitual |x 1,25
+|Movimiento _Cruise_ en _Cross-Country_ |x 0,2
+|Puntos de vida |x 1,5
+|===
+
+Por ejemplo, un Panzer IV Ausf. G tiene blindaje frontal 8 y lateral 3, penetración 11, movimiento 13 y 6 puntos de vida: 8 + 1,5 + 13,75 + 2,6 + 9 = 35 puntos.
+
+La infantería, las armas remolcadas y las aeronaves tienen un coste asignado a mano.
+
+== Valores de infantería y armas remolcadas
+
+La infantería usa valores adicionales para representar el número de combatientes y su tolerancia a las bajas.
+
+=== Integrantes (Members)
+
+Número de integrantes de la unidad. Este valor se utilizará para determinar la capacidad operativa de la unidad y su moral.
+
+=== Número de peanas (Base Count)
+
+Algunas unidades de infantería de tamaño pelotón pueden estar divididas en diferentes número de peanas. Por ejemplo una escuadra de Panzergrenadiers estará formada por una peana de 5 integrantes con una MG y otra peana con 5 fusileros con rifles Mauser.
+
+Los puntos de vida se aplican a cada peana, no al conjunto de la unidad.
+
+== Vehículos
+
+=== Blindaje (Armor)
+
+El valor que representa la el grado de protección contra armas con capacidades de penetración. Cada vehiculo tendrá cuatro valores de blindaje correspondientes a los diferentes encaramientos:
+
+* Frontal
+* Lateral
+* Trasero
+* Expuesto
+
+Algunas armas remolcadas pueden tener blindaje frontal que pueda proteger a la dotación de ataques de armas de bajo calibre.
+
+=== Arrollamiento (Overrun)
+
+Capacidad de un vehículo para atravesar obstáculos. Un Tiger I podrá atravesar vegetación y muros de forma sencilla mientras que un camión lo tendrá casi imposible.
+
+El fallo de esta tirada podrá implicar una penalización de organización o una tirada en la tabla de errores al atravesar terreno difícil pudiendo quedar inmovilizado.
+
+
+// TODO: notas en desarrollo
+
+// === Umbral de bajas
+
+// Algunas plataformas sin blindaje significativo usan umbral de bajas en lugar de un perfil completo de blindaje.
+
+// Este valor representa la resistencia del equipo, dotación o estructura antes de quedar fuera de combate.
+
+// === Armamento montado
+
+// Las armas montadas suelen estar limitadas por su posición física.
+
+// Un arma en torreta puede tener mejor capacidad de orientación que un arma de casco. Un arma coaxial suele depender del arma principal. Un arma fija puede requerir girar la unidad o cumplir condiciones de orientación.
+
+// Estas limitaciones deben resolverse con las reglas de disparo, línea de visión y encaramiento cuando estén definidas por el escenario o por el capítulo correspondiente.
+
+// === Tripulación y datos históricos
+
+// Algunos perfiles muestran datos históricos como tripulación, peso, motor, fabricante, producción, velocidad real o fuente.
+
+// Estos valores sirven como referencia documental y como base para derivar algunos valores de juego, pero no sustituyen a los valores jugables del perfil.
+
+// Durante la partida se usan los valores de juego: movimiento en pulgadas, organización, coste, armamento, blindaje y reglas especiales.

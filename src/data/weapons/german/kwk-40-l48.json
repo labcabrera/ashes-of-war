@@ -1,0 +1,81 @@
+{
+  "id": "german-kwk-40-l48",
+  "name": "7.5 cm KwK 40 L/48",
+  "type": "hard",
+  "faction": "german",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "caliberMM": 75,
+    "barrelLength": "L/48",
+    "mounting": [
+      "turret",
+      "hull"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 750,
+      "apcr": 930
+    },
+    "rateOfFirePerMinute": {
+      "theoretical": {
+        "min": 10,
+        "max": 12
+      },
+      "combat": {
+        "min": 6,
+        "max": 8
+      }
+    },
+    "typicalAmmunition": [
+      "APCBC PzGr.39",
+      "APCR PzGr.40",
+      "HE Sprgr.34"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/7.5_cm_KwK_40",
+    "notes": "Long-barrelled 75mm tank gun fitted to the Panzer IV Ausf. G-J and the StuG III/IV from 1942 onward.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39",
+        "projectileWeightKg": 6.8,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 106
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 96
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 85
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 74
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 64
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1",
+        "characteristics": [
+          "sustained-fire-5-plus"
+        ]
+      }
+    ]
+  }
+}

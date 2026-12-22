@@ -1,0 +1,70 @@
+{
+  "id": "german-sd-kfz-250-9",
+  "name": "Sd.Kfz. 250/9",
+  "type": "mechanised",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Demag / Büssing-NAG",
+    "modelFamily": "Sd.Kfz. 250",
+    "crew": 3,
+    "combatWeightTons": 6,
+    "engine": "Maybach HL 42 TRKM, 100 PS",
+    "unitsBuilt": 339,
+    "productionStart": 1943,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 60,
+      "offRoad": 25,
+      "sustainedMarch": 35
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 15,
+        "inclinationDeg": 30
+      },
+      "side": {
+        "thicknessMM": 8,
+        "inclinationDeg": 22
+      },
+      "rear": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 6,
+        "inclinationDeg": 0,
+        "notes": "Open-topped turret roof and hull floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._250"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-38",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "half-track",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

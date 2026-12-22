@@ -1,0 +1,65 @@
+{
+  "id": "german-nashorn",
+  "name": "Nashorn (Hornisse)",
+  "type": "tank-destroyer",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Deutsche Eisenwerke / Alkett",
+    "modelFamily": "Geschützwagen III/IV",
+    "crew": 5,
+    "combatWeightTons": 24,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 494,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 20,
+      "sustainedMarch": 26
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 30,
+        "inclinationDeg": 21,
+        "notes": "Geschützwagen III/IV hull glacis."
+      },
+      "side": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 5,
+        "inclinationDeg": 0,
+        "notes": "Tall open-topped fighting compartment with thin shielding only."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nashorn"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 10,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-43-l71",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "rare"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

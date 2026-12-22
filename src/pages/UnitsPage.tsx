@@ -1,9 +1,13 @@
 /**
- * UnitsPage - tabbed unit and weapon catalogue with card/table views and detail panels.
+ * UnitsPage - tabbed unit and weapon catalogue with card/table views.
  */
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import {
   Box,
+  Drawer,
+  IconButton,
+  Pagination,
+  Stack,
   Tab,
   Tabs,
   ToggleButton,
@@ -12,84 +16,120 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
+
+const UNITS_PER_PAGE = 48;
+
+import CloseIcon from '@mui/icons-material/Close';
 import GridViewIcon from '@mui/icons-material/GridView';
 import TableRowsIcon from '@mui/icons-material/TableRows';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { weaponsById } from '../data/catalogue';
 import { useUnitData } from '../hooks/useUnitData';
-import UnitFilters from '../components/units/UnitFilters';
+import { useWeaponData } from '../hooks/useWeaponData';
+import UnitFilterSidebar from '../components/units/UnitFilterSidebar';
+import UnitFilterChips from '../components/units/UnitFilterChips';
 import UnitList from '../components/units/UnitList';
-import UnitDetail from '../components/units/UnitDetail';
+import UnitSortControl from '../components/units/UnitSortControl';
+import WeaponFilterChips from '../components/weapons/WeaponFilterChips';
+import WeaponFilterSidebar from '../components/weapons/WeaponFilterSidebar';
 import WeaponList from '../components/weapons/WeaponList';
-import WeaponDetail from '../components/weapons/WeaponDetail';
-import WeaponFilters from '../components/weapons/WeaponFilters';
-import { Unit } from '../types/unit';
-import { Weapon } from '../types/weapon';
-import unitsData from '../data/units/units.json';
-import weaponsData from '../data/weapons/weapons.json';
+import type { NumericRange } from '../hooks/useCatalogueParams';
+import type { Unit, Weapon } from '../domain/types';
 
 type CatalogueTab = 'units' | 'weapons';
 type ViewMode = 'cards' | 'table';
 
+const yearRange = (
+  { yearFrom, yearTo }: { yearFrom?: number; yearTo?: number },
+  bounds: NumericRange,
+): [number, number] => [yearFrom ?? bounds.min, yearTo ?? bounds.max];
+
 export default function UnitsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up('lg'));
+  const isSidebarVisible = useMediaQuery(theme.breakpoints.up('md'));
   const [searchParams, setSearchParams] = useSearchParams();
-  const { units, filters, setName, toggleFaction, toggleType, setYear, isOutOfYear } = useUnitData();
+  const unitSearch = useUnitData();
+  const weaponSearch = useWeaponData();
+  const { units, filters } = unitSearch;
+  const { weapons, filters: weaponFilters } = weaponSearch;
   const activeTab: CatalogueTab = searchParams.get('tab') === 'weapons' ? 'weapons' : 'units';
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
-  const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
-  const [weaponName, setWeaponName] = useState('');
-  const [weaponFaction, setWeaponFaction] = useState('');
+  const viewMode: ViewMode = searchParams.get('view') === 'table' ? 'table' : 'cards';
+  const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
-  function getWeaponFaction(id: string): string {
-    if (id.startsWith('german-')) return 'german';
-    if (id.startsWith('su-')) return 'soviet';
-    return '';
+  const unitPageCount = Math.max(1, Math.ceil(units.length / UNITS_PER_PAGE));
+  const unitPage = Math.min(unitPageCount, Math.max(1, Math.trunc(Number(searchParams.get('page'))) || 1));
+  const visibleUnits =
+    viewMode === 'table' ? units : units.slice((unitPage - 1) * UNITS_PER_PAGE, unitPage * UNITS_PER_PAGE);
+
+  function setParam(key: string, value: string | undefined) {
+    const next = new URLSearchParams(searchParams);
+    if (key !== 'page') next.delete('page');
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { flushSync: true });
   }
 
-  const factions = useMemo(() => {
-    const all = (unitsData.units as unknown as Unit[]).map((u) => u.faction);
-    return [...new Set(all)].sort();
-  }, []);
-
-  const catalogueUnits = unitsData.units as unknown as Unit[];
-  const weapons = weaponsData.weapons as unknown as Weapon[];
-  const selectedWeapon = useMemo(() => {
-    const weaponId = searchParams.get('weapon');
-    return weaponId ? (weapons.find((weapon) => weapon.id === weaponId) ?? null) : null;
-  }, [searchParams, weapons]);
-
-  const weaponFactions = useMemo(() => {
-    const all = weapons.map((w) => getWeaponFaction(w.id)).filter(Boolean);
-    return [...new Set(all)].sort();
-  }, [weapons]);
-
-  const filteredWeapons = useMemo(() => {
-    return weapons.filter((w) => {
-      const matchesName = weaponName === '' || w.name.toLowerCase().includes(weaponName.toLowerCase());
-      const matchesFaction = weaponFaction === '' || getWeaponFaction(w.id) === weaponFaction;
-      return matchesName && matchesFaction;
-    });
-  }, [weapons, weaponName, weaponFaction]);
-
+  // Units and weapons have different filters, so only the view is kept.
   function handleTabChange(value: CatalogueTab) {
-    setSearchParams(value === 'weapons' ? { tab: 'weapons' } : {});
+    const next = new URLSearchParams();
+    if (value === 'weapons') next.set('tab', value);
+    if (viewMode === 'table') next.set('view', viewMode);
+    setSearchParams(next);
   }
 
   function handleWeaponSelect(weapon: Weapon) {
-    setSearchParams({ tab: 'weapons', weapon: weapon.id });
+    navigate(`/weapons/${encodeURIComponent(weapon.id)}`, { state: { catalogue: location.search } });
   }
 
   function handleUnitSelect(unit: Unit) {
-    if (isDesktop) {
-      setSelectedUnit(unit);
-      return;
-    }
-    navigate(`/units/${encodeURIComponent(unit.id)}`);
+    navigate(`/units/${encodeURIComponent(unit.id)}`, { state: { catalogue: location.search } });
   }
+
+  const sidebarProps = {
+    name: filters.name,
+    selectedFactions: filters.factions,
+    availableFactions: unitSearch.availableFactions,
+    selectedTypes: filters.types,
+    typeCounts: unitSearch.typeCounts,
+    totalCount: unitSearch.totalCount,
+    selectedKeywords: filters.keywords,
+    availableKeywords: unitSearch.availableKeywords,
+    selectedWeapon: filters.weapon ? weaponsById.get(filters.weapon) : undefined,
+    availableWeapons: unitSearch.availableWeapons,
+    yearRange: yearRange(filters, unitSearch.yearBounds),
+    yearBounds: unitSearch.yearBounds,
+    costRange: [
+      filters.costMin ?? unitSearch.costBounds.min,
+      filters.costMax ?? unitSearch.costBounds.max,
+    ] as [number, number],
+    costBounds: unitSearch.costBounds,
+    onNameChange: unitSearch.setName,
+    onFactionsChange: unitSearch.setFactions,
+    onTypesChange: unitSearch.setTypes,
+    onKeywordsChange: unitSearch.setKeywords,
+    onWeaponChange: unitSearch.setWeapon,
+    onYearRangeChange: unitSearch.setYearRange,
+    onCostRangeChange: unitSearch.setCostRange,
+  };
+
+  const weaponSidebarProps = {
+    name: weaponFilters.name,
+    selectedFactions: weaponFilters.factions,
+    availableFactions: weaponSearch.availableFactions,
+    selectedTypes: weaponFilters.types,
+    typeCounts: weaponSearch.typeCounts,
+    totalCount: weaponSearch.totalCount,
+    yearRange: yearRange(weaponFilters, weaponSearch.yearBounds),
+    yearBounds: weaponSearch.yearBounds,
+    onNameChange: weaponSearch.setName,
+    onFactionsChange: weaponSearch.setFactions,
+    onTypesChange: weaponSearch.setTypes,
+    onYearRangeChange: weaponSearch.setYearRange,
+  };
 
   return (
     <Box>
@@ -121,7 +161,9 @@ export default function UnitsPage() {
           value={viewMode}
           exclusive
           size="small"
-          onChange={(_event, value: ViewMode | null) => value && setViewMode(value)}
+          onChange={(_event, value: ViewMode | null) => {
+            if (value) setParam('view', value === 'table' ? value : undefined);
+          }}
           aria-label={t('catalogue.view.label')}
           sx={{ mb: { xs: 2, sm: 0 } }}
         >
@@ -137,73 +179,96 @@ export default function UnitsPage() {
       </Box>
 
       {activeTab === 'units' ? (
-        <>
-          <UnitFilters
-            name={filters.name}
-            selectedFactions={filters.factions}
-            factions={factions}
-            selectedTypes={filters.types}
-            year={filters.year}
-            onNameChange={setName}
-            onFactionToggle={toggleFaction}
-            onTypeToggle={toggleType}
-            onYearChange={setYear}
-          />
-
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: '1fr',
-                lg: selectedUnit ? 'minmax(0, 1fr) minmax(360px, 460px)' : '1fr',
-              },
-              alignItems: 'start',
-              gap: 3,
-            }}
-          >
-            <UnitList
-              units={units}
-              isOutOfYear={isOutOfYear}
-              selectedId={selectedUnit?.id ?? null}
-              viewMode={viewMode}
-              onSelect={handleUnitSelect}
-            />
-
-            {isDesktop && (
-              <UnitDetail
-                unit={selectedUnit}
-                weapons={weapons}
-                onClose={() => setSelectedUnit(null)}
-              />
-            )}
-          </Box>
-        </>
-      ) : (
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 2fr) minmax(360px, 1fr)' },
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '260px minmax(0, 1fr)' },
             alignItems: 'start',
             gap: 3,
           }}
         >
+          {isSidebarVisible && <UnitFilterSidebar {...sidebarProps} />}
+
           <Box>
-            <WeaponFilters
-              name={weaponName}
-              faction={weaponFaction}
-              factions={weaponFactions}
-              onNameChange={setWeaponName}
-              onFactionChange={setWeaponFaction}
+            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, justifyContent: 'space-between', mb: 2 }}>
+              <Typography color="text.secondary" sx={{ alignSelf: 'center' }}>
+                {t('catalogue.results', { count: units.length })}
+              </Typography>
+              <UnitSortControl sort={unitSearch.sort} onChange={unitSearch.setSort} />
+            </Stack>
+            <UnitFilterChips
+              {...sidebarProps}
+              onOpenFilters={isSidebarVisible ? undefined : () => setFilterDrawerOpen(true)}
+            />
+
+            <UnitList
+              units={visibleUnits}
+              viewMode={viewMode}
+              groupByType={unitSearch.sort.key === 'name'}
+              onSelect={handleUnitSelect}
+            />
+            {viewMode === 'cards' && unitPageCount > 1 && (
+              <Pagination
+                count={unitPageCount}
+                page={unitPage}
+                onChange={(_e, page) => setParam('page', page > 1 ? String(page) : undefined)}
+                color="secondary"
+                sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
+              />
+            )}
+          </Box>
+
+          {!isSidebarVisible && (
+            <Drawer anchor="left" open={filterDrawerOpen} onClose={() => setFilterDrawerOpen(false)}>
+              <Box sx={{ width: 280, p: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                  <Typography variant="h6">{t('units.sidebar.filters')}</Typography>
+                  <IconButton onClick={() => setFilterDrawerOpen(false)} aria-label={t('common.close')}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
+                <UnitFilterSidebar {...sidebarProps} />
+              </Box>
+            </Drawer>
+          )}
+        </Box>
+      ) : (
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '260px minmax(0, 1fr)' },
+            alignItems: 'start',
+            gap: 3,
+          }}
+        >
+          {isSidebarVisible && <WeaponFilterSidebar {...weaponSidebarProps} />}
+
+          <Box>
+            <WeaponFilterChips
+              {...weaponSidebarProps}
+              onOpenFilters={isSidebarVisible ? undefined : () => setFilterDrawerOpen(true)}
             />
             <WeaponList
-              weapons={filteredWeapons}
-              selectedId={selectedWeapon?.id ?? null}
+              weapons={weapons}
+              selectedId={null}
               viewMode={viewMode}
               onSelect={handleWeaponSelect}
             />
           </Box>
 
-          <WeaponDetail weapon={selectedWeapon} units={catalogueUnits} />
+          {!isSidebarVisible && (
+            <Drawer anchor="left" open={filterDrawerOpen} onClose={() => setFilterDrawerOpen(false)}>
+              <Box sx={{ width: 280, p: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                  <Typography variant="h6">{t('weapons.sidebar.filters')}</Typography>
+                  <IconButton onClick={() => setFilterDrawerOpen(false)} aria-label={t('common.close')}>
+                    <CloseIcon />
+                  </IconButton>
+                </Box>
+                <WeaponFilterSidebar {...weaponSidebarProps} />
+              </Box>
+            </Drawer>
+          )}
         </Box>
       )}
     </Box>

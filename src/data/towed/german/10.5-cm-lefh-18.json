@@ -1,0 +1,55 @@
+{
+  "id": "german-10.5-cm-lefH-18",
+  "name": "10.5 cm leFH 18",
+  "type": "towed-artillery",
+  "faction": "german",
+  "from": 1939,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Rheinmetall",
+    "modelFamily": "leFH 18",
+    "crew": 6,
+    "combatWeightTons": 1.985,
+    "unitsBuilt": 11828,
+    "productionStart": 1935,
+    "productionEnd": 1945,
+    "sourceUrl": "https://en.wikipedia.org/wiki/10.5_cm_leFH_18"
+  },
+  "game": {
+    "cost": 21,
+    "movement": {
+      "tactical": {
+        "road": 0,
+        "crossCountry": 0,
+        "rough": 0
+      },
+      "cruise": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "dash": {
+        "road": 12,
+        "crossCountry": 9,
+        "rough": 5
+      }
+    },
+    "casualtiesThreshold": 3,
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-lefh-18",
+        "count": 1,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4,
+    "hitPoints": 8
+  }
+}

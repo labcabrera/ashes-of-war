@@ -1,0 +1,64 @@
+{
+  "id": "german-panzerwerfer-42",
+  "name": "Sd.Kfz. 4/1 (Panzerwerfer 42)",
+  "type": "sp-artillery",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Opel",
+    "modelFamily": "Sd.Kfz. 4 (Maultier)",
+    "crew": 4,
+    "combatWeightTons": 7.1,
+    "engine": "Opel 3.6-litre inline-6, 68 PS",
+    "unitsBuilt": 296,
+    "productionStart": 1943,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 18,
+      "sustainedMarch": 25
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "side": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 3,
+        "inclinationDeg": 0,
+        "notes": "Open-topped armoured superstructure protecting the 10-round 15cm Nebelwerfer 41 launcher rack and crew."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzerwerfer"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 6
+    },
+    "weapons": [
+      {
+        "id": "german-panzerwerfer-42",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "half-track",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

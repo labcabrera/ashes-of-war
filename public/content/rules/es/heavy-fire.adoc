@@ -1,3 +1,164 @@
-# Fuego pesado
+= Fuego pesado
+:toc:
+:toclevels: 3
+:toc-title: Contenido
 
 WARNING: Borrador en desarrollo.
+
+El disparo pesado abarca el uso de municiones y calibres más potentes que los usados por armas ligeras de infantería. Principalmente abarca:
+
+- Municiones de alto explosivo centradas en el daño a la infantería y vehículos sin blindaje con grandes áreas de efecto con daño de fragmentación.
+- Municiones perforantes destinadas a la destrucción de vehículos blindados.
+- Armas de infantería anti-carro ya sean panzerfaust, minas magnéticas o cócteles molotov.
+- Armas de asedio como obuses pesados orientados a la destrucción de fortificaciones.
+- Minas terrestres.
+- Armas usadas por las unidades de apoyo aéreo cercano como bombas o cañones.
+
+== Impactos contra vehículos
+
+Los vehículos tienen definido en su perfil unos valores de blindaje que determinarán la resistencia a los impactos de armas con capacidad de penetración.
+
+Al resolver un disparo contra un vehículo la secuencia será la siguiente:
+
+* Determinar el impacto
+* Determinar la penetración
+* Determinar el daño causado
+* Determinar la pérdida de organización
+
+La tirada para impactar estará modificada por valores que implican la puntería del tirador (_balistic skill_), el grado de organización de la unidad, la geometría del objetivo (_la diferencia entre un KV-2 y un Hetzer_), distancia, tipo de cobertura, velocidades de movimiento y elementos ambientales.
+
+La tirada de penetración dependerá del perfil de penetración del arma, el blindaje del vehículo, la distancia al objetivo y el ángulo de impacto.
+
+La tirada de daño dependerá del valor destructivo del arma y el resultado de la tirada de penetración. Cuanto mayor haya sido la diferencia entre la penetracion requerida y el resultado de la tirada mayores serán los daños causados.
+
+== Penetración
+
+Cuando un vehículo sufre un impacto de un arma pesada se resolverá la tirada para determinar si el impacto ha sido exitoso o no. En caso de ser exitoso se determinará el tipo de impacto y posteriormente se resolverá el daño causado al vehículo.
+
+Las armas pesadas tendrán un valor de penetración base junto con un modificador por distancia del mismo modo que los bonificadores en la tirada de impacto.
+
+Las armas pesadas tienen un perfil de penetración expresado del mismo modo que los modificadores por distancia:
+
+----
+AP = {Penetración} {Distancia base}/{Rango}/{Modificador}
+----
+
+Siendo:
+
+* Penetración: valor a la distancia base o a menos distancia
+* Distancia base: distancia hasta la que el arma tiene su penetración máxima
+* Rango: cada rango de distancia adicional a la distancia base
+* Modificador: penalización por cada rango adicional a la distancia base
+
+[NOTE]
+====
+El cañón 8.8 cm KwK 36 L/56 del Tiger I tiene un perfil de penetración 12 24/20/-1. Los valores de penetración efectivos serán:
+
+|===
+|Distancia | 0-24" | 25-44" | 45-64"
+|Penetración | 12 | 11 | 10
+|===
+====
+
+=== Origen de los valores
+
+El perfil se calcula a partir de las tablas históricas de penetración de cada munición:
+
+* Una pulgada equivale a 25 metros, de modo que la distancia base de 24" son 600 metros.
+* Los datos se convierten a su equivalente contra una plancha vertical, dividiéndolos entre el coseno del ángulo de la prueba.
+* Cada 10 mm son un punto de penetración.
+
+El proyectil PzGr. 39 del KwK 36 perforaba unos 108 mm a 600 metros contra una plancha inclinada 30º: 108 / cos 30º = 125 mm, es decir, penetración 12.
+
+Las municiones sin tabla histórica tienen un valor de penetración asignado a mano, señalado con un asterisco, que no varía con la distancia.
+
+== Modificadores de penetración
+
+|===
+|Modificador          | Valor | Descripción
+|Desenfilado ligero   | -1    | Angulos de 15-30º
+|Desenfilado moderado | -2    | Angulos de 30-45º
+|Desenfilado severo   | -3    | Angulos superiores a 45º
+|===
+
+== Valores de blindaje
+
+El valor de cada cara se calcula con el espesor y la inclinación de la plancha, desde la vertical: espesor / cos(inclinación), a razón de un punto por cada 10 mm. Por ejemplo, el frontal de 51 mm a 56º de un M4 Sherman equivale a 91 mm: blindaje 9.
+
+Cada vehículo tiene cuatro niveles de blindaje. Cuando un vehiculo recibe un impacto se determinará el lugar del impacto. Para ello proyectaremos las lineas del los vértices del modelo.
+
+Resolución de impactos en carros de combate
+Cada perfil tiene 4 valores de blindaje: frontal, lateral, trasero y expuesto. Dependiendo del éxito del disparo y del ángulo desde el que recibe el disparo se determinará el tipo de blindaje.
+
+Funcionará del mismo modo que en disparo, tiras un dado, aplicas los bonificadores y resuelves el blindaje afectado.
+
+Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 en la tirada de impacto (por ejemplo, un resultado de 6 contra un _to-hit_ de 3 da un +3).
+
+Considerar una penalización por encarado de modo que se añada un -X si el tanque está encarado a 45º.
+
+[NOTE]
+====
+*Ejemplo*
+
+Un Panzer IV Ausf. G dispara su KwK 40 L/48, con penetración 11 24/15/-1, al frontal de un IS-1 situado a 40". El blindaje frontal del IS-1 es 14.
+
+* Tirada: 3
+* Penetración base: 11
+* Distancia (16" más allá de la distancia base): -2
+* Éxito en el impacto (6 contra un _to-hit_ de 3): +3
+* Total: 15
+
+Como el valor es superior al blindaje del objetivo, penetra la armadura.
+====
+
+Daño en carros de combate
+Este valor vendrá dado por el valor destructivo base determinado en el perfil del arma. Se tirará un dado y se sumarán los bonificadores. Cada punto en la tirada de penetración superior a la armadura añadirá +1.
+
+
+|===
+|0-6     |Daño superficial
+|7-10    |Daño normal
+|>10     |Daño crítico
+|===
+
+_Ejemplo:
+	Tirada: 5
+	Bonificación base KwK 40 L/48: +2
+	Bonificación penetración (15 vs 14): +1
+	Total: 8
+Se realizará una tirada en la tabla de resolución de daños normal_
+
+
+
+Tablas de daño en carros de combate:
+
+Superficial:
+1-2: Sin efecto. El proyectil no afecta a la tripulación
+3-4: Tripulación acobardada
+5: Tripulación herida (D3 integrantes a determinar)
+6: Tripulación muerta (D3 integrantes a determinar) + Chequeo de fuego/explosión -3
+
+Normal:
+1-3: D3 Tripulación muerta + daños internos
+4-5: Tripulación muerta
+6: Explosión interna
+
+Crítico:
+	1: D3 integrantes muertos
+2-3: Tripulación muerta y vehículo inutilizado
+4-5: Explosión interna. La tripulación muere
+6: Explosión completa: Las unidades sin blindaje a X pulgadas reciben una tirada de daño de explosión
+
+
+Cadencia
+Idea de que cada turno tengas 3 puntos de acción. Cada arma principal tiene que gastar X puntos de acción en el disparo (apuntado aparte). De este modo tanques alemanes entrenados podrán disparar 3 veces en los que un ISU-152 realizará un disparo. De los sturmtiger con tiempos de recarga medios de 15 minutos no hablamos. Serán como unidades de prácticamente un uso y luego se convertirán en un bunker andante.
+
+|===
+|Carro               |Cañón principal             |Cadencia teórica (disparos/minuto) |Cadencia real en combate (disparos/minuto)
+|Tiger I             |88 mm KwK 36 L/56           |6 - 8                              |4 - 6
+|Tiger II            |88 mm KwK 43 L/71           |6 - 8                              |3 - 5
+|Panzer IV           |75 mm KwK 40 L/43 o L/48    |10 - 12                            |6 - 8
+|T-34/76             |76.2 mm F-34                |6 - 9                              |4 - 6
+|T-34/85             |85 mm ZiS-S-53              |6 - 8                              |4 - 6
+|IS-2                |122 mm D-25T                |2 - 3                              |1 - 2
+|===

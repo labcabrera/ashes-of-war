@@ -1,0 +1,67 @@
+{
+  "id": "german-sturmtiger",
+  "name": "Sturmtiger",
+  "type": "assault-gun",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Alkett",
+    "modelFamily": "Sturmtiger",
+    "crew": 5,
+    "combatWeightTons": 65,
+    "engine": "Maybach HL 230 P45, 700 PS",
+    "unitsBuilt": 18,
+    "productionStart": 1944,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 38,
+      "offRoad": 14,
+      "sustainedMarch": 18
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 150,
+        "inclinationDeg": 47,
+        "notes": "Heavily sloped cast superstructure front, based on the Tiger I hull glacis with an additional armoured mantlet for the rocket launcher."
+      },
+      "side": {
+        "thicknessMM": 80,
+        "inclinationDeg": 0,
+        "notes": "Tiger I hull side armour, retained unchanged."
+      },
+      "rear": {
+        "thicknessMM": 80,
+        "inclinationDeg": 8,
+        "notes": "Tiger I hull rear plate."
+      },
+      "exposed": {
+        "thicknessMM": 25,
+        "inclinationDeg": 0,
+        "notes": "Superstructure and hull roof."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Sturmtiger"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 15,
+      "logistics": 15
+    },
+    "weapons": [
+      {
+        "id": "german-rw-61",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "rare"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

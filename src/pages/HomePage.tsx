@@ -10,6 +10,7 @@ import TableRowsIcon from '@mui/icons-material/TableRows';
 import type { SvgIconComponent } from '@mui/icons-material';
 import { Link as RouterLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { unitImageUrl } from '../utils/images';
 
 const FEATURE_ICONS: SvgIconComponent[] = [ShieldIcon, TableRowsIcon, GroupsIcon];
 
@@ -27,8 +28,8 @@ export default function HomePage() {
           overflow: 'hidden',
           bgcolor: 'background.default',
           backgroundImage: {
-            xs: 'linear-gradient(180deg, rgba(28,28,28,0.18) 0%, rgba(28,28,28,0.92) 66%, rgba(28,28,28,1) 100%), url("/images/units/german-panther-g.jpg")',
-            md: 'linear-gradient(90deg, rgba(28,28,28,0.94) 0%, rgba(28,28,28,0.72) 43%, rgba(28,28,28,0.16) 100%), url("/images/units/german-panther-g.jpg")',
+            xs: 'linear-gradient(180deg, rgba(28,28,28,0.18) 0%, rgba(28,28,28,0.92) 66%, rgba(28,28,28,1) 100%), url("/images/units/german/german-panther-g.jpg")',
+            md: 'linear-gradient(90deg, rgba(28,28,28,0.94) 0%, rgba(28,28,28,0.72) 43%, rgba(28,28,28,0.16) 100%), url("/images/units/german/german-panther-g.jpg")',
           },
           backgroundSize: 'cover',
           backgroundPosition: { xs: 'center top', md: 'center' },
@@ -56,7 +57,7 @@ export default function HomePage() {
               <Button component={RouterLink} to="/rules/introduction" variant="contained" size="large" startIcon={<AutoStoriesIcon />}>
                 {t('home.hero.primaryAction')}
               </Button>
-              <Button component={RouterLink} to="/units" variant="outlined" size="large" startIcon={<MilitaryTechIcon />}>
+              <Button component={RouterLink} to="/units" variant="contained" size="large" startIcon={<MilitaryTechIcon />}>
                 {t('home.hero.secondaryAction')}
               </Button>
             </Stack>
@@ -114,11 +115,16 @@ export default function HomePage() {
               gap: 1.5,
             }}
           >
-            {['german-panzer-iv-g', 'german-tiger-i', 'soviet-t-34-85', 'soviet-is-2'].map((unitId) => (
+            {([
+              ['german', 'german-panzer-iv-g'],
+              ['german', 'german-tiger-i'],
+              ['soviet-union', 'soviet-union-t-34-85'],
+              ['soviet-union', 'soviet-union-is-2'],
+            ] as const).map(([factionId, unitId]) => (
               <Box
                 key={unitId}
                 component="img"
-                src={`/images/units/${unitId}.jpg`}
+                src={unitImageUrl(factionId, unitId)}
                 alt=""
                 sx={{
                   width: '100%',

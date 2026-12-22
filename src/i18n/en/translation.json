@@ -5,6 +5,7 @@
     "rules": "Rules",
     "units": "Units",
     "armyBuilder": "Army Builder",
+    "companies": "Companies",
     "campaign": "Campaign",
     "wiki": "Wiki"
   },
@@ -53,17 +54,38 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
+    "edit": "Edit",
     "export": "Export",
     "import": "Import",
     "add": "Add",
     "remove": "Remove",
     "close": "Close",
+    "view": "View",
     "name": "Name",
     "faction": "Faction",
     "type": "Type",
     "year": "Year",
     "cost": "Points",
     "all": "All"
+  },
+  "factions": {
+    "german": "German",
+    "soviet-union": "Soviet Union",
+    "united-states": "United States",
+    "united-kingdom": "United Kingdom",
+    "france": "France",
+    "italy": "Italy",
+    "japan": "Japan",
+    "finland": "Finland",
+    "romania": "Romania",
+    "china": "China"
+  },
+  "display": {
+    "select": "Configure display",
+    "unitTypeIcons": {
+      "pictogram": "Illustrated icons",
+      "nato": "NATO symbols"
+    }
   },
   "footer": {
     "project": {
@@ -77,7 +99,8 @@
       "units": "Unit catalogue",
       "armyBuilder": "Army builder",
       "wiki": "Historical wiki",
-      "source": "Source code"
+      "source": "Source code",
+      "balance": "Balance lab (design tool)"
     },
     "legal": {
       "title": "Legal information",
@@ -95,8 +118,24 @@
     "chapter": {
       "introduction": "Introduction",
       "unitTypes": "Unit Types",
+      "unitProfile": "Unit Profiles",
       "infantry": "Infantry",
-      "vehicles": "Vehicles"
+      "vehicles": "Vehicles",
+      "discussions": "Discussions",
+      "towedWeapons": "Towed weapons",
+      "lightFire": "Light fire",
+      "heavyFire": "Heavy fire",
+      "indirectFire": "Indirect fire",
+      "round": "Game round",
+      "movement": "Movement",
+      "shooting": "Shooting",
+      "actions": "Actions",
+      "skills": "Skills",
+      "morale": "Morale",
+      "missions": "Missions",
+      "keywords": "Keywords",
+      "organization": "Organization and casualties",
+      "chainOfCommand": "Chain of command"
     }
   },
   "wiki": {
@@ -123,7 +162,9 @@
       "label": "View mode",
       "cards": "Cards",
       "table": "Table"
-    }
+    },
+    "results_one": "{{count}} unit",
+    "results_other": "{{count}} units"
   },
   "units": {
     "title": "Unit Roster",
@@ -131,17 +172,64 @@
       "name": "Search by name",
       "faction": "Faction",
       "type": "Unit Type",
+      "keyword": "Keywords",
       "year": "Year"
     },
-    "outOfYear": "Out of era",
+    "sidebar": {
+      "search": "Search",
+      "searchPlaceholder": "Unit name...",
+      "faction": "Faction",
+      "allFactions": "All factions",
+      "unitType": "Unit type",
+      "allTypes": "All",
+      "serviceYear": "Service year",
+      "cost": "Point cost",
+      "costUnit": "pts",
+      "keywords": "Keywords",
+      "filters": "Filters",
+      "addFilter": "Add filter",
+      "weapon": "Weapon",
+      "minCost": "Minimum cost",
+      "maxCost": "Maximum cost"
+    },
     "noResults": "No units match the current filters.",
+    "table": {
+      "actions": "Actions",
+      "showWeapons": "Show weapons",
+      "hideWeapons": "Hide weapons",
+      "equippedWeapons": "Equipped weapons",
+      "weapon": "Weapon",
+      "mount": "Mount",
+      "costs": "Cost & resources",
+      "thresholds": "Thresholds",
+      "movementHelp": "T/C/D: road/CC/rough",
+      "armourHelp": "Front/side/rear/exposed"
+    },
+    "compare": {
+      "action": "Compare",
+      "title": "Unit comparison",
+      "dialogTitle": "Compare unit",
+      "searchLabel": "Comparable unit",
+      "searchPlaceholder": "Search unit...",
+      "noOptions": "No comparable units available.",
+      "notFound": "Comparison unavailable",
+      "gameProfile": "Game profile",
+      "attribute": "Attribute",
+      "terrain": "Terrain",
+      "categories": {
+        "infantry": "Infantry with infantry",
+        "vehicle": "Vehicles with vehicles",
+        "towed": "Towed weapons with towed weapons",
+        "aircraft": "Aircraft with aircraft"
+      }
+    },
     "detail": {
       "title": "Unit details",
       "compactTitle": "Unit menu",
       "selectPrompt": "Select a card to view its profile.",
       "expandPanel": "Expand unit menu",
       "collapsePanel": "Collapse unit menu",
-      "openFull": "Open full view",
+      "openFull": "Detail",
       "backToCatalogue": "Back to catalogue",
       "notFound": "Unit not found",
       "armour": "Armour Profile",
@@ -151,13 +239,20 @@
       "exposed": "Exposed",
       "armourFacing": "Facing",
       "armourValue": "Value",
-      "armourMM": "Armour (mm)",
-      "armourInclination": "Inclination",
-      "armourNotes": "Notes",
       "resources": "Resource Costs",
       "availability": "Availability",
       "description": "Description",
+      "sourceJson": "Source JSON",
+      "gameProfile": "Game profile",
+      "summary": "Summary",
       "thresholds": "Thresholds",
+      "hitPoints": "Hit Points",
+      "members": "Members",
+      "baseCount": "Bases",
+      "resilience": "Resilience",
+      "resilienceShort": "Res",
+      "recover": "Recover",
+      "morale": "Morale",
       "combatants": "Combatants",
       "organizationThreshold": "Organization",
       "organizationThresholdShort": "Org",
@@ -176,10 +271,47 @@
       "unarmed": "No weapons assigned.",
       "weapons": "Weapons",
       "keywords": "Special Rules",
-      "weaponUnavailable": "Weapon information is not available in the catalogue."
+      "weaponUnavailable": "Weapon information is not available in the catalogue.",
+      "historical": {
+        "title": "Historical specifications",
+        "armour": "Armour",
+        "speed": "Speed (km/h)",
+        "road": "Road",
+        "offRoad": "Off-road",
+        "sustainedMarch": "Sustained march",
+        "crew": "Crew",
+        "weight": "Combat weight",
+        "engine": "Engine",
+        "manufacturer": "Manufacturer",
+        "production": "Production",
+        "unitsBuilt": "Units built",
+        "source": "Source"
+      },
+      "toHit": "To-hit",
+      "exceptions": {
+        "title": "Exceptions to the calculated values",
+        "calculated": "calculated: {{value}}"
+      }
     },
     "keywords": {
-      "low-reliability": "Low Reliability"
+      "low-reliability": "Low Reliability",
+      "radio": "Radio",
+      "rare": "Rare",
+      "independent": "Independent",
+      "hq": "HQ",
+      "hqWithValue": "HQ ({{value}})",
+      "sectionCommand": "Section Command ({{command}}/{{radius}})",
+      "air-support": "Air Support",
+      "anti-air": "Anti-Air",
+      "half-track": "Half-track",
+      "medic": "Medic",
+      "open-topped": "Open-topped",
+      "explosives": "Explosives",
+      "indirect-fire": "Indirect Fire",
+      "reconnaissance": "Reconnaissance",
+      "sniper": "Sniper",
+      "transport-10": "Transport (10)",
+      "transport-12": "Transport (12)"
     },
     "weaponMounts": {
       "normal": "Normal",
@@ -192,16 +324,24 @@
       "tank": "Tank",
       "tank-destroyer": "Tank Destroyer",
       "assault-gun": "Assault Gun",
-      "self-propelled-artillery": "Self-Propelled Artillery",
-      "motorised": "Motorised",
+      "sp-artillery": "SP Artillery",
+      "sp-anti-aircraft": "SP Anti-Aircraft",
       "mechanised": "Mechanised",
-      "reconnaissance": "Reconnaissance",
-      "engineer": "Engineer",
-      "artillery-towed": "Towed Artillery",
-      "sniper": "Sniper",
-      "medic": "Medic",
-      "aircraft": "Aircraft",
-      "special": "Special"
+      "motorised": "Motorised",
+      "towed-artillery": "Towed Artillery",
+      "towed-anti-tank": "Towed Anti-Tank",
+      "towed-anti-aircraft": "Towed Anti-Aircraft",
+      "aircraft": "Aircraft"
+    },
+    "sort": {
+      "label": "Sort by",
+      "name": "Name",
+      "cost": "Cost",
+      "frontArmour": "Front armour",
+      "roadSpeed": "Road speed",
+      "penetration": "Best penetration",
+      "ascending": "Ascending",
+      "descending": "Descending"
     }
   },
   "weapons": {
@@ -210,18 +350,37 @@
     "profile": "Profile",
     "profileCount_one": "{{count}} profile",
     "profileCount_other": "{{count}} profiles",
+    "gameDetails": "Game profile",
+    "technicalDetails": "Technical details",
+    "fireType": "Fire type",
     "shots": "Shots",
-    "hitOn": "Hit-On",
     "range": "Range",
+    "rangeMeters": "Range (m)",
+    "caliber": "Caliber",
+    "barrelLength": "Barrel length",
     "penetration": "Pen.",
+    "penetrationMm": "Penetration (mm)",
+    "penetrationAngle": "Penetration angle",
     "suppression": "Suppression",
     "rateOfFire": "Rounds per minute",
     "theoretical": "Theoretical",
     "combat": "Combat",
+    "trainingHit": "Training hit",
+    "combatHit": "Combat hit",
     "characteristics": "Characteristics",
+    "mounting": "Mounting",
+    "ammunition": "Ammunition",
+    "ammunitionProfiles": "Ammunition profiles",
+    "projectileWeight": "Projectile weight",
+    "explosiveCharge": "Explosive charge",
     "description": "Description",
     "carriedBy": "Carried by",
     "noCarriers": "No catalogue units carry this weapon.",
+    "sidebar": {
+      "filters": "Filters",
+      "searchPlaceholder": "Weapon name...",
+      "weaponType": "Attack type"
+    },
     "detail": {
       "title": "Weapon details",
       "selectPrompt": "Select a weapon to view its profiles."
@@ -231,47 +390,43 @@
       "hard": "Heavy",
       "artillery": "Artillery",
       "anti-aircraft": "Anti-aircraft"
-    }
+    },
+    "ballistic": "Ballistic",
+    "noHistoricalBasis": "Set by hand: no historical penetration table for this ammunition."
   },
   "army": {
     "title": "Army Builder",
-    "selectType": "Select Army Type",
     "faction": {
-      "label": "Faction",
-      "german": "German (Wehrmacht)",
-      "soviet": "Soviet (Red Army)",
-      "british": "British",
-      "american": "American"
+      "label": "Faction"
     },
     "year": {
-      "label": "Year"
+      "label": "Year",
+      "any": "Any year"
     },
     "budget": {
       "title": "Budget",
       "points": "Points",
-      "overBudget": "Over budget"
+      "exceeded": "Exceeded"
     },
     "units": {
-      "title": "Army Units",
-      "empty": "No units added yet.",
-      "add": "Add to Army",
-      "remove": "Remove"
+      "selectTitle": "Add units",
+      "add": "Add unit",
+      "inYear": "Units available in {{year}}",
+      "addNamed": "Add {{name}}",
+      "inElement": "{{count}} in this element"
     },
     "graph": {
       "title": "Command Structure",
-      "instructions": "Select a node to add units. Drag to arrange and connect a command node to a subordinate to change hierarchy.",
+      "instructions": "Use the tree to organize the army. Each command element can add units below it; the army can also add new formations.",
       "createPrompt": "Create or select an army to begin its hierarchical structure.",
+      "navigation": "Navigation tree",
       "addFormation": "Add subordinate formation",
-      "addTo": "Add under: {{parent}}",
-      "selectParent": "Select a command node in the graph before adding units.",
       "edit": "Edit",
       "label": "Element name",
       "formationType": "Formation type",
       "quantity": "Quantity",
       "deleteTitle": "Delete element",
       "deletePrompt": "This element and its full subordinate branch will be deleted.",
-      "invalidConnectionTitle": "Invalid connection",
-      "invalidConnection": "A unit cannot command subordinates, and a formation cannot report to itself or its descendants.",
       "unknownUnit": "Unavailable unit",
       "kinds": {
         "army": "Army",
@@ -282,24 +437,118 @@
       }
     },
     "save": {
-      "title": "Save Army",
+      "title": "Saved lists",
+      "new": "New army",
       "name": "Army Name",
-      "saved": "Army saved.",
-      "deleted": "Army deleted."
+      "duplicate": "Duplicate",
+      "copyName": "{{name}} (copy)",
+      "deleteTitle": "Delete list",
+      "deletePrompt": "“{{name}}” will be deleted from this browser. This cannot be undone.",
+      "failed": "The last change could not be saved in this browser. Export the list to avoid losing it."
     },
     "export": {
       "success": "Army exported successfully.",
-      "button": "Export"
+      "button": "Export list",
+      "all": "Export all"
     },
     "import": {
-      "success": "Army imported successfully.",
+      "success": "Lists imported.",
       "error": "Invalid army file.",
-      "button": "Import"
+      "button": "Import",
+      "partial": "Some lists in the file could not be read and were not imported."
     },
     "resources": {
       "fuel": "Fuel",
       "logistics": "Logistics",
       "intelligence": "Intelligence"
+    },
+    "settings": {
+      "edit": "List settings"
+    },
+    "unreadable": {
+      "store": "The lists saved in this browser cannot be read. They may come from a newer version of the application. They have not been changed.",
+      "lists_one": "{{count}} saved list cannot be read. It is kept as it was.",
+      "lists_other": "{{count}} saved lists cannot be read. They are kept as they were.",
+      "download": "Download",
+      "discard": "Discard",
+      "discardPrompt": "The data that cannot be read will be deleted from this browser. Download it first if you may need it."
+    },
+    "ruleset": {
+      "changed": "This list was last edited with other game values, so its points may have changed. The points shown are the current ones."
+    },
+    "company": {
+      "type": "Company type",
+      "noType": "No type",
+      "slot": "Slot",
+      "noSlot": "No slot",
+      "missing": "Below the minimum of {{min}}",
+      "exceededSlot": "Above the maximum of {{max}}",
+      "ok": "Between {{min}} and {{max}}"
+    },
+    "print": {
+      "button": "Printable view",
+      "print": "Print",
+      "back": "Back to the list",
+      "notFound": "This list is not saved in this browser.",
+      "profiles": "Unit profiles"
+    }
+  },
+  "companies": {
+    "title": "Companies",
+    "subtitle": "Browse available company types by faction and their organization requirements.",
+    "noResults": "No companies available.",
+    "notFound": "Company not found.",
+    "back": "Back to companies",
+    "cards": {
+      "required": "{{count}} required",
+      "support": "{{count}} support"
+    },
+    "sidebar": {
+      "filters": "Filters",
+      "search": "Search",
+      "searchPlaceholder": "Company name",
+      "faction": "Faction",
+      "allFactions": "All factions"
+    },
+    "roles": {
+      "captain": "Captain",
+      "section": "Sections",
+      "squad": "Squads",
+      "support": "Support"
+    },
+    "rules": {
+      "min": "Minimum",
+      "max": "Maximum"
+    },
+    "catalogue": {
+      "german-panzergrenadier-company": {
+        "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields a headquarters, panzergrenadier squads and optional transport.",
+        "slots": {
+          "company-hq": "Company headquarters",
+          "company-command-stand": "Company command stand",
+          "company-medic-stand": "Medic stand",
+          "panzergrenadier-sections": "Panzergrenadier platoon",
+          "section-command-stand": "Platoon command stand",
+          "panzergrenadier-squad-group": "Squad",
+          "panzergrenadier-squad": "Panzergrenadier squad",
+          "squad-transport": "Transport or half-track",
+          "hmg-support": "HMG stands",
+          "8cm-mortar-support": "8 cm mortar stands",
+          "towed-anti-tank-support": "Towed anti-tank gun",
+          "towed-anti-aircraft-support": "Towed anti-aircraft gun"
+        }
+      },
+      "german-infantry-company": {
+        "description": "German infantry company built around a company headquarters, rifle platoons, infantry squads and organic or attached support.",
+        "slots": {
+          "company-hq": "Company headquarters",
+          "rifle-sections": "Rifle platoons",
+          "rifle-squads": "Rifle squads",
+          "machine-gun-support": "Machine guns",
+          "anti-tank-support": "Tank destroyers",
+          "artillery-support": "Artillery"
+        }
+      }
     }
   },
   "campaign": {
@@ -310,5 +559,91 @@
     "select": "Change language",
     "en": "English",
     "es": "Español"
+  },
+  "balance": {
+    "title": "Balance lab",
+    "description": "Design tool. Changes here are only a draft kept in this browser: the catalogue and your armies keep using the published values.",
+    "version": "Version",
+    "discard": "Discard draft",
+    "publishedValue": "Published: {{value}}",
+    "invalidValue": "Not valid: not applied",
+    "saveFailed": "The draft could not be saved in the browser. Export it to keep it.",
+    "importFailed": "The file is not a valid ruleset. The current draft has been kept.",
+    "notJson": "The file is not JSON.",
+    "noChanges": {
+      "units": "No unit changes.",
+      "weapons": "No weapon changes."
+    },
+    "changed": {
+      "units_one": "{{count}} unit changes",
+      "units_other": "{{count}} units change",
+      "weapons_one": "{{count}} weapon changes",
+      "weapons_other": "{{count}} weapons change"
+    },
+    "change": {
+      "value": "Value",
+      "published": "Published",
+      "draft": "Draft",
+      "difference": "Difference",
+      "penetration": "Penetration {{profile}}: {{part}}",
+      "base": "base",
+      "baseDistance": "base distance",
+      "step": "step",
+      "modifier": "modifier"
+    },
+    "groups": {
+      "movement": "Movement",
+      "armour": "Armour",
+      "penetration": "Penetration",
+      "toHit": "To-hit",
+      "hitPoints": "Vehicle hit points",
+      "cost": "Vehicle cost",
+      "resources": "Resources per 100 points"
+    },
+    "fields": {
+      "movement": {
+        "paces": {
+          "tactical": "Tactical, inches per km/h",
+          "cruise": "Cruise, inches per km/h",
+          "dash": "Dash, inches per km/h"
+        },
+        "roughFactor": "Rough ground factor"
+      },
+      "armour": {
+        "mmPerPoint": "Millimetres per point"
+      },
+      "penetration": {
+        "metresPerInch": "Metres per inch",
+        "baseDistance": "Base distance (in)",
+        "stepRounding": "Round step to (in)",
+        "modifier": "Modifier per step"
+      },
+      "toHit": {
+        "infantry": "Infantry",
+        "towed": "Towed weapons",
+        "aircraft": "Aircraft",
+        "heavierVehicles": "Heavier vehicles",
+        "band": {
+          "maxTons": "Band {{number}}: up to (t)",
+          "value": "Band {{number}}: to-hit"
+        }
+      },
+      "hitPoints": {
+        "base": "Base",
+        "tonsPerPoint": "Tonnes per point",
+        "max": "Maximum"
+      },
+      "cost": {
+        "base": "Base",
+        "frontArmour": "Front armour",
+        "sideArmour": "Side armour",
+        "penetration": "Best penetration",
+        "movement": "Cross-country cruise",
+        "hitPoints": "Hit points"
+      },
+      "resources": {
+        "common": "Common"
+      }
+    }
   }
 }

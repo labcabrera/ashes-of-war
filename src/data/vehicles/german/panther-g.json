@@ -1,0 +1,70 @@
+{
+  "id": "german-panther-g",
+  "name": "Panther Ausf. G",
+  "type": "tank",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "MAN / Daimler-Benz / MNH / Demag",
+    "modelFamily": "Panther",
+    "crew": 5,
+    "combatWeightTons": 46,
+    "engine": "Maybach HL 230 P30, 700 PS",
+    "unitsBuilt": 3000,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 46,
+      "offRoad": 24,
+      "sustainedMarch": 30
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 80,
+        "inclinationDeg": 55,
+        "notes": "Glacis plate; turret mantlet retained the rounded Ausf. A casting (later 'Chin' variants added a deflector ledge)."
+      },
+      "side": {
+        "thicknessMM": 50,
+        "inclinationDeg": 0,
+        "notes": "Simplified single-plate upper hull side, thicker than earlier variants."
+      },
+      "rear": {
+        "thicknessMM": 40,
+        "inclinationDeg": 30
+      },
+      "exposed": {
+        "thicknessMM": 16,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panther_tank"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 12,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-42-l70",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

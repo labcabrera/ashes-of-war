@@ -1,0 +1,70 @@
+{
+  "id": "german-panzer-iv-bc",
+  "name": "Panzer IV Ausf. B/C",
+  "type": "tank",
+  "faction": "german",
+  "from": 1938,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Krupp-Gruson",
+    "modelFamily": "Panzer IV",
+    "crew": 5,
+    "combatWeightTons": 18.8,
+    "engine": "Maybach HL 120 TR/TRM, 300-320 PS",
+    "unitsBuilt": 211,
+    "productionStart": 1937,
+    "productionEnd": 1939,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 18,
+      "sustainedMarch": 25
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 30,
+        "inclinationDeg": 12,
+        "notes": "Hull glacis and turret front, increased from the Ausf. A's 15mm and given a single-piece superstructure front."
+      },
+      "side": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 15,
+        "inclinationDeg": 8
+      },
+      "exposed": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
+    "sourceNotes": "Produced from May 1938: https://www.historyofwar.org/articles/weapons_panzer_IV.html."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-37-l24",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

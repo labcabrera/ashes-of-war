@@ -5,6 +5,7 @@
     "rules": "Reglamento",
     "units": "Unidades",
     "armyBuilder": "Constructor de Ejércitos",
+    "companies": "Compañías",
     "campaign": "Campaña",
     "wiki": "Wiki"
   },
@@ -53,17 +54,38 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "delete": "Eliminar",
+    "edit": "Editar",
     "export": "Exportar",
     "import": "Importar",
     "add": "Añadir",
     "remove": "Eliminar",
     "close": "Cerrar",
+    "view": "Ver",
     "name": "Nombre",
     "faction": "Facción",
     "type": "Tipo",
     "year": "Año",
     "cost": "Puntos",
     "all": "Todos"
+  },
+  "factions": {
+    "german": "Alemania",
+    "soviet-union": "Unión Soviética",
+    "united-states": "Estados Unidos",
+    "united-kingdom": "Reino Unido",
+    "france": "Francia",
+    "italy": "Italia",
+    "japan": "Japón",
+    "finland": "Finlandia",
+    "romania": "Rumanía",
+    "china": "China"
+  },
+  "display": {
+    "select": "Configurar visualización",
+    "unitTypeIcons": {
+      "pictogram": "Iconos ilustrados",
+      "nato": "Símbolos OTAN"
+    }
   },
   "footer": {
     "project": {
@@ -77,7 +99,8 @@
       "units": "Catálogo de unidades",
       "armyBuilder": "Constructor de ejércitos",
       "wiki": "Wiki histórica",
-      "source": "Código fuente"
+      "source": "Código fuente",
+      "balance": "Laboratorio de balance (diseño)"
     },
     "legal": {
       "title": "Información legal",
@@ -89,12 +112,13 @@
   },
   "rules": {
     "title": "Reglamento",
-    "chapters": "Capítulos",
+    "chapters": "Reglamento",
     "selectChapter": "Selecciona un capítulo para leer",
     "subchapters": "Subcategorías",
     "chapter": {
       "introduction": "Introducción",
       "unitTypes": "Tipos de unidad",
+      "unitProfile": "Perfiles de unidad",
       "infantry": "Infantería",
       "vehicles": "Vehículos",
       "towedWeapons": "Armas remolcadas",
@@ -105,11 +129,13 @@
       "skills": "Habilidades",
       "morale": "Moral",
       "missions": "Misiones",
-      "keywords": "Claves de unidad",
-      "lightFire": "Fuego ligero",
-      "heavyFire": "Fuego pesado",
+      "discussions": "Discusiones y diseño",
+      "keywords": "Keywords",
+      "lightFire": "Disparo ligero",
+      "heavyFire": "Disparo pesado",
       "indirectFire": "Fuego indirecto",
-      "organization": "Organización y bajas"
+      "organization": "Organización y bajas",
+      "chainOfCommand": "Cadena de mando"
     }
   },
   "wiki": {
@@ -136,7 +162,9 @@
       "label": "Modo de visualización",
       "cards": "Tarjetas",
       "table": "Tabla"
-    }
+    },
+    "results_one": "{{count}} unidad",
+    "results_other": "{{count}} unidades"
   },
   "units": {
     "title": "Catálogo de unidades",
@@ -144,17 +172,64 @@
       "name": "Buscar por nombre",
       "faction": "Facción",
       "type": "Tipo de unidad",
+      "keyword": "Palabras clave",
       "year": "Año"
     },
-    "outOfYear": "Fuera de era",
+    "sidebar": {
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre de unidad...",
+      "faction": "Facción",
+      "allFactions": "Todas las facciones",
+      "unitType": "Tipo de unidad",
+      "allTypes": "Todas",
+      "serviceYear": "Año de servicio",
+      "cost": "Coste en puntos",
+      "costUnit": "pts",
+      "keywords": "Palabras clave",
+      "filters": "Filtros",
+      "addFilter": "Añade filtro",
+      "weapon": "Arma",
+      "minCost": "Coste mínimo",
+      "maxCost": "Coste máximo"
+    },
     "noResults": "Ninguna unidad coincide con los filtros actuales.",
+    "table": {
+      "actions": "Acciones",
+      "showWeapons": "Mostrar armas",
+      "hideWeapons": "Ocultar armas",
+      "equippedWeapons": "Armas equipadas",
+      "weapon": "Arma",
+      "mount": "Montaje",
+      "costs": "Coste y recursos",
+      "thresholds": "Umbrales",
+      "movementHelp": "T/C/D: carretera/CC/terreno difícil",
+      "armourHelp": "Frontal/lateral/trasero/expuesto"
+    },
+    "compare": {
+      "action": "Comparar",
+      "title": "Comparación de unidades",
+      "dialogTitle": "Comparar unidad",
+      "searchLabel": "Unidad comparable",
+      "searchPlaceholder": "Buscar unidad...",
+      "noOptions": "No hay unidades comparables.",
+      "notFound": "Comparación no disponible",
+      "gameProfile": "Perfil de juego",
+      "attribute": "Atributo",
+      "terrain": "Terreno",
+      "categories": {
+        "infantry": "Infantería con infantería",
+        "vehicle": "Vehículos con vehículos",
+        "towed": "Armas remolcadas con armas remolcadas",
+        "aircraft": "Aviación con aviación"
+      }
+    },
     "detail": {
       "title": "Detalle de unidad",
       "compactTitle": "Menú de unidad",
       "selectPrompt": "Selecciona una carta para consultar su ficha.",
       "expandPanel": "Expandir menú de unidad",
       "collapsePanel": "Colapsar menú de unidad",
-      "openFull": "Abrir vista completa",
+      "openFull": "Detalle",
       "backToCatalogue": "Volver al catálogo",
       "notFound": "Unidad no encontrada",
       "armour": "Perfil de blindaje",
@@ -164,13 +239,20 @@
       "exposed": "Expuesto",
       "armourFacing": "Zona",
       "armourValue": "Valor",
-      "armourMM": "Blindaje (mm)",
-      "armourInclination": "Inclinación",
-      "armourNotes": "Notas",
       "resources": "Costes de recursos",
       "availability": "Disponibilidad",
       "description": "Descripción",
+      "sourceJson": "JSON origen",
+      "gameProfile": "Perfil de juego",
+      "summary": "Resumen",
       "thresholds": "Umbrales",
+      "hitPoints": "Puntos de vida",
+      "members": "Integrantes",
+      "baseCount": "Bases",
+      "resilience": "Resistencia",
+      "resilienceShort": "Res",
+      "recover": "Recuperación",
+      "morale": "Moral",
       "combatants": "Combatientes",
       "organizationThreshold": "Organización",
       "organizationThresholdShort": "Org",
@@ -189,10 +271,47 @@
       "unarmed": "Sin armamento asignado.",
       "weapons": "Armamento",
       "keywords": "Reglas especiales",
-      "weaponUnavailable": "No existe información de esta arma en el catálogo."
+      "weaponUnavailable": "No existe información de esta arma en el catálogo.",
+      "historical": {
+        "title": "Datos históricos",
+        "armour": "Blindaje",
+        "speed": "Velocidad (km/h)",
+        "road": "Carretera",
+        "offRoad": "Campo a través",
+        "sustainedMarch": "Marcha sostenida",
+        "crew": "Tripulación",
+        "weight": "Peso de combate",
+        "engine": "Motor",
+        "manufacturer": "Fabricante",
+        "production": "Producción",
+        "unitsBuilt": "Unidades construidas",
+        "source": "Fuente"
+      },
+      "toHit": "To-hit",
+      "exceptions": {
+        "title": "Excepciones a los valores calculados",
+        "calculated": "calculado: {{value}}"
+      }
     },
     "keywords": {
-      "low-reliability": "Baja fiabilidad"
+      "low-reliability": "Baja fiabilidad",
+      "radio": "Radio",
+      "rare": "Rara",
+      "independent": "Independiente",
+      "hq": "HQ",
+      "hqWithValue": "HQ ({{value}})",
+      "sectionCommand": "Mando de sección ({{command}}/{{radius}})",
+      "air-support": "Apoyo aéreo",
+      "anti-air": "Antiaéreo",
+      "half-track": "Semioruga",
+      "medic": "Médico",
+      "open-topped": "Descubierto",
+      "explosives": "Explosivos",
+      "indirect-fire": "Fuego indirecto",
+      "reconnaissance": "Reconocimiento",
+      "sniper": "Francotirador",
+      "transport-10": "Transporte (10)",
+      "transport-12": "Transporte (12)"
     },
     "weaponMounts": {
       "normal": "Normal",
@@ -205,16 +324,24 @@
       "tank": "Tanque",
       "tank-destroyer": "Cazacarros",
       "assault-gun": "Cañón de asalto",
-      "self-propelled-artillery": "Artillería autopropulsada",
-      "motorised": "Motorizado",
+      "sp-artillery": "Artillería autopropulsada",
+      "sp-anti-aircraft": "Antiaéreo autopropulsado",
       "mechanised": "Mecanizado",
-      "reconnaissance": "Reconocimiento",
-      "engineer": "Ingenieros",
-      "artillery-towed": "Artillería remolcada",
-      "sniper": "Francotirador",
-      "medic": "Médico",
-      "aircraft": "Aviación",
-      "special": "Especial"
+      "motorised": "Motorizado",
+      "towed-artillery": "Artillería remolcada",
+      "towed-anti-tank": "Antitanque remolcado",
+      "towed-anti-aircraft": "Antiaéreo remolcado",
+      "aircraft": "Aviación"
+    },
+    "sort": {
+      "label": "Ordenar por",
+      "name": "Nombre",
+      "cost": "Coste",
+      "frontArmour": "Blindaje frontal",
+      "roadSpeed": "Velocidad en carretera",
+      "penetration": "Mejor penetración",
+      "ascending": "Ascendente",
+      "descending": "Descendente"
     }
   },
   "weapons": {
@@ -223,18 +350,37 @@
     "profile": "Perfil",
     "profileCount_one": "{{count}} perfil",
     "profileCount_other": "{{count}} perfiles",
+    "gameDetails": "Perfil de juego",
+    "technicalDetails": "Detalles técnicos",
+    "fireType": "Tipo de disparo",
     "shots": "Disparos",
-    "hitOn": "Hit-On",
     "range": "Distancia",
+    "rangeMeters": "Distancia (m)",
+    "caliber": "Calibre",
+    "barrelLength": "Longitud del cañón",
     "penetration": "Pen.",
+    "penetrationMm": "Penetración (mm)",
+    "penetrationAngle": "Ángulo de penetración",
     "suppression": "Supresión",
     "rateOfFire": "Cadencia de disparo por minuto",
     "theoretical": "Teórica",
     "combat": "Combate",
+    "trainingHit": "Impacto entrenamiento",
+    "combatHit": "Impacto combate",
     "characteristics": "Características",
+    "mounting": "Montaje",
+    "ammunition": "Munición",
+    "ammunitionProfiles": "Perfiles de munición",
+    "projectileWeight": "Peso del proyectil",
+    "explosiveCharge": "Carga explosiva",
     "description": "Descripción",
     "carriedBy": "Unidades que la llevan",
     "noCarriers": "Ninguna unidad del catálogo lleva esta arma.",
+    "sidebar": {
+      "filters": "Filtros",
+      "searchPlaceholder": "Nombre del arma...",
+      "weaponType": "Tipo de ataque"
+    },
     "detail": {
       "title": "Detalle de arma",
       "selectPrompt": "Selecciona un arma para consultar sus perfiles."
@@ -244,47 +390,43 @@
       "hard": "Pesada",
       "artillery": "Artillería",
       "anti-aircraft": "Antiaérea"
-    }
+    },
+    "ballistic": "Ballistic",
+    "noHistoricalBasis": "Valor asignado a mano: no hay tabla histórica de penetración para esta munición."
   },
   "army": {
     "title": "Constructor de Ejércitos",
-    "selectType": "Seleccionar tipo de ejército",
     "faction": {
-      "label": "Facción",
-      "german": "Alemán (Wehrmacht)",
-      "soviet": "Soviético (Ejército Rojo)",
-      "british": "Británico",
-      "american": "Americano"
+      "label": "Facción"
     },
     "year": {
-      "label": "Año"
+      "label": "Año",
+      "any": "Cualquier año"
     },
     "budget": {
       "title": "Presupuesto",
       "points": "Puntos",
-      "overBudget": "Presupuesto excedido"
+      "exceeded": "Superado"
     },
     "units": {
-      "title": "Unidades del ejército",
-      "empty": "Aún no se han añadido unidades.",
-      "add": "Añadir al ejército",
-      "remove": "Eliminar"
+      "selectTitle": "Añadir unidades",
+      "add": "Añadir unidad",
+      "inYear": "Unidades disponibles en {{year}}",
+      "addNamed": "Añadir {{name}}",
+      "inElement": "{{count}} en este elemento"
     },
     "graph": {
       "title": "Estructura de mando",
-      "instructions": "Selecciona un nodo para añadir unidades. Arrastra para ordenar y conecta un mando a un subordinado para cambiar la jerarquía.",
+      "instructions": "Usa el árbol para organizar el ejército. Cada elemento de mando permite añadir unidades debajo; el ejército también permite añadir nuevas formaciones.",
       "createPrompt": "Crea o selecciona un ejército para comenzar su estructura jerárquica.",
+      "navigation": "Árbol de navegación",
       "addFormation": "Añadir formación subordinada",
-      "addTo": "Añadir bajo: {{parent}}",
-      "selectParent": "Selecciona un nodo de mando en el grafo para añadir unidades.",
       "edit": "Modificar",
       "label": "Nombre del elemento",
       "formationType": "Tipo de formación",
       "quantity": "Cantidad",
       "deleteTitle": "Eliminar elemento",
       "deletePrompt": "Se eliminará este elemento y toda su estructura subordinada.",
-      "invalidConnectionTitle": "Enlace no válido",
-      "invalidConnection": "Una unidad no puede mandar subordinados ni una formación depender de sí misma o de sus descendientes.",
       "unknownUnit": "Unidad no disponible",
       "kinds": {
         "army": "Ejército",
@@ -295,24 +437,118 @@
       }
     },
     "save": {
-      "title": "Guardar ejército",
+      "title": "Listas guardadas",
+      "new": "Nuevo ejército",
       "name": "Nombre del ejército",
-      "saved": "Ejército guardado.",
-      "deleted": "Ejército eliminado."
+      "duplicate": "Duplicar",
+      "copyName": "{{name}} (copia)",
+      "deleteTitle": "Eliminar lista",
+      "deletePrompt": "Se eliminará «{{name}}» de este navegador. No se puede deshacer.",
+      "failed": "El último cambio no se ha podido guardar en este navegador. Exporta la lista para no perderla."
     },
     "export": {
       "success": "Ejército exportado correctamente.",
-      "button": "Exportar"
+      "button": "Exportar lista",
+      "all": "Exportar todas"
     },
     "import": {
-      "success": "Ejército importado correctamente.",
+      "success": "Listas importadas.",
       "error": "Fichero de ejército inválido.",
-      "button": "Importar"
+      "button": "Importar",
+      "partial": "Algunas listas del fichero no se han podido leer y no se han importado."
     },
     "resources": {
       "fuel": "Combustible",
       "logistics": "Logística",
       "intelligence": "Inteligencia"
+    },
+    "settings": {
+      "edit": "Ajustes de la lista"
+    },
+    "unreadable": {
+      "store": "Las listas guardadas en este navegador no se pueden leer. Pueden ser de una versión más reciente de la aplicación. No se han modificado.",
+      "lists_one": "{{count}} lista guardada no se puede leer. Se conserva como estaba.",
+      "lists_other": "{{count}} listas guardadas no se pueden leer. Se conservan como estaban.",
+      "download": "Descargar",
+      "discard": "Descartar",
+      "discardPrompt": "Se eliminarán de este navegador los datos que no se pueden leer. Descárgalos antes si puedes necesitarlos."
+    },
+    "ruleset": {
+      "changed": "Esta lista se editó por última vez con otros valores del juego, así que sus puntos pueden haber cambiado. Los puntos mostrados son los actuales."
+    },
+    "company": {
+      "type": "Tipo de compañía",
+      "noType": "Sin tipo",
+      "slot": "Puesto",
+      "noSlot": "Sin puesto",
+      "missing": "Por debajo del mínimo de {{min}}",
+      "exceededSlot": "Por encima del máximo de {{max}}",
+      "ok": "Entre {{min}} y {{max}}"
+    },
+    "print": {
+      "button": "Vista para imprimir",
+      "print": "Imprimir",
+      "back": "Volver a la lista",
+      "notFound": "Esta lista no está guardada en este navegador.",
+      "profiles": "Perfiles de las unidades"
+    }
+  },
+  "companies": {
+    "title": "Compañías",
+    "subtitle": "Consulta los tipos de compañía disponibles por facción y sus requisitos de organización.",
+    "noResults": "No hay compañías disponibles.",
+    "notFound": "Compañía no encontrada.",
+    "back": "Volver a compañías",
+    "cards": {
+      "required": "{{count}} requeridas",
+      "support": "{{count}} apoyos"
+    },
+    "sidebar": {
+      "filters": "Filtros",
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre de la compañía",
+      "faction": "Facción",
+      "allFactions": "Todas las facciones"
+    },
+    "roles": {
+      "captain": "Capitán",
+      "section": "Secciones",
+      "squad": "Escuadras",
+      "support": "Apoyos"
+    },
+    "rules": {
+      "min": "Mínimo",
+      "max": "Máximo"
+    },
+    "catalogue": {
+      "german-panzergrenadier-company": {
+        "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega mando, escuadras de panzergranaderos y transporte opcional.",
+        "slots": {
+          "company-hq": "Mando de compañía",
+          "company-command-stand": "Peana de mando de compañía",
+          "company-medic-stand": "Peana sanitaria",
+          "panzergrenadier-sections": "Sección de panzergranaderos",
+          "section-command-stand": "Peana de mando de sección",
+          "panzergrenadier-squad-group": "Escuadra",
+          "panzergrenadier-squad": "Escuadra de panzergranaderos",
+          "squad-transport": "Transporte o semioruga de transporte",
+          "hmg-support": "Peanas de HMG",
+          "8cm-mortar-support": "Peanas de mortero de 8 cm",
+          "towed-anti-tank-support": "Equipo antitanque remolcado",
+          "towed-anti-aircraft-support": "Antiaéreo remolcado"
+        }
+      },
+      "german-infantry-company": {
+        "description": "Compañía de infantería alemana organizada alrededor de un mando de compañía, secciones de fusileros, escuadras de infantería y elementos de apoyo orgánico o agregado.",
+        "slots": {
+          "company-hq": "Mando de compañía",
+          "rifle-sections": "Secciones de fusileros",
+          "rifle-squads": "Escuadras de fusileros",
+          "machine-gun-support": "Ametralladoras",
+          "anti-tank-support": "Cazacarros",
+          "artillery-support": "Artillería"
+        }
+      }
     }
   },
   "campaign": {
@@ -323,5 +559,91 @@
     "select": "Cambiar idioma",
     "en": "English",
     "es": "Español"
+  },
+  "balance": {
+    "title": "Laboratorio de balance",
+    "description": "Herramienta de diseño. Los cambios son solo un borrador guardado en este navegador: el catálogo y tus ejércitos siguen usando los valores publicados.",
+    "version": "Versión",
+    "discard": "Descartar borrador",
+    "publishedValue": "Publicado: {{value}}",
+    "invalidValue": "No válido: no se aplica",
+    "saveFailed": "El borrador no se ha podido guardar en el navegador. Expórtalo para conservarlo.",
+    "importFailed": "El fichero no es un conjunto de reglas válido. Se conserva el borrador actual.",
+    "notJson": "El fichero no es JSON.",
+    "noChanges": {
+      "units": "No cambia ninguna unidad.",
+      "weapons": "No cambia ningún arma."
+    },
+    "changed": {
+      "units_one": "Cambia {{count}} unidad",
+      "units_other": "Cambian {{count}} unidades",
+      "weapons_one": "Cambia {{count}} arma",
+      "weapons_other": "Cambian {{count}} armas"
+    },
+    "change": {
+      "value": "Valor",
+      "published": "Publicado",
+      "draft": "Borrador",
+      "difference": "Diferencia",
+      "penetration": "Penetración {{profile}}: {{part}}",
+      "base": "base",
+      "baseDistance": "distancia base",
+      "step": "incremento",
+      "modifier": "modificador"
+    },
+    "groups": {
+      "movement": "Movimiento",
+      "armour": "Blindaje",
+      "penetration": "Penetración",
+      "toHit": "To-hit",
+      "hitPoints": "Puntos de vida de vehículos",
+      "cost": "Coste de vehículos",
+      "resources": "Recursos por cada 100 puntos"
+    },
+    "fields": {
+      "movement": {
+        "paces": {
+          "tactical": "Táctico, pulgadas por km/h",
+          "cruise": "Crucero, pulgadas por km/h",
+          "dash": "Dash, pulgadas por km/h"
+        },
+        "roughFactor": "Factor en terreno difícil"
+      },
+      "armour": {
+        "mmPerPoint": "Milímetros por punto"
+      },
+      "penetration": {
+        "metresPerInch": "Metros por pulgada",
+        "baseDistance": "Distancia base (pulgadas)",
+        "stepRounding": "Redondeo del incremento",
+        "modifier": "Modificador por incremento"
+      },
+      "toHit": {
+        "infantry": "Infantería",
+        "towed": "Armas remolcadas",
+        "aircraft": "Aeronaves",
+        "heavierVehicles": "Vehículos más pesados",
+        "band": {
+          "maxTons": "Tramo {{number}}: hasta (t)",
+          "value": "Tramo {{number}}: to-hit"
+        }
+      },
+      "hitPoints": {
+        "base": "Base",
+        "tonsPerPoint": "Toneladas por punto",
+        "max": "Máximo"
+      },
+      "cost": {
+        "base": "Base",
+        "frontArmour": "Blindaje frontal",
+        "sideArmour": "Blindaje lateral",
+        "penetration": "Mejor penetración",
+        "movement": "Crucero campo a través",
+        "hitPoints": "Puntos de vida"
+      },
+      "resources": {
+        "common": "Común"
+      }
+    }
   }
 }

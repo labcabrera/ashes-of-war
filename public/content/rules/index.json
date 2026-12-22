@@ -37,11 +37,19 @@
           "id": "towed-weapons",
           "titleKey": "rules.chapter.towedWeapons",
           "files": {
-            "en": "/content/rules/en/towed-weapons.adoc",
+            "en": "/content/rules/es/towed-weapons.adoc",
             "es": "/content/rules/es/towed-weapons.adoc"
           }
         }
       ]
+    },
+    {
+      "id": "unit-profile",
+      "titleKey": "rules.chapter.unitProfile",
+      "files": {
+        "en": "/content/rules/es/unit-profile.adoc",
+        "es": "/content/rules/es/unit-profile.adoc"
+      }
     },
     {
       "id": "organizacion",
@@ -79,7 +87,7 @@
           "id": "light-fire",
           "titleKey": "rules.chapter.lightFire",
           "files": {
-            "en": "/content/rules/en/light-fire.adoc",
+            "en": "/content/rules/es/light-fire.adoc",
             "es": "/content/rules/es/light-fire.adoc"
           }
         },
@@ -87,7 +95,7 @@
           "id": "heavyFire",
           "titleKey": "rules.chapter.heavyFire",
           "files": {
-            "en": "/content/rules/en/heavy-fire.adoc",
+            "en": "/content/rules/es/heavy-fire.adoc",
             "es": "/content/rules/es/heavy-fire.adoc"
           }
         },
@@ -95,7 +103,7 @@
           "id": "indirectFire",
           "titleKey": "rules.chapter.indirectFire",
           "files": {
-            "en": "/content/rules/en/indirect-fire.adoc",
+            "en": "/content/rules/es/indirect-fire.adoc",
             "es": "/content/rules/es/indirect-fire.adoc"
           }
         }
@@ -115,6 +123,14 @@
       "files": {
         "en": "/content/rules/es/skills.adoc",
         "es": "/content/rules/es/skills.adoc"
+      }
+    },
+    {
+      "id": "chain-of-command",
+      "titleKey": "rules.chapter.chainOfCommand",
+      "files": {
+        "en": "/content/rules/es/chain-of-command.adoc",
+        "es": "/content/rules/es/chain-of-command.adoc"
       }
     },
     {
@@ -139,6 +155,14 @@
       "files": {
         "en": "/content/rules/es/keywords.adoc",
         "es": "/content/rules/es/keywords.adoc"
+      }
+    },
+    {
+      "id": "discussions",
+      "titleKey": "rules.chapter.discussions",
+      "files": {
+        "en": "/content/rules/es/discussions.adoc",
+        "es": "/content/rules/es/discussions.adoc"
       }
     }
   ]

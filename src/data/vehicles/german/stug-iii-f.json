@@ -1,0 +1,64 @@
+{
+  "id": "german-stug-iii-f",
+  "name": "StuG III Ausf. F",
+  "type": "assault-gun",
+  "faction": "german",
+  "from": 1942,
+  "to": 1942,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Alkett",
+    "modelFamily": "StuG III",
+    "crew": 4,
+    "combatWeightTons": 21.6,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 366,
+    "productionStart": 1942,
+    "productionEnd": 1942,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 17,
+      "sustainedMarch": 24
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 50,
+        "inclinationDeg": 9,
+        "notes": "Base 50mm glacis; many Ausf. F received 30mm appliqué plates bolted on, raising effective thickness to ~80mm."
+      },
+      "side": {
+        "thicknessMM": 30,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 30,
+        "inclinationDeg": 10
+      },
+      "exposed": {
+        "thicknessMM": 11,
+        "inclinationDeg": 0,
+        "notes": "Superstructure and hull roof."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/StuG_III"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 5,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-40-l43",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

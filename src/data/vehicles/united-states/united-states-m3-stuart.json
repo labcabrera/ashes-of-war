@@ -1,0 +1,66 @@
+{
+  "id": "united-states-m3-stuart",
+  "name": "M3 Stuart",
+  "type": "tank",
+  "faction": "united-states",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-06-28",
+  "historical": {
+    "manufacturer": "American Car & Foundry",
+    "modelFamily": "M3 Stuart",
+    "crew": 4,
+    "combatWeightTons": 12.7,
+    "engine": "Continental W-670-9A, 262 hp",
+    "productionStart": 1941,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 58,
+      "offRoad": 30
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 51,
+        "inclinationDeg": 16
+      },
+      "side": {
+        "thicknessMM": 28,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 28,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 13,
+        "inclinationDeg": 0
+      }
+    },
+    "sourceUrl": "https://afvdatabase.com/usa/m3stuart.html",
+    "sourceNotes": "Off-road speed: https://ww2db.com/vehicle_spec.php?q=a300. End of production: https://en.wikipedia.org/wiki/M3_Stuart. No sustained march speed found."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 3,
+      "logistics": 3
+    },
+    "weapons": [
+      {
+        "id": "united-states-37mm-m6",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4
+  }
+}

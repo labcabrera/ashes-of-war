@@ -1,0 +1,68 @@
+{
+  "id": "german-panzer-ii-a",
+  "name": "Panzer II Ausf. A",
+  "type": "tank",
+  "faction": "german",
+  "from": 1936,
+  "to": 1942,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "MAN / Daimler-Benz / Henschel / Wegmann and others",
+    "modelFamily": "Panzer II",
+    "crew": 3,
+    "combatWeightTons": 8.9,
+    "engine": "Maybach HL 62 TR, 140 PS",
+    "unitsBuilt": 1088,
+    "productionStart": 1936,
+    "productionEnd": 1937,
+    "speedKmh": {
+      "road": 40,
+      "offRoad": 20,
+      "sustainedMarch": 26
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 14,
+        "inclinationDeg": 10
+      },
+      "side": {
+        "thicknessMM": 14,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 14,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 6,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_II"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-30-l55",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

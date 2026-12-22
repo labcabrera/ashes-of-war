@@ -1,93 +1,92 @@
 /**
- * ArmySaveManager — create, select, and delete saved armies.
+ * ArmySaveManager - the saved lists: create, open, duplicate and delete.
  */
-import { useState } from 'react';
 import {
   Box,
-  TextField,
   Button,
+  IconButton,
   List,
+  ListItem,
   ListItemButton,
   ListItemText,
-  IconButton,
+  Tooltip,
   Typography,
-  Divider,
 } from '@mui/material';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Army } from '../../types/army';
+import type { Army } from '../../domain/army/types';
+import ConfirmDialog from '../common/ConfirmDialog';
 
 interface Props {
   armies: Army[];
-  selectedId: string | null;
-  armyTypeId: string;
+  selectedId?: string;
   onSelect: (army: Army) => void;
-  onCreate: (name: string) => void;
+  onCreate: () => void;
+  onDuplicate: (army: Army) => void;
   onDelete: (id: string) => void;
 }
 
-export default function ArmySaveManager({
-  armies,
-  selectedId,
-  armyTypeId,
-  onSelect,
-  onCreate,
-  onDelete,
-}: Props) {
+export default function ArmySaveManager({ armies, selectedId, onSelect, onCreate, onDuplicate, onDelete }: Props) {
   const { t } = useTranslation();
-  const [newName, setNewName] = useState('');
-
-  const handleCreate = () => {
-    const trimmed = newName.trim();
-    if (!trimmed) return;
-    onCreate(trimmed);
-    setNewName('');
-  };
-
-  const relevantArmies = armies.filter((a) => a.armyTypeId === armyTypeId);
+  const [armyToDelete, setArmyToDelete] = useState<Army | null>(null);
 
   return (
     <Box>
       <Typography variant="subtitle2" gutterBottom>
         {t('army.save.title')}
       </Typography>
-      <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
-        <TextField
-          size="small"
-          value={newName}
-          onChange={(e) => setNewName(e.target.value)}
-          label={t('army.save.name')}
-          onKeyDown={(e) => { if (e.key === 'Enter') handleCreate(); }}
-          sx={{ flex: 1 }}
+      <Button variant="contained" fullWidth onClick={onCreate} sx={{ mb: 1 }}>
+        {t('army.save.new')}
+      </Button>
+      <List dense>
+        {armies.map((army) => (
+          <ListItem
+            key={army.id}
+            disablePadding
+            secondaryAction={
+              <>
+                <Tooltip title={t('army.save.duplicate')}>
+                  <IconButton
+                    size="small"
+                    onClick={() => onDuplicate(army)}
+                    aria-label={`${t('army.save.duplicate')}: ${army.name}`}
+                  >
+                    <ContentCopyIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title={t('common.delete')}>
+                  <IconButton
+                    size="small"
+                    edge="end"
+                    onClick={() => setArmyToDelete(army)}
+                    aria-label={`${t('common.delete')}: ${army.name}`}
+                  >
+                    <DeleteIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+              </>
+            }
+            sx={{ '& .MuiListItemButton-root': { pr: 10 } }}
+          >
+            <ListItemButton selected={army.id === selectedId} onClick={() => onSelect(army)}>
+              <ListItemText
+                primary={army.name}
+                secondary={[`${army.pointBudget} ${t('army.budget.points')}`, army.year].filter(Boolean).join(' · ')}
+              />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+      {armyToDelete && (
+        <ConfirmDialog
+          title={t('army.save.deleteTitle')}
+          text={t('army.save.deletePrompt', { name: armyToDelete.name })}
+          confirmLabel={t('common.delete')}
+          onConfirm={() => onDelete(armyToDelete.id)}
+          onClose={() => setArmyToDelete(null)}
         />
-        <Button variant="contained" size="small" onClick={handleCreate} disabled={!newName.trim()}>
-          {t('common.save')}
-        </Button>
-      </Box>
-      {relevantArmies.length > 0 && (
-        <>
-          <Divider sx={{ my: 1 }} />
-          <List dense>
-            {relevantArmies.map((army) => (
-              <ListItemButton
-                key={army.id}
-                selected={army.id === selectedId}
-                onClick={() => onSelect(army)}
-                sx={{ pr: 5 }}
-              >
-                <ListItemText primary={army.name} />
-                <IconButton
-                  size="small"
-                  edge="end"
-                  onClick={(e) => { e.stopPropagation(); onDelete(army.id); }}
-                  aria-label={t('common.delete')}
-                >
-                  <DeleteIcon fontSize="small" />
-                </IconButton>
-              </ListItemButton>
-            ))}
-          </List>
-        </>
       )}
     </Box>
   );

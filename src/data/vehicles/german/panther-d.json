@@ -1,0 +1,70 @@
+{
+  "id": "german-panther-d",
+  "name": "Panther Ausf. D",
+  "type": "tank",
+  "faction": "german",
+  "from": 1943,
+  "to": 1943,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "MAN / Daimler-Benz",
+    "modelFamily": "Panther",
+    "crew": 5,
+    "combatWeightTons": 44.8,
+    "engine": "Maybach HL 230 P30, 700 PS",
+    "unitsBuilt": 850,
+    "productionStart": 1943,
+    "productionEnd": 1943,
+    "speedKmh": {
+      "road": 46,
+      "offRoad": 24,
+      "sustainedMarch": 30
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 80,
+        "inclinationDeg": 55,
+        "notes": "Glacis plate; turret mantlet was a thinner pre-Ausf. A design."
+      },
+      "side": {
+        "thicknessMM": 40,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 40,
+        "inclinationDeg": 30
+      },
+      "exposed": {
+        "thicknessMM": 16,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panther_tank"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 12,
+      "logistics": 10
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-42-l70",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "low-reliability",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

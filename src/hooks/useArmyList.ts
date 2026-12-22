@@ -1,332 +1,135 @@
 /**
- * useArmyList manages hierarchical saved armies in localStorage.
- * It provides graph editing operations, schema migration, budget totals, and import/export.
+ * useArmyList - the armies saved in the browser. The game logic is in src/domain/army; this hook
+ * reads and writes them, and reports what could not be read or saved.
  */
-import { useCallback, useEffect, useMemo } from 'react';
-import { v4 as uuidv4 } from 'uuid';
-import { Army, ArmyBudget, ArmyNode, ArmyNodeKind, ArmyNodePosition, ArmyType } from '../types/army';
-import { Unit } from '../types/unit';
-import { useLocalStorage } from './useLocalStorage';
-import {
-  ARMIES_SCHEMA_VERSION,
-  EMPTY_ARMIES_STORE,
-  isCurrentArmiesStore,
-  migrateArmiesStore,
-} from './migrations/armies';
-import unitsData from '../data/units/units.json';
+import { useEffect, useRef, useState } from 'react';
+import { companiesById, ruleset, unitsById } from '../data/catalogue';
+import * as edit from '../domain/army/edit';
+import { ARMIES_SCHEMA_VERSION, migrateArmiesStore, readArmyFile, type ArmiesStore } from '../domain/army/store';
+import type { Army, FormationKind } from '../domain/army/types';
+import type { FactionId } from '../domain/types';
+import { downloadJson, downloadText } from '../utils/files';
 
-const ARMIES_KEY = 'aow:armies';
-const allUnits = unitsData.units as unknown as Unit[];
+export const ARMIES_KEY = 'aow:armies';
 
-function findUnit(unitId: string): Unit | undefined {
-  return allUnits.find((unit) => unit.id === unitId);
+const catalogue = { units: unitsById, companies: companiesById };
+const emptyStore: ArmiesStore = { _version: ARMIES_SCHEMA_VERSION, armies: [] };
+
+interface State {
+  store: ArmiesStore;
+  /** Stored text that is not an army store of a known version. Nothing is saved over it. */
+  blockedText?: string;
 }
 
-function initialChildPosition(nodes: ArmyNode[], parentId: string): ArmyNodePosition {
-  const parent = nodes.find((node) => node.id === parentId);
-  const siblings = nodes.filter((node) => node.parentId === parentId);
-  const index = siblings.length;
-  return {
-    x: (parent?.position.x ?? 280) - 180 + (index % 3) * 220,
-    y: (parent?.position.y ?? 30) + 145 + Math.floor(index / 3) * 135,
-  };
-}
-
-function descendants(nodes: ArmyNode[], nodeId: string): Set<string> {
-  const removed = new Set([nodeId]);
-  let foundChild = true;
-  while (foundChild) {
-    foundChild = false;
-    nodes.forEach((node) => {
-      if (node.parentId && removed.has(node.parentId) && !removed.has(node.id)) {
-        removed.add(node.id);
-        foundChild = true;
-      }
-    });
+function readStorage(): State {
+  const text = localStorage.getItem(ARMIES_KEY);
+  if (text === null) return { store: emptyStore };
+  try {
+    const store = migrateArmiesStore(JSON.parse(text));
+    if (store) return { store };
+  } catch {
+    // Not JSON: handled as any other unreadable data.
   }
-  return removed;
+  return { store: emptyStore, blockedText: text };
 }
 
-function cloneImportedArmy(army: Army): Army {
-  const nodeIds = new Map(army.nodes.map((node) => [node.id, uuidv4()]));
-  return {
-    ...army,
-    id: uuidv4(),
-    nodes: army.nodes.map((node) => ({
-      ...node,
-      id: nodeIds.get(node.id) as string,
-      parentId: node.parentId ? nodeIds.get(node.parentId) ?? null : null,
-    })),
-    savedAt: new Date().toISOString(),
-  };
-}
+const fileName = (name: string) => `${name.trim().replace(/[\s/\\:*?"<>|]+/g, '_')}.aow.json`;
 
-export interface UseArmyListResult {
-  armies: Army[];
-  createArmy: (name: string, armyTypeId: string) => Army;
-  deleteArmy: (id: string) => void;
-  addFormation: (armyId: string, parentId: string, kind: Exclude<ArmyNodeKind, 'army' | 'unit'>, label: string) => void;
-  addUnit: (armyId: string, parentId: string, unitId: string) => void;
-  updateNode: (armyId: string, nodeId: string, label: string, quantity?: number) => void;
-  deleteNode: (armyId: string, nodeId: string) => void;
-  positionNode: (armyId: string, nodeId: string, position: ArmyNodePosition) => void;
-  reparentNode: (armyId: string, nodeId: string, parentId: string) => boolean;
-  computeBudget: (army: Army, armyType: ArmyType) => ArmyBudget;
-  exportArmy: (army: Army) => void;
-  importArmy: (file: File, onSuccess: (army: Army) => void, onError: (msg: string) => void) => void;
-}
+export function useArmyList() {
+  const [state, setState] = useState(readStorage);
+  const [saveFailed, setSaveFailed] = useState(false);
+  // Always the last state, so that several changes in a row build on each other.
+  const latest = useRef(state);
 
-export function useArmyList(): UseArmyListResult {
-  const [storedStore, setStoredStore] = useLocalStorage<unknown>(ARMIES_KEY, EMPTY_ARMIES_STORE);
-  const store = useMemo(() => migrateArmiesStore(storedStore), [storedStore]);
-  const armies = store.armies;
-
-  useEffect(() => {
-    if (!isCurrentArmiesStore(storedStore)) {
-      setStoredStore(store);
-    }
-  }, [setStoredStore, store, storedStore]);
-
-  const saveArmies = useCallback(
-    (updated: Army[]) => setStoredStore({ _version: ARMIES_SCHEMA_VERSION, armies: updated }),
-    [setStoredStore],
-  );
-
-  const updateOneArmy = useCallback(
-    (armyId: string, change: (army: Army) => Army) => {
-      saveArmies(armies.map((army) => (army.id === armyId ? change(army) : army)));
-    },
-    [armies, saveArmies],
-  );
-
-  const createArmy = useCallback(
-    (name: string, armyTypeId: string): Army => {
-      const root: ArmyNode = {
-        id: uuidv4(),
-        kind: 'army',
-        label: name,
-        parentId: null,
-        position: { x: 360, y: 35 },
-      };
-      const army: Army = {
-        id: uuidv4(),
-        name,
-        armyTypeId,
-        nodes: [root],
-        savedAt: new Date().toISOString(),
-      };
-      saveArmies([...armies, army]);
-      return army;
-    },
-    [armies, saveArmies],
-  );
-
-  const deleteArmy = useCallback(
-    (id: string) => saveArmies(armies.filter((army) => army.id !== id)),
-    [armies, saveArmies],
-  );
-
-  const addFormation = useCallback(
-    (armyId: string, parentId: string, kind: Exclude<ArmyNodeKind, 'army' | 'unit'>, label: string) => {
-      updateOneArmy(armyId, (army) => {
-        const parent = army.nodes.find((node) => node.id === parentId);
-        if (!parent || parent.kind === 'unit') return army;
-        return {
-          ...army,
-          nodes: [
-            ...army.nodes,
-            {
-              id: uuidv4(),
-              kind,
-              label,
-              parentId,
-              position: initialChildPosition(army.nodes, parentId),
-            },
-          ],
-          savedAt: new Date().toISOString(),
-        };
-      });
-    },
-    [updateOneArmy],
-  );
-
-  const addUnit = useCallback(
-    (armyId: string, parentId: string, unitId: string) => {
-      const unit = findUnit(unitId);
-      if (!unit) return;
-      updateOneArmy(armyId, (army) => {
-        const parent = army.nodes.find((node) => node.id === parentId);
-        if (!parent || parent.kind === 'unit') return army;
-        return {
-          ...army,
-          nodes: [
-            ...army.nodes,
-            {
-              id: uuidv4(),
-              kind: 'unit',
-              label: unit.name,
-              parentId,
-              unitId,
-              quantity: 1,
-              position: initialChildPosition(army.nodes, parentId),
-            },
-          ],
-          savedAt: new Date().toISOString(),
-        };
-      });
-    },
-    [updateOneArmy],
-  );
-
-  const updateNode = useCallback(
-    (armyId: string, nodeId: string, label: string, quantity?: number) => {
-      updateOneArmy(armyId, (army) => {
-        const updatedNodes = army.nodes.map((node) => {
-          if (node.id !== nodeId) return node;
-          if (node.kind === 'unit') {
-            return { ...node, label, quantity: Math.max(1, Math.floor(quantity ?? 1)) };
-          }
-          return { ...node, label };
-        });
-        const updatedNode = updatedNodes.find((node) => node.id === nodeId);
-        return {
-          ...army,
-          name: updatedNode?.kind === 'army' ? label : army.name,
-          nodes: updatedNodes,
-          savedAt: new Date().toISOString(),
-        };
-      });
-    },
-    [updateOneArmy],
-  );
-
-  const deleteNode = useCallback(
-    (armyId: string, nodeId: string) => {
-      updateOneArmy(armyId, (army) => {
-        const target = army.nodes.find((node) => node.id === nodeId);
-        if (!target || target.kind === 'army') return army;
-        const removed = descendants(army.nodes, nodeId);
-        return {
-          ...army,
-          nodes: army.nodes.filter((node) => !removed.has(node.id)),
-          savedAt: new Date().toISOString(),
-        };
-      });
-    },
-    [updateOneArmy],
-  );
-
-  const positionNode = useCallback(
-    (armyId: string, nodeId: string, position: ArmyNodePosition) => {
-      updateOneArmy(armyId, (army) => ({
-        ...army,
-        nodes: army.nodes.map((node) => (node.id === nodeId ? { ...node, position } : node)),
-        savedAt: new Date().toISOString(),
-      }));
-    },
-    [updateOneArmy],
-  );
-
-  const reparentNode = useCallback(
-    (armyId: string, nodeId: string, parentId: string): boolean => {
-      const army = armies.find((entry) => entry.id === armyId);
-      const node = army?.nodes.find((entry) => entry.id === nodeId);
-      const parent = army?.nodes.find((entry) => entry.id === parentId);
-      if (!army || !node || !parent || node.kind === 'army' || parent.kind === 'unit' || node.id === parent.id) {
-        return false;
-      }
-      if (descendants(army.nodes, node.id).has(parent.id)) {
-        return false;
-      }
-      updateOneArmy(armyId, (current) => ({
-        ...current,
-        nodes: current.nodes.map((entry) => (
-          entry.id === nodeId ? { ...entry, parentId } : entry
-        )),
-        savedAt: new Date().toISOString(),
-      }));
+  function write(store: ArmiesStore): boolean {
+    try {
+      localStorage.setItem(ARMIES_KEY, JSON.stringify(store));
       return true;
-    },
-    [armies, updateOneArmy],
-  );
+    } catch {
+      return false;
+    }
+  }
 
-  const computeBudget = useCallback(
-    (army: Army, armyType: ArmyType): ArmyBudget => {
-      let spentPoints = 0;
-      const poolSpend: Record<string, number> = {};
-      armyType.resourcePools.forEach((pool) => { poolSpend[pool.key] = 0; });
+  /** Shows the change even if it cannot be saved, so that the user can still export it. */
+  function save(store: ArmiesStore) {
+    latest.current = { store };
+    setState(latest.current);
+    setSaveFailed(!write(store));
+  }
 
-      army.nodes.filter((node) => node.kind === 'unit' && node.unitId).forEach((node) => {
-        const unit = findUnit(node.unitId as string);
-        const quantity = node.quantity ?? 1;
-        if (!unit) return;
-        spentPoints += unit.cost * quantity;
-        Object.entries(unit.resourceCosts ?? {}).forEach(([key, value]) => {
-          poolSpend[key] = (poolSpend[key] ?? 0) + value * quantity;
-        });
-      });
-
-      return {
-        totalPoints: armyType.pointBudget,
-        spentPoints,
-        remainingPoints: armyType.pointBudget - spentPoints,
-        pools: armyType.resourcePools.map((pool) => ({
-          key: pool.key,
-          label: pool.label,
-          spent: poolSpend[pool.key] ?? 0,
-          max: pool.max,
-        })),
-        pointsOverBudget: spentPoints > armyType.pointBudget,
-      };
-    },
-    [],
-  );
-
-  const exportArmy = useCallback((army: Army) => {
-    const payload = { _version: ARMIES_SCHEMA_VERSION, ...army };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = `${army.name.replace(/\s+/g, '_')}.aow.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+  // Data from earlier versions is stored in the current one as soon as it has been read.
+  useEffect(() => {
+    const { store, blockedText } = latest.current;
+    if (blockedText === undefined && localStorage.getItem(ARMIES_KEY) !== null) write(store);
   }, []);
 
-  const importArmy = useCallback(
-    (file: File, onSuccess: (army: Army) => void, onError: (msg: string) => void) => {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        try {
-          const raw = event.target?.result;
-          if (typeof raw !== 'string') throw new Error('unreadable');
-          const parsed = JSON.parse(raw) as Record<string, unknown>;
-          const normalized = migrateArmiesStore({ _version: parsed._version, armies: [parsed] });
-          if (normalized.armies.length !== 1) throw new Error('invalid');
-          const imported = cloneImportedArmy(normalized.armies[0] as Army);
-          saveArmies([...armies, imported]);
-          onSuccess(imported);
-        } catch {
-          onError('import.error');
-        }
-      };
-      reader.readAsText(file);
-    },
-    [armies, saveArmies],
-  );
+  function saveArmies(change: (armies: Army[]) => Army[]) {
+    const { store, blockedText } = latest.current;
+    if (blockedText === undefined) save({ ...store, armies: change(store.armies) });
+  }
+
+  const add = (added: Army[]) => saveArmies((armies) => [...armies, ...added]);
+
+  function change(armyId: string, apply: (army: Army) => Army) {
+    saveArmies((armies) =>
+      armies.map((army) => {
+        const changed = army.id === armyId ? apply(army) : army;
+        return changed === army
+          ? army
+          : { ...changed, rulesetVersion: ruleset.version, savedAt: new Date().toISOString() };
+      }),
+    );
+  }
 
   return {
-    armies,
-    createArmy,
-    deleteArmy,
-    addFormation,
-    addUnit,
-    updateNode,
-    deleteNode,
-    positionNode,
-    reparentNode,
-    computeBudget,
-    exportArmy,
-    importArmy,
+    armies: state.store.armies,
+    saveFailed,
+    unreadableCount: state.store.unreadable?.length ?? 0,
+    isBlocked: state.blockedText !== undefined,
+
+    createArmy(faction: FactionId, settings: edit.ArmySettings): Army {
+      const army = { ...edit.createArmy(faction, settings), rulesetVersion: ruleset.version };
+      add([army]);
+      return army;
+    },
+    /** The copy keeps the ruleset version, because its contents have not been reviewed. */
+    duplicateArmy(army: Army, name: string): Army {
+      const copy = { ...edit.copyArmy(army, name), savedAt: new Date().toISOString() };
+      add([copy]);
+      return copy;
+    },
+    deleteArmy: (id: string) => saveArmies((armies) => armies.filter((army) => army.id !== id)),
+
+    changeSettings: (armyId: string, settings: edit.ArmySettings) =>
+      change(armyId, (army) => edit.changeSettings(army, settings)),
+    addFormation: (
+      armyId: string,
+      parentId: string,
+      formation: { kind: FormationKind; label: string; companyTypeId?: string },
+    ) => change(armyId, (army) => edit.addFormation(army, parentId, formation)),
+    addUnit: (armyId: string, parentId: string, unitId: string) =>
+      change(armyId, (army) => edit.addUnit(army, parentId, unitId, catalogue)),
+    updateNode: (armyId: string, nodeId: string, changes: edit.NodeChanges) =>
+      change(armyId, (army) => edit.updateNode(army, nodeId, changes, catalogue)),
+    deleteNode: (armyId: string, nodeId: string) => change(armyId, (army) => edit.deleteNode(army, nodeId)),
+
+    exportArmy: (army: Army) => downloadJson(fileName(army.name), { _version: ARMIES_SCHEMA_VERSION, ...army }),
+    exportAll: () =>
+      downloadJson('ashes-of-war.aow.json', { _version: ARMIES_SCHEMA_VERSION, armies: latest.current.store.armies }),
+    /** Adds the armies of a file. Rejects when it has none that can be read. */
+    async importFile(file: File): Promise<{ imported: Army[]; rejected: number }> {
+      const contents = readArmyFile(JSON.parse(await file.text()));
+      if (!contents || contents.armies.length === 0) throw new Error('No readable armies');
+      const imported = contents.armies.map((army) => edit.copyArmy(army));
+      add(imported);
+      return { imported, rejected: contents.unreadable?.length ?? 0 };
+    },
+
+    downloadUnreadable() {
+      const { store, blockedText } = latest.current;
+      if (blockedText !== undefined) downloadText('ashes-of-war-unreadable.json', blockedText);
+      else downloadJson('ashes-of-war-unreadable.json', store.unreadable);
+    },
+    discardUnreadable: () => save({ _version: ARMIES_SCHEMA_VERSION, armies: latest.current.store.armies }),
   };
 }

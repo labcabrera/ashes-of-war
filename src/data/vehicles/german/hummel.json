@@ -1,0 +1,64 @@
+{
+  "id": "german-hummel",
+  "name": "Hummel",
+  "type": "sp-artillery",
+  "faction": "german",
+  "from": 1943,
+  "to": 1945,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Deutsche Eisenwerke / Alkett",
+    "modelFamily": "Geschützwagen III/IV",
+    "crew": 5,
+    "combatWeightTons": 24,
+    "engine": "Maybach HL 120 TRM, 300 PS",
+    "unitsBuilt": 714,
+    "productionStart": 1943,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 18,
+      "sustainedMarch": 25
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 30,
+        "inclinationDeg": 8
+      },
+      "side": {
+        "thicknessMM": 20,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "exposed": {
+        "thicknessMM": 10,
+        "inclinationDeg": 0,
+        "notes": "Open-topped fighting compartment; crew protected only by thin shields against shrapnel."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Hummel_(vehicle)"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 12
+    },
+    "weapons": [
+      {
+        "id": "german-sfh-18",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "open-topped",
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

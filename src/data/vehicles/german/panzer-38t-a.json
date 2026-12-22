@@ -1,0 +1,73 @@
+{
+  "id": "german-panzer-38t-a",
+  "name": "Panzer 38(t) Ausf. A",
+  "type": "tank",
+  "faction": "german",
+  "from": 1939,
+  "to": 1942,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "ČKD (BMM)",
+    "modelFamily": "Panzer 38(t)",
+    "crew": 4,
+    "combatWeightTons": 9.4,
+    "engine": "Praga EPA, 125 PS",
+    "unitsBuilt": 150,
+    "productionStart": 1939,
+    "productionEnd": 1939,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 20,
+      "sustainedMarch": 28
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 25,
+        "inclinationDeg": 12
+      },
+      "side": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 15,
+        "inclinationDeg": 8
+      },
+      "exposed": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_38(t)"
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 4,
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-38t",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-37t",
+        "count": 1,
+        "type": "coaxial"
+      },
+      {
+        "id": "german-mg-37t",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

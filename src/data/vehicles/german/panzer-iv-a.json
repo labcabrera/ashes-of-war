@@ -1,0 +1,70 @@
+{
+  "id": "german-panzer-iv-a",
+  "name": "Panzer IV Ausf. A",
+  "type": "tank",
+  "faction": "german",
+  "from": 1937,
+  "to": 1941,
+  "reviewedAt": "2026-06-10",
+  "historical": {
+    "manufacturer": "Krupp-Gruson",
+    "modelFamily": "Panzer IV",
+    "crew": 5,
+    "combatWeightTons": 17.3,
+    "engine": "Maybach HL 108 TR, 250 PS",
+    "unitsBuilt": 35,
+    "productionStart": 1936,
+    "productionEnd": 1937,
+    "speedKmh": {
+      "road": 31,
+      "offRoad": 14,
+      "sustainedMarch": 20
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 15,
+        "inclinationDeg": 12,
+        "notes": "Hull glacis and turret front; thin pre-war armour basis."
+      },
+      "side": {
+        "thicknessMM": 15,
+        "inclinationDeg": 0
+      },
+      "rear": {
+        "thicknessMM": 10,
+        "inclinationDeg": 8
+      },
+      "exposed": {
+        "thicknessMM": 8,
+        "inclinationDeg": 0,
+        "notes": "Hull and turret roof/floor."
+      }
+    },
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
+    "sourceNotes": "Withdrawn from front-line service in spring 1941: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_A.html."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 8,
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "german-kwk-37-l24",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
+    "keywords": [
+      "radio"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}
