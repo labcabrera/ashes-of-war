@@ -9,12 +9,17 @@
   "historical": {
     "caliberMM": 76,
     "barrelLength": "L/30.5",
-    "mounting": ["turret"],
+    "mounting": [
+      "turret"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 612,
       "he": 530
     },
-    "typicalAmmunition": ["BR-350A APHE", "OF-350 HE"],
+    "typicalAmmunition": [
+      "BR-350A APHE",
+      "OF-350 HE"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/L-11_tank_gun",
     "notes": "Short-barrelled 76.2mm gun fitted to early production KV-1 and T-34 Model 1940 tanks. Its low muzzle velocity and complex recoil mechanism made it inferior to the later F-32 and F-34, and it was quickly replaced once production allowed."
   },
@@ -24,7 +29,7 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/10/-1",
         "armourPenetration": 7
       },
@@ -32,7 +37,7 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/10/-1",
         "armourPenetration": 0,
         "suppressionModifier": -2,

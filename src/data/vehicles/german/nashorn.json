@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Nashorn"
   },
   "game": {
-    "cost": 45,
     "resourceCosts": {
       "fuel": 10,
       "logistics": 10
@@ -59,7 +58,6 @@
       "radio",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

@@ -9,15 +9,25 @@
   "historical": {
     "caliberMM": 380,
     "barrelLength": "L/5.4",
-    "mounting": ["hull"],
+    "mounting": [
+      "hull"
+    ],
     "muzzleVelocityMps": {
       "rocket": 250
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 1, "max": 2 },
-      "combat": { "min": 1, "max": 1 }
+      "theoretical": {
+        "min": 1,
+        "max": 2
+      },
+      "combat": {
+        "min": 1,
+        "max": 1
+      }
     },
-    "typicalAmmunition": ["Raketen-Sprenggranate 4581 (RSprgr.)"],
+    "typicalAmmunition": [
+      "Raketen-Sprenggranate 4581 (RSprgr.)"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/Sturmtiger",
     "notes": "Massive breech-loaded rocket-propelled mortar mounted on the Sturmtiger assault vehicle, derived from a naval anti-submarine rocket launcher. Its enormous high-explosive warhead was intended for demolishing fortified buildings and strongpoints in urban combat, particularly during the Warsaw Uprising and the defense of German cities."
   },
@@ -27,7 +37,7 @@
         "id": "rocket",
         "name": "Rocket",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "20/10/-1",
         "armourPenetration": 14,
         "suppressionModifier": -4,

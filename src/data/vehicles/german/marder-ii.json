@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Marder_II"
   },
   "game": {
-    "cost": 30,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 8
@@ -59,7 +58,6 @@
       "open-topped",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

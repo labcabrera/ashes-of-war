@@ -24,7 +24,6 @@
     "sourceNotes": "Before the R75 (1941) these units rode the BMW R12, built from 1935 to 1942: https://en.wikipedia.org/wiki/BMW_R12."
   },
   "game": {
-    "cost": 12,
     "casualtiesThreshold": 3,
     "resourceCosts": {
       "logistics": 5
@@ -44,7 +43,6 @@
     "keywords": [
       "reconnaissance"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

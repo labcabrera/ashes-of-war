@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Flakpanzer_IV"
   },
   "game": {
-    "cost": 25,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 5
@@ -61,7 +60,6 @@
       "radio",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

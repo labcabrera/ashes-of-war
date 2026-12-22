@@ -9,18 +9,63 @@
   "historical": {
     "caliberMM": 57,
     "barrelLength": "L/73",
-    "mounting": ["towed", "hull"],
+    "mounting": [
+      "towed",
+      "hull"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 990,
       "he": 706
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 20, "max": 25 },
-      "combat": { "min": 10, "max": 15 }
+      "theoretical": {
+        "min": 20,
+        "max": 25
+      },
+      "combat": {
+        "min": 10,
+        "max": 15
+      }
     },
-    "typicalAmmunition": ["APCBC BR-271", "HE UO-271"],
+    "typicalAmmunition": [
+      "APCBC BR-271",
+      "HE UO-271"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/57_mm_anti-tank_gun_M1943_(ZiS-2)",
-    "notes": "High-velocity Soviet anti-tank gun with exceptional penetration for its caliber, briefly produced in 1941 and resumed in 1943 once heavier German armour appeared. Also fitted to the SU-57 and ZSU-57-2."
+    "notes": "High-velocity Soviet anti-tank gun with exceptional penetration for its caliber, briefly produced in 1941 and resumed in 1943 once heavier German armour appeared. Also fitted to the SU-57 and ZSU-57-2.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-271",
+        "projectileWeightKg": 3.14,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 114
+          },
+          {
+            "rangeM": 300,
+            "penetrationMM": 109
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 103
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 91
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 79
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 69
+          }
+        ]
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -28,19 +73,20 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
-        "rangeModifier": "40/15/-1",
-        "armourPenetration": 10
+        "ballistic": 2,
+        "rangeModifier": "40/15/-1"
       },
       {
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "40/15/-1",
         "armourPenetration": 0,
         "suppressionModifier": -1,
-        "characteristics": ["area-2"]
+        "characteristics": [
+          "area-2"
+        ]
       }
     ]
   }

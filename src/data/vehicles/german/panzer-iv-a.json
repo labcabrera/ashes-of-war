@@ -44,7 +44,6 @@
     "sourceNotes": "Withdrawn from front-line service in spring 1941: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_A.html."
   },
   "game": {
-    "cost": 32,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 5
@@ -64,7 +63,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

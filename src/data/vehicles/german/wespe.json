@@ -42,16 +42,21 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Wespe"
   },
   "game": {
-    "cost": 28,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 10
     },
+    "weapons": [
+      {
+        "id": "german-lefh-18",
+        "count": 1,
+        "type": "hull"
+      }
+    ],
     "keywords": [
       "radio",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

@@ -62,6 +62,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
   Review that diff before accepting it with `pnpm run test:run -u`.
 - After changing the ruleset, raise its `version`.
+- Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
+  hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
 - Ids start with the faction (`german-...`, `soviet-union-...`) and are the lookup key everywhere: weapon
   references, descriptions and images. File names do not always match the id.

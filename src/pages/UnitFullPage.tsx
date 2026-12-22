@@ -46,8 +46,10 @@ import UnitCompareDialog from '../components/units/UnitCompareDialog';
 import UnitExceptions from '../components/units/UnitExceptions';
 import { allUnits, unitEntriesById, unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitType, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
+import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
 import { unitImageUrl } from '../utils/images';
+import { formatInches } from '../utils/profileFormat';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
 const UNIT_ICONS = {
@@ -84,10 +86,6 @@ function armorRows(armorProfile: NonNullable<Unit['armor']>): Array<[string, Arm
     ['rear', armorProfile.rear],
     ['exposed', armorProfile.exposed],
   ];
-}
-
-function movementValue(value: number) {
-  return `${value}'`;
 }
 
 function checkValue(value?: number) {
@@ -153,32 +151,9 @@ function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
               )}
             </Stack>
             {weapon && (
-              <TableContainer sx={{ mt: 1 }}>
-                <Table size="small">
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>{t('weapons.profile')}</TableCell>
-                      <TableCell align="right">{t('weapons.shots')}</TableCell>
-                      <TableCell align="right">{t('weapons.hitOn')}</TableCell>
-                      <TableCell>{t('weapons.range')}</TableCell>
-                      <TableCell align="right">{t('weapons.penetration')}</TableCell>
-                      <TableCell align="right">{t('weapons.suppression')}</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {weapon.profiles.map((profile) => (
-                      <TableRow key={profile.id}>
-                        <TableCell>{profile.name}</TableCell>
-                        <TableCell align="right">{profile.shots}</TableCell>
-                        <TableCell align="right">{profile.hitOn}</TableCell>
-                        <TableCell>{profile.rangeModifier}</TableCell>
-                        <TableCell align="right">{profile.armourPenetration ?? '-'}</TableCell>
-                        <TableCell align="right">{profile.suppressionModifier ?? '-'}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </TableContainer>
+              <Box sx={{ mt: 1 }}>
+                <WeaponProfilesTable weapon={weapon} />
+              </Box>
             )}
           </Box>
         );
@@ -263,6 +238,7 @@ function UnitProfileSection({ unit }: { unit: Unit }) {
       >
         <ProfileStat label={t('common.cost')} value={`${unit.cost} pts`} icon={MilitaryTechIcon} />
         <ProfileStat label={t('units.detail.hitPoints')} value={unit.hitPoints} icon={GpsFixedIcon} />
+        <ProfileStat label={t('units.detail.toHit')} value={unit.toHit} icon={GpsFixedIcon} />
         {unit.type === 'infantry' && (
           <ProfileStat label={t('units.detail.members')} value={unit.members} icon={GroupsIcon} />
         )}
@@ -551,9 +527,9 @@ export default function UnitFullPage() {
                     {(['tactical', 'cruise', 'dash'] as const).map((speed) => (
                       <TableRow key={speed}>
                         <TableCell>{t(`units.detail.movement.${speed}`)}</TableCell>
-                        <TableCell align="right">{movementValue(unit.movement[speed].road)}</TableCell>
-                        <TableCell align="right">{movementValue(unit.movement[speed].crossCountry)}</TableCell>
-                        <TableCell align="right">{movementValue(unit.movement[speed].rough)}</TableCell>
+                        <TableCell align="right">{formatInches(unit.movement[speed].road)}</TableCell>
+                        <TableCell align="right">{formatInches(unit.movement[speed].crossCountry)}</TableCell>
+                        <TableCell align="right">{formatInches(unit.movement[speed].rough)}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

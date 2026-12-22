@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "movement": {
     "paces": { "tactical": 0.45, "cruise": 0.8, "dash": 1 },
     "roughFactor": 0.5
@@ -20,11 +20,11 @@
   "hitPoints": { "base": 4, "tonsPerPoint": 8, "max": 12 },
   "cost": {
     "base": 0,
-    "frontArmour": 1.5,
-    "sideArmour": 1,
-    "penetration": 1.5,
-    "movement": 0.25,
-    "hitPoints": 1
+    "frontArmour": 1,
+    "sideArmour": 0.5,
+    "penetration": 1.25,
+    "movement": 0.2,
+    "hitPoints": 1.5
   },
   "resources": {
     "common": { "fuel": 15.28, "logistics": 30.56, "intelligence": 2.22 },

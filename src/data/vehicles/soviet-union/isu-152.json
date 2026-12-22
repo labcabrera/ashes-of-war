@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/ISU-152"
   },
   "game": {
-    "cost": 50,
     "resourceCosts": {
       "fuel": 10,
       "logistics": 10
@@ -58,7 +57,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_38(t)"
   },
   "game": {
-    "cost": 20,
     "resourceCosts": {
       "fuel": 4,
       "logistics": 4
@@ -67,7 +66,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

@@ -4,7 +4,7 @@
  */
 import type { CalculatedField } from './ruleset/calculated.ts';
 import type { MovementProfile, UnitWeapon } from './schema/unit.ts';
-import type { WeaponEntry, WeaponProfileEntry } from './schema/weapon.ts';
+import type { PenetrationValues, WeaponEntry, WeaponProfileEntry } from './schema/weapon.ts';
 import type { Facing, FactionId, ResourceKey, TowedType, VehicleType, WeaponType } from './schema/values.ts';
 
 export * from './schema/values.ts';
@@ -88,7 +88,13 @@ export interface VehicleUnit extends BaseUnit {
 
 export type Unit = InfantryUnit | VehicleUnit;
 
-export type WeaponProfile = WeaponProfileEntry;
+/** Penetration of a firing profile. Hand-written values do not change with distance. */
+export type Penetration = { base: number } & (
+  | ({ calculated: true; exception?: { reason: string; calculated: PenetrationValues } } & PenetrationValues)
+  | { calculated: false }
+);
+
+export type WeaponProfile = Omit<WeaponProfileEntry, 'armourPenetration'> & { penetration?: Penetration };
 
 export interface Weapon {
   id: string;

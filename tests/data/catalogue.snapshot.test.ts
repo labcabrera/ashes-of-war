@@ -19,8 +19,8 @@ function lines(id: string, value: unknown, path = ''): string[] {
 
 it('keeps the recorded game values', async () => {
   const snapshot = [
-    ...byId(allUnits).flatMap(({ id, from, to, cost, hitPoints, movement, armor, resilience, recover, morale, weapons }) =>
-      lines(id, { from, to, cost, hitPoints, movement, armor, resilience, recover, morale, weapons })),
+    ...byId(allUnits).flatMap(({ id, from, to, cost, hitPoints, toHit, movement, armor, resilience, recover, morale, weapons }) =>
+      lines(id, { from, to, cost, hitPoints, toHit, movement, armor, resilience, recover, morale, weapons })),
     ...byId(allWeapons).flatMap(({ id, profiles }) =>
       profiles.flatMap((profile) => lines(`${id}/${profile.id}`, { ...profile, id: undefined, name: undefined }))),
   ].join('\n');

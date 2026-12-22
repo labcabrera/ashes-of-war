@@ -32,7 +32,7 @@ const vehicle = {
     armor: { front: plate, side: plate, rear: plate, exposed: plate },
     sourceUrl,
   },
-  game: { ...checks, cost: 32, hitPoints: 8 },
+  game: { ...checks },
 };
 const towed = {
   ...meta,
@@ -48,7 +48,7 @@ const weapon = {
   name: 'Gun',
   type: 'hard',
   historical: { sourceUrl },
-  game: { profiles: [{ id: 'ap', name: 'AP', shots: 1, hitOn: 4, rangeModifier: '50/20/-1', armourPenetration: 9 }] },
+  game: { profiles: [{ id: 'ap', name: 'AP', shots: 1, ballistic: 3, rangeModifier: '50/20/-1', armourPenetration: 9 }] },
 };
 const company = {
   id: 'german-company',
@@ -141,6 +141,7 @@ describe('catalogue schemas', () => {
 
     expect(errorsOf({ weapons: [withTable({ penetrationTable: table })] })).toEqual([
       'gun: historical.ammunition.ap.penetrationAngleDeg is required with a table',
+      'gun: game.profiles.0.armourPenetration is calculated and must not be stored',
     ]);
   });
 

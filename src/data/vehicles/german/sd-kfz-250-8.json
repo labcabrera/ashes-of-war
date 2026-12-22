@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._250"
   },
   "game": {
-    "cost": 24,
     "resourceCosts": {
       "fuel": 3,
       "logistics": 5
@@ -64,7 +63,6 @@
       "half-track",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

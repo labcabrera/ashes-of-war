@@ -9,16 +9,28 @@
   "historical": {
     "caliberMM": 20,
     "barrelLength": "L/65",
-    "mounting": ["towed"],
+    "mounting": [
+      "towed"
+    ],
     "muzzleVelocityMps": {
       "ap": 900,
       "aa": 900
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 1400, "max": 1800 },
-      "combat": { "min": 700, "max": 900 }
+      "theoretical": {
+        "min": 1400,
+        "max": 1800
+      },
+      "combat": {
+        "min": 700,
+        "max": 900
+      }
     },
-    "typicalAmmunition": ["AP-T", "HE-T", "Sprenggranatpatrone"],
+    "typicalAmmunition": [
+      "AP-T",
+      "HE-T",
+      "Sprenggranatpatrone"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/2_cm_Flakvierling_38",
     "notes": "Quadruple-barrelled mounting of four 2 cm FlaK 38 autocannons providing a devastating volume of fire against low-flying aircraft. Also widely used in a ground-support role against infantry and light vehicles, mounted on trucks, half-tracks and rail cars."
   },
@@ -28,7 +40,7 @@
         "id": "ap",
         "name": "AP",
         "shots": 6,
-        "hitOn": 6,
+        "ballistic": 1,
         "rangeModifier": "20/10/-1",
         "armourPenetration": 3
       },
@@ -36,7 +48,7 @@
         "id": "aa",
         "name": "AA",
         "shots": 8,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "20/15/-1",
         "armourPenetration": 2,
         "characteristics": [

@@ -23,16 +23,26 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._222"
   },
   "game": {
-    "cost": 14,
-    "casualtiesThreshold": 3,
     "resourceCosts": {
       "fuel": 5,
       "intelligence": 1
     },
+    "weapons": [
+      {
+        "id": "german-kwk-30-l55",
+        "count": 1,
+        "type": "turret"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "coaxial"
+      }
+    ],
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
+    "casualtiesThreshold": 3,
     "resilience": 3,
     "recover": 3,
     "morale": 4

@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Ferdinand_(tank_destroyer)"
   },
   "game": {
-    "cost": 58,
     "resourceCosts": {
       "fuel": 16,
       "logistics": 15
@@ -60,7 +59,6 @@
       "low-reliability",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

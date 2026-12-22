@@ -33,9 +33,10 @@ import { Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink } from 'react-router-dom';
 import type { Unit, UnitWeapon } from '../../domain/types';
-import { allWeapons } from '../../data/catalogue';
+import { weaponsById } from '../../data/catalogue';
 import { factionFlagUrl } from '../../utils/images';
 import { formatUnitKeyword } from '../../utils/unitKeywords';
+import WeaponProfilesTable from '../weapons/WeaponProfilesTable';
 import UnitCard from './UnitCard';
 
 interface Props {
@@ -45,8 +46,6 @@ interface Props {
   onSelect: (unit: Unit) => void;
 }
 
-const weaponsById = new Map(allWeapons.map((weapon) => [weapon.id, weapon.name]));
-const weaponsByCatalogueId = new Map(allWeapons.map((weapon) => [weapon.id, weapon]));
 const resourceIcons = {
   fuel: LocalGasStationIcon,
   logistics: WarehouseIcon,
@@ -68,7 +67,7 @@ function armourSummary(unit: Unit) {
 }
 
 function weaponName(assignment: UnitWeapon) {
-  return weaponsById.get(assignment.id) ?? assignment.id;
+  return weaponsById.get(assignment.id)?.name ?? assignment.id;
 }
 
 function weaponHref(weaponId: string) {
@@ -216,90 +215,16 @@ function ProfileValue({
   );
 }
 
-function EquippedWeaponsTable({ unitId, assignments }: { unitId: string; assignments: UnitWeapon[] }) {
+function EquippedWeaponsTable({ assignments }: { assignments: UnitWeapon[] }) {
   const { t } = useTranslation();
-  const weapons = assignments
-    .map((assignment) => ({ assignment, weapon: weaponsByCatalogueId.get(assignment.id) }))
-    .filter(({ weapon }) => Boolean(weapon));
-  const hasPenetration = weapons.some(({ weapon }) =>
-    weapon?.profiles.some((profile) => profile.armourPenetration !== undefined),
-  );
-  const hasSuppression = weapons.some(({ weapon }) =>
-    weapon?.profiles.some((profile) => profile.suppressionModifier !== undefined),
-  );
-  const hasCharacteristics = weapons.some(({ weapon }) =>
-    weapon?.profiles.some((profile) => profile.characteristics?.length),
-  );
 
   return (
-    <TableContainer component={Paper} variant="outlined">
-      <Table size="small" aria-label={t('units.table.equippedWeapons')} sx={{ minWidth: 980 }}>
-        <TableHead>
-          <TableRow>
-            <TableCell>{t('units.table.weapon')}</TableCell>
-            <TableCell>{t('units.table.mount')}</TableCell>
-            <TableCell>{t('weapons.fireType')}</TableCell>
-            <TableCell align="right">{t('weapons.shots')}</TableCell>
-            <TableCell align="right">{t('weapons.hitOn')}</TableCell>
-            <TableCell>{t('weapons.range')}</TableCell>
-            {hasPenetration && <TableCell align="right">{t('weapons.penetration')}</TableCell>}
-            {hasSuppression && <TableCell align="right">{t('weapons.suppression')}</TableCell>}
-            {hasCharacteristics && <TableCell>{t('weapons.characteristics')}</TableCell>}
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {assignments.flatMap((assignment) => {
-            const weapon = weaponsByCatalogueId.get(assignment.id);
-
-            if (!weapon) {
-              return [
-                <TableRow key={`${unitId}-${assignment.type}-${assignment.id}-missing`}>
-                  <TableCell>{assignment.count} x {weaponName(assignment)}</TableCell>
-                  <TableCell>{t(`units.weaponMounts.${assignment.type}`)}</TableCell>
-                  <TableCell colSpan={4 + Number(hasPenetration) + Number(hasSuppression) + Number(hasCharacteristics)}>
-                    <Typography variant="caption" color="text.secondary">
-                      {t('units.detail.weaponUnavailable')}
-                    </Typography>
-                  </TableCell>
-                </TableRow>,
-              ];
-            }
-
-            return weapon.profiles.map((profile, index) => (
-              <TableRow key={`${unitId}-${assignment.type}-${assignment.id}-${profile.id}`}>
-                <TableCell sx={{ minWidth: 200, fontWeight: index === 0 ? 700 : 400 }}>
-                  {index === 0 ? `${assignment.count} x ${weapon.name}` : ''}
-                </TableCell>
-                <TableCell sx={{ minWidth: 120 }}>
-                  {index === 0 ? (
-                    <Chip label={t(`units.weaponMounts.${assignment.type}`)} size="small" variant="outlined" />
-                  ) : null}
-                </TableCell>
-                <TableCell>{profile.name}</TableCell>
-                <TableCell align="right">{profile.shots}</TableCell>
-                <TableCell align="right">{profile.hitOn}</TableCell>
-                <TableCell>{profile.rangeModifier}</TableCell>
-                {hasPenetration && <TableCell align="right">{profile.armourPenetration ?? '-'}</TableCell>}
-                {hasSuppression && <TableCell align="right">{profile.suppressionModifier ?? '-'}</TableCell>}
-                {hasCharacteristics && (
-                  <TableCell>
-                    {profile.characteristics?.length ? (
-                      <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                        {profile.characteristics.map((characteristic) => (
-                          <Chip key={characteristic} label={characteristic} size="small" variant="outlined" />
-                        ))}
-                      </Stack>
-                    ) : (
-                      '-'
-                    )}
-                  </TableCell>
-                )}
-              </TableRow>
-            ));
-          })}
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <Paper variant="outlined" sx={{ p: 1 }}>
+      <WeaponProfilesTable
+        label={t('units.table.equippedWeapons')}
+        assignments={assignments.map((assignment) => ({ ...assignment, weapon: weaponsById.get(assignment.id) }))}
+      />
+    </Paper>
   );
 }
 
@@ -498,7 +423,7 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
                                   {t('units.detail.unarmed')}
                                 </Typography>
                               ) : (
-                                <EquippedWeaponsTable unitId={unit.id} assignments={assignments} />
+                                <EquippedWeaponsTable assignments={assignments} />
                               )}
                             </Box>
                           </Collapse>

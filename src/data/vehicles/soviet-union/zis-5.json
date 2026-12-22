@@ -23,7 +23,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/ZIS-5"
   },
   "game": {
-    "cost": 6,
     "casualtiesThreshold": 3,
     "resourceCosts": {
       "fuel": 2,
@@ -33,7 +32,6 @@
       "open-topped",
       "transport-12"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

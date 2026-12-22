@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Elefant"
   },
   "game": {
-    "cost": 62,
     "resourceCosts": {
       "fuel": 16,
       "logistics": 15
@@ -64,7 +63,6 @@
       "radio",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

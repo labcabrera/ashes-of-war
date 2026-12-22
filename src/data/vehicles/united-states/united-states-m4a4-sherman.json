@@ -42,7 +42,6 @@
     "sourceNotes": "No off-road speed found for this variant: the lowest of the family range (24-32 km/h) is used, from https://en.wikipedia.org/wiki/M4_Sherman."
   },
   "game": {
-    "cost": 28,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 5
@@ -57,7 +56,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

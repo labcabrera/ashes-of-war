@@ -11,8 +11,8 @@ describe('UnitExceptions', () => {
   const unit = deriveUnit({ ...tank, overrides: { toHit: { value: 6, reason: 'Low profile' } } }, ruleset);
 
   it.each([
-    ['en', 'To hit: 6 (calculated: 5) — Low profile'],
-    ['es', 'Para impactar: 6 (calculado: 5) — Low profile'],
+    ['en', 'To-hit: 6 (calculated: 5) — Low profile'],
+    ['es', 'To-hit: 6 (calculado: 5) — Low profile'],
   ])('shows the value in use, the calculated one and the reason in %s', async (language, text) => {
     await i18n.changeLanguage(language);
     const { container } = render(<UnitExceptions unit={unit} />);

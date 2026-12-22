@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/SU-85"
   },
   "game": {
-    "cost": 30,
     "resourceCosts": {
       "fuel": 7,
       "logistics": 7
@@ -58,7 +57,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

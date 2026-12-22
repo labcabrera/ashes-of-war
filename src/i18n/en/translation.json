@@ -268,7 +268,7 @@
         "unitsBuilt": "Units built",
         "source": "Source"
       },
-      "toHit": "To hit",
+      "toHit": "To-hit",
       "exceptions": {
         "title": "Exceptions to the calculated values",
         "calculated": "calculated: {{value}}"
@@ -325,7 +325,6 @@
     "technicalDetails": "Technical details",
     "fireType": "Fire type",
     "shots": "Shots",
-    "hitOn": "Hit-On",
     "range": "Range",
     "rangeMeters": "Range (m)",
     "caliber": "Caliber",
@@ -362,7 +361,9 @@
       "hard": "Heavy",
       "artillery": "Artillery",
       "anti-aircraft": "Anti-aircraft"
-    }
+    },
+    "ballistic": "Ballistic",
+    "noHistoricalBasis": "Set by hand: no historical penetration table for this ammunition."
   },
   "army": {
     "title": "Army Builder",

@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/T-34"
   },
   "game": {
-    "cost": 28,
     "resourceCosts": {
       "fuel": 6,
       "logistics": 5
@@ -55,7 +54,6 @@
         "type": "turret"
       }
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

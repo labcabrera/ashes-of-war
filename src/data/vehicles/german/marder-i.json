@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Marder_I"
   },
   "game": {
-    "cost": 26,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 8
@@ -60,7 +59,6 @@
       "radio",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

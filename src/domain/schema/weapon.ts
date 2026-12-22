@@ -3,6 +3,7 @@
  * ammunition has no historical penetration table.
  */
 import { z } from 'zod';
+import { penetrationRows } from '../ruleset/penetration.ts';
 import { countInt, meta, nonNegative, override, positiveInt, source, text } from './common.ts';
 import { WEAPON_TYPES } from './values.ts';
 
@@ -43,7 +44,8 @@ const profile = z.strictObject({
   id: text,
   name: text,
   shots: positiveInt,
-  hitOn: z.int().min(1),
+  /** Added to the roll to hit. Negative values rely on rolling sixes again. */
+  ballistic: z.int(),
   rangeModifier: text,
   armourPenetration: countInt.optional(),
   suppressionModifier: z.int().optional(),
@@ -75,13 +77,6 @@ export type WeaponProfileEntry = z.infer<typeof profile>;
 export type AmmunitionData = z.infer<typeof ammunition>;
 export type PenetrationValues = z.infer<typeof penetration>;
 
-/** Table rows that can be used to calculate penetration. */
-export function penetrationRows(ammo: AmmunitionData | undefined) {
-  return (ammo?.penetrationTable ?? []).flatMap(({ rangeM, penetrationMM }) =>
-    penetrationMM === undefined ? [] : [{ rangeM, penetrationMM }],
-  );
-}
-
 export const weaponEntrySchema = weaponShape.superRefine((entry, ctx) => {
   const report = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
 
@@ -103,8 +98,11 @@ export const weaponEntrySchema = weaponShape.superRefine((entry, ctx) => {
     }
   }
 
-  entry.game.profiles.forEach((item) => {
+  entry.game.profiles.forEach((item, index) => {
     const calculated = penetrationRows(entry.historical.ammunition?.[item.id]).length > 0;
+    if (calculated && item.armourPenetration !== undefined) {
+      report(['game', 'profiles', index, 'armourPenetration'], 'is calculated and must not be stored');
+    }
     if (!calculated && entry.overrides?.[item.id]) {
       report(['overrides', item.id], 'replaces a value that is not calculated');
     }

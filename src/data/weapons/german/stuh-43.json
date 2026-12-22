@@ -9,16 +9,27 @@
   "historical": {
     "caliberMM": 150,
     "barrelLength": "L/12",
-    "mounting": ["hull"],
+    "mounting": [
+      "hull"
+    ],
     "muzzleVelocityMps": {
       "he": 240,
       "heat": 280
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 4, "max": 6 },
-      "combat": { "min": 2, "max": 4 }
+      "theoretical": {
+        "min": 4,
+        "max": 6
+      },
+      "combat": {
+        "min": 2,
+        "max": 4
+      }
     },
-    "typicalAmmunition": ["HE Wgr. 33", "HEAT Gr. 39 H/C"],
+    "typicalAmmunition": [
+      "HE Wgr. 33",
+      "HEAT Gr. 39 H/C"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/Sturmpanzer_II",
     "notes": "Short-barrelled 15cm howitzer fitted to the Sturmpanzer II 'Bison' close-support self-propelled gun, providing infantry with mobile heavy fire support against bunkers, fortified positions and massed infantry."
   },
@@ -28,7 +39,7 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "20/8/-2",
         "armourPenetration": 6,
         "suppressionModifier": -5,
@@ -41,7 +52,7 @@
         "id": "heat",
         "name": "HEAT",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "25/10/-2",
         "armourPenetration": 10
       }

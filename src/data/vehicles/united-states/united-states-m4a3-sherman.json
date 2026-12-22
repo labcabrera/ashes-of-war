@@ -42,7 +42,6 @@
     "sourceNotes": "M4A3(75)W. Off-road speed: https://www.ww2-weapons.com/sherman-tank-with-76mm-gun."
   },
   "game": {
-    "cost": 35,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 5
@@ -57,7 +56,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

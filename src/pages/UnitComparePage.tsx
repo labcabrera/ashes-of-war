@@ -25,21 +25,12 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { allUnits, allWeapons } from '../data/catalogue';
-import type { ArmorFacing, Unit, UnitWeapon, Weapon } from '../domain/types';
+import { unitsById, weaponsById } from '../data/catalogue';
+import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
+import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { areComparableUnits, unitComparisonCategory } from '../utils/unitComparison';
+import { formatInches } from '../utils/profileFormat';
 import { formatUnitKeyword } from '../utils/unitKeywords';
-
-const units = allUnits;
-const weapons = allWeapons;
-
-function movementValue(value: number) {
-  return `${value}'`;
-}
-
-function weaponById(id: string): Weapon | undefined {
-  return weapons.find((weapon) => weapon.id === id);
-}
 
 function armourRows(unit: Unit): Array<[string, ArmorFacing | undefined]> {
   return [
@@ -67,14 +58,15 @@ function comparisonRows(unit: Unit, t: ReturnType<typeof useTranslation>['t']): 
     [t('common.faction'), t(`factions.${unit.faction}`, unit.faction)],
     [t('common.cost'), unit.cost],
     [t('units.detail.hitPoints'), unit.hitPoints],
+    [t('units.detail.toHit'), unit.toHit],
     [t('units.detail.availability'), `${unit.from}-${unit.to}`],
     [t('units.detail.resilience'), unit.resilience],
     [t('units.detail.resources'), formatResources(unit, t)],
     [t('units.detail.keywords'), formatKeywords(unit, t)],
   ];
 
-  if ('members' in unit) rows.splice(6, 0, [t('units.detail.members'), unit.members]);
-  if ('baseCount' in unit) rows.splice(7, 0, [t('units.detail.baseCount'), unit.baseCount]);
+  if ('members' in unit) rows.splice(7, 0, [t('units.detail.members'), unit.members]);
+  if ('baseCount' in unit) rows.splice(8, 0, [t('units.detail.baseCount'), unit.baseCount]);
   return rows;
 }
 
@@ -166,8 +158,8 @@ function MovementTable({ left, right }: { left: Unit; right: Unit }) {
                 <TableRow key={`${speed}-${terrain}`}>
                   <TableCell>{t(`units.detail.movement.${speed}`)}</TableCell>
                   <TableCell>{t(`units.detail.movement.${terrain}`)}</TableCell>
-                  <TableCell align="right">{movementValue(left.movement[speed][terrain])}</TableCell>
-                  <TableCell align="right">{movementValue(right.movement[speed][terrain])}</TableCell>
+                  <TableCell align="right">{formatInches(left.movement[speed][terrain])}</TableCell>
+                  <TableCell align="right">{formatInches(right.movement[speed][terrain])}</TableCell>
                 </TableRow>
               )),
             )}
@@ -214,7 +206,7 @@ function ArmourTable({ left, right }: { left: Unit; right: Unit }) {
 
 function WeaponAssignment({ assignment }: { assignment: UnitWeapon }) {
   const { t } = useTranslation();
-  const weapon = weaponById(assignment.id);
+  const weapon = weaponsById.get(assignment.id);
 
   return (
     <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1.25 }}>
@@ -235,34 +227,7 @@ function WeaponAssignment({ assignment }: { assignment: UnitWeapon }) {
           />
         )}
       </Stack>
-      {weapon && (
-        <TableContainer>
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell>{t('weapons.profile')}</TableCell>
-                <TableCell align="right">{t('weapons.shots')}</TableCell>
-                <TableCell align="right">{t('weapons.hitOn')}</TableCell>
-                <TableCell>{t('weapons.range')}</TableCell>
-                <TableCell align="right">{t('weapons.penetration')}</TableCell>
-                <TableCell align="right">{t('weapons.suppression')}</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {weapon.profiles.map((profile) => (
-                <TableRow key={profile.id}>
-                  <TableCell>{profile.name}</TableCell>
-                  <TableCell align="right">{profile.shots}</TableCell>
-                  <TableCell align="right">{profile.hitOn}</TableCell>
-                  <TableCell>{profile.rangeModifier}</TableCell>
-                  <TableCell align="right">{profile.armourPenetration ?? '-'}</TableCell>
-                  <TableCell align="right">{profile.suppressionModifier ?? '-'}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
+      {weapon && <WeaponProfilesTable weapon={weapon} />}
     </Box>
   );
 }
@@ -304,8 +269,8 @@ function WeaponsComparison({ left, right }: { left: Unit; right: Unit }) {
 export default function UnitComparePage() {
   const { t } = useTranslation();
   const { unitId, compareUnitId } = useParams<{ unitId: string; compareUnitId: string }>();
-  const left = units.find((candidate) => candidate.id === unitId);
-  const right = units.find((candidate) => candidate.id === compareUnitId);
+  const left = unitsById.get(unitId ?? '');
+  const right = unitsById.get(compareUnitId ?? '');
   const isValidComparison = Boolean(left && right && areComparableUnits(left, right));
 
   if (!left || !right || !isValidComparison) {

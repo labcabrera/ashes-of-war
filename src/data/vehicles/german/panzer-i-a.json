@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_I"
   },
   "game": {
-    "cost": 12,
     "resourceCosts": {
       "fuel": 3,
       "logistics": 3
@@ -57,7 +56,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

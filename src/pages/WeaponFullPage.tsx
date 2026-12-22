@@ -34,6 +34,7 @@ import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { allUnits, allWeapons, weaponEntriesById } from '../data/catalogue';
 import type { Unit, UnitWeapon, Weapon } from '../domain/types';
+import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../utils/images';
 
@@ -122,52 +123,10 @@ function SourceJsonSection({ source }: { source: unknown }) {
 
 function WeaponProfilesSection({ weapon }: { weapon: Weapon }) {
   const { t } = useTranslation();
-  const hasPenetration = weapon.profiles.some((profile) => profile.armourPenetration !== undefined);
-  const hasSuppression = weapon.profiles.some((profile) => profile.suppressionModifier !== undefined);
-  const hasCharacteristics = weapon.profiles.some((profile) => profile.characteristics?.length);
 
   return (
     <Section title={t('weapons.gameDetails')} icon={GpsFixedIcon}>
-      <TableContainer>
-        <Table size="small">
-          <TableHead>
-            <TableRow>
-              <TableCell>{t('weapons.fireType')}</TableCell>
-              <TableCell align="right">{t('weapons.shots')}</TableCell>
-              <TableCell align="right">{t('weapons.hitOn')}</TableCell>
-              <TableCell>{t('weapons.range')}</TableCell>
-              {hasPenetration && <TableCell align="right">{t('weapons.penetration')}</TableCell>}
-              {hasSuppression && <TableCell align="right">{t('weapons.suppression')}</TableCell>}
-              {hasCharacteristics && <TableCell>{t('weapons.characteristics')}</TableCell>}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {weapon.profiles.map((profile) => (
-              <TableRow key={profile.id}>
-                <TableCell>{profile.name}</TableCell>
-                <TableCell align="right">{profile.shots}</TableCell>
-                <TableCell align="right">{profile.hitOn}</TableCell>
-                <TableCell>{profile.rangeModifier}</TableCell>
-                {hasPenetration && <TableCell align="right">{profile.armourPenetration ?? '-'}</TableCell>}
-                {hasSuppression && <TableCell align="right">{profile.suppressionModifier ?? '-'}</TableCell>}
-                {hasCharacteristics && (
-                  <TableCell>
-                    {profile.characteristics?.length ? (
-                      <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                        {profile.characteristics.map((characteristic) => (
-                          <Chip key={characteristic} label={characteristic} size="small" variant="outlined" />
-                        ))}
-                      </Stack>
-                    ) : (
-                      '-'
-                    )}
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+      <WeaponProfilesTable weapon={weapon} />
     </Section>
   );
 }

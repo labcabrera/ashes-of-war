@@ -9,12 +9,17 @@
   "historical": {
     "caliberMM": 76,
     "barrelLength": "L/31.5",
-    "mounting": ["turret"],
+    "mounting": [
+      "turret"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 612,
       "he": 530
     },
-    "typicalAmmunition": ["BR-350A APHE", "OF-350 HE"],
+    "typicalAmmunition": [
+      "BR-350A APHE",
+      "OF-350 HE"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/F-32_tank_gun",
     "notes": "Improved 76.2mm tank gun fitted to early KV-1 heavy tanks from 1940. It shared the same low-velocity ballistics as the L-11 but was simpler and more reliable, before being superseded by the longer F-34 from late 1941."
   },
@@ -24,7 +29,7 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/10/-1",
         "armourPenetration": 8
       },
@@ -32,7 +37,7 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/10/-1",
         "armourPenetration": 0,
         "suppressionModifier": -2,

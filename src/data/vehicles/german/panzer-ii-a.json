@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_II"
   },
   "game": {
-    "cost": 18,
     "resourceCosts": {
       "fuel": 4,
       "logistics": 4
@@ -62,7 +61,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

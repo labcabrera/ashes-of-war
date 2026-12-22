@@ -40,7 +40,6 @@
     "sourceNotes": "Off-road speed: https://ww2db.com/vehicle_spec.php?q=a300. End of production: https://en.wikipedia.org/wiki/M3_Stuart. No sustained march speed found."
   },
   "game": {
-    "cost": 16,
     "resourceCosts": {
       "fuel": 3,
       "logistics": 3
@@ -60,7 +59,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

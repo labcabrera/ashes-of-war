@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd.Kfz._234"
   },
   "game": {
-    "cost": 26,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 5
@@ -66,7 +65,6 @@
       "reconnaissance",
       "rare"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

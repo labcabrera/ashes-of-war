@@ -27,6 +27,10 @@ Y tres velocidades:
 
 Algunas unidades no podrán moverse a determinadas velocidades (por ejemplo una pieza ligera de artillería) y otras unidades no podrán moverse en absoluto (un Flak 8.8 emplazado). 
 
+=== Dificultad de impacto (To-Hit)
+
+Resultado total necesario para impactar a la unidad. Depende de su tamaño: 7 para la infantería, las armas remolcadas y las aeronaves, y entre 6 y 3 para los vehículos según su peso. Consulta link:/rules/shooting[Disparo].
+
 === Resistencia (Resilience)
 
 Resistencia a la pérdida de organización. Este valor estará expresado como X+. Al recibir ataques se deberá tirar un dado por cada efecto del ataque y igualando o superando este número se superará el chequeo. Por cada fallo la unidad acumulará un punto de organización perdida.
@@ -41,9 +45,29 @@ TODO: Considerar si tirar por cada punto perdido o expresarlo como 3/4+ tirando 
 
 Este valor indica el umbral de daño que puede soportar una unidad antes de considerarse baja. En términos de infantería sería el equivalente a un soldado caído. En terminos de vehículos la cantidad de daño estructural que puede soportar.
 
+Los puntos de vida de los vehículos se calculan con su peso de combate: 4 más 1 por cada 8 toneladas completas, con un máximo de 12. Un Tiger I, de 57 toneladas, tiene 11.
+
 === Moral (Morale)
 
 Valor que determina la tendencia de una unidad cuando recibe gran número de bajas para no huir o rendirse.
+
+=== Coste (Cost)
+
+Puntos que cuesta incluir la unidad en un ejército. El coste de los vehículos se calcula sumando sus valores con estos pesos:
+
+[cols="3,1", options="header"]
+|===
+|Valor |Puntos
+|Blindaje frontal |x 1
+|Blindaje lateral |x 0,5
+|Penetración de su mejor arma con munición habitual |x 1,25
+|Movimiento _Cruise_ en _Cross-Country_ |x 0,2
+|Puntos de vida |x 1,5
+|===
+
+Por ejemplo, un Panzer IV Ausf. G tiene blindaje frontal 8 y lateral 3, penetración 11, movimiento 13 y 6 puntos de vida: 8 + 1,5 + 13,75 + 2,6 + 9 = 35 puntos.
+
+La infantería, las armas remolcadas y las aeronaves tienen un coste asignado a mano.
 
 == Valores de infantería y armas remolcadas
 

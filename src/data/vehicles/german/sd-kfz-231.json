@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._231_(8-Rad)"
   },
   "game": {
-    "cost": 18,
     "resourceCosts": {
       "fuel": 4,
       "logistics": 4
@@ -63,7 +62,6 @@
       "radio",
       "reconnaissance"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

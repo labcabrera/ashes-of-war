@@ -42,7 +42,6 @@
     "sourceNotes": "Off-road speed: https://www.quartermastersection.com/american/afvs/160/M4Medium."
   },
   "game": {
-    "cost": 28,
     "resourceCosts": {
       "fuel": 5,
       "logistics": 5
@@ -57,7 +56,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

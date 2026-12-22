@@ -44,7 +44,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sturmpanzer_IV"
   },
   "game": {
-    "cost": 52,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 10
@@ -64,7 +63,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

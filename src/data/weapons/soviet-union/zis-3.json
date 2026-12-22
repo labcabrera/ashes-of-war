@@ -9,14 +9,50 @@
   "historical": {
     "caliberMM": 76,
     "barrelLength": "L/41.6",
-    "mounting": ["towed"],
+    "mounting": [
+      "towed"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 655,
       "he": 680
     },
-    "typicalAmmunition": ["BR-350A APHE", "BR-354P APCR", "OF-350 HE"],
+    "typicalAmmunition": [
+      "BR-350A APHE",
+      "BR-354P APCR",
+      "OF-350 HE"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/ZiS-3",
-    "notes": "The most widely produced Soviet field gun of the war, combining a divisional gun barrel with a lightweight split-trail carriage. Used in the dual anti-tank and general support role and also formed the main armament of the SU-76 self-propelled gun."
+    "notes": "The most widely produced Soviet field gun of the war, combining a divisional gun barrel with a lightweight split-trail carriage. Used in the dual anti-tank and general support role and also formed the main armament of the SU-76 self-propelled gun.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-350A",
+        "projectileWeightKg": 6.3,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 82
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 75
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 67
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 60
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 53
+          }
+        ],
+        "sourceUrl": "https://en.wikipedia.org/wiki/76_mm_divisional_gun_M1942_(ZiS-3)"
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -24,15 +60,14 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
-        "rangeModifier": "45/10/-1",
-        "armourPenetration": 7
+        "ballistic": 2,
+        "rangeModifier": "45/10/-1"
       },
       {
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "45/10/-1",
         "armourPenetration": 0,
         "suppressionModifier": -2,

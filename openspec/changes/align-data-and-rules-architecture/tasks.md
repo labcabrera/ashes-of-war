@@ -16,23 +16,23 @@
 
 ## 3. Movement and armour from the ruleset
 
-- [ ] 3.1 Implement movement and armour formulas and `deriveCatalogue` in `src/domain/ruleset`, with override support; verify unit tests cover the movement, armour and exception scenarios of the `game-ruleset` spec
-- [ ] 3.2 Move all vehicle, towed and infantry entries to the new shape with a one-off script; verify all entries pass the schema and no calculated value remains stored
-- [ ] 3.3 Load units through `deriveCatalogue` and remove the adapters; verify the snapshot test differs only in cross-country and rough movement, and in the values corrected in group 1
-- [ ] 3.4 Show value in use, calculated value and reason for overrides in the unit profile, in both languages; verify with a component test
-- [ ] 3.5 Implement `pnpm run report:balance <git-ref>`; verify it lists the expected changes after editing one coefficient
-- [ ] 3.6 Remove `conversions.ts`, the three data scripts, their package scripts and the root CSV files, after confirming with the project owner that the CSV files hold nothing to keep; verify no references remain
-- [ ] 3.7 Update the data sections of `AGENTS.md` and `README.md` and the movement chapter of the rules; verify the commands they mention run
+- [x] 3.1 Implement movement and armour formulas and `deriveCatalogue` in `src/domain/ruleset`, with override support; verify unit tests cover the movement, armour and exception scenarios of the `game-ruleset` spec
+- [x] 3.2 Move all vehicle, towed and infantry entries to the new shape with a one-off script; verify all entries pass the schema and no calculated value remains stored
+- [x] 3.3 Load units through `deriveCatalogue` and remove the adapters; verify the snapshot test differs only in cross-country and rough movement, and in the values corrected in group 1
+- [x] 3.4 Show value in use, calculated value and reason for overrides in the unit profile, in both languages; verify with a component test
+- [x] 3.5 Implement `pnpm run report:balance <git-ref>`; verify it lists the expected changes after editing one coefficient
+- [x] 3.6 Remove `conversions.ts`, the three data scripts, their package scripts and the root CSV files, after confirming with the project owner that the CSV files hold nothing to keep; verify no references remain
+- [x] 3.7 Update the data sections of `AGENTS.md` and `README.md` and the movement chapter of the rules; verify the commands they mention run
 
 ## 4. Penetration, hitting, hit points and cost
 
-- [ ] 4.1 Implement the penetration profile; verify tests for the KwK 36 table, plate angle conversion and the hand-written fallback
-- [ ] 4.2 Replace `hitOn` with `ballistic` in all weapons and add the calculated `toHit` to units; verify a test shows every profile keeps its odds against infantry
-- [ ] 4.3 Implement vehicle hit points; verify the light and heavy vehicle scenario
-- [ ] 4.4 Implement vehicle cost, choose coefficients using the fit described in design.md, and present the differences with current costs to the project owner; verify the owner has accepted the coefficients
-- [ ] 4.5 Show penetration profile, ballistic, to-hit and missing historical basis in unit, weapon and comparison views, in both languages; verify with component tests
-- [ ] 4.6 Update the shooting, light fire, heavy fire and unit profile chapters to these values, in inches, and remove the obsolete notes they replace; verify each example gives the result the app calculates
-- [ ] 4.7 Add sourced penetration tables for the main armour-piercing ammunition of anti-tank and tank guns, leaving out any without a reliable source; verify each table cites its source and list the guns still missing
+- [x] 4.1 Implement the penetration profile; verify tests for the KwK 36 table, plate angle conversion and the hand-written fallback
+- [x] 4.2 Replace `hitOn` with `ballistic` in all weapons and add the calculated `toHit` to units; verify a test shows every profile keeps its odds against infantry
+- [x] 4.3 Implement vehicle hit points; verify the light and heavy vehicle scenario
+- [x] 4.4 Implement vehicle cost, choose coefficients using the fit described in design.md, and present the differences with current costs to the project owner; verify the owner has accepted the coefficients
+- [x] 4.5 Show penetration profile, ballistic, to-hit and missing historical basis in unit, weapon and comparison views, in both languages; verify with component tests
+- [x] 4.6 Update the shooting, light fire, heavy fire and unit profile chapters to these values, in inches, and remove the obsolete notes they replace; verify each example gives the result the app calculates
+- [x] 4.7 Add sourced penetration tables for the main armour-piercing ammunition of anti-tank and tank guns, leaving out any without a reliable source; verify each table cites its source and list the guns still missing
 
 ## 5. Balance page
 

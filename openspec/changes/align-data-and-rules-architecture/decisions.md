@@ -40,3 +40,33 @@ Errors noticed and **not** changed, because they need a decision or a better sou
   recovered with `git show 6e3f0da:weapons.csv`.
 - The three data scripts were deleted. The balance report cannot read revisions before this group.
 - Aircraft, infantry and towed weapons keep hand-written movement.
+
+## 4. Penetration, hitting, hit points and cost
+
+- **Hitting.** `hitOn` became `ballistic = 7 - hitOn` in the 100 profiles. A one-off check confirmed that all of
+  them keep their odds against infantry; it is not a permanent test, because it would block rebalancing.
+- **Review: vehicle cost.** Points = front armour × 1 + side armour × 0.5 + best penetration × 1.25 + cruise
+  cross-country movement × 0.2 + hit points × 1.5. The mean difference with the old costs is 7 points.
+  A pure fit gives almost no weight to armour or guns, so the coefficients were searched for within sensible limits.
+  - Fall most: Sturmtiger, Tiger I (68 to 48), Tiger II (95 to 75), Panzerwerfer, Hummel, Panzer IV A to D.
+  - Rise most: Ferdinand and Elefant (about 60 to 75), T-34/76 1943 (20 to 33), SU-100.
+  - The formula ignores high explosive, so artillery and rocket vehicles come out cheap.
+- Ammunition marked as limited (APCR) does not count towards the cost if the weapon has a regular one.
+- **Aircraft** keep hand-written cost and hit points.
+- **Weapons added from the old CSV files:** KwK 30 and MG 34 to the Sd.Kfz. 222, leFH 18 to the Wespe and D-5T to the
+  T-34/85. They had none, although the project's own notes listed them. **Review:** the T-34/85 mostly carried the
+  ZiS-S-53, which is not in the catalogue.
+- **Penetration tables** for 17 guns, from Wikipedia. The least certain are the KwK 37 (the page asks for a
+  citation), D-5T and D-10S (plate angle deduced). Each says so in `sourceNotes`.
+- **Review: guns still without a table**, which keep their hand-written value:
+  - No table found: 8.8 cm FlaK 36, 2 cm KwK 38, D-25T (only its A-19 relative), automatic cannons.
+  - Table without plate angle: 45 mm M1937 and M1942, F-34, F-32, L-11, BS-3.
+  - Table too short: 2 cm KwK 30 (500 m, and the base distance is 600 m).
+  - US 37 mm M6: figures without distances.
+  - HEAT and high explosive have no table because they do not depend on distance.
+- `german-8,8-cm-kwk-43` and `german-kwk-43-l71` are the same gun. Both were kept.
+- Every started step beyond the base distance costs one point, as in the example of the rules.
+- Unused components `WeaponDetail` and `WeaponFilters` were deleted, and the four copies of the weapon profile table
+  became one. Movement is shown with the inch sign (") instead of the foot sign (').
+- **Rules.** The old notes at the end of the shooting chapter were deleted because heavy and light fire already had them.
+  Still open: whether a natural 1 always misses.

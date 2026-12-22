@@ -11,5 +11,8 @@ export function calculatedFields(entry: Pick<UnitEntry, 'type' | 'historical'>):
   const historical = entry.historical;
   if (historical && 'speedKmh' in historical && historical.speedKmh) fields.add('movement');
   if (historical && 'armor' in historical && historical.armor) fields.add('armor');
+  if (entry.type !== 'infantry' && entry.type !== 'aircraft' && !entry.type.startsWith('towed-')) {
+    fields.add('hitPoints').add('cost');
+  }
   return fields;
 }

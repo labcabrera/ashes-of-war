@@ -9,15 +9,25 @@
   "historical": {
     "caliberMM": 8,
     "barrelLength": "L/35",
-    "mounting": ["infantry"],
+    "mounting": [
+      "infantry"
+    ],
     "muzzleVelocityMps": {
       "ball": 500
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 900, "max": 1000 },
-      "combat": { "min": 100, "max": 120 }
+      "theoretical": {
+        "min": 900,
+        "max": 1000
+      },
+      "combat": {
+        "min": 100,
+        "max": 120
+      }
     },
-    "typicalAmmunition": ["7.62x25mm Tokarev"],
+    "typicalAmmunition": [
+      "7.62x25mm Tokarev"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/PPSh-41",
     "notes": "Mass-produced submachine gun that became a symbol of the Red Army infantryman from 1942 onward, often issued en masse to entire squads or 'tankodesantniki' to provide overwhelming close-range firepower. Fed from a 71-round drum or 35-round box magazine."
   },
@@ -27,7 +37,7 @@
         "id": "saturation",
         "name": "Saturation",
         "shots": 7,
-        "hitOn": 7,
+        "ballistic": 0,
         "rangeModifier": "10/10/-2",
         "suppressionModifier": -1,
         "characteristics": [
@@ -38,7 +48,7 @@
         "id": "support",
         "name": "Support",
         "shots": 3,
-        "hitOn": 6,
+        "ballistic": 1,
         "rangeModifier": "10/10/-2",
         "suppressionModifier": 0,
         "characteristics": [

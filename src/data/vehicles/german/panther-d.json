@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Panther_tank"
   },
   "game": {
-    "cost": 55,
     "resourceCosts": {
       "fuel": 12,
       "logistics": 10
@@ -64,7 +63,6 @@
       "low-reliability",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

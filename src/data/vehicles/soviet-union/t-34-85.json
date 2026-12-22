@@ -43,12 +43,17 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/T-34-85"
   },
   "game": {
-    "cost": 36,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 5
     },
-    "hitPoints": 8,
+    "weapons": [
+      {
+        "id": "soviet-union-d-5t",
+        "count": 1,
+        "type": "turret"
+      }
+    ],
     "resilience": 3,
     "recover": 4,
     "morale": 4

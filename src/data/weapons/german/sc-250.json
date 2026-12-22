@@ -7,8 +7,12 @@
   "to": 1945,
   "reviewedAt": "2026-06-10",
   "historical": {
-    "mounting": ["aircraft"],
-    "typicalAmmunition": ["SC 250 general-purpose bomb"],
+    "mounting": [
+      "aircraft"
+    ],
+    "typicalAmmunition": [
+      "SC 250 general-purpose bomb"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/Sprengbombe_Cylindrisch",
     "notes": "Standard 250 kg thin-walled, high-explosive general-purpose bomb used by the Luftwaffe throughout the war, carried by aircraft such as the Ju 87 Stuka, He 111 and Ju 88 for use against fortifications, vehicles, and area targets."
   },
@@ -18,7 +22,7 @@
         "id": "dive-bomb",
         "name": "Dive Bomb",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "5/5/-3",
         "armourPenetration": 6,
         "suppressionModifier": -6,

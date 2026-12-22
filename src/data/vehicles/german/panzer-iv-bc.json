@@ -44,7 +44,6 @@
     "sourceNotes": "Produced from May 1938: https://www.historyofwar.org/articles/weapons_panzer_IV.html."
   },
   "game": {
-    "cost": 32,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 5
@@ -64,7 +63,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

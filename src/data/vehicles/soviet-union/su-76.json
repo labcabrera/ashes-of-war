@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/SU-76"
   },
   "game": {
-    "cost": 18,
     "resourceCosts": {
       "fuel": 4,
       "logistics": 4
@@ -58,7 +57,6 @@
       "open-topped",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

@@ -9,14 +9,38 @@
   "historical": {
     "caliberMM": 100,
     "barrelLength": "L/56",
-    "mounting": ["hull"],
+    "mounting": [
+      "hull"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 895,
       "he": 900
     },
-    "typicalAmmunition": ["BR-412 APHE", "BR-412B APBC", "OF-412 HE"],
+    "typicalAmmunition": [
+      "BR-412 APHE",
+      "BR-412B APBC",
+      "OF-412 HE"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/D-10_tank_gun",
-    "notes": "Powerful 100mm gun developed from a naval/coastal piece and fitted to the SU-100 tank destroyer from 1944, giving it the firepower to defeat late-war German heavy tanks at long range. The D-10 family later became the standard armament of the postwar T-54/T-55."
+    "notes": "Powerful 100mm gun developed from a naval/coastal piece and fitted to the SU-100 tank destroyer from 1944, giving it the firepower to defeat late-war German heavy tanks at long range. The D-10 family later became the standard armament of the postwar T-54/T-55.",
+    "ammunition": {
+      "apcbc": {
+        "name": "BR-412",
+        "projectileWeightKg": 15.6,
+        "penetrationAngleDeg": 0,
+        "penetrationTable": [
+          {
+            "rangeM": 500,
+            "penetrationMM": 160
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 150
+          }
+        ],
+        "sourceNotes": "The table does not state the angle; the ammunition list of the page gives the same 150 mm at 1000 m for a vertical plate."
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -24,15 +48,14 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
-        "rangeModifier": "50/15/-1",
-        "armourPenetration": 15
+        "ballistic": 2,
+        "rangeModifier": "50/15/-1"
       },
       {
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/15/-1",
         "armourPenetration": 0,
         "suppressionModifier": -3,

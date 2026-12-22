@@ -42,7 +42,6 @@
     "sourceNotes": "Front plate: https://mail.onwar.com/wwii/tanks/ussr/su004is1.html (120 mm at 60 degrees). That source measures angles from horizontal, as this entry did; they are stored here from vertical."
   },
   "game": {
-    "cost": 45,
     "resourceCosts": {
       "fuel": 10,
       "logistics": 10
@@ -54,7 +53,6 @@
         "type": "turret"
       }
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 4,
     "morale": 4

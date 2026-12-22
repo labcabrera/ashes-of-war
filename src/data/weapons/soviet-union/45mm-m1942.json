@@ -9,16 +9,29 @@
   "historical": {
     "caliberMM": 45,
     "barrelLength": "L/68.6",
-    "mounting": ["towed", "turret"],
+    "mounting": [
+      "towed",
+      "turret"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 870,
       "he": 335
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 15, "max": 20 },
-      "combat": { "min": 10, "max": 15 }
+      "theoretical": {
+        "min": 15,
+        "max": 20
+      },
+      "combat": {
+        "min": 10,
+        "max": 15
+      }
     },
-    "typicalAmmunition": ["APCBC BR-240", "APCR BR-240P", "HE O-240"],
+    "typicalAmmunition": [
+      "APCBC BR-240",
+      "APCR BR-240P",
+      "HE O-240"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/45_mm_anti-tank_gun_M1942_(M-42)",
     "notes": "Lengthened-barrel evolution of the 53-K with a more powerful cartridge, introduced in 1942 to improve performance against up-armoured German tanks. Remained the standard light anti-tank gun and T-70 tank armament for the rest of the war."
   },
@@ -28,7 +41,7 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "40/10/-1",
         "armourPenetration": 7
       },
@@ -36,11 +49,13 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "40/10/-1",
         "armourPenetration": 0,
         "suppressionModifier": -1,
-        "characteristics": ["area-2"]
+        "characteristics": [
+          "area-2"
+        ]
       }
     ]
   }

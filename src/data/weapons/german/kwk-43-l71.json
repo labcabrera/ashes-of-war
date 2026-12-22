@@ -9,19 +9,87 @@
   "historical": {
     "caliberMM": 88,
     "barrelLength": "L/71",
-    "mounting": ["turret"],
+    "mounting": [
+      "turret"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 1000,
       "apcr": 1130,
       "he": 600
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 6, "max": 8 },
-      "combat": { "min": 3, "max": 5 }
+      "theoretical": {
+        "min": 6,
+        "max": 8
+      },
+      "combat": {
+        "min": 3,
+        "max": 5
+      }
     },
-    "typicalAmmunition": ["APCBC PzGr.39/43", "APCR PzGr.40/43", "HE Sprgr.43"],
+    "typicalAmmunition": [
+      "APCBC PzGr.39/43",
+      "APCR PzGr.40/43",
+      "HE Sprgr.43"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/8.8_cm_KwK_43",
-    "notes": "Definitive long-barrelled 88mm tank gun, fitted to the Tiger II (King Tiger) heavy tank from 1943. Its exceptional muzzle velocity and penetration allowed it to defeat virtually any opposing tank's armour at extreme ranges, though its size and weight strained the chassis it was mounted on."
+    "notes": "Definitive long-barrelled 88mm tank gun, fitted to the Tiger II (King Tiger) heavy tank from 1943. Its exceptional muzzle velocity and penetration allowed it to defeat virtually any opposing tank's armour at extreme ranges, though its size and weight strained the chassis it was mounted on.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39/43",
+        "projectileWeightKg": 10.4,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 202
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 185
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 165
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 148
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 132
+          }
+        ]
+      },
+      "apcr": {
+        "name": "PzGr. 40/43",
+        "projectileWeightKg": 7.3,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 237
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 217
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 193
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 170
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 152
+          }
+        ]
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -29,17 +97,15 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 4,
-        "rangeModifier": "50/20/-1",
-        "armourPenetration": 19
+        "ballistic": 3,
+        "rangeModifier": "50/20/-1"
       },
       {
         "id": "apcr",
         "name": "APCR",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "50/20/-1",
-        "armourPenetration": 22,
         "characteristics": [
           "limited-ammunition-1"
         ]
@@ -48,7 +114,7 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "50/20/-1",
         "armourPenetration": 4,
         "suppressionModifier": -3,

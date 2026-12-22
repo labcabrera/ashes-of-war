@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Tiger_I"
   },
   "game": {
-    "cost": 68,
     "resourceCosts": {
       "fuel": 15,
       "logistics": 15
@@ -68,7 +67,6 @@
     "keywords": [
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

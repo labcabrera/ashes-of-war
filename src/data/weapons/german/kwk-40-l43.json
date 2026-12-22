@@ -9,14 +9,50 @@
   "historical": {
     "caliberMM": 75,
     "barrelLength": "L/43",
-    "mounting": ["turret", "hull"],
+    "mounting": [
+      "turret",
+      "hull"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 740,
       "apcr": 920
     },
-    "typicalAmmunition": ["APCBC PzGr.39", "APCR PzGr.40", "HE Sprgr.34"],
+    "typicalAmmunition": [
+      "APCBC PzGr.39",
+      "APCR PzGr.40",
+      "HE Sprgr.34"
+    ],
     "sourceUrl": "https://en.wikipedia.org/wiki/7.5_cm_KwK_40",
-    "notes": "First long-barrelled 75mm gun fitted to the Panzer IV, introduced on the Ausf. F2/G in early 1942 to counter the T-34 and KV series. Quickly superseded in production by the slightly longer L/48 variant, but still used on early up-gunned Panzer IVs and the StuG III Ausf. F."
+    "notes": "First long-barrelled 75mm gun fitted to the Panzer IV, introduced on the Ausf. F2/G in early 1942 to counter the T-34 and KV series. Quickly superseded in production by the slightly longer L/48 variant, but still used on early up-gunned Panzer IVs and the StuG III Ausf. F.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39",
+        "projectileWeightKg": 6.8,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 98
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 91
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 82
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 72
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 63
+          }
+        ]
+      }
+    }
   },
   "game": {
     "profiles": [
@@ -24,9 +60,8 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 5,
+        "ballistic": 2,
         "rangeModifier": "50/10/-1",
-        "armourPenetration": 9,
         "characteristics": [
           "sustained-fire-5-plus"
         ]

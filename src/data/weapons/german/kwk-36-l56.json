@@ -9,17 +9,29 @@
   "historical": {
     "caliberMM": 88,
     "barrelLength": "L/56",
-    "mounting": ["turret"],
+    "mounting": [
+      "turret"
+    ],
     "muzzleVelocityMps": {
       "apcbc": 773,
       "apcr": 930,
       "he": 600
     },
     "rateOfFirePerMinute": {
-      "theoretical": { "min": 6, "max": 8 },
-      "combat": { "min": 4, "max": 6 }
+      "theoretical": {
+        "min": 6,
+        "max": 8
+      },
+      "combat": {
+        "min": 4,
+        "max": 6
+      }
     },
-    "typicalAmmunition": ["APCBC PzGr.39", "APCR PzGr.40", "HE Sprgr.39"],
+    "typicalAmmunition": [
+      "APCBC PzGr.39",
+      "APCR PzGr.40",
+      "HE Sprgr.39"
+    ],
     "ammunition": {
       "apcbc": {
         "name": "PzGr. 39",
@@ -28,13 +40,73 @@
         "explosiveChargeKg": 0.059,
         "penetrationAngleDeg": 30,
         "penetrationTable": [
-          { "rangeM": 100, "penetrationMM": 132, "hitProbabilityTraining": 100, "hitProbabilityCombat": 100 },
-          { "rangeM": 500, "penetrationMM": 110, "hitProbabilityTraining": 100, "hitProbabilityCombat": 100 },
-          { "rangeM": 1000, "penetrationMM": 99, "hitProbabilityTraining": 100, "hitProbabilityCombat": 93 },
-          { "rangeM": 1500, "penetrationMM": 91, "hitProbabilityTraining": 98, "hitProbabilityCombat": 74 },
-          { "rangeM": 2000, "penetrationMM": 83, "hitProbabilityTraining": 87, "hitProbabilityCombat": 50 },
-          { "rangeM": 2500, "hitProbabilityTraining": 71, "hitProbabilityCombat": 31 },
-          { "rangeM": 3000, "hitProbabilityTraining": 53, "hitProbabilityCombat": 19 }
+          {
+            "rangeM": 100,
+            "penetrationMM": 132,
+            "hitProbabilityTraining": 100,
+            "hitProbabilityCombat": 100
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 110,
+            "hitProbabilityTraining": 100,
+            "hitProbabilityCombat": 100
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 99,
+            "hitProbabilityTraining": 100,
+            "hitProbabilityCombat": 93
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 91,
+            "hitProbabilityTraining": 98,
+            "hitProbabilityCombat": 74
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 83,
+            "hitProbabilityTraining": 87,
+            "hitProbabilityCombat": 50
+          },
+          {
+            "rangeM": 2500,
+            "hitProbabilityTraining": 71,
+            "hitProbabilityCombat": 31
+          },
+          {
+            "rangeM": 3000,
+            "hitProbabilityTraining": 53,
+            "hitProbabilityCombat": 19
+          }
+        ]
+      },
+      "apcr": {
+        "name": "PzGr. 40",
+        "projectileWeightKg": 7.3,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 171
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 156
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 138
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 123
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 110
+          }
         ]
       }
     },
@@ -47,17 +119,15 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "hitOn": 4,
-        "rangeModifier": "50/20/-1",
-        "armourPenetration": 11
+        "ballistic": 3,
+        "rangeModifier": "50/20/-1"
       },
       {
         "id": "apcr",
         "name": "APCR",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "50/20/-1",
-        "armourPenetration": 14,
         "characteristics": [
           "limited-ammunition-1"
         ]
@@ -66,7 +136,7 @@
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "hitOn": 4,
+        "ballistic": 3,
         "rangeModifier": "50/20/-1",
         "armourPenetration": 3,
         "suppressionModifier": -2,

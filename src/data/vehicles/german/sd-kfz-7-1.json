@@ -43,7 +43,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd.Kfz._7"
   },
   "game": {
-    "cost": 22,
     "resourceCosts": {
       "fuel": 4,
       "logistics": 5
@@ -61,7 +60,6 @@
       "half-track",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

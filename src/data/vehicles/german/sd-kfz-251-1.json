@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Sd._Kfz._251"
   },
   "game": {
-    "cost": 12,
     "resourceCosts": {
       "fuel": 3,
       "logistics": 3
@@ -60,7 +59,6 @@
       "transport-10",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4

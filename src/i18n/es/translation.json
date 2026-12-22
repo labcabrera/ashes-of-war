@@ -282,7 +282,7 @@
         "unitsBuilt": "Unidades construidas",
         "source": "Fuente"
       },
-      "toHit": "Para impactar",
+      "toHit": "To-hit",
       "exceptions": {
         "title": "Excepciones a los valores calculados",
         "calculated": "calculado: {{value}}"
@@ -339,7 +339,6 @@
     "technicalDetails": "Detalles técnicos",
     "fireType": "Tipo de disparo",
     "shots": "Disparos",
-    "hitOn": "Hit-On",
     "range": "Distancia",
     "rangeMeters": "Distancia (m)",
     "caliber": "Calibre",
@@ -376,7 +375,9 @@
       "hard": "Pesada",
       "artillery": "Artillería",
       "anti-aircraft": "Antiaérea"
-    }
+    },
+    "ballistic": "Ballistic",
+    "noHistoricalBasis": "Valor asignado a mano: no hay tabla histórica de penetración para esta munición."
   },
   "army": {
     "title": "Constructor de Ejércitos",

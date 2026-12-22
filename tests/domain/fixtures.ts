@@ -16,7 +16,7 @@ export const tank: VehicleEntry = {
     armor: { front: plate(51, 56), side: plate(38), rear: plate(38), exposed: plate(19) },
     sourceUrl: 'https://example.org/tank',
   },
-  game: { cost: 30, hitPoints: 8, resilience: 3, recover: 3, morale: 4 },
+  game: { resilience: 3, recover: 3, morale: 4 },
 };
 
 const pace = { road: 10, crossCountry: 8, rough: 4 };

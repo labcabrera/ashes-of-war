@@ -42,7 +42,6 @@
     "sourceUrl": "https://en.wikipedia.org/wiki/Hummel_(vehicle)"
   },
   "game": {
-    "cost": 38,
     "resourceCosts": {
       "fuel": 8,
       "logistics": 12
@@ -58,7 +57,6 @@
       "open-topped",
       "radio"
     ],
-    "hitPoints": 8,
     "resilience": 3,
     "recover": 3,
     "morale": 4
