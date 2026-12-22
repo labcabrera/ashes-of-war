@@ -2,11 +2,12 @@
  * WeaponFilterSidebar — collapsible sidebar with search, faction, weapon type and service
  * year filters for the weapon catalogue, mirroring UnitFilterSidebar.
  */
-import { Box, Checkbox, FormControlLabel, Slider, TextField, Typography } from '@mui/material';
+import { Box, Checkbox, FormControlLabel, Slider, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { type FactionId, WEAPON_TYPES, type WeaponType } from '../../domain/types';
-import type { NumericRange } from '../../hooks/useUnitData';
+import type { NumericRange } from '../../hooks/useCatalogueParams';
 import { factionColor } from '../../utils/factionColors';
+import { SearchField } from '../common/FilterFields';
 import { FilterSection, OptionRow, optionRowSx, toggleValue } from '../common/FilterSidebarPrimitives';
 
 interface Props {
@@ -50,13 +51,11 @@ export default function WeaponFilterSidebar({
   return (
     <Box>
       <FilterSection title={t('units.sidebar.search')}>
-        <TextField
-          fullWidth
-          size="small"
-          type="search"
+        <SearchField
+          label={t('units.sidebar.search')}
           placeholder={t('weapons.sidebar.searchPlaceholder')}
           value={name}
-          onChange={(e) => onNameChange(e.target.value)}
+          onChange={onNameChange}
         />
       </FilterSection>
 

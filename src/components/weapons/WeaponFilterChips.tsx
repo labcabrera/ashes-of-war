@@ -7,7 +7,7 @@ import AddIcon from '@mui/icons-material/Add';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from 'react-i18next';
 import type { FactionId, WeaponType } from '../../domain/types';
-import type { NumericRange } from '../../hooks/useUnitData';
+import type { NumericRange } from '../../hooks/useCatalogueParams';
 
 interface Props {
   name: string;

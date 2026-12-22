@@ -162,7 +162,9 @@
       "label": "Modo de visualización",
       "cards": "Tarjetas",
       "table": "Tabla"
-    }
+    },
+    "results_one": "{{count}} unidad",
+    "results_other": "{{count}} unidades"
   },
   "units": {
     "title": "Catálogo de unidades",
@@ -185,9 +187,11 @@
       "costUnit": "pts",
       "keywords": "Palabras clave",
       "filters": "Filtros",
-      "addFilter": "Añade filtro"
+      "addFilter": "Añade filtro",
+      "weapon": "Arma",
+      "minCost": "Coste mínimo",
+      "maxCost": "Coste máximo"
     },
-    "outOfYear": "Fuera de era",
     "noResults": "Ninguna unidad coincide con los filtros actuales.",
     "table": {
       "actions": "Acciones",
@@ -328,6 +332,16 @@
       "towed-anti-tank": "Antitanque remolcado",
       "towed-anti-aircraft": "Antiaéreo remolcado",
       "aircraft": "Aviación"
+    },
+    "sort": {
+      "label": "Ordenar por",
+      "name": "Nombre",
+      "cost": "Coste",
+      "frontArmour": "Blindaje frontal",
+      "roadSpeed": "Velocidad en carretera",
+      "penetration": "Mejor penetración",
+      "ascending": "Ascendente",
+      "descending": "Descendente"
     }
   },
   "weapons": {

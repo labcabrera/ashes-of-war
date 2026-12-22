@@ -1,12 +1,13 @@
 /**
  * UnitsPage - tabbed unit and weapon catalogue with card/table views.
  */
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   Box,
   Drawer,
   IconButton,
   Pagination,
+  Stack,
   Tab,
   Tabs,
   ToggleButton,
@@ -21,118 +22,113 @@ const UNITS_PER_PAGE = 48;
 import CloseIcon from '@mui/icons-material/Close';
 import GridViewIcon from '@mui/icons-material/GridView';
 import TableRowsIcon from '@mui/icons-material/TableRows';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { weaponsById } from '../data/catalogue';
 import { useUnitData } from '../hooks/useUnitData';
 import { useWeaponData } from '../hooks/useWeaponData';
 import UnitFilterSidebar from '../components/units/UnitFilterSidebar';
 import UnitFilterChips from '../components/units/UnitFilterChips';
 import UnitList from '../components/units/UnitList';
+import UnitSortControl from '../components/units/UnitSortControl';
 import WeaponFilterChips from '../components/weapons/WeaponFilterChips';
 import WeaponFilterSidebar from '../components/weapons/WeaponFilterSidebar';
 import WeaponList from '../components/weapons/WeaponList';
-import type { FactionId, Unit, Weapon } from '../domain/types';
+import type { NumericRange } from '../hooks/useCatalogueParams';
+import type { Unit, Weapon } from '../domain/types';
 
 type CatalogueTab = 'units' | 'weapons';
 type ViewMode = 'cards' | 'table';
 
+const yearRange = (
+  { yearFrom, yearTo }: { yearFrom?: number; yearTo?: number },
+  bounds: NumericRange,
+): [number, number] => [yearFrom ?? bounds.min, yearTo ?? bounds.max];
+
 export default function UnitsPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const theme = useTheme();
   const isSidebarVisible = useMediaQuery(theme.breakpoints.up('md'));
   const [searchParams, setSearchParams] = useSearchParams();
-  const {
-    units,
-    filters,
-    availableFactions,
-    availableKeywords,
-    yearBounds,
-    costBounds,
-    typeCounts,
-    totalCount,
-    setName,
-    setFactions,
-    setTypes,
-    setKeywords,
-    setYearRange,
-    setCostRange,
-    isOutOfYear,
-  } = useUnitData();
-  const {
-    weapons,
-    filters: weaponFilters,
-    availableFactions: weaponAvailableFactions,
-    yearBounds: weaponYearBounds,
-    typeCounts: weaponTypeCounts,
-    totalCount: weaponTotalCount,
-    setName: setWeaponName,
-    setFactions: setWeaponFactions,
-    setTypes: setWeaponTypes,
-    setYearRange: setWeaponYearRange,
-  } = useWeaponData();
+  const unitSearch = useUnitData();
+  const weaponSearch = useWeaponData();
+  const { units, filters } = unitSearch;
+  const { weapons, filters: weaponFilters } = weaponSearch;
   const activeTab: CatalogueTab = searchParams.get('tab') === 'weapons' ? 'weapons' : 'units';
-  const [viewMode, setViewMode] = useState<ViewMode>('cards');
-  const [unitPage, setUnitPage] = useState(1);
+  const viewMode: ViewMode = searchParams.get('view') === 'table' ? 'table' : 'cards';
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
-  const unitPageCount = Math.ceil(units.length / UNITS_PER_PAGE);
-  const paginatedUnits = useMemo(() => {
-    const sorted =
-      viewMode === 'cards'
-        ? [...units].sort((a, b) => a.name.localeCompare(b.name))
-        : units;
-    const start = (unitPage - 1) * UNITS_PER_PAGE;
-    return sorted.slice(start, start + UNITS_PER_PAGE);
-  }, [units, unitPage, viewMode]);
-  const visibleUnits = viewMode === 'table' ? units : paginatedUnits;
+  const unitPageCount = Math.max(1, Math.ceil(units.length / UNITS_PER_PAGE));
+  const unitPage = Math.min(unitPageCount, Math.max(1, Math.trunc(Number(searchParams.get('page'))) || 1));
+  const visibleUnits =
+    viewMode === 'table' ? units : units.slice((unitPage - 1) * UNITS_PER_PAGE, unitPage * UNITS_PER_PAGE);
 
+  function setParam(key: string, value: string | undefined) {
+    const next = new URLSearchParams(searchParams);
+    if (key !== 'page') next.delete('page');
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { flushSync: true });
+  }
+
+  // Units and weapons have different filters, so only the view is kept.
   function handleTabChange(value: CatalogueTab) {
-    setSearchParams(value === 'weapons' ? { tab: 'weapons' } : {});
+    const next = new URLSearchParams();
+    if (value === 'weapons') next.set('tab', value);
+    if (viewMode === 'table') next.set('view', viewMode);
+    setSearchParams(next);
   }
 
   function handleWeaponSelect(weapon: Weapon) {
-    navigate(`/weapons/${encodeURIComponent(weapon.id)}`);
+    navigate(`/weapons/${encodeURIComponent(weapon.id)}`, { state: { catalogue: location.search } });
   }
 
   function handleUnitSelect(unit: Unit) {
-    navigate(`/units/${encodeURIComponent(unit.id)}`);
+    navigate(`/units/${encodeURIComponent(unit.id)}`, { state: { catalogue: location.search } });
   }
 
   const sidebarProps = {
     name: filters.name,
     selectedFactions: filters.factions,
-    availableFactions,
+    availableFactions: unitSearch.availableFactions,
     selectedTypes: filters.types,
-    typeCounts,
-    totalCount,
+    typeCounts: unitSearch.typeCounts,
+    totalCount: unitSearch.totalCount,
     selectedKeywords: filters.keywords,
-    availableKeywords,
-    yearRange: [filters.yearFrom, filters.yearTo] as [number, number],
-    yearBounds,
-    costRange: [filters.costMin, filters.costMax] as [number, number],
-    costBounds,
-    onNameChange: (v: string) => { setName(v); setUnitPage(1); },
-    onFactionsChange: (v: FactionId[]) => { setFactions(v); setUnitPage(1); },
-    onTypesChange: (v: typeof filters.types) => { setTypes(v); setUnitPage(1); },
-    onKeywordsChange: (v: typeof filters.keywords) => { setKeywords(v); setUnitPage(1); },
-    onYearRangeChange: (v: [number, number]) => { setYearRange(v); setUnitPage(1); },
-    onCostRangeChange: (v: [number, number]) => { setCostRange(v); setUnitPage(1); },
+    availableKeywords: unitSearch.availableKeywords,
+    selectedWeapon: filters.weapon ? weaponsById.get(filters.weapon) : undefined,
+    availableWeapons: unitSearch.availableWeapons,
+    yearRange: yearRange(filters, unitSearch.yearBounds),
+    yearBounds: unitSearch.yearBounds,
+    costRange: [
+      filters.costMin ?? unitSearch.costBounds.min,
+      filters.costMax ?? unitSearch.costBounds.max,
+    ] as [number, number],
+    costBounds: unitSearch.costBounds,
+    onNameChange: unitSearch.setName,
+    onFactionsChange: unitSearch.setFactions,
+    onTypesChange: unitSearch.setTypes,
+    onKeywordsChange: unitSearch.setKeywords,
+    onWeaponChange: unitSearch.setWeapon,
+    onYearRangeChange: unitSearch.setYearRange,
+    onCostRangeChange: unitSearch.setCostRange,
   };
 
   const weaponSidebarProps = {
     name: weaponFilters.name,
     selectedFactions: weaponFilters.factions,
-    availableFactions: weaponAvailableFactions,
+    availableFactions: weaponSearch.availableFactions,
     selectedTypes: weaponFilters.types,
-    typeCounts: weaponTypeCounts,
-    totalCount: weaponTotalCount,
-    yearRange: [weaponFilters.yearFrom, weaponFilters.yearTo] as [number, number],
-    yearBounds: weaponYearBounds,
-    onNameChange: setWeaponName,
-    onFactionsChange: setWeaponFactions,
-    onTypesChange: setWeaponTypes,
-    onYearRangeChange: setWeaponYearRange,
+    typeCounts: weaponSearch.typeCounts,
+    totalCount: weaponSearch.totalCount,
+    yearRange: yearRange(weaponFilters, weaponSearch.yearBounds),
+    yearBounds: weaponSearch.yearBounds,
+    onNameChange: weaponSearch.setName,
+    onFactionsChange: weaponSearch.setFactions,
+    onTypesChange: weaponSearch.setTypes,
+    onYearRangeChange: weaponSearch.setYearRange,
   };
 
   return (
@@ -166,10 +162,7 @@ export default function UnitsPage() {
           exclusive
           size="small"
           onChange={(_event, value: ViewMode | null) => {
-            if (value) {
-              setViewMode(value);
-              setUnitPage(1);
-            }
+            if (value) setParam('view', value === 'table' ? value : undefined);
           }}
           aria-label={t('catalogue.view.label')}
           sx={{ mb: { xs: 2, sm: 0 } }}
@@ -189,7 +182,7 @@ export default function UnitsPage() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '260px 1fr' },
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '260px minmax(0, 1fr)' },
             alignItems: 'start',
             gap: 3,
           }}
@@ -197,6 +190,12 @@ export default function UnitsPage() {
           {isSidebarVisible && <UnitFilterSidebar {...sidebarProps} />}
 
           <Box>
+            <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1, justifyContent: 'space-between', mb: 2 }}>
+              <Typography color="text.secondary" sx={{ alignSelf: 'center' }}>
+                {t('catalogue.results', { count: units.length })}
+              </Typography>
+              <UnitSortControl sort={unitSearch.sort} onChange={unitSearch.setSort} />
+            </Stack>
             <UnitFilterChips
               {...sidebarProps}
               onOpenFilters={isSidebarVisible ? undefined : () => setFilterDrawerOpen(true)}
@@ -204,15 +203,15 @@ export default function UnitsPage() {
 
             <UnitList
               units={visibleUnits}
-              isOutOfYear={isOutOfYear}
               viewMode={viewMode}
+              groupByType={unitSearch.sort.key === 'name'}
               onSelect={handleUnitSelect}
             />
             {viewMode === 'cards' && unitPageCount > 1 && (
               <Pagination
                 count={unitPageCount}
                 page={unitPage}
-                onChange={(_e, page) => setUnitPage(page)}
+                onChange={(_e, page) => setParam('page', page > 1 ? String(page) : undefined)}
                 color="secondary"
                 sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
               />
@@ -237,7 +236,7 @@ export default function UnitsPage() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '260px 1fr' },
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '260px minmax(0, 1fr)' },
             alignItems: 'start',
             gap: 3,
           }}

@@ -31,7 +31,7 @@ const isVehicle = (entry: UnitEntry): entry is VehicleEntry =>
   entry.type !== 'infantry' && !entry.type.startsWith('towed-');
 
 /** Highest base penetration of a weapon, ignoring scarce ammunition if it also has regular one. */
-function usualPenetration({ profiles }: Weapon): number {
+export function usualPenetration({ profiles }: Weapon): number {
   const isScarce = ({ characteristics }: WeaponProfile) =>
     Boolean(characteristics?.some((name) => name.startsWith('limited-ammunition')));
   const regular = profiles.filter((profile) => !isScarce(profile));

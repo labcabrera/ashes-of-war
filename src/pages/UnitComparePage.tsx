@@ -23,7 +23,7 @@ import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
@@ -267,6 +267,7 @@ function WeaponsComparison({ left, right }: { left: Unit; right: Unit }) {
 }
 
 export default function UnitComparePage() {
+  const { state } = useLocation();
   const { t } = useTranslation();
   const { unitId, compareUnitId } = useParams<{ unitId: string; compareUnitId: string }>();
   const left = unitsById.get(unitId ?? '');
@@ -276,7 +277,7 @@ export default function UnitComparePage() {
   if (!left || !right || !isValidComparison) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to={unitId ? `/units/${encodeURIComponent(unitId)}` : '/units'} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={RouterLink} to={unitId ? `/units/${encodeURIComponent(unitId)}` : '/units'} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h4">{t('units.compare.notFound')}</Typography>
@@ -286,7 +287,7 @@ export default function UnitComparePage() {
 
   return (
     <Container maxWidth="xl">
-      <Button component={RouterLink} to={`/units/${encodeURIComponent(left.id)}`} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={RouterLink} to={`/units/${encodeURIComponent(left.id)}`} state={state} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('units.detail.backToCatalogue')}
       </Button>
 

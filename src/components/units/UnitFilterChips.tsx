@@ -6,8 +6,8 @@ import { Box, Chip } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TuneIcon from '@mui/icons-material/Tune';
 import { useTranslation } from 'react-i18next';
-import type { FactionId, UnitKeyword, UnitType } from '../../domain/types';
-import type { NumericRange } from '../../hooks/useUnitData';
+import type { FactionId, UnitKeyword, UnitType, Weapon } from '../../domain/types';
+import type { NumericRange } from '../../hooks/useCatalogueParams';
 import { formatUnitKeyword } from '../../utils/unitKeywords';
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
   selectedFactions: FactionId[];
   selectedTypes: UnitType[];
   selectedKeywords: UnitKeyword[];
+  selectedWeapon?: Weapon;
   yearRange: [number, number];
   yearBounds: NumericRange;
   costRange: [number, number];
@@ -23,6 +24,7 @@ interface Props {
   onFactionsChange: (v: FactionId[]) => void;
   onTypesChange: (v: UnitType[]) => void;
   onKeywordsChange: (v: UnitKeyword[]) => void;
+  onWeaponChange: (id?: string) => void;
   onYearRangeChange: (v: [number, number]) => void;
   onCostRangeChange: (v: [number, number]) => void;
   onOpenFilters?: () => void;
@@ -33,6 +35,7 @@ export default function UnitFilterChips({
   selectedFactions,
   selectedTypes,
   selectedKeywords,
+  selectedWeapon,
   yearRange,
   yearBounds,
   costRange,
@@ -41,6 +44,7 @@ export default function UnitFilterChips({
   onFactionsChange,
   onTypesChange,
   onKeywordsChange,
+  onWeaponChange,
   onYearRangeChange,
   onCostRangeChange,
   onOpenFilters,
@@ -55,6 +59,7 @@ export default function UnitFilterChips({
     selectedFactions.length > 0 ||
     selectedTypes.length > 0 ||
     selectedKeywords.length > 0 ||
+    selectedWeapon !== undefined ||
     yearNarrowed ||
     costNarrowed;
 
@@ -95,6 +100,15 @@ export default function UnitFilterChips({
           onDelete={() => onKeywordsChange(selectedKeywords.filter((k) => k !== keyword))}
         />
       ))}
+      {selectedWeapon && (
+        <Chip
+          label={selectedWeapon.name}
+          size="small"
+          color="secondary"
+          variant="outlined"
+          onDelete={() => onWeaponChange(undefined)}
+        />
+      )}
       {yearNarrowed && (
         <Chip
           label={`${yearRange[0]}–${yearRange[1]}`}

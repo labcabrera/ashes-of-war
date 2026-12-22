@@ -148,7 +148,9 @@
       "label": "View mode",
       "cards": "Cards",
       "table": "Table"
-    }
+    },
+    "results_one": "{{count}} unit",
+    "results_other": "{{count}} units"
   },
   "units": {
     "title": "Unit Roster",
@@ -171,9 +173,11 @@
       "costUnit": "pts",
       "keywords": "Keywords",
       "filters": "Filters",
-      "addFilter": "Add filter"
+      "addFilter": "Add filter",
+      "weapon": "Weapon",
+      "minCost": "Minimum cost",
+      "maxCost": "Maximum cost"
     },
-    "outOfYear": "Out of era",
     "noResults": "No units match the current filters.",
     "table": {
       "actions": "Actions",
@@ -314,6 +318,16 @@
       "towed-anti-tank": "Towed Anti-Tank",
       "towed-anti-aircraft": "Towed Anti-Aircraft",
       "aircraft": "Aircraft"
+    },
+    "sort": {
+      "label": "Sort by",
+      "name": "Name",
+      "cost": "Cost",
+      "frontArmour": "Front armour",
+      "roadSpeed": "Road speed",
+      "penetration": "Best penetration",
+      "ascending": "Ascending",
+      "descending": "Descending"
     }
   },
   "weapons": {

@@ -42,9 +42,9 @@
 
 ## 6. Unit search
 
-- [ ] 6.1 Move filtering and sorting to `src/domain/search`, with the year filter excluding units, the weapon filter and the sort options; verify tests for each scenario of the `unit-search` spec
-- [ ] 6.2 Keep filters, sorting, view and page in the URL; verify that going back from a profile restores the search and that unknown values are ignored
-- [ ] 6.3 Add the weapon filter and sort controls to the interface, in both languages; verify at desktop and phone widths
+- [x] 6.1 Move filtering and sorting to `src/domain/search`, with the year filter excluding units, the weapon filter and the sort options; verify tests for each scenario of the `unit-search` spec
+- [x] 6.2 Keep filters, sorting, view and page in the URL; verify that going back from a profile restores the search and that unknown values are ignored
+- [x] 6.3 Add the weapon filter and sort controls to the interface, in both languages; verify at desktop and phone widths
 
 ## 7. Army builder
 

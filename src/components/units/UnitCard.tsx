@@ -11,11 +11,10 @@ import { factionFlagUrl, unitImageUrl } from '../../utils/images';
 
 interface Props {
   unit: Unit;
-  isOutOfYear: boolean;
   onClick: () => void;
 }
 
-export default function UnitCard({ unit, isOutOfYear, onClick }: Props) {
+export default function UnitCard({ unit, onClick }: Props) {
   const { t } = useTranslation();
   const flagUrl = factionFlagUrl(unit.faction);
   const factionLabel = t(`factions.${unit.faction}`, unit.faction);
@@ -25,7 +24,6 @@ export default function UnitCard({ unit, isOutOfYear, onClick }: Props) {
   return (
     <Card
       sx={{
-        opacity: isOutOfYear ? 0.45 : 1,
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
@@ -132,15 +130,8 @@ export default function UnitCard({ unit, isOutOfYear, onClick }: Props) {
               label={`${unit.from}–${unit.to}`}
               size="small"
               variant="outlined"
-              color={isOutOfYear ? 'warning' : 'default'}
             />
           </Box>
-
-          {isOutOfYear && (
-            <Typography variant="caption" color="warning.main" sx={{ display: 'block' }}>
-              {t('units.outOfYear')}
-            </Typography>
-          )}
         </CardContent>
       </CardActionArea>
     </Card>

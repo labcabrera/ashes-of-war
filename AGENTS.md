@@ -39,7 +39,7 @@ Only run these when explicitly asked:
 | `src/App.tsx`, `src/pages` | Router and route-level views |
 | `src/components/<area>` | Components grouped by feature |
 | `src/hooks` | State, filters and persistence; stored-data migrations in `migrations/` |
-| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas). No React, DOM or app imports |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting). No React, DOM or app imports |
 | `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |

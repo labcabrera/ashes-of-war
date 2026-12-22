@@ -1,106 +1,59 @@
 /**
- * useWeaponData — loads and caches weapon catalogue data from the per-file JSON catalogue.
- * Returns filtered weapons and filter state setters, mirroring useUnitData.
+ * useWeaponData - weapon search of the catalogue, mirroring useUnitData.
  */
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { allWeapons } from '../data/catalogue';
-import { type FactionId, WEAPON_TYPES, type Weapon, type WeaponType } from '../domain/types';
-import type { NumericRange } from './useUnitData';
+import { type CatalogueFilters, countByType, matchesCatalogueFilters } from '../domain/search/filters';
+import { type FactionId, WEAPON_TYPES, type WeaponType } from '../domain/types';
+import { rangeOf, useCatalogueParams } from './useCatalogueParams';
 
-interface WeaponFilters {
-  name: string;
-  factions: FactionId[];
-  types: WeaponType[];
-  yearFrom: number;
-  yearTo: number;
-}
+const availableFactions = [...new Set(allWeapons.map((weapon) => weapon.faction))].sort();
+const yearBounds = rangeOf(allWeapons, (weapon) => weapon.from, (weapon) => weapon.to);
 
-interface UseWeaponDataResult {
-  weapons: Weapon[];
-  filters: WeaponFilters;
-  availableFactions: FactionId[];
-  yearBounds: NumericRange;
-  typeCounts: Record<WeaponType, number>;
-  totalCount: number;
-  setName: (name: string) => void;
-  setFactions: (factions: FactionId[]) => void;
-  setTypes: (types: WeaponType[]) => void;
-  setYearRange: (range: [number, number]) => void;
-  isOutOfYear: (weapon: Weapon) => boolean;
-}
-
-const availableFactions = [...new Set(allWeapons.map((w) => w.faction))].sort() as FactionId[];
-
-const YEAR_BOUNDS: NumericRange = allWeapons.reduce(
-  (bounds, weapon) => ({
-    min: Math.min(bounds.min, weapon.from),
-    max: Math.max(bounds.max, weapon.to),
-  }),
-  { min: Infinity, max: -Infinity },
-);
-
-/** Returns whether a weapon matches every filter, optionally ignoring the weapon type filter. */
-function matchesFilters(weapon: Weapon, filters: WeaponFilters, skipTypes = false): boolean {
-  const normalizedName = filters.name.trim().toLocaleLowerCase();
-  if (normalizedName && !weapon.name.toLocaleLowerCase().includes(normalizedName)) return false;
-  if (filters.factions.length > 0 && !filters.factions.includes(weapon.faction)) return false;
-  if (!skipTypes && filters.types.length > 0 && !filters.types.includes(weapon.type)) return false;
-  if (weapon.to < filters.yearFrom || weapon.from > filters.yearTo) return false;
-  return true;
-}
-
-export function useWeaponData(): UseWeaponDataResult {
+export function useWeaponData() {
   const { t } = useTranslation();
-  const [filters, setFilters] = useState<WeaponFilters>({
-    name: '',
-    factions: [],
-    types: [],
-    yearFrom: YEAR_BOUNDS.min,
-    yearTo: YEAR_BOUNDS.max,
-  });
+  const params = useCatalogueParams();
+  const { update } = params;
 
-  const setName = (name: string) =>
-    setFilters((prev) => ({ ...prev, name }));
-  const setFactions = (factions: FactionId[]) =>
-    setFilters((prev) => ({ ...prev, factions }));
-  const setTypes = (types: WeaponType[]) =>
-    setFilters((prev) => ({ ...prev, types }));
-  const setYearRange = ([yearFrom, yearTo]: [number, number]) =>
-    setFilters((prev) => ({ ...prev, yearFrom, yearTo }));
+  const filters: CatalogueFilters<WeaponType> = {
+    name: params.text('name'),
+    factions: params.options('faction', availableFactions),
+    types: params.options('type', WEAPON_TYPES),
+    yearFrom: params.number('from', yearBounds),
+    yearTo: params.number('to', yearBounds),
+  };
 
-  const isOutOfYear = (weapon: Weapon): boolean =>
-    weapon.to < filters.yearFrom || weapon.from > filters.yearTo;
-
-  const weapons = useMemo(() => {
-    return allWeapons
-      .filter((weapon) => matchesFilters(weapon, filters))
-      .sort((a, b) => {
-        const typeA = t(`weapons.types.${a.type}`);
-        const typeB = t(`weapons.types.${b.type}`);
-        const typeCmp = typeA.localeCompare(typeB);
-        return typeCmp !== 0 ? typeCmp : a.name.localeCompare(b.name);
-      });
-  }, [filters, t]);
-
-  const { typeCounts, totalCount } = useMemo(() => {
-    const matching = allWeapons.filter((weapon) => matchesFilters(weapon, filters, true));
-    const counts = Object.fromEntries(WEAPON_TYPES.map((type) => [type, 0])) as Record<WeaponType, number>;
-    for (const weapon of matching) counts[weapon.type] += 1;
-    return { typeCounts: counts, totalCount: matching.length };
-  }, [filters]);
+  const search = JSON.stringify(filters);
+  const { weapons, typeCounts, totalCount } = useMemo(() => {
+    const current = JSON.parse(search) as CatalogueFilters<WeaponType>;
+    const ofAnyType = allWeapons.filter((weapon) => matchesCatalogueFilters(weapon, { ...current, types: [] }));
+    return {
+      weapons: ofAnyType
+        .filter((weapon) => matchesCatalogueFilters(weapon, current))
+        .sort(
+          (a, b) =>
+            t(`weapons.types.${a.type}`).localeCompare(t(`weapons.types.${b.type}`)) || a.name.localeCompare(b.name),
+        ),
+      typeCounts: countByType(ofAnyType, WEAPON_TYPES),
+      totalCount: ofAnyType.length,
+    };
+  }, [search, t]);
 
   return {
     weapons,
     filters,
     availableFactions,
-    yearBounds: YEAR_BOUNDS,
+    yearBounds,
     typeCounts,
     totalCount,
-    setName,
-    setFactions,
-    setTypes,
-    setYearRange,
-    isOutOfYear,
+    setName: (name: string) => update({ name }, { replace: true }),
+    setFactions: (faction: FactionId[]) => update({ faction }),
+    setTypes: (type: WeaponType[]) => update({ type }),
+    setYearRange: ([from, to]: [number, number]) =>
+      update(
+        { from: from > yearBounds.min ? from : undefined, to: to < yearBounds.max ? to : undefined },
+        { replace: true },
+      ),
   };
 }

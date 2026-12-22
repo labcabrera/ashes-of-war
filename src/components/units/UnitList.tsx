@@ -41,8 +41,9 @@ import UnitCard from './UnitCard';
 
 interface Props {
   units: Unit[];
-  isOutOfYear: (unit: Unit) => boolean;
   viewMode: 'cards' | 'table';
+  /** Splits the table by unit type, keeping the order of the units inside each one. */
+  groupByType?: boolean;
   onSelect: (unit: Unit) => void;
 }
 
@@ -228,10 +229,11 @@ function EquippedWeaponsTable({ assignments }: { assignments: UnitWeapon[] }) {
   );
 }
 
-export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Props) {
+export default function UnitList({ units, viewMode, groupByType = false, onSelect }: Props) {
   const { t } = useTranslation();
   const [expandedUnitIds, setExpandedUnitIds] = useState<Set<string>>(() => new Set());
   const groupedUnits = useMemo(() => {
+    if (!groupByType) return [{ type: undefined, label: '', items: units }];
     const groups = new Map<Unit['type'], Unit[]>();
     for (const unit of units) {
       const group = groups.get(unit.type) ?? [];
@@ -242,8 +244,8 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
       type,
       label: t(`units.types.${type}`),
       items,
-    }));
-  }, [units, t]);
+    })).sort((a, b) => a.label.localeCompare(b.label));
+  }, [units, groupByType, t]);
 
   function toggleWeapons(unitId: string) {
     setExpandedUnitIds((current) => {
@@ -305,8 +307,8 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
           </TableHead>
           <TableBody>
             {groupedUnits.map((group) => (
-              <Fragment key={group.type}>
-                <TableRow>
+              <Fragment key={group.type ?? 'all'}>
+                {group.type && <TableRow>
                   <TableCell
                     colSpan={11}
                     sx={{
@@ -322,9 +324,8 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
                       ({group.items.length})
                     </Typography>
                   </TableCell>
-                </TableRow>
+                </TableRow>}
                 {group.items.map((unit) => {
-                  const outOfYear = isOutOfYear(unit);
                   const factionLabel = t(`factions.${unit.faction}`, unit.faction);
                   const keywords = unit.keywords?.map((keyword) => formatUnitKeyword(keyword, t)).join(' · ') ?? '-';
                   const assignments = unit.weapons ?? [];
@@ -332,7 +333,7 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
 
                   return (
                     <Fragment key={unit.id}>
-                      <TableRow hover sx={{ opacity: outOfYear ? 0.38 : 1 }}>
+                      <TableRow hover>
                         <TableCell sx={{ whiteSpace: 'nowrap' }}>
                           <Tooltip title={t('common.view')}>
                             <IconButton size="small" onClick={() => onSelect(unit)} aria-label={t('common.view')}>
@@ -452,7 +453,6 @@ export default function UnitList({ units, isOutOfYear, viewMode, onSelect }: Pro
         <UnitCard
           key={unit.id}
           unit={unit}
-          isOutOfYear={isOutOfYear(unit)}
           onClick={() => onSelect(unit)}
         />
       ))}

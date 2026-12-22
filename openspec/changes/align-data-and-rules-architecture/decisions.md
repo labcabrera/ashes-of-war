@@ -76,3 +76,12 @@ Errors noticed and **not** changed, because they need a decision or a better sou
 - The page is at `/balance`, linked only in the footer because it is a design tool, not something players need.
 - It edits numbers, not formulas: changing a formula still needs code.
 - The draft is stored under `aow:ruleset-draft`. An invalid value is marked and not applied.
+
+## 6. Unit search
+
+- Units outside the selected years are now left out. Before, they were shown dimmed.
+- Best penetration uses regular ammunition, as the cost does; limited ammunition does not count.
+- The table is grouped by unit type only when sorted by name, so other orders compare all the units.
+- Units and weapons no longer keep separate filters: changing tab starts a new search, and going back restores the
+  previous one.
+- The "back to catalogue" button also returns to the search the user came from.

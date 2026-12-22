@@ -34,6 +34,7 @@ import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { allUnits, allWeapons, weaponEntriesById } from '../data/catalogue';
 import type { Unit, UnitWeapon, Weapon } from '../domain/types';
+import { useCatalogueAddress } from '../hooks/useCatalogueParams';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
 import { factionFlagUrl, weaponFactionId, weaponImageUrl } from '../utils/images';
@@ -324,6 +325,7 @@ function CarriedBySection({ weapon }: { weapon: Weapon }) {
 }
 
 export default function WeaponFullPage() {
+  const catalogueAddress = useCatalogueAddress('/units?tab=weapons');
   const { t, i18n } = useTranslation();
   const { weaponId } = useParams();
   const weapon = weapons.find((candidate) => candidate.id === weaponId);
@@ -331,7 +333,7 @@ export default function WeaponFullPage() {
   if (!weapon) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to="/units?tab=weapons" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h4">{t('weapons.detail.title')}</Typography>
@@ -347,7 +349,7 @@ export default function WeaponFullPage() {
 
   return (
     <Container maxWidth="lg">
-      <Button component={RouterLink} to="/units?tab=weapons" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+      <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
         {t('units.detail.backToCatalogue')}
       </Button>
 

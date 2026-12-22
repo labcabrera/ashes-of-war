@@ -40,7 +40,7 @@ import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import { useState, type ReactNode } from 'react';
-import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
+import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
 import UnitExceptions from '../components/units/UnitExceptions';
@@ -49,6 +49,7 @@ import type { ArmorFacing, Unit, UnitType, UnitEntry, UnitWeapon, VehicleEntry }
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
 import { unitImageUrl } from '../utils/images';
+import { useCatalogueAddress } from '../hooks/useCatalogueParams';
 import { formatInches } from '../utils/profileFormat';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
@@ -431,6 +432,8 @@ function SourceJsonSection({ source }: { source: unknown }) {
 export default function UnitFullPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const catalogueAddress = useCatalogueAddress();
+  const { state } = useLocation();
   const { unitId } = useParams();
   const [compareDialogOpen, setCompareDialogOpen] = useState(false);
   const unit = unitsById.get(unitId ?? '');
@@ -439,7 +442,7 @@ export default function UnitFullPage() {
   if (!unit) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to="/units" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Typography variant="h4">{t('units.detail.notFound')}</Typography>
@@ -456,7 +459,7 @@ export default function UnitFullPage() {
   return (
     <Container maxWidth="lg">
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'space-between', mb: 2 }}>
-        <Button component={RouterLink} to="/units" startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
+        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Button
@@ -597,7 +600,7 @@ export default function UnitFullPage() {
         onClose={() => setCompareDialogOpen(false)}
         onView={(target) => {
           setCompareDialogOpen(false);
-          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`);
+          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`, { state });
         }}
       />
     </Container>
