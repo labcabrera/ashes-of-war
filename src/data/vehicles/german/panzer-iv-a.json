@@ -3,8 +3,8 @@
   "name": "Panzer IV Ausf. A",
   "type": "tank",
   "faction": "german",
-  "from": 1943,
-  "to": 1945,
+  "from": 1937,
+  "to": 1941,
   "reviewedAt": "2026-06-10",
   "historical": {
     "manufacturer": "Krupp-Gruson",
@@ -40,7 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
+    "sourceNotes": "Withdrawn from front-line service in spring 1941: https://www.historyofwar.org/articles/weapons_panzer_IV_ausf_A.html."
   },
   "game": {
     "cost": 32,

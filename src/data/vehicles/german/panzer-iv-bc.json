@@ -3,7 +3,7 @@
   "name": "Panzer IV Ausf. B/C",
   "type": "tank",
   "faction": "german",
-  "from": 1943,
+  "from": 1938,
   "to": 1945,
   "reviewedAt": "2026-06-10",
   "historical": {
@@ -40,7 +40,8 @@
         "notes": "Hull and turret roof/floor."
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV"
+    "sourceUrl": "https://en.wikipedia.org/wiki/Panzer_IV",
+    "sourceNotes": "Produced from May 1938: https://www.historyofwar.org/articles/weapons_panzer_IV.html."
   },
   "game": {
     "cost": 32,

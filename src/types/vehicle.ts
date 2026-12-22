@@ -32,11 +32,14 @@ export interface VehicleHistoricalProfile {
   speedKmh?: {
     road: number;
     offRoad: number;
-    sustainedMarch: number;
+    /** Omitted when no source gives it. */
+    sustainedMarch?: number;
   };
   /** Required for armoured types (tank, tank-destroyer, assault-gun, sp-artillery, sp-anti-aircraft). */
   armor?: ArmorProfile<ArmorFacingHistorical>;
   sourceUrl?: string;
+  /** Sources of single values that the main source does not give, and known doubts about them. */
+  sourceNotes?: string;
 }
 
 /** In-game profile for a vehicle. */

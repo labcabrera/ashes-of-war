@@ -7,6 +7,19 @@
   "to": 1945,
   "reviewedAt": "2026-06-28",
   "historical": {
+    "manufacturer": "Fisher Tank Arsenal",
+    "modelFamily": "M4 Sherman",
+    "crew": 5,
+    "combatWeightTons": 31.6,
+    "engine": "Ford GAA V8, 500 hp",
+    "unitsBuilt": 3071,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 42,
+      "offRoad": 32,
+      "sustainedMarch": 42
+    },
     "armor": {
       "front": {
         "thicknessMM": 64,
@@ -24,7 +37,9 @@
         "thicknessMM": 25,
         "inclinationDeg": 0
       }
-    }
+    },
+    "sourceUrl": "https://afvdatabase.com/usa/m4sherman.html",
+    "sourceNotes": "M4A3(75)W. Off-road speed: https://www.ww2-weapons.com/sherman-tank-with-76mm-gun."
   },
   "game": {
     "cost": 35,
@@ -47,16 +62,16 @@
     },
     "armor": {
       "front": {
-        "value": 64
+        "value": 9
       },
       "side": {
-        "value": 38
+        "value": 4
       },
       "rear": {
-        "value": 38
+        "value": 4
       },
       "exposed": {
-        "value": 25
+        "value": 3
       }
     },
     "resourceCosts": {

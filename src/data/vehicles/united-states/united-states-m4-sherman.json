@@ -7,6 +7,19 @@
   "to": 1945,
   "reviewedAt": "2026-06-28",
   "historical": {
+    "manufacturer": "Pressed Steel Car / Baldwin / American Locomotive / Pullman Standard / Detroit Tank Arsenal",
+    "modelFamily": "M4 Sherman",
+    "crew": 5,
+    "combatWeightTons": 30.3,
+    "engine": "Continental R975 C1, 400 hp",
+    "unitsBuilt": 6748,
+    "productionStart": 1942,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 39,
+      "offRoad": 24,
+      "sustainedMarch": 34
+    },
     "armor": {
       "front": {
         "thicknessMM": 51,
@@ -24,7 +37,9 @@
         "thicknessMM": 25,
         "inclinationDeg": 0
       }
-    }
+    },
+    "sourceUrl": "https://afvdatabase.com/usa/m4sherman.html",
+    "sourceNotes": "Off-road speed: https://www.quartermastersection.com/american/afvs/160/M4Medium."
   },
   "game": {
     "cost": 28,
@@ -47,16 +62,16 @@
     },
     "armor": {
       "front": {
-        "value": 51
+        "value": 9
       },
       "side": {
-        "value": 38
+        "value": 4
       },
       "rear": {
-        "value": 38
+        "value": 4
       },
       "exposed": {
-        "value": 25
+        "value": 3
       }
     },
     "resourceCosts": {

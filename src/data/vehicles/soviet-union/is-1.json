@@ -23,22 +23,23 @@
     "armor": {
       "front": {
         "thicknessMM": 120,
-        "inclinationDeg": 60
+        "inclinationDeg": 30
       },
       "side": {
         "thicknessMM": 90,
-        "inclinationDeg": 90
+        "inclinationDeg": 0
       },
       "rear": {
         "thicknessMM": 60,
-        "inclinationDeg": 55
+        "inclinationDeg": 35
       },
       "exposed": {
         "thicknessMM": 15,
         "inclinationDeg": 0
       }
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/IS_tank"
+    "sourceUrl": "https://en.wikipedia.org/wiki/IS_tank",
+    "sourceNotes": "Front plate: https://mail.onwar.com/wwii/tanks/ussr/su004is1.html (120 mm at 60 degrees). That source measures angles from horizontal, as this entry did; they are stored here from vertical."
   },
   "game": {
     "cost": 45,
@@ -61,13 +62,13 @@
     },
     "armor": {
       "front": {
-        "value": 12
+        "value": 14
       },
       "side": {
         "value": 9
       },
       "rear": {
-        "value": 6
+        "value": 7
       },
       "exposed": {
         "value": 2

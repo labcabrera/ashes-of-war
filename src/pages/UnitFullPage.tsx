@@ -335,7 +335,7 @@ function HistoricalSpecsSection({ unit, entry }: { unit: Unit; entry?: VehicleCa
         ['road', historical.speedKmh.road],
         ['offRoad', historical.speedKmh.offRoad],
         ['sustainedMarch', historical.speedKmh.sustainedMarch],
-      ] as const)
+      ] as const).filter(([, speed]) => speed !== undefined)
     : [];
 
   const armorEntries = unit.armor ? armorRows(unit.armor) : [];

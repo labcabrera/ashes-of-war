@@ -7,6 +7,19 @@
   "to": 1945,
   "reviewedAt": "2026-06-28",
   "historical": {
+    "manufacturer": "Fisher Tank Arsenal / Pullman Standard / American Locomotive / Baldwin / Federal Machine and Welder",
+    "modelFamily": "M4 Sherman",
+    "crew": 5,
+    "combatWeightTons": 29.7,
+    "engine": "GM 6046 twin diesel, 410 hp",
+    "unitsBuilt": 8053,
+    "productionStart": 1942,
+    "productionEnd": 1944,
+    "speedKmh": {
+      "road": 48,
+      "offRoad": 24,
+      "sustainedMarch": 40
+    },
     "armor": {
       "front": {
         "thicknessMM": 51,
@@ -24,7 +37,9 @@
         "thicknessMM": 25,
         "inclinationDeg": 0
       }
-    }
+    },
+    "sourceUrl": "https://afvdatabase.com/usa/m4sherman.html",
+    "sourceNotes": "No off-road speed found for this variant: the lowest of the family range (24-32 km/h) is used, from https://en.wikipedia.org/wiki/M4_Sherman."
   },
   "game": {
     "cost": 28,
@@ -47,16 +62,16 @@
     },
     "armor": {
       "front": {
-        "value": 51
+        "value": 9
       },
       "side": {
-        "value": 38
+        "value": 4
       },
       "rear": {
-        "value": 38
+        "value": 4
       },
       "exposed": {
-        "value": 25
+        "value": 3
       }
     },
     "resourceCosts": {

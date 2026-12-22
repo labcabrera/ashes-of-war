@@ -13,14 +13,15 @@
     "combatWeightTons": 0.42,
     "engine": "BMW R75 OHV flat-twin (boxer), 26 PS, 745cc",
     "unitsBuilt": 16500,
-    "productionStart": 1941,
+    "productionStart": 1935,
     "productionEnd": 1944,
     "speedKmh": {
       "road": 95,
       "offRoad": 35,
       "sustainedMarch": 50
     },
-    "sourceUrl": "https://en.wikipedia.org/wiki/BMW_R75"
+    "sourceUrl": "https://en.wikipedia.org/wiki/BMW_R75",
+    "sourceNotes": "Before the R75 (1941) these units rode the BMW R12, built from 1935 to 1942: https://en.wikipedia.org/wiki/BMW_R12."
   },
   "game": {
     "cost": 12,

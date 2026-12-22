@@ -89,7 +89,7 @@ function validateSpeedKmh(value: unknown, path: string): string[] {
   }
 
   return ['road', 'offRoad', 'sustainedMarch'].flatMap((field) =>
-    isNonNegativeNumber(value[field]) ? [] : [`${path}.${field} must be a non-negative number.`],
+    (field === 'sustainedMarch' && value[field] === undefined) || isNonNegativeNumber(value[field]) ? [] : [`${path}.${field} must be a non-negative number.`],
   );
 }
 
@@ -261,6 +261,13 @@ describe('vehicle catalogue validation', () => {
       throw new Error(`Vehicle catalogue validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
     }
     expect(errors).toEqual([]);
+  });
+
+  it('makes no unit available before or after its production years', () => {
+    const outside = vehicles.filter(({ from, historical: { productionStart, productionEnd } }) =>
+      (productionStart !== undefined && from < productionStart) || (productionEnd !== undefined && from > productionEnd));
+
+    expect(outside.map(({ id }) => id)).toEqual([]);
   });
 
   it('loads the migrated Panzer IV Ausf. G entry with historical and game data', () => {
