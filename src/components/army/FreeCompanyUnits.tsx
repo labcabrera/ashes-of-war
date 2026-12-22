@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { unitsById } from '../../data/catalogue';
 import type { NodeChanges } from '../../domain/army/edit';
 import type { Army, ArmyNode } from '../../domain/army/types';
+import { riseSx } from '../common/photoCard';
 import UnitImage from '../units/UnitImage';
 import ArmyNodeDialog from './ArmyNodeDialog';
 import { unitName } from './companyText';
@@ -44,7 +45,7 @@ export default function FreeCompanyUnits({ army, companyId, onAddUnit, onUpdate,
             unit && `${unit.cost * quantity} ${t('army.budget.points')}`,
           ].filter(Boolean).join(' · ');
           return (
-            <ListItem key={node.id} disableGutters divider sx={{ gap: 1, flexWrap: 'wrap' }}>
+            <ListItem key={node.id} disableGutters divider sx={{ ...riseSx(0), gap: 1, flexWrap: 'wrap' }}>
               {unit && <UnitImage unit={unit} sx={{ width: 84, height: 54, borderRadius: 0.75, flexShrink: 0 }} />}
               <Box sx={{ flex: '1 1 160px', minWidth: 0 }}>
                 <Typography variant="body2" sx={{ fontWeight: 700 }}>{name}</Typography>

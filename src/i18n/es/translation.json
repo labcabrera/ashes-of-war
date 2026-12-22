@@ -48,6 +48,14 @@
     }
   },
   "common": {
+    "asciidoc": {
+      "toc-title": "Contenido",
+      "note-caption": "Nota",
+      "tip-caption": "Consejo",
+      "important-caption": "Importante",
+      "caution-caption": "Precaución",
+      "warning-caption": "Aviso"
+    },
     "loading": "Cargando…",
     "error": "Se ha producido un error.",
     "comingSoon": "Próximamente",
@@ -512,6 +520,7 @@
       "convertHelp": "Las unidades actuales pasan a una compañía libre. No se puede volver al modo libre."
     },
     "problems": {
+      "none": "Las compañías tienen todas sus unidades obligatorias.",
       "missing": "Falta esta unidad",
       "role": "{{unit}} no encaja en este puesto",
       "year": "{{unit}} no estaba disponible en el año de la lista",

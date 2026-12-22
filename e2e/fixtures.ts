@@ -14,7 +14,9 @@ export const test = base.extend<{ language: Language; pageErrors: string[] }>({
   pageErrors: [
     async ({ page, language }, use) => {
       const errors: string[] = [];
-      page.on('pageerror', (error) => errors.push(error.message));
+      // The browser gives up an animation when another page change starts, which is what should happen.
+      const isInterruption = (text: string) => /^Transition was (aborted|skipped)/.test(text);
+      page.on('pageerror', ({ message }) => !isInterruption(message) && errors.push(message));
       page.on('console', (message) => {
         if (message.type() === 'error') errors.push(message.text());
       });

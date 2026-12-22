@@ -20,10 +20,14 @@ export default function ArmyProblems({ army }: { army: Army }) {
   const missing = problems.filter(({ reason }) => reason === 'missing');
   const misfits = problems.filter(({ reason }) => reason !== 'missing');
 
+  if (problems.length === 0 && army.nodes.some(({ companyTypeId }) => companyTypeId)) {
+    return <Alert severity="success" sx={{ mt: 2 }}>{t('army.problems.none')}</Alert>;
+  }
+
   return (
     <>
       {[missing, misfits].map((group, index) => group.length > 0 && (
-        <Alert key={index} severity={index === 0 ? 'error' : 'warning'} sx={{ mb: 2 }}>
+        <Alert key={index} severity={index === 0 ? 'error' : 'warning'} sx={{ mt: 2 }}>
           {t(index === 0 ? 'army.problems.missingCount' : 'army.problems.misfitCount', { count: group.length })}
           <Box component="ul" sx={{ m: 0, mt: 0.5, pl: 2.5, maxHeight: 180, overflowY: 'auto' }}>
             {group.map((problem) => {

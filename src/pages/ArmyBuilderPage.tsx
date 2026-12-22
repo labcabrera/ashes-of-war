@@ -7,12 +7,15 @@ import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import FileUploadIcon from '@mui/icons-material/FileUpload';
 import PrintIcon from '@mui/icons-material/Print';
 import { useState, type ChangeEvent } from 'react';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
-import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import ArmyProblems from '../components/army/ArmyProblems';
 import ArmyBudgetBar from '../components/army/ArmyBudgetBar';
 import ArmyEditor from '../components/army/ArmyEditor';
 import ArmySaveManager from '../components/army/ArmySaveManager';
 import ArmySettingsDialog from '../components/army/ArmySettingsDialog';
+import PageHeading from '../components/common/PageHeading';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import { ruleset, unitsById } from '../data/catalogue';
 import { armyBudget } from '../domain/army/budget';
@@ -31,7 +34,7 @@ export default function ArmyBuilderPage() {
   const [messageOpen, setMessageOpen] = useState(false);
 
   const army = armies.find(({ id }) => id === searchParams.get('army'));
-  const openArmy = (id?: string) => setSearchParams(id ? { army: id } : {}, { replace: true });
+  const openArmy = (id?: string) => setSearchParams(id ? { army: id } : {}, { replace: true, preventScrollReset: true });
 
   function notify(severity: Severity, key: string) {
     setMessage({ severity, key });
@@ -73,15 +76,12 @@ export default function ArmyBuilderPage() {
 
   return (
     <Box>
-      <Stack direction="row" useFlexGap sx={{ mb: 2, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ flexGrow: 1 }}>
-          {t('army.title')}
-        </Typography>
+      <PageHeading title={t('army.title')}>
         {!list.isBlocked && (
           <>
             {army && (
               <>
-                <Button component={RouterLink} to={`/army-builder/print/${army.id}`} size="small" startIcon={<PrintIcon />}>
+                <Button component={PageLink} to={`/army-builder/print/${army.id}`} size="small" startIcon={<PrintIcon />}>
                   {t('army.print.button')}
                 </Button>
                 <Button size="small" startIcon={<FileDownloadIcon />} onClick={() => list.exportArmy(army)}>
@@ -110,7 +110,7 @@ export default function ArmyBuilderPage() {
             </Button>
           </>
         )}
-      </Stack>
+      </PageHeading>
 
       {unreadableNotice}
       {list.saveFailed && (
@@ -151,10 +151,11 @@ export default function ArmyBuilderPage() {
             {army ? (
               <>
                 <Paper sx={{ p: 2 }}>
-                  <Typography variant="subtitle2" gutterBottom>
+                  <Typography variant="h5" component="h2" gutterBottom>
                     {t('army.budget.title')}
                   </Typography>
-                  <ArmyBudgetBar budget={armyBudget(army, unitsById, ruleset)} />
+                  <ArmyBudgetBar key={army.id} budget={armyBudget(army, unitsById, ruleset)} />
+                  {army.mode === 'companies' && <ArmyProblems army={army} />}
                 </Paper>
                 <Paper sx={{ p: 2 }}>
                   <ArmyEditor key={army.id} army={army} list={list} onEditSettings={() => setSettingsOpen('edit')} />

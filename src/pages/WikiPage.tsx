@@ -1,50 +1,42 @@
 /**
  * WikiPage displays the indexed collection of historical reference articles.
  */
-import { useEffect, useState } from 'react';
-import { Box, Paper, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { Box, Card, CardActionArea, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import WikiArticleList from '../components/wiki/WikiArticleList';
-import { WikiIndex } from '../types/wiki';
+import PageHeading from '../components/common/PageHeading';
+import PageLink from '../components/common/PageLink';
+import Photo from '../components/common/Photo';
+import { photoCardSx, riseSx } from '../components/common/photoCard';
+import { useJsonContent } from '../hooks/useContent';
+import type { WikiIndex } from '../types/wiki';
+import { WIKI_INDEX } from '../utils/content';
 
 export default function WikiPage() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const [index, setIndex] = useState<WikiIndex | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch('/content/wiki/index.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<WikiIndex>;
-      })
-      .then((data) => setIndex(data))
-      .catch(() => setError(true));
-  }, []);
+  const { data: index, failed } = useJsonContent<WikiIndex>(WIKI_INDEX);
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('wiki.title')}
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>
-        {t('wiki.description')}
-      </Typography>
-      <Paper sx={{ maxWidth: 460, overflow: 'hidden' }}>
-        {index ? (
-          <WikiArticleList
-            articles={index.articles}
-            selectedId={null}
-            onSelect={(id) => navigate(`/wiki/${id}`)}
-          />
-        ) : (
-          <Typography sx={{ p: 2 }} color={error ? 'error' : 'text.secondary'}>
-            {t(error ? 'common.error' : 'common.loading')}
-          </Typography>
-        )}
-      </Paper>
+      <PageHeading title={t('wiki.title')} intro={t('wiki.description')} />
+      {!index && (
+        <Typography color={failed ? 'error' : 'text.secondary'}>{t(failed ? 'common.error' : 'common.loading')}</Typography>
+      )}
+      <Box
+        sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 2.5, maxWidth: 1240 }}
+      >
+        {index?.articles.map((article, position) => (
+          <Box key={article.id} sx={riseSx(position)}>
+            <Card sx={photoCardSx}>
+              <CardActionArea component={PageLink} to={`/wiki/${article.id}`} sx={{ height: '100%', display: 'block' }}>
+                <Box sx={{ overflow: 'hidden' }}>
+                  <Photo src={article.imageUrl} sx={{ height: 170 }} />
+                </Box>
+                <Typography variant="h5" component="h2" sx={{ p: 2 }}>{t(article.titleKey)}</Typography>
+              </CardActionArea>
+            </Card>
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 }

@@ -125,6 +125,12 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 
 - TypeScript is strict, with `noUncheckedIndexedAccess`: indexed access may be `undefined`.
 - Function components with a default export. Style with MUI `sx` and the tokens in `src/theme.ts`.
+- `src/theme.ts` decides colours, typefaces and movement: use palette names or its constants, never fixed colours.
+  `tests/theme.test.ts` checks that they are readable. Red is for actions and what is missing; blue for links, focus and
+  what is mandatory. A colour is never the only sign of a state.
+- Every page has one `h1`, from `PageHeading` or with the `h1` variant. Panels of a profile use `Section`.
+- Nothing is drawn over the photographs of units. Germany is shown with the cross of its vehicles
+  (`public/images/factions/german.svg`), never with its flag.
 - Files usually start with a short block comment stating their purpose. Code and comments are in English.
 
 ## Workflow

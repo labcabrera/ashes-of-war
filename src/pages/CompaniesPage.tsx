@@ -7,13 +7,17 @@ import CloseIcon from '@mui/icons-material/Close';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHeading from '../components/common/PageHeading';
+import TravellingPhoto from '../components/common/TravellingPhoto';
 import CompanyCard from '../components/companies/CompanyCard';
 import CompanyFilterSidebar from '../components/companies/CompanyFilterSidebar';
+import { useProfileState } from '../hooks/useCatalogueParams';
 import { useCompanyData } from '../hooks/useCompanyData';
 
 export default function CompaniesPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const profileState = useProfileState();
   const theme = useTheme();
   const isSidebarVisible = useMediaQuery(theme.breakpoints.up('md'));
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
@@ -39,12 +43,7 @@ export default function CompaniesPage() {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom>
-        {t('companies.title')}
-      </Typography>
-      <Typography color="text.secondary" sx={{ mb: 2 }}>
-        {t('companies.subtitle')}
-      </Typography>
+      <PageHeading title={t('companies.title')} intro={t('companies.subtitle')} />
 
       <Box
         sx={{
@@ -90,12 +89,15 @@ export default function CompaniesPage() {
                 gap: 2.5,
               }}
             >
-              {companies.map((company) => (
-                <CompanyCard
-                  key={company.id}
-                  company={company}
-                  onClick={() => navigate(`/companies/${encodeURIComponent(company.id)}`)}
-                />
+              {companies.map((company, index) => (
+                <TravellingPhoto key={company.id} index={index} to={`/companies/${encodeURIComponent(company.id)}`}>
+                  <CompanyCard
+                    company={company}
+                    onClick={() =>
+                      navigate(`/companies/${encodeURIComponent(company.id)}`, { state: profileState, viewTransition: true })
+                    }
+                  />
+                </TravellingPhoto>
               ))}
             </Box>
           ) : (

@@ -29,7 +29,7 @@ export function FilterSection({ title, children }: { title: string; children: Re
         expandIcon={<ExpandMoreIcon fontSize="small" />}
         sx={{ minHeight: 40, '& .MuiAccordionSummary-content': { my: 1 } }}
       >
-        <Typography variant="overline" sx={{ fontWeight: 700, letterSpacing: '0.12em', color: 'text.secondary' }}>
+        <Typography variant="overline" sx={{ color: 'secondary.main' }}>
           {title}
         </Typography>
       </AccordionSummary>

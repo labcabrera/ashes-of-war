@@ -1,13 +1,14 @@
 /**
  * WikiArticlePage renders one Wiki article alongside responsive article navigation.
  */
-import { useEffect, useState } from 'react';
 import { Box, Paper, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import WikiArticleList from '../components/wiki/WikiArticleList';
 import WikiContent from '../components/wiki/WikiContent';
-import { WikiIndex } from '../types/wiki';
+import { useJsonContent } from '../hooks/useContent';
+import type { WikiIndex } from '../types/wiki';
+import { WIKI_INDEX } from '../utils/content';
 
 export default function WikiArticlePage() {
   const { articleId } = useParams<{ articleId: string }>();
@@ -15,22 +16,11 @@ export default function WikiArticlePage() {
   const navigate = useNavigate();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
-  const [index, setIndex] = useState<WikiIndex | null>(null);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    fetch('/content/wiki/index.json')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json() as Promise<WikiIndex>;
-      })
-      .then((data) => setIndex(data))
-      .catch(() => setError(true));
-  }, []);
+  const { data: index, failed: error } = useJsonContent<WikiIndex>(WIKI_INDEX);
 
   const article = index?.articles.find((entry) => entry.id === articleId);
   const handleSelect = (id: string) => {
-    navigate(`/wiki/${id}`);
+    navigate(`/wiki/${id}`, { viewTransition: true });
   };
 
   const sidebar = index ? (

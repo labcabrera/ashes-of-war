@@ -5,13 +5,11 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
-  Avatar,
   Box,
   Button,
   Chip,
   Container,
   Link as MuiLink,
-  Paper,
   Stack,
   Table,
   TableBody,
@@ -22,51 +20,38 @@ import {
   Typography,
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import AssignmentIcon from '@mui/icons-material/Assignment';
 import BookmarksIcon from '@mui/icons-material/Bookmarks';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import DataObjectIcon from '@mui/icons-material/DataObject';
 import DescriptionIcon from '@mui/icons-material/Description';
-import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import FlightIcon from '@mui/icons-material/Flight';
 import GpsFixedIcon from '@mui/icons-material/GpsFixed';
-import GroupsIcon from '@mui/icons-material/Groups';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
-import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt';
 import ShieldIcon from '@mui/icons-material/Shield';
 import SpeedIcon from '@mui/icons-material/Speed';
-import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
-import { useState, type ReactNode } from 'react';
-import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import Figures from '../components/common/Figures';
+import ProfileHead from '../components/common/ProfileHead';
+import Section from '../components/common/Section';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
+import UnitImage from '../components/units/UnitImage';
+import { travellingPhotoSx } from '../components/common/photoCard';
 import UnitExceptions from '../components/units/UnitExceptions';
 import { allUnits, unitEntriesById, unitsById, weaponsById } from '../data/catalogue';
-import type { ArmorFacing, Unit, UnitType, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
+import type { ArmorFacing, Unit, UnitEntry, UnitWeapon, VehicleEntry } from '../domain/types';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { getDescription } from '../i18n/descriptions';
-import { unitImageUrl } from '../utils/images';
-import { useCatalogueAddress } from '../hooks/useCatalogueParams';
+import { useCatalogueLink } from '../hooks/useCatalogueParams';
+import { motion } from '../theme';
 import { formatInches } from '../utils/profileFormat';
 import { formatUnitKeyword } from '../utils/unitKeywords';
 
-const UNIT_ICONS = {
-  infantry: MilitaryTechIcon,
-  tank: DirectionsCarIcon,
-  'tank-destroyer': DirectionsCarIcon,
-  'assault-gun': DirectionsCarIcon,
-  'sp-artillery': GpsFixedIcon,
-  'sp-anti-aircraft': GpsFixedIcon,
-  mechanised: DirectionsCarIcon,
-  motorised: DirectionsCarIcon,
-  'towed-artillery': GpsFixedIcon,
-  'towed-anti-tank': GpsFixedIcon,
-  'towed-anti-aircraft': GpsFixedIcon,
-  aircraft: FlightIcon,
-} satisfies Record<UnitType, typeof MilitaryTechIcon>;
+const SPEEDS = ['tactical', 'cruise', 'dash'] as const;
+const TERRAINS = ['road', 'crossCountry', 'rough'] as const;
 
 function getWeapon(assignment: UnitWeapon) {
   return weaponsById.get(assignment.id);
@@ -93,25 +78,6 @@ function checkValue(value?: number) {
   return value === undefined ? '-' : `${value}+`;
 }
 
-/** Card-like container for a labeled group of unit details. */
-function Section({ title, icon: Icon, children }: { title: string; icon: typeof MilitaryTechIcon; children: ReactNode }) {
-  return (
-    <Paper sx={{ p: { xs: 2, sm: 2.5 } }}>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{ alignItems: 'center', mb: 2, pb: 1, borderBottom: 1, borderColor: 'divider' }}
-      >
-        <Icon sx={{ fontSize: 20, color: 'secondary.main' }} />
-        <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-          {title}
-        </Typography>
-      </Stack>
-      {children}
-    </Paper>
-  );
-}
-
 function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
   const { t } = useTranslation();
 
@@ -132,7 +98,7 @@ function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ justifyContent: 'space-between' }}>
               <Box>
                 <Button
-                  component={RouterLink}
+                  component={PageLink}
                   to={weaponHref(assignment.id)}
                   endIcon={<OpenInNewIcon fontSize="small" />}
                   sx={{ justifyContent: 'flex-start', textTransform: 'none', px: 0, fontWeight: 700 }}
@@ -163,107 +129,27 @@ function WeaponAssignments({ assignments }: { assignments: UnitWeapon[] }) {
   );
 }
 
-function ProfileStat({
-  label,
-  value,
-  icon: Icon,
-  emphasis = false,
-}: {
-  label: string;
-  value: string | number;
-  icon: typeof MilitaryTechIcon;
-  emphasis?: boolean;
-}) {
-  return (
-    <Box
-      sx={{
-        borderLeft: 3,
-        borderColor: emphasis ? 'secondary.main' : 'divider',
-        bgcolor: emphasis ? 'rgba(197, 167, 106, 0.07)' : 'transparent',
-        px: { xs: 1.25, sm: 1.5 },
-        py: { xs: 1.25, sm: 1.5 },
-        minHeight: emphasis ? 112 : 78,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-      }}
-    >
-      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', color: emphasis ? 'secondary.main' : 'text.secondary' }}>
-        <Icon sx={{ fontSize: emphasis ? 24 : 20 }} />
-        <Typography
-          variant="caption"
-          sx={{ fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase' }}
-        >
-          {label}
-        </Typography>
-      </Stack>
-      <Typography
-        variant={emphasis ? 'h3' : 'h5'}
-        sx={{
-          mt: 1,
-          fontWeight: 900,
-          lineHeight: 1,
-          color: emphasis ? 'secondary.light' : 'text.primary',
-          letterSpacing: 0,
-        }}
-      >
-        {value}
-      </Typography>
-    </Box>
-  );
+function movementOf(unit: Unit) {
+  return SPEEDS.flatMap((speed) => TERRAINS.map((terrain) => unit.movement[speed][terrain]));
 }
 
-function UnitProfileSection({ unit }: { unit: Unit }) {
-  const { t } = useTranslation();
-
+/** Distance with a bar, compared with the longest one of the unit. */
+function Distance({ inches, longest }: { inches: number; longest: number }) {
   return (
-    <Section title={t('units.detail.gameProfile')} icon={AssignmentIcon}>
+    <TableCell sx={{ minWidth: 72 }}>
+      {formatInches(inches)}
       <Box
+        aria-hidden
         sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' },
-          gap: { xs: 1, sm: 1.5 },
-          mb: 2,
+          height: 5,
+          mt: 0.5,
+          bgcolor: 'info.main',
+          transformOrigin: 'left',
+          animation: `grow ${motion.slow} backwards`,
+          width: `${(inches / Math.max(1, longest)) * 100}%`,
         }}
-      >
-        <ProfileStat label={t('units.detail.resilience')} value={checkValue(unit.resilience)} icon={ShieldIcon} emphasis />
-        <ProfileStat label={t('units.detail.recover')} value={checkValue(unit.recover)} icon={VolunteerActivismIcon} emphasis />
-        <ProfileStat label={t('units.detail.morale')} value={checkValue(unit.morale)} icon={PsychologyAltIcon} emphasis />
-      </Box>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' },
-          gap: { xs: 1, sm: 1.5 },
-        }}
-      >
-        <ProfileStat label={t('common.cost')} value={`${unit.cost} pts`} icon={MilitaryTechIcon} />
-        <ProfileStat label={t('units.detail.hitPoints')} value={unit.hitPoints} icon={GpsFixedIcon} />
-        <ProfileStat label={t('units.detail.toHit')} value={unit.toHit} icon={GpsFixedIcon} />
-        {unit.type === 'infantry' && (
-          <ProfileStat label={t('units.detail.members')} value={unit.members} icon={GroupsIcon} />
-        )}
-        {unit.type === 'infantry' && (
-          <ProfileStat label={t('units.detail.baseCount')} value={unit.baseCount} icon={AssignmentIcon} />
-        )}
-      </Box>
-      {unit.resourceCosts && (
-        <Stack
-          direction={{ xs: 'column', sm: 'row' }}
-          spacing={1}
-          useFlexGap
-          sx={{ mt: 2, flexWrap: 'wrap', alignItems: { xs: 'stretch', sm: 'center' } }}
-        >
-          <Typography variant="caption" color="text.secondary" sx={{ mr: { sm: 0.5 }, letterSpacing: '0.06em' }}>
-            {t('units.detail.resources')}
-          </Typography>
-          {Object.entries(unit.resourceCosts).map(([resource, cost]) => (
-            <Chip key={resource} label={`${t(`army.resources.${resource}`)}: ${cost}`} size="small" />
-          ))}
-        </Stack>
-      )}
-      <UnitExceptions unit={unit} />
-    </Section>
+      />
+    </TableCell>
   );
 }
 
@@ -398,7 +284,7 @@ function SourceJsonSection({ source }: { source: unknown }) {
       >
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <DataObjectIcon sx={{ fontSize: 20, color: 'secondary.main' }} />
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <Typography variant="h2" sx={{ fontSize: '1.5rem' }}>
             {t('units.detail.sourceJson')}
           </Typography>
         </Stack>
@@ -432,20 +318,19 @@ function SourceJsonSection({ source }: { source: unknown }) {
 export default function UnitFullPage() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const catalogueAddress = useCatalogueAddress();
+  const catalogueLink = useCatalogueLink('/units');
   const { state } = useLocation();
   const { unitId } = useParams();
   const [compareDialogOpen, setCompareDialogOpen] = useState(false);
   const unit = unitsById.get(unitId ?? '');
-  const UnitIcon = unit ? UNIT_ICONS[unit.type] : MilitaryTechIcon;
 
   if (!unit) {
     return (
       <Container maxWidth="lg">
-        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
           {t('units.detail.backToCatalogue')}
         </Button>
-        <Typography variant="h4">{t('units.detail.notFound')}</Typography>
+        <Typography variant="h1">{t('units.detail.notFound')}</Typography>
       </Container>
     );
   }
@@ -459,7 +344,7 @@ export default function UnitFullPage() {
   return (
     <Container maxWidth="lg">
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ justifyContent: 'space-between', mb: 2 }}>
-        <Button component={RouterLink} to={catalogueAddress} startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
+        <Button component={PageLink} {...catalogueLink} startIcon={<ArrowBackIcon />} sx={{ alignSelf: { xs: 'flex-start', sm: 'center' } }}>
           {t('units.detail.backToCatalogue')}
         </Button>
         <Button
@@ -474,46 +359,40 @@ export default function UnitFullPage() {
       </Stack>
 
       <Stack spacing={3}>
-        <Paper sx={{ overflow: 'hidden' }}>
-          <Box
-            sx={{
-              minHeight: 260,
-              bgcolor: 'primary.dark',
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: 'minmax(280px, 0.9fr) minmax(0, 1.4fr)' },
-            }}
-          >
-            <Avatar
-              variant="rounded"
-              src={unitImageUrl(unit.faction, unit.id)}
-              alt={unit.name}
-              sx={{
-                width: '100%',
-                height: { xs: 260, md: '100%' },
-                borderRadius: 0,
-                bgcolor: 'primary.dark',
-                '& img': { objectFit: 'cover' },
-              }}
-            >
-              <UnitIcon sx={{ fontSize: 144, color: 'secondary.main' }} />
-            </Avatar>
-            <Box sx={{ p: { xs: 3, md: 4 }, color: 'primary.contrastText' }}>
-              <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>
-                {unit.name}
-              </Typography>
-              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                <Chip label={t(`units.types.${unit.type}`)} />
-                <Chip label={t(`factions.${unit.faction}`, unit.faction)} />
-                <Chip label={`${unit.cost} pts`} color="secondary" />
-                <Chip label={`${unit.from}-${unit.to}`} variant="outlined" sx={{ color: 'inherit', borderColor: 'currentColor' }} />
-              </Stack>
-            </Box>
-          </Box>
-        </Paper>
+        <ProfileHead
+          title={unit.name}
+          faction={unit.faction}
+          facts={[t(`factions.${unit.faction}`, unit.faction), t(`units.types.${unit.type}`), `${unit.from}–${unit.to}`]}
+          photo={<UnitImage unit={unit} whole sx={travellingPhotoSx} />}
+        >
+          <Figures
+            figures={[
+              { label: t('common.cost'), value: unit.cost },
+              { label: t('units.detail.hitPoints'), value: unit.hitPoints },
+              { label: t('units.detail.toHit'), value: unit.toHit },
+              { label: t('units.detail.resilience'), value: checkValue(unit.resilience) },
+              { label: t('units.detail.recover'), value: checkValue(unit.recover) },
+              { label: t('units.detail.morale'), value: checkValue(unit.morale) },
+              ...(unit.type === 'infantry'
+                ? [
+                    { label: t('units.detail.members'), value: unit.members },
+                    { label: t('units.detail.baseCount'), value: unit.baseCount },
+                  ]
+                : []),
+            ]}
+          />
+          {unit.resourceCosts && (
+            <Stack direction="row" useFlexGap sx={{ mt: 2.5, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
+              <Typography color="text.secondary">{t('units.detail.resources')}</Typography>
+              {Object.entries(unit.resourceCosts).map(([resource, cost]) => (
+                <Chip key={resource} label={`${t(`army.resources.${resource}`)}: ${cost}`} size="small" />
+              ))}
+            </Stack>
+          )}
+          <UnitExceptions unit={unit} />
+        </ProfileHead>
 
-        <UnitProfileSection unit={unit} />
-
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '0.85fr 1.15fr' }, gap: 3, alignItems: 'start' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 0.85fr) minmax(0, 1.15fr)' }, gap: 3, alignItems: 'start' }}>
           <Stack spacing={3}>
             <Section title={t('units.detail.movement.title')} icon={SpeedIcon}>
               <TableContainer>
@@ -521,18 +400,18 @@ export default function UnitFullPage() {
                   <TableHead>
                     <TableRow>
                       <TableCell>{t('units.detail.movement.speed')}</TableCell>
-                      <TableCell align="right">{t('units.detail.movement.road')}</TableCell>
-                      <TableCell align="right">{t('units.detail.movement.crossCountry')}</TableCell>
-                      <TableCell align="right">{t('units.detail.movement.rough')}</TableCell>
+                      <TableCell>{t('units.detail.movement.road')}</TableCell>
+                      <TableCell>{t('units.detail.movement.crossCountry')}</TableCell>
+                      <TableCell>{t('units.detail.movement.rough')}</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {(['tactical', 'cruise', 'dash'] as const).map((speed) => (
+                    {SPEEDS.map((speed) => (
                       <TableRow key={speed}>
                         <TableCell>{t(`units.detail.movement.${speed}`)}</TableCell>
-                        <TableCell align="right">{formatInches(unit.movement[speed].road)}</TableCell>
-                        <TableCell align="right">{formatInches(unit.movement[speed].crossCountry)}</TableCell>
-                        <TableCell align="right">{formatInches(unit.movement[speed].rough)}</TableCell>
+                        {TERRAINS.map((terrain) => (
+                          <Distance key={terrain} inches={unit.movement[speed][terrain]} longest={Math.max(...movementOf(unit))} />
+                        ))}
                       </TableRow>
                     ))}
                   </TableBody>
@@ -600,7 +479,7 @@ export default function UnitFullPage() {
         onClose={() => setCompareDialogOpen(false)}
         onView={(target) => {
           setCompareDialogOpen(false);
-          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`, { state });
+          navigate(`/units/${encodeURIComponent(unit.id)}/compare/${encodeURIComponent(target.id)}`, { state, viewTransition: true });
         }}
       />
     </Container>

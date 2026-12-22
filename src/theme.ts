@@ -1,170 +1,147 @@
-import { createTheme } from '@mui/material/styles';
+/**
+ * Look of the application: an operations map. Colours, typefaces and movement are decided here, so
+ * components use palette names and the constants below instead of values of their own.
+ */
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import { alpha, createTheme } from '@mui/material/styles';
 
-// const Wehrmacht = {
-//   feldgrau:  { 50: '#f0ede8', 100: '#d8d3ca', 200: '#b8b2a5',
-//                400: '#7a7568', 600: '#4b5058', 800: '#2b2f35',
-//                900: '#14161a' },
-//   sandgelb:  { 50: '#faf6ea', 100: '#ecdfa8', 200: '#d8c270',
-//                400: '#c8a84b', 600: '#a07830', 800: '#705018',
-//                900: '#3a2808' },
-//   blutrot:   { 50: '#f8eaea', 100: '#e8b8b8', 200: '#c87070',
-//                400: '#a83838', 600: '#8a2020', 800: '#601010',
-//                900: '#380808' },
-// };
+export const colours = {
+  ground: '#1b211a',
+  panel: '#283025',
+  raised: '#323c2e',
+  sand: '#ece7d3',
+  muted: '#b9b89f',
+  accent: '#d8cfae',
+  /** Grease pencil: actions and what is missing. */
+  red: '#ff6b52',
+  /** Own forces: links, focus, and what is mandatory or in its place. */
+  blue: '#8cc0e4',
+  /** Decorative lines. */
+  line: '#59634c',
+  /** Edges that have to be seen, such as those of form controls. */
+  edge: '#8a9574',
+} as const;
+
+const heading = '"Barlow Condensed", "Arial Narrow", sans-serif';
+export const headingFont = { fontFamily: heading, fontWeight: 700, lineHeight: 1.05 } as const;
+
+/** Shared movement. Only transform and opacity are animated; index.css switches it all off on request. */
+export const motion = {
+  quick: '0.2s cubic-bezier(0.2, 0.8, 0.2, 1)',
+  slow: '0.45s cubic-bezier(0.2, 0.8, 0.2, 1)',
+} as const;
+
+/** Dark veil that keeps text readable over a photograph. */
+export const veil = alpha(colours.ground, 0.86);
 
 /** Boxes of the company diagrams. The border style tells them apart as well, for those who cannot see the colours. */
 export const slotStyles = {
-  mandatory: { bgcolor: '#24404f', border: '2px solid #7fa9bf' },
-  optional: { bgcolor: '#373320', border: '2px dashed #a8955a' },
-  missing: { bgcolor: '#3a1a1a', border: '2px solid #e0817b' },
+  mandatory: { bgcolor: '#26343a', border: `2px solid ${colours.blue}` },
+  optional: { bgcolor: colours.panel, border: `2px dashed ${colours.edge}` },
+  missing: { bgcolor: '#3c2420', border: `3px solid ${colours.red}` },
 } as const;
 
 const theme = createTheme({
   palette: {
     mode: 'dark',
-
-    primary: {
-      main:          '#53606a',
-      light:         '#7d8b93',
-      dark:          '#303941',
-      contrastText:  '#edf0ec',
-    },
-
-    secondary: {
-      main:          '#9fb0aa',
-      light:         '#c2cbc5',
-      dark:          '#6f817b',
-      contrastText:  '#11161a',
-    },
-
-    error: {
-      main:          '#9a3732',
-      light:         '#c86d68',
-      dark:          '#68201d',
-      contrastText:  '#f5eded',
-    },
-
-    background: {
-      default:       '#0d1115',
-      paper:         '#171d22',
-    },
-
-    text: {
-      primary:       '#d4d7d0',
-      secondary:     '#9aa29b',
-      disabled:      '#59625d',
-    },
-
-    divider:         '#2f3941',
-
+    primary: { main: colours.red, light: '#ff9682', dark: '#ea6049', contrastText: colours.ground },
+    secondary: { main: colours.accent, light: colours.sand, dark: '#a89f7c', contrastText: colours.ground },
+    info: { main: colours.blue, dark: '#74acd0', contrastText: colours.ground },
+    error: { main: colours.red, light: '#ff9682', dark: '#ea6049', contrastText: colours.ground },
+    warning: { main: '#e3b95f', dark: '#c9973a', contrastText: colours.ground },
+    success: { main: '#b3cc85', contrastText: colours.ground },
+    background: { default: colours.ground, paper: colours.panel },
+    text: { primary: colours.sand, secondary: colours.muted, disabled: '#85876f' },
+    divider: colours.line,
     action: {
-      active:        '#c2cbc5',
-      hover:         'rgba(125, 139, 147, 0.14)',
-      selected:      'rgba(159, 176, 170, 0.16)',
-      disabledBackground: '#171d22',
+      active: colours.sand,
+      hover: alpha(colours.sand, 0.08),
+      selected: alpha(colours.sand, 0.14),
+      disabled: '#85876f',
+      disabledBackground: colours.raised,
     },
   },
 
   typography: {
-    // fontFamily: '"Share Tech Mono", "Courier New", monospace',
-    // h1: { fontFamily: '"Oswald", "Arial Narrow", sans-serif',
-    //       letterSpacing: '0.15em', fontWeight: 700 },
-    // h2: { fontFamily: '"Oswald", "Arial Narrow", sans-serif',
-    //       letterSpacing: '0.12em', fontWeight: 600 },
-    // h3: { fontFamily: '"Oswald", "Arial Narrow", sans-serif',
-    //       letterSpacing: '0.10em' },
-    // body1:   { letterSpacing: '0.02em' },
-    // caption:  { fontFamily: '"Share Tech Mono", monospace',
-    //             letterSpacing: '0.08em' },
+    fontFamily: 'Barlow, "Segoe UI", sans-serif',
+    fontWeightMedium: 600,
+    h1: { ...headingFont, fontSize: 'clamp(2.25rem, 1.7rem + 2vw, 3.1rem)' },
+    h2: { ...headingFont, fontSize: '1.75rem' },
+    h3: { ...headingFont, fontSize: '1.5rem' },
+    h4: { ...headingFont, fontSize: '1.375rem' },
+    h5: { ...headingFont, fontSize: '1.3rem' },
+    h6: { ...headingFont, fontSize: '1.25rem', lineHeight: 1.15 },
+    button: { fontFamily: heading, fontSize: '1.1rem', fontWeight: 600, lineHeight: 1.4, textTransform: 'none' },
+    overline: { fontFamily: heading, fontSize: '1.1rem', fontWeight: 700, lineHeight: 1.6, letterSpacing: 0, textTransform: 'none' },
+    caption: { fontSize: '0.8125rem' },
   },
 
-  shape: { borderRadius: 3 },  // esquinas cuadradas estilo militar
+  shape: { borderRadius: 2 },
 
   components: {
-    MuiCssBaseline: {
-      styleOverrides: {
-        body: {
-          backgroundColor: '#0d1115',
-          backgroundImage:
-            'linear-gradient(180deg, rgba(83,96,106,0.08), rgba(13,17,21,0) 260px),'
-            + 'repeating-linear-gradient(0deg, rgba(237,240,236,0.015) 0, rgba(237,240,236,0.015) 1px, transparent 1px, transparent 4px)',
-        },
-      },
-    },
-
     MuiAppBar: {
       styleOverrides: {
-        root: {
-          backgroundColor: '#171b20',
-          backgroundImage: 'linear-gradient(180deg, #20262d 0%, #15191e 100%)',
-          borderTop: '1px solid #53606a',
-          borderBottom: '2px solid #303941',
-          boxShadow: '0 4px 14px rgba(0,0,0,0.35)',
-        },
+        root: { backgroundColor: colours.ground, backgroundImage: 'none', border: 0, borderBottom: `1px solid ${colours.line}`, boxShadow: 'none' },
       },
     },
-
     MuiPaper: {
       styleOverrides: {
-        root: {
-          backgroundColor: '#171d22',
-          backgroundImage: 'linear-gradient(180deg, rgba(83,96,106,0.16), rgba(83,96,106,0.03))',
-          border: '1px solid #303941',
-        },
+        root: { backgroundColor: colours.panel, backgroundImage: 'none', border: `1px solid ${colours.line}` },
       },
     },
-
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          backgroundColor: '#171d22',
-          border: '1px solid #303941',
-          backgroundImage: 'linear-gradient(180deg, rgba(83,96,106,0.14), rgba(17,22,26,0.02))',
-          paddingTop: '2px',
-        },
-      },
-    },
-
-    MuiChip: {
-      styleOverrides: {
-        root: { borderRadius: 3, letterSpacing: '0.06em',
-                // fontFamily: '"Share Tech Mono", monospace',
-                fontSize: '0.7rem' },
-        colorPrimary:   { backgroundColor: '#1b252c', color: '#9fb0aa',
-                          border: '1px solid #3d4b52' },
-        colorSecondary: { backgroundColor: '#202824', color: '#c2cbc5',
-                          border: '1px solid #53605a' },
-        colorError:     { backgroundColor: '#2a1717', color: '#c86d68',
-                          border: '1px solid #68201d' },
-      },
-    },
-
+    MuiCard: { styleOverrides: { root: { backgroundImage: 'none' } } },
+    MuiDialogTitle: { styleOverrides: { root: { fontSize: '1.75rem' } } },
     MuiButton: {
       styleOverrides: {
-        // containedPrimary:   { backgroundColor: '#4b5058', color: '#f0ede8',
-        //                       '&:hover': { backgroundColor: '#5a6068' } },
-        // containedSecondary: { backgroundColor: '#c8a84b', color: '#3a2808',
-        //                       fontWeight: 700,
-        //                       '&:hover': { backgroundColor: '#d8b85b' } },
+        root: {
+          minHeight: 40,
+          transition: `transform ${motion.quick}, background-color ${motion.quick}, border-color ${motion.quick}, color ${motion.quick}`,
+          '&:active': { transform: 'translateY(1px)' },
+        },
+        sizeSmall: { minHeight: 36, fontSize: '1.05rem' },
+        contained: { boxShadow: 'none', '&:hover': { boxShadow: 'none', transform: 'translateY(-1px)' } },
+      },
+      variants: [
+        // Red is for the main action of a page: the rest are sand and turn red under the pointer.
+        { props: { variant: 'text', color: 'primary' }, style: { color: colours.sand, '&:hover': { color: colours.red } } },
+        {
+          props: { variant: 'outlined', color: 'primary' },
+          style: { color: colours.sand, borderColor: colours.edge, '&:hover': { borderColor: colours.sand } },
+        },
+      ],
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: { borderRadius: 2, fontWeight: 600 },
+        outlined: { borderColor: colours.edge },
       },
     },
-
-    MuiDivider: {
-      styleOverrides: { root: { borderColor: '#303941' } },
+    MuiTab: { styleOverrides: { root: { fontSize: '1.2rem', color: colours.muted, '&.Mui-selected': { color: colours.sand } } } },
+    MuiTabs: { styleOverrides: { indicator: { height: 3 } } },
+    MuiToggleButton: { styleOverrides: { root: { color: colours.muted, borderColor: colours.edge, '&.Mui-selected': { color: colours.sand } } } },
+    MuiOutlinedInput: { styleOverrides: { notchedOutline: { borderColor: colours.edge } } },
+    MuiInputLabel: { styleOverrides: { root: { '&.Mui-focused': { color: colours.sand } } } },
+    MuiCheckbox: { styleOverrides: { root: { color: colours.edge, '&.Mui-checked': { color: colours.sand } } } },
+    MuiRadio: { styleOverrides: { root: { color: colours.edge } } },
+    MuiSlider: { styleOverrides: { root: { color: colours.accent } } },
+    MuiLink: { styleOverrides: { root: { color: colours.blue, textDecorationColor: 'currentColor' } } },
+    MuiLinearProgress: { styleOverrides: { root: { backgroundColor: alpha(colours.sand, 0.14) } } },
+    MuiTableCell: {
+      styleOverrides: {
+        root: { borderColor: colours.line },
+        head: { fontFamily: heading, fontSize: '1.05rem', fontWeight: 600, lineHeight: 1.2, color: colours.accent },
+      },
     },
-
+    MuiListItemButton: {
+      styleOverrides: { root: { '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: alpha(colours.sand, 0.12), boxShadow: `inset 3px 0 0 ${colours.red}` } } },
+    },
     MuiTooltip: {
       styleOverrides: {
-        tooltip: { backgroundColor: '#11161a', border: '1px solid #303941',
-                   color: '#d4d7d0',
-                  //  fontFamily: '"Share Tech Mono", monospace',
-                   fontSize: '0.7rem', letterSpacing: '0.05em' },
-      },
-    },
-
-    MuiTableRow: {
-      styleOverrides: {
-        root: { '&:hover': { backgroundColor: 'rgba(75,80,88,0.1)' } },
+        tooltip: { backgroundColor: colours.raised, border: `1px solid ${colours.edge}`, color: colours.sand, fontSize: '0.875rem' },
       },
     },
   },

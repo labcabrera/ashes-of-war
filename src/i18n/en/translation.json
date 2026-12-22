@@ -48,6 +48,14 @@
     }
   },
   "common": {
+    "asciidoc": {
+      "toc-title": "Contents",
+      "note-caption": "Note",
+      "tip-caption": "Tip",
+      "important-caption": "Important",
+      "caution-caption": "Caution",
+      "warning-caption": "Warning"
+    },
     "loading": "Loading…",
     "error": "An error occurred.",
     "comingSoon": "Coming soon",
@@ -512,6 +520,7 @@
       "convertHelp": "The current units go to a free company. It cannot go back to free mode."
     },
     "problems": {
+      "none": "The companies have all their mandatory units.",
       "missing": "Unit missing",
       "role": "{{unit}} does not fit this slot",
       "year": "{{unit}} was not available in the year of the list",

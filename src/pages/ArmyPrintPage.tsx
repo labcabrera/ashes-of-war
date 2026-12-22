@@ -18,8 +18,9 @@ import {
   Typography,
 } from '@mui/material';
 import type { ReactNode } from 'react';
+import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { companyName, positionName, slotAnchor, unitName } from '../components/army/companyText';
 import { companiesById, ruleset, unitsById, weaponsById } from '../data/catalogue';
@@ -212,7 +213,7 @@ export default function ArmyPrintPage() {
         }}
       >
         <Stack direction="row" spacing={1} sx={{ mb: 3, '@media print': { display: 'none' } }}>
-          <Button component={RouterLink} to={army ? `/army-builder?army=${army.id}` : '/army-builder'}>
+          <Button component={PageLink} to={army ? `/army-builder?army=${army.id}` : '/army-builder'}>
             {t('army.print.back')}
           </Button>
           {army && (
