@@ -27,12 +27,12 @@
 
 ## 4. Army builder
 
-- [ ] 4.1 Choose the mode when creating a list and allow going from free to companies; test both
-- [ ] 4.2 Build the free list view; test adding, changing and removing units
-- [ ] 4.3 Build the companies view: add companies, fill slots from the diagram, add and remove groups; test each action
-- [ ] 4.4 Show missing mandatory slots on the slot, the company and the summary with links; test that saving still works
-- [ ] 4.5 Update the printable view with the structure and what is missing; test it
-- [ ] 4.6 Remove the previous tree editor and its unused texts; verify that both languages have the same keys
+- [x] 4.1 Choose the mode when creating a list and allow going from free to companies; test both
+- [x] 4.2 Build the free list view; test adding, changing and removing units
+- [x] 4.3 Build the companies view: add companies, fill slots from the diagram, add and remove groups; test each action
+- [x] 4.4 Show missing mandatory slots on the slot, the company and the summary with links; test that saving still works
+- [x] 4.5 Update the printable view with the structure and what is missing; test it
+- [x] 4.6 Remove the previous tree editor and its unused texts; verify that both languages have the same keys
 
 ## 5. Integration
 

@@ -425,31 +425,21 @@
     },
     "units": {
       "selectTitle": "Añadir unidades",
-      "add": "Añadir unidad",
       "inYear": "Unidades disponibles en {{year}}",
       "addNamed": "Añadir {{name}}",
-      "inElement": "{{count}} en este elemento"
+      "inElement": "{{count}} en la compañía",
+      "none": "Añade la primera unidad de la lista.",
+      "more": "Una más: {{name}}",
+      "fewer": "Una menos: {{name}}",
+      "noneOffered": "Ninguna unidad adecuada estaba disponible en {{year}}."
     },
     "graph": {
-      "title": "Estructura de mando",
-      "instructions": "Usa el árbol para organizar el ejército. Cada elemento de mando permite añadir unidades debajo; el ejército también permite añadir nuevas formaciones.",
-      "createPrompt": "Crea o selecciona un ejército para comenzar su estructura jerárquica.",
-      "navigation": "Árbol de navegación",
-      "addFormation": "Añadir formación subordinada",
       "edit": "Modificar",
       "label": "Nombre del elemento",
-      "formationType": "Tipo de formación",
       "quantity": "Cantidad",
       "deleteTitle": "Eliminar elemento",
-      "deletePrompt": "Se eliminará este elemento y toda su estructura subordinada.",
       "unknownUnit": "Unidad no disponible",
-      "kinds": {
-        "army": "Ejército",
-        "company": "Compañía",
-        "platoon": "Pelotón",
-        "section": "Sección",
-        "unit": "Unidad"
-      }
+      "createPrompt": "Crea o selecciona una lista para empezar."
     },
     "save": {
       "title": "Listas guardadas",
@@ -492,13 +482,18 @@
       "changed": "Esta lista se editó por última vez con otros valores del juego, así que sus puntos pueden haber cambiado. Los puntos mostrados son los actuales."
     },
     "company": {
-      "type": "Tipo de compañía",
-      "noType": "Sin tipo",
-      "slot": "Puesto",
-      "noSlot": "Sin puesto",
-      "missing": "Por debajo del mínimo de {{min}}",
-      "exceededSlot": "Por encima del máximo de {{max}}",
-      "ok": "Entre {{min}} y {{max}}"
+      "add": "Añadir compañía",
+      "free": "Compañía libre",
+      "freeDescription": "Admite cualquier unidad de la facción, sin estructura.",
+      "none": "Añade la primera compañía de la lista.",
+      "unassigned": "Sin asignar",
+      "complete": "Completa",
+      "incomplete": "Incompleta",
+      "choose": "elegir unidad",
+      "addGroup": "Añadir: {{name}}",
+      "removeGroupPrompt": "Se quitará «{{name}}» con todas sus unidades.",
+      "deletePrompt": "Se eliminará «{{name}}» con todas sus unidades.",
+      "unknownType": "Este tipo de compañía ya no existe. Sus unidades se conservan sin estructura."
     },
     "print": {
       "button": "Vista para imprimir",
@@ -506,6 +501,24 @@
       "back": "Volver a la lista",
       "notFound": "Esta lista no está guardada en este navegador.",
       "profiles": "Perfiles de las unidades"
+    },
+    "mode": {
+      "label": "Modo de la lista",
+      "free": "Libre",
+      "companies": "Compañías",
+      "freeDescription": "Una lista de unidades, sin estructura.",
+      "companiesDescription": "Una o más compañías con puestos que cubrir.",
+      "convert": "Pasar a compañías",
+      "convertHelp": "Las unidades actuales pasan a una compañía libre. No se puede volver al modo libre."
+    },
+    "problems": {
+      "missing": "Falta esta unidad",
+      "role": "{{unit}} no encaja en este puesto",
+      "year": "{{unit}} no estaba disponible en el año de la lista",
+      "missingCount_one": "Falta {{count}} unidad obligatoria:",
+      "missingCount_other": "Faltan {{count}} unidades obligatorias:",
+      "misfitCount_one": "Hay {{count}} unidad que no debería estar en su puesto:",
+      "misfitCount_other": "Hay {{count}} unidades que no deberían estar en su puesto:"
     }
   },
   "companies": {
@@ -516,7 +529,7 @@
     "back": "Volver a compañías",
     "cards": {
       "required": "{{count}} requeridas",
-      "support": "{{count}} apoyos"
+      "optional": "{{count}} opcionales"
     },
     "sidebar": {
       "filters": "Filtros",
@@ -524,16 +537,6 @@
       "searchPlaceholder": "Nombre de la compañía",
       "faction": "Facción",
       "allFactions": "Todas las facciones"
-    },
-    "roles": {
-      "captain": "Capitán",
-      "section": "Secciones",
-      "squad": "Escuadras",
-      "support": "Apoyos"
-    },
-    "rules": {
-      "min": "Mínimo",
-      "max": "Máximo"
     },
     "catalogue": {
       "german-panzergrenadier-company": {
@@ -606,7 +609,14 @@
           "platoon-tanks": "Carro"
         }
       }
-    }
+    },
+    "draft": "Borrador",
+    "draftNotice": "Compañía de ejemplo. Su composición es un borrador y puede cambiar.",
+    "mandatory": "Obligatorio",
+    "optional": "Opcional",
+    "upTo": "hasta {{count}}",
+    "upToMore": "hasta {{count}} más",
+    "structure": "Estructura de {{name}}"
   },
   "campaign": {
     "title": "Campaña",

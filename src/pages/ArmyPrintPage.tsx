@@ -21,8 +21,10 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
-import { ruleset, unitsById, weaponsById } from '../data/catalogue';
+import { companyName, positionName, slotAnchor, unitName } from '../components/army/companyText';
+import { companiesById, ruleset, unitsById, weaponsById } from '../data/catalogue';
 import { armyBudget } from '../domain/army/budget';
+import { companyStructure, type StructureItem } from '../domain/army/company';
 import type { Army, ArmyNode } from '../domain/army/types';
 import { PACES, TERRAINS } from '../domain/schema/values';
 import type { Unit } from '../domain/types';
@@ -34,33 +36,64 @@ const paper = createTheme({
   typography: { fontSize: 12 },
 });
 
-function ArmyTree({ army, parentId }: { army: Army; parentId: string }): ReactNode {
+function UnitLine({ node }: { node: ArmyNode }) {
   const { t } = useTranslation();
-  const children = army.nodes.filter((node) => node.parentId === parentId);
-  if (children.length === 0) return null;
-
-  function describe(node: ArmyNode): ReactNode {
-    if (node.kind !== 'unit') return <strong>{node.label}</strong>;
-    const unit = unitsById.get(node.unitId ?? '');
-    const quantity = node.quantity ?? 1;
-    const isRenamed = unit && node.label && node.label !== unit.name;
-    return (
-      <>
-        {quantity} x {node.label || unit?.name || t('army.graph.unknownUnit')}
-        {isRenamed && ` (${unit.name})`}
-        {unit && ` - ${unit.cost * quantity} ${t('units.sidebar.costUnit')}`}
-      </>
-    );
-  }
-
+  const unit = unitsById.get(node.unitId ?? '');
+  const quantity = node.quantity ?? 1;
+  const isRenamed = unit && node.label && node.label !== unit.name;
   return (
-    <Box component="ul" sx={{ my: 0.5, pl: 3 }}>
-      {children.map((node) => (
-        <li key={node.id}>
-          {describe(node)}
-          <ArmyTree army={army} parentId={node.id} />
-        </li>
-      ))}
+    <>
+      {quantity} x {unitName(node, t)}
+      {isRenamed && ` (${unit.name})`}
+      {unit && ` - ${unit.cost * quantity} ${t('units.sidebar.costUnit')}`}
+    </>
+  );
+}
+
+const listSx = { my: 0.5, pl: 3 };
+
+/** Groups and slots of a company. Of the empty ones, only those that are mandatory. */
+function PrintedStructure({ items, typeId }: { items: StructureItem[]; typeId: string }): ReactNode {
+  const { t } = useTranslation();
+  return (
+    <Box component="ul" sx={listSx}>
+      {items.map((item) => {
+        if (item.kind === 'vacancy') return null;
+        const name = positionName(typeId, item, t);
+        if (item.kind === 'group') {
+          return (
+            <li key={item.node.id}>
+              <strong>{name}</strong>
+              <PrintedStructure items={item.children} typeId={typeId} />
+            </li>
+          );
+        }
+        if (!item.node && !item.mandatory) return null;
+        return (
+          <li key={slotAnchor(item)}>
+            {name}: {item.node ? <UnitLine node={item.node} /> : <strong>{t('army.problems.missing')}</strong>}
+          </li>
+        );
+      })}
+    </Box>
+  );
+}
+
+function PrintedCompany({ army, company }: { army: Army; company: ArmyNode }) {
+  const { t } = useTranslation();
+  const type = companiesById.get(company.companyTypeId ?? '');
+  return (
+    <Box component="section" sx={{ mt: 1 }}>
+      {army.mode === 'companies' && <strong>{companyName(company, t)}</strong>}
+      {type ? (
+        <PrintedStructure items={companyStructure(army, company.id, type, unitsById)} typeId={type.id} />
+      ) : (
+        <Box component="ul" sx={listSx}>
+          {army.nodes.filter(({ parentId }) => parentId === company.id).map((node) => (
+            <li key={node.id}><UnitLine node={node} /></li>
+          ))}
+        </Box>
+      )}
     </Box>
   );
 }
@@ -124,7 +157,6 @@ function UnitProfile({ unit }: { unit: Unit }) {
 function PrintedArmy({ army }: { army: Army }) {
   const { t } = useTranslation();
   const { totalPoints, spentPoints, resources } = armyBudget(army, unitsById, ruleset);
-  const root = army.nodes.find(({ kind }) => kind === 'army');
   const units = [...new Set(army.nodes.map(({ unitId }) => unitId))].flatMap((id) => unitsById.get(id ?? '') ?? []);
 
   return (
@@ -141,7 +173,9 @@ function PrintedArmy({ army }: { army: Army }) {
           ...resources.map(({ key, spent, max }) => `${t(`army.resources.${key}`)}: ${spent}/${max}`),
         ].join(' · ')}
       </Typography>
-      {root && <ArmyTree army={army} parentId={root.id} />}
+      {army.nodes.filter(({ kind }) => kind === 'company').map((company) => (
+        <PrintedCompany key={company.id} army={army} company={company} />
+      ))}
       {units.length > 0 && (
         <>
           <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>

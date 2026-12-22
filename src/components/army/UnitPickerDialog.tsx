@@ -1,5 +1,5 @@
 /**
- * UnitPickerDialog - finds units for an element of the army. It stays open to add several.
+ * UnitPickerDialog - finds units for a free company or a slot.
  */
 import {
   Box,
@@ -28,8 +28,12 @@ import { factionFlagUrl, unitImageUrl } from '../../utils/images';
 
 interface Props {
   army: Army;
-  parentId: string;
-  onAdd: (unitId: string) => void;
+  title: string;
+  /** Units that can be chosen, besides those of the faction and year of the list. */
+  fits?: (unit: Unit) => boolean;
+  /** How many of a unit are already there. */
+  countOf: (unitId: string) => number;
+  onPick: (unitId: string) => void;
   onClose: () => void;
 }
 
@@ -51,7 +55,7 @@ function UnitImage({ unit }: { unit: Unit }) {
   );
 }
 
-export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Props) {
+export default function UnitPickerDialog({ army, title, fits = () => true, countOf, onPick, onClose }: Props) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [type, setType] = useState<UnitType | ''>('');
@@ -63,21 +67,17 @@ export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Pro
     keywords: [],
     yearFrom: army.year,
     yearTo: army.year,
-  });
+  }).filter(fits);
   const types = UNIT_TYPES.filter((option) => offered.some((unit) => unit.type === option));
   const units = sortUnits(
     filterUnits(offered, { name, factions: [], types: type ? [type] : [], keywords: [] }),
     { key: 'name', descending: false },
     weaponsById,
   );
-  const countOf = (unitId: string) =>
-    army.nodes
-      .filter((node) => node.parentId === parentId && node.unitId === unitId)
-      .reduce((sum, { quantity = 1 }) => sum + quantity, 0);
 
   return (
     <Dialog open onClose={onClose} fullWidth maxWidth="lg">
-      <DialogTitle>{t('army.units.selectTitle')}</DialogTitle>
+      <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
@@ -117,7 +117,7 @@ export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Pro
 
         {units.length === 0 && (
           <Typography color="text.secondary" sx={{ p: 3, textAlign: 'center' }}>
-            {t('units.noResults')}
+            {t(offered.length > 0 ? 'units.noResults' : 'army.units.noneOffered', { year: army.year ?? '' })}
           </Typography>
         )}
         <Box
@@ -128,7 +128,7 @@ export default function UnitPickerDialog({ army, parentId, onAdd, onClose }: Pro
             return (
               <Card key={unit.id} variant="outlined" sx={{ borderColor: count > 0 ? 'secondary.main' : undefined }}>
                 <CardActionArea
-                  onClick={() => onAdd(unit.id)}
+                  onClick={() => onPick(unit.id)}
                   aria-label={t('army.units.addNamed', { name: unit.name })}
                   sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                 >

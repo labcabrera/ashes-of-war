@@ -1,20 +1,20 @@
 /**
- * ArmySettingsDialog - name, points, year and, for a new list, faction.
+ * ArmySettingsDialog - name, points, year and, for a new list, faction and mode.
  */
-import { Button, Dialog, DialogActions, DialogContent, DialogTitle, MenuItem, Stack, TextField } from '@mui/material';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormLabel, MenuItem, Radio, RadioGroup, Stack, TextField, Typography } from '@mui/material';
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { allUnits } from '../../data/catalogue';
 import { DEFAULT_POINT_BUDGET } from '../../domain/army/budget';
 import type { ArmySettings } from '../../domain/army/edit';
-import type { Army } from '../../domain/army/types';
+import type { Army, ArmyMode } from '../../domain/army/types';
 import type { FactionId } from '../../domain/types';
 import FactionSelect from '../factions/FactionSelect';
 
 interface Props {
   /** The list to change, or none to create one. */
   army?: Army;
-  onSave: (settings: ArmySettings, faction: FactionId) => void;
+  onSave: (settings: ArmySettings, faction: FactionId, mode: ArmyMode) => void;
   onClose: () => void;
 }
 
@@ -28,11 +28,12 @@ export default function ArmySettingsDialog({ army, onSave, onClose }: Props) {
   const [faction, setFaction] = useState<FactionId>(army?.faction ?? factionIds[0] ?? 'german');
   const [points, setPoints] = useState(String(army?.pointBudget ?? DEFAULT_POINT_BUDGET));
   const [year, setYear] = useState(army?.year);
+  const [mode, setMode] = useState<ArmyMode>('companies');
   const isValid = name.trim() !== '' && Number(points) >= 1;
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (isValid) onSave({ name: name.trim(), pointBudget: Number(points), year }, faction);
+    if (isValid) onSave({ name: name.trim(), pointBudget: Number(points), year }, faction, mode);
   }
 
   return (
@@ -48,6 +49,32 @@ export default function ArmySettingsDialog({ army, onSave, onClose }: Props) {
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
+            {!army && (
+              <FormControl>
+                <FormLabel id="army-mode">{t('army.mode.label')}</FormLabel>
+                <RadioGroup
+                  aria-labelledby="army-mode"
+                  value={mode}
+                  onChange={(event) => setMode(event.target.value as ArmyMode)}
+                >
+                  {(['companies', 'free'] as const).map((option) => (
+                    <FormControlLabel
+                      key={option}
+                      value={option}
+                      control={<Radio size="small" />}
+                      label={
+                        <>
+                          {t(`army.mode.${option}`)}
+                          <Typography variant="caption" component="div" color="text.secondary">
+                            {t(`army.mode.${option}Description`)}
+                          </Typography>
+                        </>
+                      }
+                    />
+                  ))}
+                </RadioGroup>
+              </FormControl>
+            )}
             {!army && (
               <FactionSelect
                 value={faction}
