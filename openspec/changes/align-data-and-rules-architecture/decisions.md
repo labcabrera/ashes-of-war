@@ -70,3 +70,9 @@ Errors noticed and **not** changed, because they need a decision or a better sou
   became one. Movement is shown with the inch sign (") instead of the foot sign (').
 - **Rules.** The old notes at the end of the shooting chapter were deleted because heavy and light fire already had them.
   Still open: whether a natural 1 always misses.
+
+## 5. Balance lab
+
+- The page is at `/balance`, linked only in the footer because it is a design tool, not something players need.
+- It edits numbers, not formulas: changing a formula still needs code.
+- The draft is stored under `aow:ruleset-draft`. An invalid value is marked and not applied.

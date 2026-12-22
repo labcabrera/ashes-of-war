@@ -36,9 +36,9 @@
 
 ## 5. Balance page
 
-- [ ] 5.1 Build the `/balance` page with editable coefficients and the comparison table with faction and type filters; verify that editing a coefficient updates the table and leaves the catalogue unchanged
-- [ ] 5.2 Keep, discard, export and import the draft; verify an exported file passes the ruleset schema, and that an invalid import keeps the draft
-- [ ] 5.3 Document in `README.md` how to adopt an exported ruleset, including raising its version; verify by following the steps
+- [x] 5.1 Build the `/balance` page with editable coefficients and the comparison table with faction and type filters; verify that editing a coefficient updates the table and leaves the catalogue unchanged
+- [x] 5.2 Keep, discard, export and import the draft; verify an exported file passes the ruleset schema, and that an invalid import keeps the draft
+- [x] 5.3 Document in `README.md` how to adopt an exported ruleset, including raising its version; verify by following the steps
 
 ## 6. Unit search
 

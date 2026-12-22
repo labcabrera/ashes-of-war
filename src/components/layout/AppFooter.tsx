@@ -11,6 +11,7 @@ const INTERNAL_LINKS = [
   { to: '/units', label: 'footer.links.units' },
   { to: '/army-builder', label: 'footer.links.armyBuilder' },
   { to: '/wiki', label: 'footer.links.wiki' },
+  { to: '/balance', label: 'footer.links.balance' },
 ];
 
 const REPOSITORY_URL = 'https://github.com/labcabrera/ashes-of-war';

@@ -99,7 +99,8 @@
       "units": "Catálogo de unidades",
       "armyBuilder": "Constructor de ejércitos",
       "wiki": "Wiki histórica",
-      "source": "Código fuente"
+      "source": "Código fuente",
+      "balance": "Laboratorio de balance (diseño)"
     },
     "legal": {
       "title": "Información legal",
@@ -489,5 +490,91 @@
     "select": "Cambiar idioma",
     "en": "English",
     "es": "Español"
+  },
+  "balance": {
+    "title": "Laboratorio de balance",
+    "description": "Herramienta de diseño. Los cambios son solo un borrador guardado en este navegador: el catálogo y tus ejércitos siguen usando los valores publicados.",
+    "version": "Versión",
+    "discard": "Descartar borrador",
+    "publishedValue": "Publicado: {{value}}",
+    "invalidValue": "No válido: no se aplica",
+    "saveFailed": "El borrador no se ha podido guardar en el navegador. Expórtalo para conservarlo.",
+    "importFailed": "El fichero no es un conjunto de reglas válido. Se conserva el borrador actual.",
+    "notJson": "El fichero no es JSON.",
+    "noChanges": {
+      "units": "No cambia ninguna unidad.",
+      "weapons": "No cambia ningún arma."
+    },
+    "changed": {
+      "units_one": "Cambia {{count}} unidad",
+      "units_other": "Cambian {{count}} unidades",
+      "weapons_one": "Cambia {{count}} arma",
+      "weapons_other": "Cambian {{count}} armas"
+    },
+    "change": {
+      "value": "Valor",
+      "published": "Publicado",
+      "draft": "Borrador",
+      "difference": "Diferencia",
+      "penetration": "Penetración {{profile}}: {{part}}",
+      "base": "base",
+      "baseDistance": "distancia base",
+      "step": "incremento",
+      "modifier": "modificador"
+    },
+    "groups": {
+      "movement": "Movimiento",
+      "armour": "Blindaje",
+      "penetration": "Penetración",
+      "toHit": "To-hit",
+      "hitPoints": "Puntos de vida de vehículos",
+      "cost": "Coste de vehículos",
+      "resources": "Recursos por cada 100 puntos"
+    },
+    "fields": {
+      "movement": {
+        "paces": {
+          "tactical": "Táctico, pulgadas por km/h",
+          "cruise": "Crucero, pulgadas por km/h",
+          "dash": "Dash, pulgadas por km/h"
+        },
+        "roughFactor": "Factor en terreno difícil"
+      },
+      "armour": {
+        "mmPerPoint": "Milímetros por punto"
+      },
+      "penetration": {
+        "metresPerInch": "Metros por pulgada",
+        "baseDistance": "Distancia base (pulgadas)",
+        "stepRounding": "Redondeo del incremento",
+        "modifier": "Modificador por incremento"
+      },
+      "toHit": {
+        "infantry": "Infantería",
+        "towed": "Armas remolcadas",
+        "aircraft": "Aeronaves",
+        "heavierVehicles": "Vehículos más pesados",
+        "band": {
+          "maxTons": "Tramo {{number}}: hasta (t)",
+          "value": "Tramo {{number}}: to-hit"
+        }
+      },
+      "hitPoints": {
+        "base": "Base",
+        "tonsPerPoint": "Toneladas por punto",
+        "max": "Máximo"
+      },
+      "cost": {
+        "base": "Base",
+        "frontArmour": "Blindaje frontal",
+        "sideArmour": "Blindaje lateral",
+        "penetration": "Mejor penetración",
+        "movement": "Crucero campo a través",
+        "hitPoints": "Puntos de vida"
+      },
+      "resources": {
+        "common": "Común"
+      }
+    }
   }
 }

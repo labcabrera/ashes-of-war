@@ -99,7 +99,8 @@
       "units": "Unit catalogue",
       "armyBuilder": "Army builder",
       "wiki": "Historical wiki",
-      "source": "Source code"
+      "source": "Source code",
+      "balance": "Balance lab (design tool)"
     },
     "legal": {
       "title": "Legal information",
@@ -475,5 +476,91 @@
     "select": "Change language",
     "en": "English",
     "es": "Español"
+  },
+  "balance": {
+    "title": "Balance lab",
+    "description": "Design tool. Changes here are only a draft kept in this browser: the catalogue and your armies keep using the published values.",
+    "version": "Version",
+    "discard": "Discard draft",
+    "publishedValue": "Published: {{value}}",
+    "invalidValue": "Not valid: not applied",
+    "saveFailed": "The draft could not be saved in the browser. Export it to keep it.",
+    "importFailed": "The file is not a valid ruleset. The current draft has been kept.",
+    "notJson": "The file is not JSON.",
+    "noChanges": {
+      "units": "No unit changes.",
+      "weapons": "No weapon changes."
+    },
+    "changed": {
+      "units_one": "{{count}} unit changes",
+      "units_other": "{{count}} units change",
+      "weapons_one": "{{count}} weapon changes",
+      "weapons_other": "{{count}} weapons change"
+    },
+    "change": {
+      "value": "Value",
+      "published": "Published",
+      "draft": "Draft",
+      "difference": "Difference",
+      "penetration": "Penetration {{profile}}: {{part}}",
+      "base": "base",
+      "baseDistance": "base distance",
+      "step": "step",
+      "modifier": "modifier"
+    },
+    "groups": {
+      "movement": "Movement",
+      "armour": "Armour",
+      "penetration": "Penetration",
+      "toHit": "To-hit",
+      "hitPoints": "Vehicle hit points",
+      "cost": "Vehicle cost",
+      "resources": "Resources per 100 points"
+    },
+    "fields": {
+      "movement": {
+        "paces": {
+          "tactical": "Tactical, inches per km/h",
+          "cruise": "Cruise, inches per km/h",
+          "dash": "Dash, inches per km/h"
+        },
+        "roughFactor": "Rough ground factor"
+      },
+      "armour": {
+        "mmPerPoint": "Millimetres per point"
+      },
+      "penetration": {
+        "metresPerInch": "Metres per inch",
+        "baseDistance": "Base distance (in)",
+        "stepRounding": "Round step to (in)",
+        "modifier": "Modifier per step"
+      },
+      "toHit": {
+        "infantry": "Infantry",
+        "towed": "Towed weapons",
+        "aircraft": "Aircraft",
+        "heavierVehicles": "Heavier vehicles",
+        "band": {
+          "maxTons": "Band {{number}}: up to (t)",
+          "value": "Band {{number}}: to-hit"
+        }
+      },
+      "hitPoints": {
+        "base": "Base",
+        "tonsPerPoint": "Tonnes per point",
+        "max": "Maximum"
+      },
+      "cost": {
+        "base": "Base",
+        "frontArmour": "Front armour",
+        "sideArmour": "Side armour",
+        "penetration": "Best penetration",
+        "movement": "Cross-country cruise",
+        "hitPoints": "Hit points"
+      },
+      "resources": {
+        "common": "Common"
+      }
+    }
   }
 }

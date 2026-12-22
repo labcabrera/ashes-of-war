@@ -85,6 +85,13 @@ by hand (`game`). Everything else is calculated when the application loads, usin
   "overrides": { "cost": { "value": 68, "reason": "Playtest of January 2027" } }
   ```
 
+To try out coefficients, open the balance lab (`/balance`, linked in the footer). It shows every value that would
+change, and nothing is published. To adopt a draft:
+
+1. Raise its version on the page and export it.
+2. Replace `src/data/ruleset.json` with the exported file.
+3. Follow the steps below to review and accept the new values.
+
 List every game value that changes with respect to a git revision before committing:
 
 ```bash

@@ -17,6 +17,7 @@ import WikiArticlePage from './pages/WikiArticlePage';
 import { DisplaySettingsProvider } from './hooks/useDisplaySettings';
 
 const ArmyBuilderPage = lazy(() => import('./pages/ArmyBuilderPage'));
+const BalancePage = lazy(() => import('./pages/BalancePage'));
 const CompaniesPage = lazy(() => import('./pages/CompaniesPage'));
 const CompanyDetailPage = lazy(() => import('./pages/CompanyDetailPage'));
 
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
       { path: 'companies', element: <CompaniesPage /> },
       { path: 'companies/:companyId', element: <CompanyDetailPage /> },
       { path: 'company-editor', element: <Navigate to="/companies" replace /> },
+      { path: 'balance', element: <BalancePage /> },
       { path: 'campaign', element: <CampaignPage /> },
       { path: 'wiki', element: <WikiPage /> },
       { path: 'wiki/:articleId', element: <WikiArticlePage /> },
