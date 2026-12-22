@@ -6,6 +6,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { Army, ArmyNode } from '../../types/army';
 import type { FactionId } from '../../types/faction';
 import armyTypesData from '../../data/army-types/army-types.json';
+import { resolveUnitId } from './unit-ids';
 
 export const ARMIES_SCHEMA_VERSION = 3;
 
@@ -124,6 +125,9 @@ function normalizeArmy(army: Army): Army {
     ...army,
     faction: army.faction ?? defaults?.faction,
     pointBudget: army.pointBudget ?? DEFAULT_POINT_BUDGET,
+    nodes: army.nodes.map((node) => (
+      node.unitId === undefined ? node : { ...node, unitId: resolveUnitId(node.unitId) }
+    )),
   };
 }
 
@@ -190,7 +194,7 @@ export function migrateArmiesStore(raw: unknown): ArmiesStore {
   if (store._version === 1) {
     return {
       _version: ARMIES_SCHEMA_VERSION,
-      armies: store.armies.filter(isLegacyArmy).map(migrateLegacyArmy),
+      armies: store.armies.filter(isLegacyArmy).map(migrateLegacyArmy).map(normalizeArmy),
     };
   }
 
