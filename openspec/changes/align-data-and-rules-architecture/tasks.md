@@ -58,6 +58,6 @@
 
 ## 8. Loading and integration checks
 
-- [ ] 8.1 Load the rules, wiki and balance routes on demand; verify Asciidoctor is not in the main bundle and compare its size with the current 1.78 MB
-- [ ] 8.2 Run lint, tests and build, and go through every route in the browser in both languages; verify there are no console errors
-- [ ] 8.3 Load an army saved by 0.1.1 and one saved by the current version; verify units, points and notices are correct
+- [x] 8.1 Load the rules, wiki and balance routes on demand; verify Asciidoctor is not in the main bundle and compare its size with the current 1.78 MB
+- [x] 8.2 Run lint, tests and build, and go through every route in the browser in both languages; verify there are no console errors
+- [x] 8.3 Load an army saved by 0.1.1 and one saved by the current version; verify units, points and notices are correct

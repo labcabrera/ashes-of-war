@@ -103,3 +103,11 @@ Errors noticed and **not** changed, because they need a decision or a better sou
 - A duplicated list keeps the ruleset version of the original. The notice disappears after the first edit.
 - The open list is part of the page address.
 - The printable view has two buttons on screen, which are not printed.
+
+## 8. Loading and final checks
+
+- Rules, wiki and balance pages load on demand. The initial bundle went from 1.79 MB to 1.00 MB (514 to 301 kB
+  compressed). Most of the rest is the catalogue data, MUI and React.
+- Fixed while checking every page: fourteen rule chapters had no English title, and four of
+  them pointed to English files that do not exist, so they showed the source of the home page. They now show the
+  Spanish text, like the other untranslated ones.

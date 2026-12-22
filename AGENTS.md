@@ -97,8 +97,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   `titleKey` in both translation files.
 - Language fallback differs: rules use `files.en` when there is no `es`; wiki uses `files.es` when there is
   no `en`.
-- Spanish is the reference language for the rules. Many chapters have no English version, and some English
-  files listed in the index do not exist.
+- Spanish is the reference language for the rules. Chapters without an English version list the Spanish file as `en`.
 - Links starting with `/` inside AsciiDoc become client-side navigation (`src/utils/asciidoc.ts`,
   `useRouterLinks`).
 - The HTML is injected unsanitised, so only pass content from this repository to `convertToHtml`.

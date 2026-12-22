@@ -37,7 +37,7 @@
           "id": "towed-weapons",
           "titleKey": "rules.chapter.towedWeapons",
           "files": {
-            "en": "/content/rules/en/towed-weapons.adoc",
+            "en": "/content/rules/es/towed-weapons.adoc",
             "es": "/content/rules/es/towed-weapons.adoc"
           }
         }
@@ -87,7 +87,7 @@
           "id": "light-fire",
           "titleKey": "rules.chapter.lightFire",
           "files": {
-            "en": "/content/rules/en/light-fire.adoc",
+            "en": "/content/rules/es/light-fire.adoc",
             "es": "/content/rules/es/light-fire.adoc"
           }
         },
@@ -95,7 +95,7 @@
           "id": "heavyFire",
           "titleKey": "rules.chapter.heavyFire",
           "files": {
-            "en": "/content/rules/en/heavy-fire.adoc",
+            "en": "/content/rules/es/heavy-fire.adoc",
             "es": "/content/rules/es/heavy-fire.adoc"
           }
         },
@@ -103,7 +103,7 @@
           "id": "indirectFire",
           "titleKey": "rules.chapter.indirectFire",
           "files": {
-            "en": "/content/rules/en/indirect-fire.adoc",
+            "en": "/content/rules/es/indirect-fire.adoc",
             "es": "/content/rules/es/indirect-fire.adoc"
           }
         }

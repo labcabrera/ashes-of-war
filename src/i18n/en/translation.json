@@ -121,7 +121,21 @@
       "unitProfile": "Unit Profiles",
       "infantry": "Infantry",
       "vehicles": "Vehicles",
-      "discussions": "Discussions"
+      "discussions": "Discussions",
+      "towedWeapons": "Towed weapons",
+      "lightFire": "Light fire",
+      "heavyFire": "Heavy fire",
+      "indirectFire": "Indirect fire",
+      "round": "Game round",
+      "movement": "Movement",
+      "shooting": "Shooting",
+      "actions": "Actions",
+      "skills": "Skills",
+      "morale": "Morale",
+      "missions": "Missions",
+      "keywords": "Keywords",
+      "organization": "Organization and casualties",
+      "chainOfCommand": "Chain of command"
     }
   },
   "wiki": {

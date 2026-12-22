@@ -276,89 +276,91 @@ export default function CompanyStructure({ company }: { company: CompanyType }) 
   const supportRules = rulesByRole.support;
 
   return (
-    <Paper
-      variant="outlined"
-      sx={{
-        p: { xs: 1.5, md: 2.5 },
-        bgcolor: 'grey.100',
-        color: 'grey.900',
-        borderColor: 'grey.500',
-        overflowX: 'auto',
-      }}
-    >
-      <Box sx={{ minWidth: { xs: 820, lg: 1120 } }}>
-        <Box
-          sx={{
-            mb: 2,
-            py: 1,
-            px: 2,
-            bgcolor: 'grey.900',
-            color: 'common.white',
-            textAlign: 'center',
-            borderRadius: 0.75,
-          }}
-        >
-          <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            {company.name}
+    <CompanyIdContext.Provider value={company.id}>
+      <Paper
+        variant="outlined"
+        sx={{
+          p: { xs: 1.5, md: 2.5 },
+          bgcolor: 'grey.100',
+          color: 'grey.900',
+          borderColor: 'grey.500',
+          overflowX: 'auto',
+        }}
+      >
+        <Box sx={{ minWidth: { xs: 820, lg: 1120 } }}>
+          <Box
+            sx={{
+              mb: 2,
+              py: 1,
+              px: 2,
+              bgcolor: 'grey.900',
+              color: 'common.white',
+              textAlign: 'center',
+              borderRadius: 0.75,
+            }}
+          >
+            <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              {company.name}
+            </Typography>
+            <Typography variant="caption" sx={{ fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              {t(`units.types.${company.classification}`)}
+            </Typography>
+          </Box>
+
+          <Typography variant="body2" sx={{ mb: 2, textAlign: 'center', fontStyle: 'italic', color: 'grey.700' }}>
+            {t(`companies.catalogue.${company.id}.description`)}
           </Typography>
-          <Typography variant="caption" sx={{ fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-            {t(`units.types.${company.classification}`)}
-          </Typography>
-        </Box>
 
-        <Typography variant="body2" sx={{ mb: 2, textAlign: 'center', fontStyle: 'italic', color: 'grey.700' }}>
-          {t(`companies.catalogue.${company.id}.description`)}
-        </Typography>
+          <Box sx={{ pr: { xs: 0, md: 2 } }}>
+            <Stack spacing={1.5} sx={{ alignItems: 'stretch' }}>
+              <TreeLevel rules={hqRules} />
 
-        <Box sx={{ pr: { xs: 0, md: 2 } }}>
-          <Stack spacing={1.5} sx={{ alignItems: 'stretch' }}>
-            <TreeLevel rules={hqRules} />
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: { xs: '1fr', lg: supportRules.length > 0 ? 'minmax(0, 1fr) 220px' : '1fr' },
+                  alignItems: 'start',
+                  gap: 2,
+                }}
+              >
+                <Stack spacing={1.5}>
+                  {sectionRules.length > 0 && <SectionTree rules={sectionRules} />}
+                  {squadRules.length > 0 && <TreeLevel rules={squadRules} />}
+                </Stack>
 
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', lg: supportRules.length > 0 ? 'minmax(0, 1fr) 220px' : '1fr' },
-                alignItems: 'start',
-                gap: 2,
-              }}
-            >
-              <Stack spacing={1.5}>
-                {sectionRules.length > 0 && <SectionTree rules={sectionRules} />}
-                {squadRules.length > 0 && <TreeLevel rules={squadRules} />}
-              </Stack>
-
-              {supportRules.length > 0 && (
-                <Box
-                  sx={{
-                    position: { lg: 'sticky' },
-                    top: { lg: 86 },
-                    borderLeft: { lg: '3px solid' },
-                    borderLeftColor: { lg: 'grey.600' },
-                    pl: { lg: 1.5 },
-                  }}
-                >
+                {supportRules.length > 0 && (
                   <Box
                     sx={{
-                      mb: 1,
-                      py: 0.45,
-                      px: 1.25,
-                      bgcolor: 'grey.800',
-                      color: 'common.white',
-                      borderRadius: 0.75,
-                      width: '100%',
+                      position: { lg: 'sticky' },
+                      top: { lg: 86 },
+                      borderLeft: { lg: '3px solid' },
+                      borderLeftColor: { lg: 'grey.600' },
+                      pl: { lg: 1.5 },
                     }}
                   >
-                    <Typography variant="overline" sx={{ fontWeight: 900, letterSpacing: '0.12em' }}>
-                      {t('companies.roles.support')}
-                    </Typography>
+                    <Box
+                      sx={{
+                        mb: 1,
+                        py: 0.45,
+                        px: 1.25,
+                        bgcolor: 'grey.800',
+                        color: 'common.white',
+                        borderRadius: 0.75,
+                        width: '100%',
+                      }}
+                    >
+                      <Typography variant="overline" sx={{ fontWeight: 900, letterSpacing: '0.12em' }}>
+                        {t('companies.roles.support')}
+                      </Typography>
+                    </Box>
+                    <SupportRows rules={supportRules} />
                   </Box>
-                  <SupportRows rules={supportRules} />
-                </Box>
-              )}
-            </Box>
-          </Stack>
+                )}
+              </Box>
+            </Stack>
+          </Box>
         </Box>
-      </Box>
-    </Paper>
+      </Paper>
+    </CompanyIdContext.Provider>
   );
 }

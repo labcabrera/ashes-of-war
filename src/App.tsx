@@ -6,14 +6,11 @@ import { lazy } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import AppLayout from './components/layout/AppLayout';
 import HomePage from './pages/HomePage';
-import RulesChapterPage from './pages/RulesChapterPage';
 import UnitsPage from './pages/UnitsPage';
 import UnitFullPage from './pages/UnitFullPage';
 import UnitComparePage from './pages/UnitComparePage';
 import WeaponFullPage from './pages/WeaponFullPage';
 import CampaignPage from './pages/CampaignPage';
-import WikiPage from './pages/WikiPage';
-import WikiArticlePage from './pages/WikiArticlePage';
 import { DisplaySettingsProvider } from './hooks/useDisplaySettings';
 
 const ArmyBuilderPage = lazy(() => import('./pages/ArmyBuilderPage'));
@@ -21,6 +18,10 @@ const BalancePage = lazy(() => import('./pages/BalancePage'));
 const ArmyPrintPage = lazy(() => import('./pages/ArmyPrintPage'));
 const CompaniesPage = lazy(() => import('./pages/CompaniesPage'));
 const CompanyDetailPage = lazy(() => import('./pages/CompanyDetailPage'));
+// These load Asciidoctor, by far the largest dependency.
+const RulesChapterPage = lazy(() => import('./pages/RulesChapterPage'));
+const WikiPage = lazy(() => import('./pages/WikiPage'));
+const WikiArticlePage = lazy(() => import('./pages/WikiArticlePage'));
 
 const router = createBrowserRouter([
   {
