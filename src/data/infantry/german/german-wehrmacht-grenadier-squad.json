@@ -2,6 +2,9 @@
   "id": "german-wehrmacht-grenadier-squad",
   "name": "Wehrmacht Grenadier Squad",
   "type": "infantry",
+  "roles": [
+    "rifle"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

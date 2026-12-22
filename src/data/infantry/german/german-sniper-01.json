@@ -2,6 +2,9 @@
   "id": "german-sniper-01",
   "name": "Wehrmacht Sniper Team",
   "type": "infantry",
+  "roles": [
+    "sniper"
+  ],
   "faction": "german",
   "from": 1941,
   "to": 1945,

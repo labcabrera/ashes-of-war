@@ -5,11 +5,11 @@
 import type { CalculatedField } from './ruleset/calculated.ts';
 import type { MovementProfile, UnitWeapon } from './schema/unit.ts';
 import type { PenetrationValues, WeaponEntry, WeaponProfileEntry } from './schema/weapon.ts';
-import type { Facing, FactionId, ResourceKey, TowedType, VehicleType, WeaponType } from './schema/values.ts';
+import type { Facing, FactionId, ResourceKey, TowedType, UnitRole, VehicleType, WeaponType } from './schema/values.ts';
 
 export * from './schema/values.ts';
 export type { CalculatedField } from './ruleset/calculated.ts';
-export type { CompanyType, CompanyUnitRule } from './schema/organisation.ts';
+export type { CompanyGroup, CompanyRule, CompanySlot, CompanyType } from './schema/organisation.ts';
 export type { Ruleset } from './schema/ruleset.ts';
 export type {
   InfantryEntry,
@@ -51,6 +51,8 @@ interface BaseUnit {
   id: string;
   name: string;
   faction: FactionId;
+  /** Functions it can play in a company. */
+  roles?: UnitRole[];
   /** Years the unit was available, both inclusive. */
   from: number;
   to: number;

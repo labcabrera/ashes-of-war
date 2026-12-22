@@ -2,6 +2,9 @@
   "id": "soviet-union-sniper",
   "name": "Red Army Sniper",
   "type": "infantry",
+  "roles": [
+    "sniper"
+  ],
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,

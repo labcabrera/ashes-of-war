@@ -2,6 +2,9 @@
   "id": "german-panzerschreck-team",
   "name": "Panzerschreck Team",
   "type": "infantry",
+  "roles": [
+    "anti-tank"
+  ],
   "faction": "german",
   "from": 1943,
   "to": 1945,

@@ -2,6 +2,9 @@
   "id": "soviet-union-field-medic",
   "name": "Red Army Field Medic",
   "type": "infantry",
+  "roles": [
+    "medic"
+  ],
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,

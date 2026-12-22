@@ -2,6 +2,9 @@
   "id": "german-mg42-team",
   "name": "MG42 Team",
   "type": "infantry",
+  "roles": [
+    "machine-gun"
+  ],
   "faction": "german",
   "from": 1942,
   "to": 1945,

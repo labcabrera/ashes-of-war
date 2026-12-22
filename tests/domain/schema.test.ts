@@ -16,6 +16,7 @@ const infantry = {
   id: 'german-squad',
   name: 'Squad',
   type: 'infantry',
+  roles: ['command'],
   reviewedAt: undefined,
   game: { ...checks, cost: 11, hitPoints: 3, movement, members: 10, baseCount: 2, weapons: [{ id: 'gun', count: 1, type: 'normal' }] },
 };
@@ -55,7 +56,7 @@ const company = {
   name: 'Company',
   faction: 'german',
   classification: 'infantry',
-  rules: [{ id: 'hq', role: 'captain', unitType: 'infantry', unitId: 'german-squad', min: 1, max: 1 }],
+  rules: [{ id: 'hq', min: 1, max: 1, accepts: { roles: ['command'] } }],
 };
 
 const valid: CatalogueSource = {
@@ -68,6 +69,7 @@ const valid: CatalogueSource = {
 };
 const without = (value: object, key: string) => Object.fromEntries(Object.entries(value).filter(([k]) => k !== key));
 
+const companyWith = (rule: object) => ({ ...company, rules: [{ ...company.rules[0], ...rule }] });
 const errorsOf = (change: Partial<CatalogueSource>) => validateCatalogue({ ...valid, ...change });
 
 describe('catalogue schemas', () => {
@@ -89,15 +91,31 @@ describe('catalogue schemas', () => {
   it('reports every problem together', () => {
     const errors = errorsOf({
       towed: [{ ...towed, game: without(towed.game, 'cost') }],
-      companies: [{ ...company, rules: [{ ...company.rules[0], unitId: 'german-nobody' }] }],
+      companies: [companyWith({ accepts: { include: ['german-nobody', 'german-squad'] } })],
     });
 
     expect(errors).toEqual(
       expect.arrayContaining([
         'german-pak: game.cost is required because it is not calculated',
-        'german-company: rules refer to unknown unit "german-nobody"',
+        'german-company: slot "hq" refers to unknown unit "german-nobody"',
       ]),
     );
+  });
+
+  it('requires the role of infantry and a known role', () => {
+    expect(errorsOf({ infantry: [without(infantry, 'roles')], companies: [] })).toContainEqual(expect.stringMatching(/^german-squad: roles/));
+    expect(errorsOf({ infantry: [{ ...infantry, roles: ['cook'] }], companies: [] })).toContainEqual(expect.stringMatching(/^german-squad: roles.0/));
+  });
+
+  it.each([
+    ['a slot nobody can fill', { accepts: { roles: ['sniper'] } }, 'no unit fits slot "hq"'],
+    ['a rule that is neither slot nor group', { accepts: undefined }, 'must have either'],
+    ['a rule that is both', { children: [{ id: 'x', min: 1, max: 1, accepts: { types: ['tank'] } }] }, 'must have either'],
+    ['criteria with only exclusions', { accepts: { exclude: ['german-squad'] } }, 'must have roles, types or include'],
+    ['a minimum above the maximum', { min: 2 }, 'must not exceed'],
+    ['a repeated rule id', { accepts: undefined, children: [{ id: 'hq', min: 1, max: 1, accepts: { types: ['tank'] } }] }, 'is repeated'],
+  ])('rejects %s', (_, rule, message) => {
+    expect(errorsOf({ companies: [companyWith(rule)] })).toContainEqual(expect.stringContaining(message));
   });
 
   it('requires a source and a review date for historical data', () => {

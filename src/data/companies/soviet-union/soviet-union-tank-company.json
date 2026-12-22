@@ -1,0 +1,47 @@
+{
+  "id": "soviet-union-tank-company",
+  "name": "Tankovaya rota",
+  "faction": "soviet-union",
+  "classification": "tank",
+  "draft": true,
+  "rules": [
+    {
+      "id": "command-tank",
+      "min": 1,
+      "max": 1,
+      "accepts": {
+        "types": [
+          "tank"
+        ]
+      }
+    },
+    {
+      "id": "tank-platoons",
+      "min": 2,
+      "max": 3,
+      "children": [
+        {
+          "id": "platoon-tanks",
+          "min": 2,
+          "max": 3,
+          "accepts": {
+            "types": [
+              "tank"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "self-propelled-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "types": [
+          "assault-gun",
+          "tank-destroyer"
+        ]
+      }
+    }
+  ]
+}

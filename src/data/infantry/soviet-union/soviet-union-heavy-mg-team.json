@@ -2,6 +2,9 @@
   "id": "soviet-union-heavy-mg-team",
   "name": "Red Army Heavy MG Team",
   "type": "infantry",
+  "roles": [
+    "machine-gun"
+  ],
   "faction": "soviet-union",
   "from": 1941,
   "to": 1945,

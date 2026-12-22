@@ -2,6 +2,9 @@
   "id": "german-sd-kfz-234-2",
   "name": "Sd.Kfz. 234/2 Puma",
   "type": "mechanised",
+  "roles": [
+    "reconnaissance"
+  ],
   "faction": "german",
   "from": 1943,
   "to": 1945,

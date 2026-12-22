@@ -2,6 +2,9 @@
   "id": "german-wehrmacht-volksgrenadier-squad",
   "name": "Wehrmacht Volksgrenadier Squad",
   "type": "infantry",
+  "roles": [
+    "rifle"
+  ],
   "faction": "german",
   "from": 1944,
   "to": 1945,

@@ -64,8 +64,23 @@ export type WeaponType = (typeof WEAPON_TYPES)[number];
 export const WEAPON_MOUNTS = ['normal', 'turret', 'coaxial', 'hull'] as const;
 export type UnitWeaponMountType = (typeof WEAPON_MOUNTS)[number];
 
-export const COMPANY_SLOT_ROLES = ['captain', 'section', 'squad', 'support'] as const;
-export type CompanySlotRole = (typeof COMPANY_SLOT_ROLES)[number];
+/** Functions a unit can play in a company. Slots accept units by role; it never changes how a unit plays. */
+export const UNIT_ROLES = [
+  'command',
+  'rifle',
+  'assault',
+  'armoured-infantry',
+  'airborne',
+  'machine-gun',
+  'mortar',
+  'anti-tank',
+  'sniper',
+  'engineer',
+  'medic',
+  'reconnaissance',
+  'transport',
+] as const;
+export type UnitRole = (typeof UNIT_ROLES)[number];
 
 export const RESOURCE_KEYS = ['fuel', 'logistics', 'intelligence'] as const;
 export type ResourceKey = (typeof RESOURCE_KEYS)[number];

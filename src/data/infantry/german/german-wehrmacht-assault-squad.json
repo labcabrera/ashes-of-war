@@ -2,6 +2,9 @@
   "id": "german-wehrmacht-assault-squad",
   "name": "Wehrmacht Assault Squad",
   "type": "infantry",
+  "roles": [
+    "assault"
+  ],
   "faction": "german",
   "from": 1940,
   "to": 1945,

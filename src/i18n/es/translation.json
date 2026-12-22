@@ -342,6 +342,21 @@
       "penetration": "Mejor penetración",
       "ascending": "Ascendente",
       "descending": "Descendente"
+    },
+    "roles": {
+      "command": "Mando",
+      "rifle": "Fusileros",
+      "assault": "Asalto",
+      "armoured-infantry": "Infantería mecanizada",
+      "airborne": "Paracaidistas",
+      "machine-gun": "Ametralladora",
+      "mortar": "Mortero",
+      "anti-tank": "Anticarro portátil",
+      "sniper": "Francotirador",
+      "engineer": "Ingenieros",
+      "medic": "Sanitario",
+      "reconnaissance": "Reconocimiento",
+      "transport": "Transporte"
     }
   },
   "weapons": {
@@ -524,29 +539,71 @@
       "german-panzergrenadier-company": {
         "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega mando, escuadras de panzergranaderos y transporte opcional.",
         "slots": {
-          "company-hq": "Mando de compañía",
-          "company-command-stand": "Peana de mando de compañía",
-          "company-medic-stand": "Peana sanitaria",
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
+          "company-medic-stand": "Sanitario",
           "panzergrenadier-sections": "Sección de panzergranaderos",
-          "section-command-stand": "Peana de mando de sección",
+          "section-command-stand": "Mando de sección",
           "panzergrenadier-squad-group": "Escuadra",
           "panzergrenadier-squad": "Escuadra de panzergranaderos",
-          "squad-transport": "Transporte o semioruga de transporte",
-          "hmg-support": "Peanas de HMG",
-          "8cm-mortar-support": "Peanas de mortero de 8 cm",
-          "towed-anti-tank-support": "Equipo antitanque remolcado",
-          "towed-anti-aircraft-support": "Antiaéreo remolcado"
+          "squad-transport": "Transporte",
+          "hmg-support": "Ametralladora pesada",
+          "8cm-mortar-support": "Mortero",
+          "towed-anti-tank-support": "Cañón anticarro",
+          "towed-anti-aircraft-support": "Cañón antiaéreo"
         }
       },
       "german-infantry-company": {
-        "description": "Compañía de infantería alemana organizada alrededor de un mando de compañía, secciones de fusileros, escuadras de infantería y elementos de apoyo orgánico o agregado.",
+        "description": "Compañía de infantería alemana con un mando, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
           "company-hq": "Mando de compañía",
-          "rifle-sections": "Secciones de fusileros",
-          "rifle-squads": "Escuadras de fusileros",
-          "machine-gun-support": "Ametralladoras",
-          "anti-tank-support": "Cazacarros",
-          "artillery-support": "Artillería"
+          "rifle-sections": "Sección de fusileros",
+          "rifle-squads": "Escuadra de fusileros",
+          "machine-gun-support": "Ametralladora",
+          "mortar-support": "Mortero",
+          "anti-tank-team": "Equipo anticarro",
+          "anti-tank-support": "Cañón anticarro o cazacarros",
+          "artillery-support": "Artillería",
+          "company-medic": "Sanitario"
+        }
+      },
+      "german-tank-company": {
+        "description": "Compañía de carros alemana con un carro de mando, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro",
+          "reconnaissance-support": "Reconocimiento",
+          "anti-aircraft-support": "Antiaéreo autopropulsado"
+        }
+      },
+      "soviet-union-rifle-company": {
+        "description": "Compañía de fusileros soviética con dos o tres secciones y armas de apoyo. Todavía no tiene mando, porque el catálogo no incluye esa unidad.",
+        "slots": {
+          "rifle-platoons": "Sección de fusileros",
+          "rifle-squads": "Escuadra de fusileros",
+          "machine-gun-support": "Ametralladora",
+          "anti-tank-support": "Cañón anticarro",
+          "assault-support": "Escuadra de asalto",
+          "sniper-support": "Francotirador",
+          "company-medic": "Sanitario"
+        }
+      },
+      "soviet-union-tank-company": {
+        "description": "Compañía de carros soviética con un carro de mando, dos o tres secciones y un cañón autopropulsado de apoyo.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro",
+          "self-propelled-support": "Cañón de asalto o cazacarros"
+        }
+      },
+      "united-states-tank-company": {
+        "description": "Compañía de carros estadounidense con un carro de mando y dos o tres secciones.",
+        "slots": {
+          "command-tank": "Carro de mando",
+          "tank-platoons": "Sección de carros",
+          "platoon-tanks": "Carro"
         }
       }
     }

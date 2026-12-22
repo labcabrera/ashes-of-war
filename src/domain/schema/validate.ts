@@ -3,7 +3,8 @@
  * belongs to. Used by the tests; the application does not validate its bundled data.
  */
 import type { z } from 'zod';
-import { companySchema, type CompanyUnitRule } from './organisation.ts';
+import { slotsOf, unitFitsSlot } from '../army/slots.ts';
+import { companySchema, type CompanyRule } from './organisation.ts';
 import { rulesetSchema } from './ruleset.ts';
 import { infantryEntrySchema, towedEntrySchema, vehicleEntrySchema } from './unit.ts';
 import { weaponEntrySchema } from './weapon.ts';
@@ -28,7 +29,7 @@ export function schemaErrors(schema: z.ZodType, value: unknown, name: string): s
     : result.error.issues.map(({ path, message }) => `${name}: ${path.join('.') || '(entry)'} ${message}`);
 }
 
-const allRules = (rules: CompanyUnitRule[]): CompanyUnitRule[] =>
+const allRules = (rules: CompanyRule[]): CompanyRule[] =>
   rules.flatMap((rule) => [rule, ...allRules(rule.children ?? [])]);
 
 export function validateCatalogue(source: CatalogueSource): string[] {
@@ -66,10 +67,17 @@ export function validateCatalogue(source: CatalogueSource): string[] {
   }
   for (const company of companies) {
     const slotIds = new Set<string>();
-    for (const { id, unitId } of allRules(company.rules)) {
+    for (const { id } of allRules(company.rules)) {
       if (slotIds.has(id)) errors.push(`${company.id}: rule id "${id}" is repeated`);
       slotIds.add(id);
-      if (unitId && !unitIds.has(unitId)) errors.push(`${company.id}: rules refer to unknown unit "${unitId}"`);
+    }
+    for (const slot of slotsOf(company.rules)) {
+      for (const unitId of [...(slot.accepts.include ?? []), ...(slot.accepts.exclude ?? [])]) {
+        if (!unitIds.has(unitId)) errors.push(`${company.id}: slot "${slot.id}" refers to unknown unit "${unitId}"`);
+      }
+      if (!units.some((unit) => unitFitsSlot(unit, slot, company.faction))) {
+        errors.push(`${company.id}: no unit fits slot "${slot.id}"`);
+      }
     }
   }
   return errors;

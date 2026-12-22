@@ -119,6 +119,16 @@ After reviewing the changes, accept them with:
 pnpm run test:run -u
 ```
 
+### Companies
+
+A company type (`src/data/companies/<faction>/`) is made of groups and slots, mandatory up to `min` and optional up to
+`max`. A slot does not list units: it says which roles or types it accepts, and any unit of the faction that has them fits.
+
+- To make a new unit available to companies, give it its `roles`. No company needs to change.
+- `tests/fixtures/company-slots.txt` lists the units that fit each slot. Update it with `pnpm run test:run -u` and review
+  the diff.
+- Company names and slot names are in both `translation.json` files, under `companies.catalogue`.
+
 ## Architecture Notes
 
 Ashes of War is intentionally frontend-only.

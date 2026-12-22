@@ -342,6 +342,21 @@
       "penetration": "Best penetration",
       "ascending": "Ascending",
       "descending": "Descending"
+    },
+    "roles": {
+      "command": "Command",
+      "rifle": "Rifle infantry",
+      "assault": "Assault infantry",
+      "armoured-infantry": "Armoured infantry",
+      "airborne": "Airborne infantry",
+      "machine-gun": "Machine gun",
+      "mortar": "Mortar",
+      "anti-tank": "Infantry anti-tank",
+      "sniper": "Sniper",
+      "engineer": "Engineers",
+      "medic": "Medic",
+      "reconnaissance": "Reconnaissance",
+      "transport": "Transport"
     }
   },
   "weapons": {
@@ -525,28 +540,70 @@
         "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields a headquarters, panzergrenadier squads and optional transport.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command stand",
-          "company-medic-stand": "Medic stand",
+          "company-command-stand": "Company command",
+          "company-medic-stand": "Medic",
           "panzergrenadier-sections": "Panzergrenadier platoon",
-          "section-command-stand": "Platoon command stand",
+          "section-command-stand": "Platoon command",
           "panzergrenadier-squad-group": "Squad",
           "panzergrenadier-squad": "Panzergrenadier squad",
-          "squad-transport": "Transport or half-track",
-          "hmg-support": "HMG stands",
-          "8cm-mortar-support": "8 cm mortar stands",
-          "towed-anti-tank-support": "Towed anti-tank gun",
-          "towed-anti-aircraft-support": "Towed anti-aircraft gun"
+          "squad-transport": "Transport",
+          "hmg-support": "Heavy machine gun",
+          "8cm-mortar-support": "Mortar",
+          "towed-anti-tank-support": "Anti-tank gun",
+          "towed-anti-aircraft-support": "Anti-aircraft gun"
         }
       },
       "german-infantry-company": {
-        "description": "German infantry company built around a company headquarters, rifle platoons, infantry squads and organic or attached support.",
+        "description": "German infantry company with a headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "rifle-sections": "Rifle platoons",
-          "rifle-squads": "Rifle squads",
-          "machine-gun-support": "Machine guns",
-          "anti-tank-support": "Tank destroyers",
-          "artillery-support": "Artillery"
+          "rifle-sections": "Rifle platoon",
+          "rifle-squads": "Rifle squad",
+          "machine-gun-support": "Machine gun",
+          "mortar-support": "Mortar",
+          "anti-tank-team": "Anti-tank team",
+          "anti-tank-support": "Anti-tank gun or tank destroyer",
+          "artillery-support": "Artillery",
+          "company-medic": "Medic"
+        }
+      },
+      "german-tank-company": {
+        "description": "German tank company with a command tank, two or three platoons, and reconnaissance and anti-aircraft support.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank",
+          "reconnaissance-support": "Reconnaissance",
+          "anti-aircraft-support": "Self-propelled anti-aircraft gun"
+        }
+      },
+      "soviet-union-rifle-company": {
+        "description": "Soviet rifle company with two or three platoons and support weapons. It has no headquarters yet, because the catalogue does not include that unit.",
+        "slots": {
+          "rifle-platoons": "Rifle platoon",
+          "rifle-squads": "Rifle squad",
+          "machine-gun-support": "Machine gun",
+          "anti-tank-support": "Anti-tank gun",
+          "assault-support": "Assault squad",
+          "sniper-support": "Sniper",
+          "company-medic": "Medic"
+        }
+      },
+      "soviet-union-tank-company": {
+        "description": "Soviet tank company with a command tank, two or three platoons and a supporting self-propelled gun.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank",
+          "self-propelled-support": "Assault gun or tank destroyer"
+        }
+      },
+      "united-states-tank-company": {
+        "description": "US tank company with a command tank and two or three platoons.",
+        "slots": {
+          "command-tank": "Command tank",
+          "tank-platoons": "Tank platoon",
+          "platoon-tanks": "Tank"
         }
       }
     }

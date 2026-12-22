@@ -2,13 +2,13 @@
 
 ## 1. Roles and company data
 
-- [ ] 1.1 Add the closed list of roles and `roles` to the unit schema, required for infantry; verify with schema tests
-- [ ] 1.2 Tag the units as in the design table; verify that the catalogue validates and no game value changes
-- [ ] 1.3 Replace the company rule schema with groups and slots with `accepts`, plus `draft`; test invalid combinations
-- [ ] 1.4 Add the matching of units and slots to the domain; test roles, types, both, include, exclude and faction
-- [ ] 1.5 Convert the two German companies and add the four new examples with English and Spanish texts; verify that validation passes
-- [ ] 1.6 Add the slot-to-units fixture and the checks for empty slots and unknown ids; verify that each check fails with a bad entry
-- [ ] 1.7 Document roles and companies in `AGENTS.md` and `README.md`; verify the documented commands
+- [x] 1.1 Add the closed list of roles and `roles` to the unit schema, required for infantry; verify with schema tests
+- [x] 1.2 Tag the units as in the design table; verify that the catalogue validates and no game value changes
+- [x] 1.3 Replace the company rule schema with groups and slots with `accepts`, plus `draft`; test invalid combinations
+- [x] 1.4 Add the matching of units and slots to the domain; test roles, types, both, include, exclude and faction
+- [x] 1.5 Convert the two German companies and add the four new examples with English and Spanish texts; verify that validation passes
+- [x] 1.6 Add the slot-to-units fixture and the checks for empty slots and unknown ids; verify that each check fails with a bad entry
+- [x] 1.7 Document roles and companies in `AGENTS.md` and `README.md`; verify the documented commands
 
 ## 2. List model and conversion
 

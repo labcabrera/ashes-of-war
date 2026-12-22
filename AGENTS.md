@@ -66,6 +66,11 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `tests/data` validates every entry and compares the game values with `tests/fixtures/catalogue-values.txt`.
   Review that diff before accepting it with `pnpm run test:run -u`.
 - After changing the ruleset, raise its `version`.
+- `roles` say what a unit can do in a company and never change how it plays; rules go in `keywords`. The list of roles
+  is `UNIT_ROLES`. Infantry must have at least one.
+- Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
+  only for exceptions. `draft` marks companies the owner has not reviewed.
+- `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.
 - Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
   hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
@@ -80,16 +85,23 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 ## Saved armies
 
 - Key `aow:armies`. `src/hooks/useArmyList.ts` reads and writes it; the logic is in `src/domain/army`: `store`
-  (versions and migrations), `edit` (changes), `budget` (limits) and `company` (slot checks).
+  (versions), `arrange` (conversion to the current structure), `edit` (changes), `budget` (limits), `company` (structure
+  and problems) and `slots` (which units fit).
 - An army is a flat list of nodes linked by `parentId`: exactly one `army` root, no cycles, and `unit` nodes never
-  have children.
+  have children. The structure is army > company > groups > unit.
+- A company without `companyTypeId` is a free company, without slots. A `free` list has exactly one; a list of
+  `companies` can have any number of both kinds.
+- In a company with a type, groups and units store the `slotId` of their rule and each unit takes one place
+  (quantity 1). Free companies use quantities.
+- `arrangeArmy` runs on every load: it adds missing mandatory groups and moves units without a place to another slot or
+  to an "Unassigned" free company. It must never lose a unit or change the points.
 - `migrateArmiesStore` handles both stored data and imported `.aow.json` files. Armies it cannot read are kept in
   `unreadable`, and data of an unknown version blocks saving, until the user discards them. Never drop either.
 - Any change to the persisted shape needs a bump of `ARMIES_SCHEMA_VERSION`, a migration from every earlier
   version, and a test. Tightening `isArmy` or `isNode` can make armies that are valid today unreadable.
 - `normalizeArmy` and `normalizeNode` copy known fields only: add new fields there or they are lost on load.
-- Units store the `slotId` of their company type. Renaming a published company id or slot id breaks that link.
-- Limits and company checks only warn. They never prevent saving.
+- Renaming a published company id leaves its units without structure; renaming a slot id moves them elsewhere.
+- Limits and company problems only inform. They never prevent saving.
 
 ## Text and content
 

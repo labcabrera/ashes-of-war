@@ -2,6 +2,9 @@
   "id": "german-fallschirmjager",
   "name": "Fallschirmjäger Squad",
   "type": "infantry",
+  "roles": [
+    "airborne"
+  ],
   "faction": "german",
   "from": 1940,
   "to": 1944,

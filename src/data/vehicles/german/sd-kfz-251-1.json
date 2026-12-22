@@ -2,6 +2,9 @@
   "id": "german-sd-kfz-251-1",
   "name": "Sd.Kfz. 251/1",
   "type": "mechanised",
+  "roles": [
+    "transport"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,

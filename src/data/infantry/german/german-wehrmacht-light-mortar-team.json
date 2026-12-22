@@ -2,6 +2,9 @@
   "id": "german-wehrmacht-light-mortar-team",
   "name": "Wehrmacht Light Mortar Team",
   "type": "infantry",
+  "roles": [
+    "mortar"
+  ],
   "faction": "german",
   "from": 1939,
   "to": 1945,
