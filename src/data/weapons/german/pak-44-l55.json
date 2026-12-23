@@ -1,0 +1,78 @@
+{
+  "id": "german-pak-44-l55",
+  "name": "12.8 cm PaK 44 L/55",
+  "type": "hard",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-12-23",
+  "historical": {
+    "caliberMM": 128,
+    "barrelLength": "L/55",
+    "mounting": [
+      "casemate"
+    ],
+    "muzzleVelocityMps": {
+      "apcbc": 845
+    },
+    "typicalAmmunition": [
+      "APCBC PzGr. 43",
+      "HE"
+    ],
+    "sourceUrl": "https://wikitanks.com/index.php?title=Jagdtiger",
+    "sourceNotes": "High explosive shell of 28 kg: https://en.wikipedia.org/wiki/12.8_cm_Pak_44, which also gives 950 m/s and more penetration for the PzGr. 43 with the heavy charge.",
+    "notes": "Gun of the Jagdtiger, with projectile and charge loaded apart. Also known as PaK 80.",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 43",
+        "projectileWeightKg": 28.3,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 187
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 178
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 167
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 157
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 148
+          }
+        ]
+      }
+    }
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "apcbc",
+        "name": "APCBC",
+        "shots": 1,
+        "ballistic": 3,
+        "rangeModifier": "50/20/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 3,
+        "rangeModifier": "50/20/-1",
+        "armourPenetration": 4,
+        "suppressionModifier": -4,
+        "characteristics": [
+          "area-8"
+        ]
+      }
+    ]
+  }
+}

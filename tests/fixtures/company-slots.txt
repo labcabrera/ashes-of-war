@@ -7,6 +7,7 @@ german-infantry-company anti-tank-support german-ferdinand
 german-infantry-company anti-tank-support german-jagdpanther
 german-infantry-company anti-tank-support german-jagdpanzer-38t
 german-infantry-company anti-tank-support german-jagdpanzer-iv
+german-infantry-company anti-tank-support german-jagdtiger
 german-infantry-company anti-tank-support german-marder-i
 german-infantry-company anti-tank-support german-marder-ii
 german-infantry-company anti-tank-support german-marder-iii

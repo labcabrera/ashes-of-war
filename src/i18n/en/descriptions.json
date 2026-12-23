@@ -64,7 +64,8 @@
     "united-states-m7-priest": "The M7 Priest carried a 105 mm howitzer on the chassis of a medium tank, so that artillery could keep up with the armored divisions. The British named it after its pulpit-like machine gun mount.",
     "united-states-m8-greyhound": "The M8 Greyhound was the main American armoured car. Fast on roads and with a 37 mm gun, it carried out reconnaissance for the cavalry units from 1943. Its floor was vulnerable to mines. 8,523 were built.",
     "united-states-57mm-m1": "The 57 mm M1 was the American version of the British 6-pounder. It replaced the 37 mm gun in the infantry and could stop medium tanks, but not the front of the Panther. 15,637 were built.",
-    "united-states-105mm-m101": "The M101, known during the war as the M2A1, was the standard field howitzer of the American divisions. Its range of more than 11 km and its supply of shells made it one of the most feared weapons of the US Army."
+    "united-states-105mm-m101": "The M101, known during the war as the M2A1, was the standard field howitzer of the American divisions. Its range of more than 11 km and its supply of shells made it one of the most feared weapons of the US Army.",
+    "german-jagdtiger": "The Jagdtiger was the heaviest armoured vehicle built in series during the war: a casemate with 250 mm of frontal armour and a 128 mm gun on the lengthened chassis of the Tiger II. Hardly any Allied tank could face it from the front, but its 71 tonnes were too much for the engine and the transmission, and breakdowns were constant. About 85 were built in 1944 and 1945, for two heavy tank destroyer battalions."
   },
   "weapons": {
     "soviet-union-mosin-nagant-m1891-30": "The Mosin–Nagant M1891/30 was the standard Soviet bolt-action rifle, rugged, simple, and produced in enormous numbers.",
@@ -97,6 +98,7 @@
     "united-states-3-inch-m7": "High-velocity gun of the M10 tank destroyer.",
     "united-states-90mm-m3": "Gun of the M36, derived from an anti-aircraft gun and able to face the heaviest German tanks.",
     "united-states-105mm-m2a1": "Standard American field howitzer, towed or mounted on the M7 Priest.",
-    "united-states-57mm-m1": "American version of the British 6-pounder anti-tank gun."
+    "united-states-57mm-m1": "American version of the British 6-pounder anti-tank gun.",
+    "german-pak-44-l55": "128 mm gun of the Jagdtiger, able to destroy any Allied tank at long range. Its shell and charge were loaded apart, so the crew had two loaders."
   }
 }

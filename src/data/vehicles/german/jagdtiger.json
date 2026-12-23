@@ -1,0 +1,70 @@
+{
+  "id": "german-jagdtiger",
+  "name": "Jagdtiger",
+  "type": "tank-destroyer",
+  "faction": "german",
+  "from": 1944,
+  "to": 1945,
+  "reviewedAt": "2026-12-23",
+  "historical": {
+    "manufacturer": "Nibelungenwerk",
+    "modelFamily": "Tiger II",
+    "crew": 6,
+    "combatWeightTons": 71.7,
+    "engine": "Maybach HL 230 P30, 700 PS",
+    "unitsBuilt": 85,
+    "productionStart": 1944,
+    "productionEnd": 1945,
+    "speedKmh": {
+      "road": 34,
+      "offRoad": 17
+    },
+    "armor": {
+      "front": {
+        "thicknessMM": 250,
+        "inclinationDeg": 15
+      },
+      "side": {
+        "thicknessMM": 80,
+        "inclinationDeg": 25
+      },
+      "rear": {
+        "thicknessMM": 80,
+        "inclinationDeg": 25
+      },
+      "exposed": {
+        "thicknessMM": 40,
+        "inclinationDeg": 0,
+        "notes": "Hull and casemate roof."
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=Jagdtiger",
+    "sourceNotes": "Road speed of the summary of WikiTanks, which https://en.wikipedia.org/wiki/Jagdtiger also gives: the 35-42 km/h of its mobility table repeat those of the Tiger II. Off-road speed of the Tiger II, with the same engine and chassis, inside the 14-30 km/h of WikiTanks. About 85 were built. The sustained march speed is not known."
+  },
+  "game": {
+    "resourceCosts": {
+      "fuel": 16,
+      "logistics": 15
+    },
+    "weapons": [
+      {
+        "id": "german-pak-44-l55",
+        "count": 1,
+        "type": "hull"
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 2,
+        "type": "hull"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "low-reliability",
+      "rare"
+    ],
+    "resilience": 3,
+    "recover": 3,
+    "morale": 4
+  }
+}

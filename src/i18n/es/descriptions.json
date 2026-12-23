@@ -105,7 +105,8 @@
     "united-states-m7-priest": "El M7 Priest llevaba un obús de 105 mm sobre el chasis de un carro medio, para que la artillería pudiera seguir a las divisiones acorazadas. Los británicos le dieron su nombre por el puesto de la ametralladora, parecido a un púlpito.",
     "united-states-m8-greyhound": "El M8 Greyhound fue el principal automóvil blindado estadounidense. Rápido en carretera y con un cañón de 37 mm, realizó el reconocimiento de las unidades de caballería desde 1943. Su suelo era vulnerable a las minas. Se fabricaron 8.523.",
     "united-states-57mm-m1": "El M1 de 57 mm era la versión estadounidense del 6 libras británico. Sustituyó al cañón de 37 mm en la infantería y podía detener carros medios, pero no el frontal del Panther. Se fabricaron 15.637.",
-    "united-states-105mm-m101": "El M101, conocido durante la guerra como M2A1, era el obús de campaña estándar de las divisiones estadounidenses. Su alcance de más de 11 km y su abundante munición lo convirtieron en una de las armas más temidas del Ejército de Estados Unidos."
+    "united-states-105mm-m101": "El M101, conocido durante la guerra como M2A1, era el obús de campaña estándar de las divisiones estadounidenses. Su alcance de más de 11 km y su abundante munición lo convirtieron en una de las armas más temidas del Ejército de Estados Unidos.",
+    "german-jagdtiger": "El Jagdtiger fue el blindado más pesado fabricado en serie durante la guerra: una casamata con 250 mm de blindaje frontal y un cañón de 128 mm sobre el chasis alargado del Tiger II. Casi ningún carro aliado podía hacerle frente de cara, pero sus 71 toneladas eran demasiado para el motor y la transmisión, y las averías eran constantes. Se fabricaron unos 85 entre 1944 y 1945, para dos batallones de cazacarros pesados."
   },
   "weapons": {
     "soviet-union-mosin-nagant-m1891-30": "El Mosin–Nagant M1891/30 fue el fusil de cerrojo estándar soviético: robusto, sencillo y producido en cantidades enormes.",
@@ -138,6 +139,7 @@
     "united-states-3-inch-m7": "Cañón de alta velocidad del cazacarros M10.",
     "united-states-90mm-m3": "Cañón del M36, derivado de una pieza antiaérea y capaz de enfrentarse a los carros alemanes más pesados.",
     "united-states-105mm-m2a1": "Obús de campaña estándar estadounidense, remolcado o montado en el M7 Priest.",
-    "united-states-57mm-m1": "Versión estadounidense del cañón anticarro británico de 6 libras."
+    "united-states-57mm-m1": "Versión estadounidense del cañón anticarro británico de 6 libras.",
+    "german-pak-44-l55": "Cañón de 128 mm del Jagdtiger, capaz de destruir cualquier carro aliado a larga distancia. El proyectil y la carga se cargaban por separado, así que la tripulación llevaba dos cargadores."
   }
 }
