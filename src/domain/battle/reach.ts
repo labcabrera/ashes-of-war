@@ -1,0 +1,162 @@
+/**
+ * Everywhere a unit can go with a movement, and the way there. It goes round what stops it and takes the ground that
+ * costs less. The rules are still those of `walk`: this only looks for paths.
+ */
+import { centreOf, terrainAt } from '../map/geometry.ts';
+import { isLine, type Point } from '../map/types.ts';
+import type { Pace } from '../types.ts';
+import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, profileOf, unitsUnder, type Placed } from './field.ts';
+import type { Battle, BattleRules } from './types.ts';
+
+/** Inches between the points that are tried. */
+export const REACH_STEP = 0.5;
+/** Inches between the places where the ground is looked at. */
+const SAMPLE = 0.25;
+/** A place this far out of reach counts as the nearest one that can be reached. */
+const SNAP = 1;
+/** Units farther away never overlap. */
+const NEAR = 3;
+const BUCKETS = 500;
+
+export interface Reach {
+  /** Points of the grid on each axis. */
+  columns: number;
+  rows: number;
+  /** Share of the movement that is used to get to each point, over 1 when it is too far. */
+  used: Float64Array;
+  /** Whether the unit is allowed to end at a point, given its state. */
+  mayEnd: (point: Point) => boolean;
+  /** Points to go through to a place, or nothing when it cannot be reached. */
+  routeTo: (place: Point) => Point[] | undefined;
+}
+
+export function reachOf(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace): Reach {
+  const { width, height } = battle.map;
+  const speeds = profileOf(unit, rules).movement[pace];
+  const columns = Math.floor(width / REACH_STEP) + 1;
+  const rows = Math.floor(height / REACH_STEP) + 1;
+
+  // A circle around each element saves most of the checks.
+  const elements = elementsOf(battle, rules).map((element) => {
+    const centre = centreOf(element);
+    const radius = isLine(element)
+      ? Math.max(...element.points.map((point) => distanceBetween(point, centre))) + element.width / 2
+      : Math.hypot(element.width, element.height) / 2;
+    return { element, centre, radius };
+  });
+  const speedAt = (point: Point) => {
+    const near = elements.filter(({ centre, radius }) => distanceBetween(centre, point) <= radius).map(({ element }) => element);
+    const { movement } = terrainAt({ elements: near }, point, rules.terrain);
+    return movement === 'impassable' ? 0 : speeds[movement];
+  };
+  /** Remembers a value for each place of a grid of samples. */
+  const remember = (offset: number) => {
+    const across = Math.ceil(width / SAMPLE) + 2;
+    const values = new Float64Array(across * (Math.ceil(height / SAMPLE) + 2)).fill(-1);
+    return (column: number, row: number) => {
+      const index = row * across + column;
+      if (values[index]! < 0) values[index] = speedAt({ x: (column + offset) * SAMPLE, y: (row + offset) * SAMPLE });
+      return values[index]!;
+    };
+  };
+  const [middle, corner] = [remember(0.5), remember(0)];
+
+  /** Speed at a place. It keeps a little away from what cannot be crossed, except where the unit already is. */
+  function speedNear(x: number, y: number): number {
+    const [column, row] = [Math.floor(x / SAMPLE), Math.floor(y / SAMPLE)];
+    if (Math.hypot(x - unit.at.x, y - unit.at.y) < 2 * SAMPLE) return speedAt({ x, y });
+    const isClear = corner(column, row) && corner(column + 1, row) && corner(column, row + 1) && corner(column + 1, row + 1);
+    return isClear ? middle(column, row) : 0;
+  }
+
+  const enemies = battle.units.filter((other) => isPlaced(other) && other.side !== unit.side) as Placed[];
+  const onlyEnemies = { ...battle, units: enemies };
+
+  /** Share of the movement that a straight line uses. */
+  function costOf(from: Point, to: Point): number {
+    const length = distanceBetween(from, to);
+    if (length === 0) return 0;
+    const parts = Math.ceil(length / SAMPLE);
+    const [dx, dy] = [(to.x - from.x) / parts, (to.y - from.y) / parts];
+    let cost = 0;
+    for (let part = 0; part < parts; part += 1) {
+      const speed = speedNear(from.x + dx * (part + 0.5), from.y + dy * (part + 0.5));
+      if (speed === 0) return Infinity;
+      cost += length / parts / speed;
+      const [x, y] = [from.x + dx * (part + 1), from.y + dy * (part + 1)];
+      const isNear = enemies.some(({ at }) => Math.abs(at.x - x) < NEAR && Math.abs(at.y - y) < NEAR);
+      if (isNear && unitsUnder(onlyEnemies, rules, unit, { x, y }, bearing(from, to)).length > 0) return Infinity;
+    }
+    return cost;
+  }
+
+  const used = new Float64Array(columns * rows).fill(Infinity);
+  /** Where the last straight line to each point starts: another point, or -1 for the place of the unit. */
+  const origin = new Int32Array(columns * rows).fill(-1);
+  const pointAt = (index: number): Point =>
+    index < 0 ? unit.at : { x: (index % columns) * REACH_STEP, y: Math.floor(index / columns) * REACH_STEP };
+  const usedAt = (index: number) => (index < 0 ? 0 : used[index]!);
+
+  function around({ x, y }: Point): number[] {
+    const [column, row] = [Math.round(x / REACH_STEP), Math.round(y / REACH_STEP)];
+    const found: number[] = [];
+    for (let j = Math.max(0, row - 1); j <= Math.min(rows - 1, row + 1); j += 1) {
+      for (let i = Math.max(0, column - 1); i <= Math.min(columns - 1, column + 1); i += 1) found.push(j * columns + i);
+    }
+    return found;
+  }
+
+  /** Points still to be followed, by what they use: the cheapest ones go first. */
+  const queue: number[][] = Array.from({ length: BUCKETS + 1 }, () => []);
+  const fastest = Math.max(...Object.values(speeds));
+  function improve(index: number, from: number) {
+    // Most lines need not be followed: they are already known, or too long even on the best ground.
+    const least = usedAt(from) + distanceBetween(pointAt(from), pointAt(index)) / fastest;
+    if (least >= used[index]! - 1e-9 || (origin[index] === from && used[index]! < Infinity)) return;
+    const cost = usedAt(from) + costOf(pointAt(from), pointAt(index));
+    if (cost >= used[index]! - 1e-9) return;
+    used[index] = cost;
+    origin[index] = from;
+    if (cost <= 1) queue[Math.floor(cost * BUCKETS)]!.push(index);
+  }
+  for (const index of around(unit.at)) improve(index, -1);
+  for (const bucket of queue) {
+    // More points can be added to it meanwhile.
+    for (const index of bucket) {
+      for (const next of around(pointAt(index))) {
+        if (used[next]! <= used[index]!) continue;
+        // Straight from the last turn when possible, so that paths have few of them.
+        improve(next, origin[index]!);
+        improve(next, index);
+      }
+    }
+  }
+
+  function pointsTo(index: number): Point[] {
+    const points: Point[] = [];
+    for (let at = index; at >= 0; at = origin[at]!) points.unshift(pointAt(at));
+    return points;
+  }
+
+  function routeTo(place: Point): Point[] | undefined {
+    if (place.x >= 0 && place.y >= 0 && place.x <= width && place.y <= height) {
+      const near = around(place).filter((index) => used[index]! <= 1);
+      let best = { cost: 1, from: undefined as number | undefined };
+      for (const from of new Set([...near.map((index) => origin[index]!), ...near])) {
+        const cost = usedAt(from) + costOf(pointAt(from), place);
+        // The first ones make fewer turns.
+        if (cost < best.cost - (best.from === undefined ? 0 : 0.005)) best = { cost, from };
+      }
+      if (best.from !== undefined) return [...pointsTo(best.from), place];
+    }
+    let nearest: { index: number; distance: number } | undefined;
+    used.forEach((cost, index) => {
+      if (cost > 1) return;
+      const distance = distanceBetween(pointAt(index), place);
+      if (distance <= SNAP && distance < (nearest?.distance ?? Infinity)) nearest = { index, distance };
+    });
+    return nearest && pointsTo(nearest.index);
+  }
+
+  return { columns, rows, used, routeTo, mayEnd: closerCheck(battle, rules, unit) };
+}

@@ -160,11 +160,11 @@ export function impactOn(target: Placed, from: Point, rules: BattleRules, at: Po
   return { facing: isEnd ? (x >= 0 ? 'front' : 'rear') : 'side', angle };
 }
 
-/** Units without the will or the order to attack cannot come closer to the enemies they see. */
-function comesCloser(battle: Battle, rules: BattleRules, unit: Placed, to: Point): boolean {
-  return battle.units.some((enemy) =>
-    isPlaced(enemy) && enemy.side !== unit.side && !sightBlocker(battle, rules, unit.at, enemy.at)
-      && distanceBetween(to, enemy.at) < distanceBetween(unit.at, enemy.at) - 0.01);
+/** Where a unit may end: without the will or the order to attack, it cannot come closer to the enemies it sees. */
+export function closerCheck(battle: Battle, rules: BattleRules, unit: Placed): (to: Point) => boolean {
+  if (!unit.shaken && unit.disorder < MAX_DISORDER) return () => true;
+  const seen = battle.units.filter(isPlaced).filter((enemy) => enemy.side !== unit.side && !sightBlocker(battle, rules, unit.at, enemy.at));
+  return (to) => seen.every((enemy) => distanceBetween(to, enemy.at) >= distanceBetween(unit.at, enemy.at) - 0.01);
 }
 
 /** Why a unit cannot move at a pace. */
@@ -183,6 +183,6 @@ export function planMove(battle: Battle, rules: BattleRules, unit: Placed, pace:
   }
   const last = result.steps[result.steps.length - 2] ?? unit.at;
   if (unitsUnder(battle, rules, unit, result.end, angle ?? bearing(last, result.end)).length > 0) return { reason: 'occupied' };
-  if ((unit.shaken || unit.disorder >= MAX_DISORDER) && comesCloser(battle, rules, unit, result.end)) return { reason: 'closer' };
+  if (!closerCheck(battle, rules, unit)(result.end)) return { reason: 'closer' };
   return result;
 }

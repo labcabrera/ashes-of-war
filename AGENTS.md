@@ -141,6 +141,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `force` has who takes part and the deployment, `field` movement, sight, cover and sides, and `fire` the shots.
 - Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
   exchanged so that the first one is always that of side A.
+- `reach.ts` finds where a unit can go and the way there, for the zone and for dragging. It only looks for paths: `walk` and `planMove`
+  decide the movement. If one of them changes what stops or slows a unit, change the search too.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
 - `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.

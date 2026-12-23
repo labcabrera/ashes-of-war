@@ -161,7 +161,9 @@ test.describe('on a large screen', () => {
     await page.goto('/battles/b1');
     await press(page, [20, 10]);
     await press(page, [22, 13]);
+    await page.keyboard.down('Shift');
     await press(page, [24, 13]);
+    await page.keyboard.up('Shift');
     await expect(page.getByText(/^Goes 5\.\d" and uses/)).toBeVisible();
     await page.getByRole('button', { name: 'Move', exact: true }).click();
     await expect.poll(async () => Math.round((await storedUnit(page, '0-1')).at.x)).toBe(24);
@@ -170,13 +172,65 @@ test.describe('on a large screen', () => {
     await expect.poll(async () => (await storedUnit(page, '0-1')).at).toEqual({ x: 20, y: 10 });
     await expect(log(page).getByText('Nothing has happened yet.')).toBeVisible();
 
-    // Farther than it can go, it stops where it can.
     await press(page, [20, 40]);
-    await expect(page.getByText('It cannot go further.')).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'It cannot get there.' })).toBeVisible();
     await press(page, [50, 10]);
     await press(page, [50, 30]);
     await expect(page.getByRole('button', { name: 'Dash' })).toBeDisabled();
     await expect(page.getByText('A vehicle that did not move in its last turn cannot dash.')).toBeVisible();
+  });
+
+  test('a unit shows its zone and its rules, and is dragged round a building', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('0-2', GRENADIERS!, [50, 10]), piece('1-1', T34!, [60, 45])], {
+      map: { ...river, name: 'Empty', savedAt: '', elements: [{ id: 'h', kind: 'building', x: 24, y: 10, width: 3, height: 3, angle: 0 }] },
+    });
+    await page.goto('/battles/b1');
+    const zone = page.getByTestId('reach');
+    const rules = page.getByRole('region', { name: 'Game profile' });
+    await expect(zone).toHaveCount(0);
+    await expect(rules).toHaveCount(0);
+    await press(page, [20, 10]);
+    await expect(zone).toBeVisible();
+    await expect(rules).toContainText('8.8 cm KwK 36');
+    await expect(rules).toContainText('Armour Profile');
+    const tactical = await zone.locator('path').first().getAttribute('d');
+    await page.getByRole('button', { name: 'Cruise' }).click();
+    await expect(zone.locator('path').first()).not.toHaveAttribute('d', tactical!);
+
+    // A key inside the dialog of a rule does nothing on the table.
+    await rules.getByRole('button').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('n');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(rules).toContainText('Tiger I');
+
+    // Escape leaves it where it was, and so does a place out of its zone.
+    const start = { x: 20, y: 10 };
+    await page.mouse.move(...(await spot(page, [20, 10])));
+    await page.mouse.down();
+    await page.mouse.move(...(await spot(page, [22, 12])), { steps: 4 });
+    await expect(page.getByText(/^Goes 2\.\d" and uses/)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    await drag(page, [20, 10], [20, 44]);
+    await expect(page.getByRole('alert').filter({ hasText: 'It cannot get there.' })).toBeVisible();
+    expect((await storedUnit(page, '0-1')).at).toEqual(start);
+
+    await drag(page, [20, 10], [27, 10]);
+    await expect.poll(async () => { const { at } = await storedUnit(page, '0-1'); return [Math.round(at.x), Math.round(at.y)]; }).toEqual([27, 10]);
+    await expect(zone).toHaveCount(0);
+    // What has moved cannot be dragged again, but it can be undone.
+    await drag(page, [27, 10], [30, 10]);
+    expect(Math.round((await storedUnit(page, '0-1')).at.x)).toBe(27);
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect.poll(async () => (await storedUnit(page, '0-1')).at).toEqual(start);
+
+    // Without choosing it before, and with the rules of any unit.
+    await drag(page, [50, 10], [52, 12]);
+    await expect.poll(async () => (await storedUnit(page, '0-2')).pace).toBe('cruise');
+    await press(page, [60, 45]);
+    await expect(rules).toContainText('T-34');
   });
 
   test('a shot shows its chance before, and is the same after reloading', async ({ page }) => {

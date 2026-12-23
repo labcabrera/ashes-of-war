@@ -1,0 +1,117 @@
+/**
+ * UnitRules - game values of the chosen unit, in the width of the side panel: the same ones as in its page.
+ */
+import { Box, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { weaponsById } from '../../data/catalogue';
+import { PACES, type Unit, type WeaponProfile } from '../../domain/types';
+import { formatInches, formatModifier, formatPenetration } from '../../utils/profileFormat';
+import KeywordChips from '../keywords/KeywordChips';
+
+const GROUNDS = ['road', 'crossCountry', 'rough'] as const;
+const FACINGS = ['front', 'side', 'rear', 'exposed'] as const;
+const tableSx = { '& th, & td': { px: 0.5, py: 0.5 }, '& th:first-of-type, & td:first-of-type': { pl: 0 } };
+
+export default function UnitRules({ unit }: { unit: Unit }) {
+  const { t } = useTranslation();
+  const check = (value?: number) => (value === undefined ? '-' : `${value}+`);
+  const figures = [
+    [t('units.detail.toHit'), unit.toHit],
+    [t('units.detail.hitPoints'), unit.hitPoints],
+    [t('units.detail.resilience'), check(unit.resilience)],
+    [t('units.detail.recover'), check(unit.recover)],
+    [t('units.detail.morale'), check(unit.morale)],
+    [t('common.cost'), unit.cost],
+    // The hit points are those of each base.
+    ...(unit.type === 'infantry' ? [[t('units.detail.members'), unit.members], [t('units.detail.baseCount'), unit.baseCount]] : []),
+  ];
+  const valuesOf = ({ shots, ballistic, rangeModifier, penetration, damage, suppressionModifier }: WeaponProfile) =>
+    [
+      `${t('weapons.shots')} ${shots}`,
+      `${t('weapons.ballistic')} ${formatModifier(ballistic)}`,
+      `${t('weapons.range')} ${rangeModifier}`,
+      penetration && `${t('weapons.penetration')} ${formatPenetration(penetration)}`,
+      damage !== undefined && `${t('weapons.damage')} ${formatModifier(damage)}`,
+      suppressionModifier !== undefined && `${t('weapons.suppression')} ${suppressionModifier}`,
+    ].filter(Boolean).join(' · ');
+
+  return (
+    <Paper component="section" aria-label={t('units.detail.gameProfile')} sx={{ p: 2 }}>
+      <Typography variant="h5" component="h2">{t('units.detail.gameProfile')}</Typography>
+      <Typography variant="body2" color="text.secondary">{unit.name}</Typography>
+      <Stack spacing={2} sx={{ mt: 1.5 }}>
+        <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
+          {figures.map(([label, value]) => (
+            <Box key={label} sx={{ borderTop: 2, borderColor: 'secondary.main', pt: 0.5, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <Typography component="dt" variant="body2" color="text.secondary" sx={{ lineHeight: 1.2 }}>{label}</Typography>
+              <Typography component="dd" variant="h5" sx={{ m: 0 }}>{value}</Typography>
+            </Box>
+          ))}
+        </Box>
+
+        <Table size="small" sx={tableSx}>
+          <TableHead>
+            <TableRow>
+              <TableCell>{t('units.detail.movement.title')}</TableCell>
+              {GROUNDS.map((ground) => <TableCell key={ground} align="right">{t(`units.detail.movement.${ground}`)}</TableCell>)}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {PACES.map((pace) => (
+              <TableRow key={pace}>
+                <TableCell>{t(`units.detail.movement.${pace}`)}</TableCell>
+                {GROUNDS.map((ground) => <TableCell key={ground} align="right">{formatInches(unit.movement[pace][ground])}</TableCell>)}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+
+        {unit.armor && (
+          <Box>
+            <Typography variant="h6" component="h3">{t('units.detail.armour')}</Typography>
+            <Table size="small" sx={tableSx}>
+              <TableHead>
+                <TableRow>{FACINGS.map((facing) => <TableCell key={facing}>{t(`units.detail.${facing}`)}</TableCell>)}</TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>{FACINGS.map((facing) => <TableCell key={facing}>{unit.armor![facing].value}</TableCell>)}</TableRow>
+              </TableBody>
+            </Table>
+          </Box>
+        )}
+
+        <Box>
+          <Typography variant="h6" component="h3">{t('units.detail.weapons')}</Typography>
+          {!unit.weapons?.length && <Typography variant="body2" color="text.secondary">{t('units.detail.unarmed')}</Typography>}
+          <Stack spacing={1}>
+            {unit.weapons?.map(({ id, count, type }) => {
+              const weapon = weaponsById.get(id);
+              return (
+                <Box key={`${type}-${id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 0.75 }}>
+                  <Typography sx={{ fontWeight: 700, lineHeight: 1.3 }}>{`${count} x ${weapon?.name ?? id}`}</Typography>
+                  <Typography variant="body2" color="text.secondary">{t(`units.weaponMounts.${type}`)}</Typography>
+                  {weapon?.profiles.map((profile) => (
+                    <Box key={profile.id} sx={{ mt: 0.5 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{profile.name}</Typography>
+                      <Typography variant="body2">{valuesOf(profile)}</Typography>
+                      {profile.characteristics && profile.characteristics.length > 0 && (
+                        <Typography variant="body2" color="text.secondary">{profile.characteristics.join(', ')}</Typography>
+                      )}
+                    </Box>
+                  ))}
+                </Box>
+              );
+            })}
+          </Stack>
+        </Box>
+
+        {unit.keywords && unit.keywords.length > 0 && (
+          <Box>
+            <Typography variant="h6" component="h3" sx={{ mb: 0.5 }}>{t('units.detail.keywords')}</Typography>
+            <KeywordChips keywords={unit.keywords} />
+          </Box>
+        )}
+      </Stack>
+    </Paper>
+  );
+}

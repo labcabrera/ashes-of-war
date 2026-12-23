@@ -322,7 +322,7 @@
     "hint": {
       "deployment": "Los bandos colocan sus unidades de una en una. Arrastra una desde las unidades disponibles hasta tu zona, gírala y confirma.",
       "command": "Ya se han tirado la moral y la recuperación. Los resultados están en el registro.",
-      "movement": "Elige una unidad y pulsa en la mesa adonde tiene que ir. Varios puntos forman un camino.",
+      "movement": "Elige una unidad para ver hasta dónde puede ir y arrástrala. También puedes pulsar un punto de la zona y después Mover.",
       "actions": "Una unidad que hace una acción no dispara este turno.",
       "combat": "Elige una unidad, su arma y un objetivo.",
       "initiative": "Cada bando tira un dado. El más alto tiene la iniciativa: elige su zona, despliega primero y juega el primer turno.",
@@ -341,7 +341,7 @@
     "concedeTitle": "¿Rendirse?",
     "concedeText": "{{side}} pierde la batalla. No se puede deshacer.",
     "table": "Mesa",
-    "keys": "N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P añade un punto, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace.",
+    "keys": "N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace.",
     "units": {
       "title": "Unidades",
       "pending": "Aún puede hacer algo",
@@ -388,7 +388,8 @@
       },
       "do": "Mover",
       "clear": "Borrar el camino",
-      "position": "{{name}}: {{x}}, {{y}}"
+      "position": "{{name}}: {{x}}, {{y}}",
+      "outside": "No llega hasta ahí."
     },
     "action": {
       "aim": "Apuntar",

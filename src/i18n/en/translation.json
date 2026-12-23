@@ -322,7 +322,7 @@
     "hint": {
       "deployment": "The sides place their units one by one. Drag one from the available units to your zone, turn it and confirm.",
       "command": "Morale and recovery have been rolled. The results are in the log.",
-      "movement": "Choose a unit and press on the table where it has to go. Several points make a path.",
+      "movement": "Choose a unit to see where it can go, and drag it there. You can also press a place of the zone and then Move.",
       "actions": "A unit that does an action does not shoot this turn.",
       "combat": "Choose a unit, its weapon and a target.",
       "initiative": "Each side rolls a die. The highest has the initiative: it chooses its zone, deploys first and has the first turn.",
@@ -341,7 +341,7 @@
     "concedeTitle": "Concede the battle?",
     "concedeText": "{{side}} loses the battle. This cannot be undone.",
     "table": "Table",
-    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P adds a point, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes.",
+    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes.",
     "units": {
       "title": "Units",
       "pending": "Can still do something",
@@ -388,7 +388,8 @@
       },
       "do": "Move",
       "clear": "Clear the path",
-      "position": "{{name}}: {{x}}, {{y}}"
+      "position": "{{name}}: {{x}}, {{y}}",
+      "outside": "It cannot get there."
     },
     "action": {
       "aim": "Aim",

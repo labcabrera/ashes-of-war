@@ -12,11 +12,12 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { useTranslation } from 'react-i18next';
 import { battleRules as rules, battleValues } from '../../data/battle';
 import { canShootSomething } from '../../domain/battle/fire';
-import { isInfantry, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
+import { distanceBetween, isInfantry, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
 import { freeSpot, isWaiting } from '../../domain/battle/force';
 import { enemyOf, follows, roundOf } from '../../domain/battle/orders';
 import { ACTIONS, isRefusal, type Battle, type BattleUnit, type Order, type Refusal, type Side } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
+import { useReach } from '../../hooks/useReach';
 import { PACES, type Pace } from '../../domain/types';
 import { eventText, formatDistance, reasonText, sideName, stateTexts, unitName } from '../../utils/battleText';
 import ConfirmDialog from '../common/ConfirmDialog';
@@ -29,6 +30,7 @@ import NatoSymbol from '../symbols/NatoSymbol';
 import Reach from './Reach';
 import ReservePanel from './ReservePanel';
 import UnitRoster from './UnitRoster';
+import UnitRules from './UnitRules';
 
 const ARROWS: Record<string, Point> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -40,6 +42,8 @@ const TURN = 15;
 const MARGIN = 1.5;
 /** A click that trembles a little does not move anything. */
 const MIN_DRAG_PIXELS = 3;
+/** A unit that is dropped closer than this to its place, in inches, does not move. */
+const MIN_MOVE = 0.5;
 
 const round = (value: number) => Math.round(value * 10) / 10;
 
@@ -82,9 +86,9 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   const [announcement, setAnnouncement] = useState('');
   const [zoom, setZoom] = useState(1);
   const [isConceding, setIsConceding] = useState(false);
-  /** Where a unit is being dragged in the deployment. */
+  /** Where a unit is being dragged. */
   const [ghost, setGhost] = useState<{ id: string; at: Point; screen: Point }>();
-  const drag = useRef<{ id: string; screen: Point; hasMoved: boolean }>(undefined);
+  const drag = useRef<{ id: string; screen: Point; hasMoved: boolean; isCancelled?: boolean }>(undefined);
   /** The browser also sends a click to a card that has been dragged. */
   const ignoresClick = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -102,8 +106,12 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   const own = canPlay && !reaction && selected?.side === active && selected.status === 'ready' ? selected : undefined;
   const mover = phase === 'movement' && own && isPlaced(own) && !own.pace ? own : undefined;
   const moverPace = mover && paceProblem(rules, mover, pace) ? PACES.find((other) => !paceProblem(rules, mover, other)) : pace;
-  const plan = mover && moverPace && path.length > 0 ? planMove(battle, rules, mover, moverPace, path) : undefined;
-  const trace = mover && moverPace && path.length > 0 ? walk(battle, rules, mover, moverPace, path) : undefined;
+  const isOnMap = ({ x, y }: Point) => x >= 0 && y >= 0 && x <= battle.map.width && y <= battle.map.height;
+  const reach = useReach(battle, mover, moverPace);
+  /** The path that is shown: that of the unit being dragged, or the one that has been traced. */
+  const draft = mover && ghost ? ((isOnMap(ghost.at) && reach?.routeTo(ghost.at)) || []) : path;
+  const plan = mover && moverPace && draft.length > 0 ? planMove(battle, rules, mover, moverPace, draft) : undefined;
+  const trace = mover && moverPace && draft.length > 0 ? walk(battle, rules, mover, moverPace, draft) : undefined;
 
   // What had the focus may have gone with the last order, and the keys have to keep working.
   const shownBattle = useRef(battle);
@@ -181,7 +189,28 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
 
   const place = (unit: BattleUnit, at: Point) => play({ type: 'place', unit: unit.id, at: { x: round(at.x), y: round(at.y) }, angle: unit.angle });
 
-  /** Adds a point to the path. What was beyond the reach of the unit is changed instead. */
+  const refuseMove = () => {
+    setProblem(t('battle.move.outside'));
+    setAnnouncement(t('battle.move.outside'));
+  };
+
+  /** Traces the way to a place of the zone. */
+  function traceTo(point: Point) {
+    const route = reach?.routeTo({ x: round(point.x), y: round(point.y) });
+    clearDraft();
+    if (route) setPath(route);
+    else refuseMove();
+  }
+
+  /** Leaves a dragged unit where it can go. Back at its place, or out of the table, nothing happens. */
+  function dropMover(point: Point) {
+    if (!mover || !moverPace || !isOnMap(point) || distanceBetween(point, mover.at) < MIN_MOVE) return;
+    const route = reach?.routeTo({ x: round(point.x), y: round(point.y) });
+    if (route) play({ type: 'move', unit: mover.id, pace: moverPace, path: route });
+    else refuseMove();
+  }
+
+  /** Adds a point to the path, in a straight line. What was beyond the reach of the unit is changed instead. */
   function addPoint(point: Point) {
     setProblem(undefined);
     const kept = trace?.stoppedBy ? path.slice(0, -1) : path;
@@ -222,7 +251,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
 
   function handleKey(event: KeyboardEvent) {
     // Menus and dialogs also send their keys here, although they are elsewhere on the page.
-    if (!canPlay || (event.target as Element).closest('input, textarea, [role="combobox"], [role="listbox"], [role="alertdialog"]')) return;
+    if (!canPlay || (event.target as Element).closest('input, textarea, [role="combobox"], [role="listbox"], [role="dialog"], [role="alertdialog"]')) return;
     const key = event.key.toLowerCase();
     const isCommand = event.ctrlKey || event.metaKey;
     const act = (action: () => void) => {
@@ -236,7 +265,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     else if (key === 'p' && trace) act(() => setPath([...path.slice(0, -1), trace.end, trace.end]));
     else if (key === 'm') act(() => (phase === 'deployment' ? play({ type: 'next' }) : move()));
     else if (key === 'r') act(() => turn(event.shiftKey ? -TURN : TURN));
-    else if (event.key === 'Escape') act(() => (path.length > 0 ? clearDraft() : setSelectedId(undefined)));
+    else if (event.key === 'Escape') act(() => (ghost ? stopDrag() : path.length > 0 ? clearDraft() : setSelectedId(undefined)));
   }
 
   /** Position of the pointer on the table, in inches. */
@@ -245,7 +274,6 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix ?? undefined);
     return { x, y };
   }
-  const isOnMap = ({ x, y }: Point) => x >= 0 && y >= 0 && x <= battle.map.width && y <= battle.map.height;
   const unitUnder = (event: MouseEvent) =>
     (event.target as Element).closest('[data-part^="unit:"]')?.getAttribute('data-part')?.slice('unit:'.length);
 
@@ -260,6 +288,12 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     setGhost(undefined);
   }
 
+  /** Until the button is released, the pointer does nothing more. */
+  function stopDrag() {
+    if (drag.current) drag.current.isCancelled = true;
+    setGhost(undefined);
+  }
+
   /** From the list, the end is not a click on the table. Out of the table, nothing happens. */
   function endReserveDrag(event: PointerEvent) {
     const dragged = drag.current;
@@ -271,7 +305,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     });
     const unit = battle.units.find(({ id }) => id === dragged.id);
     const at = pointOf(event);
-    if (!unit || !isOnMap(at)) return;
+    if (dragged.isCancelled || !unit || !isOnMap(at)) return;
     if (place(unit, at)) setSelectedId(unit.id);
   }
 
@@ -279,15 +313,18 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     drag.current = undefined;
     const id = unitUnder(event);
     const unit = battle.units.find((candidate) => candidate.id === id);
-    if (!canPlay || phase !== 'deployment' || event.button !== 0 || event.pointerType !== 'mouse' || !unit || unit.id !== battle.deploying) return;
+    if (!canPlay || reaction || event.button !== 0 || event.pointerType !== 'mouse' || !unit) return;
+    const canDrag = phase === 'movement' ? pending.has(unit.id) : phase === 'deployment' && unit.id === battle.deploying;
+    if (!canDrag) return;
     startDrag(unit.id, event);
     select(unit.id);
   }
 
   function handleMove(event: PointerEvent) {
     const { current } = drag;
-    if (!current) return;
+    if (!current || current.isCancelled) return;
     if (!current.hasMoved && Math.hypot(event.clientX - current.screen.x, event.clientY - current.screen.y) < MIN_DRAG_PIXELS) return;
+    if (!current.hasMoved && phase === 'movement') clearDraft();
     current.hasMoved = true;
     setGhost({ id: current.id, at: pointOf(event), screen: { x: event.clientX, y: event.clientY } });
   }
@@ -296,6 +333,11 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     const dragged = drag.current;
     drag.current = undefined;
     setGhost(undefined);
+    if (dragged?.isCancelled) return;
+    if (dragged?.hasMoved && phase === 'movement') {
+      dropMover(pointOf(event));
+      return;
+    }
     if (dragged?.hasMoved) {
       const unit = battle.units.find(({ id }) => id === dragged.id);
       if (unit) place(unit, pointOf(event));
@@ -308,12 +350,13 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
       const zone = battle.map.zones.findIndex((area) => x >= area.x && y >= area.y && x <= area.x + area.width && y <= area.y + area.height);
       if (zone >= 0) chooseZone(zone === 0 ? 0 : 1);
     } else if (id) select(id);
-    else if (mover) addPoint(pointOf(event));
+    else if (mover && event.shiftKey) addPoint(pointOf(event));
+    else if (mover) traceTo(pointOf(event));
     else if (own && phase === 'deployment') place(own, pointOf(event));
   }
 
   const ghostUnit = ghost && battle.units.find(({ id }) => id === ghost.id);
-  const ghostProblem = ghostUnit && placeProblem(battle, rules, ghostUnit, ghost.at, ghostUnit.angle);
+  const ghostProblem = ghostUnit && (phase === 'movement' ? !plan || isRefusal(plan) : placeProblem(battle, rules, ghostUnit, ghost.at, ghostUnit.angle));
   const shown = ghost && isOnMap(ghost.at) ? { ...battle, units: battle.units.map((unit) => (unit.id === ghost.id ? { ...unit, at: ghost.at } : unit)) } : battle;
   const target = battle.units.find(({ id }) => id === (reaction?.target ?? (phase === 'combat' ? targetId : undefined)));
   const aimedAt = watcher?.at ?? target?.at;
@@ -404,7 +447,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
               </Box>
             )}
             <Stack direction="row" spacing={1}>
-              <Button variant="contained" disabled={!plan || isRefusal(plan)} onClick={move}>{t('battle.move.do')}</Button>
+              <Button variant="contained" disabled={!plan || isRefusal(plan) || ghost !== undefined} onClick={move}>{t('battle.move.do')}</Button>
               <Button disabled={path.length === 0} onClick={clearDraft}>{t('battle.move.clear')}</Button>
             </Stack>
           </>
@@ -494,7 +537,8 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
                 onClick={handleClick}
                 style={{ userSelect: 'none' }}
               >
-                {mover && moverPace && <Reach battle={battle} unit={mover} pace={moverPace} path={path} />}
+                {reach && <Reach reach={reach} />}
+                {ghost && mover && <circle cx={mover.at.x} cy={mover.at.y} r={1.3} fill="none" stroke={colours.muted} strokeWidth={0.2} strokeDasharray="0.5 0.35" pointerEvents="none" />}
                 {trace && (
                   <g pointerEvents="none">
                     <polyline points={line(trace.steps)} fill="none" stroke={colours.sand} strokeWidth={0.3} />
@@ -538,6 +582,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
             {problem && <Alert severity="warning" sx={{ mb: 1.5 }}>{problem}</Alert>}
             {orderPanel()}
           </Paper>
+          {selected && phase !== 'initiative' && phase !== 'zone' && <UnitRules unit={profileOf(selected, rules)} />}
           <UnitRoster battle={battle} selectedId={selected?.id} pending={pending} onSelect={select} />
           <BattleLog battle={battle} />
         </Stack>
