@@ -584,7 +584,9 @@
       "table": "Table"
     },
     "results_one": "{{count}} unit",
-    "results_other": "{{count}} units"
+    "results_other": "{{count}} units",
+    "weaponResults_one": "{{count}} weapon",
+    "weaponResults_other": "{{count}} weapons"
   },
   "units": {
     "title": "Unit Roster",

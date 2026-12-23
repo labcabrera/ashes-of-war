@@ -17,8 +17,6 @@ import {
   useTheme,
 } from '@mui/material';
 
-const UNITS_PER_PAGE = 48;
-
 import CloseIcon from '@mui/icons-material/Close';
 import GridViewIcon from '@mui/icons-material/GridView';
 import TableRowsIcon from '@mui/icons-material/TableRows';
@@ -41,6 +39,9 @@ import type { Unit, Weapon } from '../domain/types';
 type CatalogueTab = 'units' | 'weapons';
 type ViewMode = 'cards' | 'table';
 
+/** Cards of units or weapons in each page. The table shows them all. */
+const CARDS_PER_PAGE = 48;
+
 const yearRange = (
   { yearFrom, yearTo }: { yearFrom?: number; yearTo?: number },
   bounds: NumericRange,
@@ -61,10 +62,11 @@ export default function UnitsPage() {
   const viewMode: ViewMode = searchParams.get('view') === 'table' ? 'table' : 'cards';
   const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
 
-  const unitPageCount = Math.max(1, Math.ceil(units.length / UNITS_PER_PAGE));
-  const unitPage = Math.min(unitPageCount, Math.max(1, Math.trunc(Number(searchParams.get('page'))) || 1));
-  const visibleUnits =
-    viewMode === 'table' ? units : units.slice((unitPage - 1) * UNITS_PER_PAGE, unitPage * UNITS_PER_PAGE);
+  const resultCount = activeTab === 'units' ? units.length : weapons.length;
+  const pageCount = viewMode === 'table' ? 1 : Math.max(1, Math.ceil(resultCount / CARDS_PER_PAGE));
+  const page = Math.min(pageCount, Math.max(1, Math.trunc(Number(searchParams.get('page'))) || 1));
+  const onPage = <T,>(items: T[]): T[] =>
+    viewMode === 'table' ? items : items.slice((page - 1) * CARDS_PER_PAGE, page * CARDS_PER_PAGE);
 
   function setParam(key: string, value: string | undefined) {
     const next = new URLSearchParams(searchParams);
@@ -89,6 +91,16 @@ export default function UnitsPage() {
   function handleUnitSelect(unit: Unit) {
     navigate(`/units/${encodeURIComponent(unit.id)}`, { state: profileState, viewTransition: true });
   }
+
+  const pagination = pageCount > 1 && (
+    <Pagination
+      count={pageCount}
+      page={page}
+      onChange={(_event, value) => setParam('page', value > 1 ? String(value) : undefined)}
+      color="secondary"
+      sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
+    />
+  );
 
   const sidebarProps = {
     name: filters.name,
@@ -201,20 +213,12 @@ export default function UnitsPage() {
             />
 
             <UnitList
-              units={visibleUnits}
+              units={onPage(units)}
               viewMode={viewMode}
               groupByType={unitSearch.sort.key === 'name'}
               onSelect={handleUnitSelect}
             />
-            {viewMode === 'cards' && unitPageCount > 1 && (
-              <Pagination
-                count={unitPageCount}
-                page={unitPage}
-                onChange={(_e, page) => setParam('page', page > 1 ? String(page) : undefined)}
-                color="secondary"
-                sx={{ mt: 2, display: 'flex', justifyContent: 'center' }}
-              />
-            )}
+            {pagination}
           </Box>
 
           {!isSidebarVisible && (
@@ -243,16 +247,20 @@ export default function UnitsPage() {
           {isSidebarVisible && <WeaponFilterSidebar {...weaponSidebarProps} />}
 
           <Box>
+            <Typography color="text.secondary" sx={{ mb: 2 }}>
+              {t('catalogue.weaponResults', { count: weapons.length })}
+            </Typography>
             <WeaponFilterChips
               {...weaponSidebarProps}
               onOpenFilters={isSidebarVisible ? undefined : () => setFilterDrawerOpen(true)}
             />
             <WeaponList
-              weapons={weapons}
+              weapons={onPage(weapons)}
               selectedId={null}
               viewMode={viewMode}
               onSelect={handleWeaponSelect}
             />
+            {pagination}
           </Box>
 
           {!isSidebarVisible && (
