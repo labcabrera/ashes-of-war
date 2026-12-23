@@ -5,7 +5,9 @@ import type { Unit } from '../types.ts';
 import { battleSchema } from './schema.ts';
 import type { Battle } from './types.ts';
 
-export const BATTLES_SCHEMA_VERSION = 1;
+export const BATTLES_SCHEMA_VERSION = 2;
+/** Version 2 only added the names of the players to version 1. */
+const READ_VERSIONS: readonly unknown[] = [1, BATTLES_SCHEMA_VERSION];
 
 export interface BattlesStore {
   _version: typeof BATTLES_SCHEMA_VERSION;
@@ -18,7 +20,7 @@ export interface BattlesStore {
 export function readBattlesStore(raw: unknown, units: ReadonlyMap<string, Unit>): BattlesStore | undefined {
   if (typeof raw !== 'object' || raw === null) return undefined;
   const { _version: version, battles: stored, unreadable: kept } = raw as Record<string, unknown>;
-  if (version !== BATTLES_SCHEMA_VERSION || !Array.isArray(stored)) return undefined;
+  if (!READ_VERSIONS.includes(version) || !Array.isArray(stored)) return undefined;
 
   const battles: Battle[] = [];
   const unreadable: unknown[] = Array.isArray(kept) ? [...kept] : [];

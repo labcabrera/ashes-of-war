@@ -46,7 +46,7 @@ describe('armies from release 0.1.1', () => {
     expect(unit.resourceCosts?.fuel).toBeGreaterThan(0);
     expect(budget.resources[0]).toMatchObject({ key: 'fuel', spent: unit.resourceCosts!.fuel! * 2, max: 139 });
     expect(army.rulesetVersion).toBeUndefined();
-    expect(stored()).toMatchObject({ _version: 5, armies: [{ mode: 'free', nodes: [{}, {}, { unitId: 'soviet-union-is-2' }] }] });
+    expect(stored()).toMatchObject({ _version: 6, armies: [{ mode: 'free', nodes: [{}, {}, { unitId: 'soviet-union-is-2' }] }] });
   });
 
   it('resolve renamed units in imported files', async () => {
@@ -126,7 +126,7 @@ describe('unreadable stored data', () => {
     expect(downloadText).toHaveBeenCalledWith(expect.any(String), text);
     act(() => result.current.discardUnreadable());
     expect(result.current.isBlocked).toBe(false);
-    expect(stored()).toEqual({ _version: 5, armies: [] });
+    expect(stored()).toEqual({ _version: 6, armies: [] });
   });
 
   it('in one list does not affect the others and survives edits', () => {

@@ -35,6 +35,15 @@ async function costOf(page: Page, unit: string) {
   return Number(/(\d+) pts/i.exec(text)?.[1]);
 }
 
+test('a list keeps the name of its player', async ({ page }) => {
+  await createList(page, 'Free force', 'Free');
+  await page.getByRole('button', { name: 'List settings' }).click();
+  await page.getByLabel('Player name').fill('Ana');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.reload();
+  await expect(page.getByRole('main').getByText('Ana', { exact: true })).toBeVisible();
+});
+
 test('a free list adds up its units', async ({ page }) => {
   await createList(page, 'Free force', 'Free');
   await page.getByRole('button', { name: 'Add units' }).click();

@@ -4,11 +4,11 @@
 import { penetrationAt } from '../ruleset/penetration.ts';
 import type { Point } from '../map/types.ts';
 import type { UnitWeapon, Weapon, WeaponProfile } from '../types.ts';
-import { chanceOf, openRoll, sum, type Dice } from './dice.ts';
+import { chanceOf, sum, type Dice, type RollKind, type RollPart } from './dice.ts';
 import {
   bearing, coverOf, distanceBetween, impactOn, isGun, isInfantry, isPlaced, isRaised, profileOf, sightBlocker, turnBetween, type Placed,
 } from './field.ts';
-import { MAX_DISORDER, type Battle, type BattleEvent, type BattleRules, type BattleUnit, type Modifier, type Refusal } from './types.ts';
+import { EXTRAS, MAX_DISORDER, type Battle, type BattleEvent, type BattleRules, type BattleUnit, type BattleValues, type Extra, type Modifier, type Refusal } from './types.ts';
 
 const numberIn = (profile: WeaponProfile, prefix: string): number | undefined => {
   const found = profile.characteristics?.find((name) => name.startsWith(prefix));
@@ -38,6 +38,10 @@ export const fullHitPoints = (unit: BattleUnit, rules: BattleRules): number => {
 };
 
 export const weaponsOf = (unit: BattleUnit, rules: BattleRules): UnitWeapon[] => profileOf(unit, rules).weapons ?? [];
+
+/** Ammunition and ways of shooting of a weapon against targets on the ground. */
+export const groundProfiles = (weapon?: Weapon): WeaponProfile[] =>
+  (weapon?.profiles ?? []).filter(({ characteristics }) => !characteristics?.includes('anti-aircraft'));
 
 const isWeakened = (unit: BattleUnit, rules: BattleRules) => isInfantry(unit, rules) && unit.hitPoints * 2 <= fullHitPoints(unit, rules);
 
@@ -83,10 +87,29 @@ export interface Aim {
   /** Where the target is shot. A unit on watch can choose a place of its path. */
   at?: Point;
   isWatch?: boolean;
+  /** Modifiers that the players add. Those that the application already applies are ignored. */
+  extras?: readonly Extra[];
 }
 
+export function extraModifier({ aim, raised, exposed, smoke }: BattleValues, extra: Extra): Modifier {
+  switch (extra) {
+    case 'aim': return { key: 'aim', value: aim, isAdded: true };
+    case 'raised': return { key: 'raised', value: raised, isAdded: true };
+    case 'exposed': return { key: 'exposed', value: exposed, isAdded: true };
+    case 'lightSmoke': return { key: 'smoke', value: smoke.light, isAdded: true };
+    case 'heavySmoke': return { key: 'smoke', value: smoke.heavy, isAdded: true };
+  }
+}
+
+/** Modifiers that can be added to a shot: those of the rulebook that it does not have by itself. */
+export const extrasFor = (modifiers: readonly RollPart[], target: BattleUnit, rules: BattleRules): Extra[] =>
+  EXTRAS.filter((extra) => {
+    const { key } = extraModifier(rules.values, extra);
+    return !modifiers.some((modifier) => modifier.key === key && !modifier.isAdded) && (extra !== 'exposed' || isInfantry(target, rules));
+  });
+
 /** What a shot would be like, or why it is not possible. */
-export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch }: Aim): Shot | Refusal {
+export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [] }: Aim): Shot | Refusal {
   const { values } = rules;
   const problem = firingProblem(battle, unit, isWatch);
   if (problem) return problem;
@@ -105,7 +128,7 @@ export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { wea
 
   const distance = distanceBetween(unit.at, at);
   const aims = !isWatch && unit.aimTurn === battle.playerTurn && !unit.pace && !target.pace;
-  const modifiers = (
+  const modifiers: Modifier[] = (
     [
       ['ballistic', profile.ballistic],
       ['distance', distanceModifier(profile, distance)],
@@ -117,18 +140,58 @@ export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { wea
       ['aim', aims ? values.aim : 0],
       ['watch', isWatch ? values.watch : 0],
     ] as Array<[Modifier['key'], number]>
-  ).flatMap(([key, value]) => (value === 0 ? [] : [{ key, value }]));
+  ).flatMap(([key, value]) => (value === 0 && key !== 'ballistic' ? [] : [{ key, value }]));
+  for (const extra of extrasFor(modifiers, target, rules).filter((option) => extras.includes(option))) {
+    const added = extraModifier(values, extra);
+    // Only one kind of smoke.
+    if (!modifiers.some(({ key }) => key === added.key)) modifiers.push(added);
+  }
   const need = profileOf(target, rules).toHit - sum(modifiers.map(({ value }) => value));
   return { distance, modifiers, need, shots, chance: chanceOf(need) };
 }
+
+export interface FireMode {
+  profile: WeaponProfile;
+  shot: Shot | Refusal;
+}
+
+/** Every way of shooting of a weapon at a target. */
+export const fireModes = (battle: Battle, rules: BattleRules, unit: Placed, aim: Omit<Aim, 'profile'>): FireMode[] =>
+  groundProfiles(rules.weapons.get(weaponsOf(unit, rules)[aim.weapon]?.id ?? ''))
+    .map((profile) => ({ profile, shot: planShot(battle, rules, unit, { ...aim, profile: profile.id }) }));
+
+/** The mode with the best chance to hit, or the first one if none can shoot. */
+export const bestMode = (modes: FireMode[]): FireMode | undefined => {
+  const chance = ({ shot }: FireMode) => ('reason' in shot ? -1 : shot.chance);
+  return modes.reduce<FireMode | undefined>((best, mode) => (!best || chance(mode) > chance(best) ? mode : best), undefined);
+};
+
+/** Values that are not 0, in their order. */
+const partsOf = (values: Partial<Record<RollPart['key'], number>>): RollPart[] =>
+  (Object.entries(values) as Array<[RollPart['key'], number]>).flatMap(([key, value]) => (value === 0 ? [] : [{ key, value }]));
+
+/** What a hit does: checks of the target, points lost at once, or an impact against the armour. */
+function effectOf(target: BattleUnit, profile: WeaponProfile, rules: BattleRules): 'checks' | 'light' | 'armour' {
+  if (isInfantry(target, rules) || (isGun(target, rules) && (!profile.penetration || isExplosive(profile)))) return 'checks';
+  return profile.penetration ? 'armour' : 'light';
+}
+
+const EFFECT_ROLLS = { checks: ['suppression'], light: [], armour: ['resilience', 'damage', 'lost'] } as const satisfies Record<string, readonly RollKind[]>;
+
+/** Rolls that can come after those of the shots, depending on their results. */
+export const effectRolls = (target: BattleUnit, profile: WeaponProfile, rules: BattleRules): readonly RollKind[] =>
+  EFFECT_ROLLS[effectOf(target, profile, rules)];
 
 /** Checks of infantry, or of the crew of a gun, for each hit. */
 function suppress(target: BattleUnit, hits: number, suppression: number, rules: BattleRules, dice: Dice): BattleEvent {
   const need = profileOf(target, rules).resilience;
   const before = { disorder: target.disorder, casualties: target.casualties };
+  const all = dice.ask({ kind: 'suppression', dice: Array.from({ length: hits }, () => ({
+    unit: target.id, need: need - suppression, goal: need, parts: partsOf({ suppression }),
+  })) });
   const rolls: number[] = [];
-  for (let hit = 0; hit < hits && !isOut(target, rules); hit += 1) {
-    const roll = dice.roll();
+  for (const roll of all) {
+    if (isOut(target, rules)) break;
     rolls.push(roll);
     if (roll + suppression >= need) continue;
     if (roll === 1 || target.disorder >= MAX_DISORDER) {
@@ -160,25 +223,48 @@ export function impactFor(target: Placed, from: Point, profile: WeaponProfile, r
   return { facing, penetration: base, angle: reduction, armour };
 }
 
-function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponProfile, margin: number, rules: BattleRules, dice: Dice): BattleEvent {
-  const { values } = rules;
-  const impact = impactFor(target, from, profile, rules, at);
-  const event = { type: 'armour', target: target.id, ...impact, margin } as const;
-  const excess = impact.penetration + impact.angle + margin - impact.armour;
+/** Every hit on a vehicle, given by its margin. Those after the one that destroys it do nothing. */
+function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponProfile, margins: number[], rules: BattleRules, dice: Dice): BattleEvent[] {
+  const { superficialMax, normalMax, criticalBonus } = rules.values.damage;
   const { resilience } = profileOf(target, rules);
-  if (excess <= 0) {
-    const roll = dice.roll();
-    if (roll < resilience) target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
-    return { ...event, check: { roll, need: resilience } };
+  const impact = impactFor(target, from, profile, rules, at);
+  const excessOf = (margin: number) => impact.penetration + impact.angle + margin - impact.armour;
+  const unit = target.id;
+  const impactParts = (margin: number) =>
+    partsOf({ penetration: impact.penetration, angle: impact.angle, margin, armour: -impact.armour });
+  const through = margins.filter((margin) => excessOf(margin) > 0);
+  const stopped = margins.filter((margin) => excessOf(margin) <= 0);
+  const checks = dice.ask({ kind: 'resilience', dice: stopped.map((margin) => ({ unit, need: resilience, impact: impactParts(margin) })) });
+  const bonuses = through.map((margin) => (profile.damage ?? 0) + excessOf(margin));
+  const damages = dice.ask({
+    kind: 'damage', dice: through.map((margin, index) => ({
+      unit, bonus: bonuses[index]!, parts: partsOf({ damage: profile.damage ?? 0, excess: excessOf(margin) }), impact: impactParts(margin),
+    })),
+  })
+    .map((roll, index) => ({ roll, total: roll + bonuses[index]! }));
+  const extraOf = (total: number) => (total <= normalMax ? 0 : criticalBonus);
+  const losses = dice.ask({
+    kind: 'lost', dice: damages.filter(({ total }) => total > superficialMax).map(({ total }) => ({ unit, bonus: extraOf(total), parts: partsOf({ critical: extraOf(total) }) })),
+  });
+
+  const events: BattleEvent[] = [];
+  for (const margin of margins) {
+    if (isOut(target, rules)) break;
+    const event = { type: 'armour', target: unit, ...impact, margin } as const;
+    if (excessOf(margin) <= 0) {
+      const roll = checks.shift()!;
+      if (roll < resilience) target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
+      events.push({ ...event, check: { roll, need: resilience } });
+      continue;
+    }
+    const { roll, total } = damages.shift()!;
+    const lost = total <= superficialMax ? 1 : losses.shift()! + extraOf(total);
+    target.hitPoints = Math.max(0, target.hitPoints - lost);
+    target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
+    target.bloodied = true;
+    events.push({ ...event, damage: { roll, total, lost } });
   }
-  const roll = dice.roll();
-  const total = roll + (profile.damage ?? 0) + excess;
-  const { superficialMax, normalMax, criticalBonus } = values.damage;
-  const lost = total <= superficialMax ? 1 : dice.roll() + (total <= normalMax ? 0 : criticalBonus);
-  target.hitPoints = Math.max(0, target.hitPoints - lost);
-  target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
-  target.bloodied = true;
-  return { ...event, damage: { roll, total, lost } };
+  return events;
 }
 
 /** Makes a shot already checked with `planShot`. Changes both units, which must be copies. */
@@ -188,12 +274,16 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
   const weapon = rules.weapons.get(carried.id)!;
   const profile = weapon.profiles.find(({ id }) => id === aim.profile)!;
 
-  const rolls: number[][] = [];
   const again = numberIn(profile, 'sustained-fire-');
-  for (let left = shot.shots, isFirst = true; left > 0; left -= 1, isFirst = false) {
-    const dices = openRoll(dice);
-    if (isFirst && again !== undefined && dices[0]! >= again) left += 1;
-    rolls.push(dices);
+  const die = { unit: unit.id, isOpen: true, goal: profileOf(target, rules).toHit };
+  const rolls = dice.ask({ kind: 'shot', dice: Array.from({ length: shot.shots }, () => ({ ...die, need: shot.need, isFirst: true, parts: shot.modifiers })) }).map((roll) => [roll]);
+  // The shot that sustained fire adds is rolled with the sixes.
+  if (again !== undefined && rolls[0]![0]! >= again) rolls.push([]);
+  const isUnfinished = (roll: number[]) => roll.length === 0 || roll[roll.length - 1] === 6;
+  for (let open = rolls.filter(isUnfinished); open.length > 0; open = open.filter(isUnfinished)) {
+    const values = dice.ask({ kind: 'again', dice: open.map((roll) => ({ ...die, need: shot.need - sum(roll), isFirst: roll.length === 0, parts: [...shot.modifiers, ...partsOf({ rolled: sum(roll) })],
+    })) });
+    open.forEach((roll, index) => roll.push(values[index]!));
   }
   const totals = rolls.filter(([first]) => first !== 1).map(sum).filter((total) => total >= shot.need);
   const key = `${index}:${profile.id}`;
@@ -207,7 +297,8 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
 
   const reliability = isMachineGun(weapon, rules) ? numberIn(profile, 'reliability-') : undefined;
   if (reliability !== undefined) {
-    const failures = rolls.filter(([first]) => first === 1 && dice.roll() < reliability).length;
+    const ones = rolls.filter(([first]) => first === 1).map(() => ({ unit: unit.id, need: reliability }));
+    const failures = dice.ask({ kind: 'reliability', dice: ones }).filter((roll) => roll < reliability).length;
     if (failures >= rules.values.jamFailures) {
       // Until the end of its next turn: the one after the enemy's, or the next one if it was on watch.
       unit.jammed = { ...unit.jammed, [index]: battle.playerTurn + (aim.isWatch ? 1 : 2) };
@@ -216,19 +307,18 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
   }
   if (totals.length === 0) return events;
 
-  if (isInfantry(target, rules) || (isGun(target, rules) && (!profile.penetration || isExplosive(profile)))) {
+  const effect = effectOf(target, profile, rules);
+  if (effect === 'checks') {
     const perHit = isExplosive(profile) ? Math.max(1, Math.ceil((numberIn(profile, 'area-') ?? 0) / 2)) : 1;
     events.push(suppress(target, totals.length * perHit, profile.suppressionModifier ?? 0, rules, dice));
-  } else if (!profile.penetration) {
+  } else if (effect === 'light') {
     const lost = Math.min(target.hitPoints, totals.length);
     target.hitPoints -= lost;
     target.bloodied = true;
     events.push({ type: 'light', target: target.id, lost });
   } else {
-    for (const total of totals) {
-      if (isOut(target, rules)) break;
-      events.push(strikeArmour(target, unit.at, at, profile, Math.min(rules.values.maxMargin, total - shot.need), rules, dice));
-    }
+    const margins = totals.map((total) => Math.min(rules.values.maxMargin, total - shot.need));
+    events.push(...strikeArmour(target, unit.at, at, profile, margins, rules, dice));
   }
   return events;
 }

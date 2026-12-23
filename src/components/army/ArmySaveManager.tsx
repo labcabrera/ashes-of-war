@@ -73,7 +73,7 @@ export default function ArmySaveManager({ armies, selectedId, onSelect, onCreate
             <ListItemButton selected={army.id === selectedId} onClick={() => onSelect(army)}>
               <ListItemText
                 primary={army.name}
-                secondary={[t(`army.mode.${army.mode}`), `${army.pointBudget} ${t('army.budget.points')}`, army.year].filter(Boolean).join(' · ')}
+                secondary={[army.player, t(`army.mode.${army.mode}`), `${army.pointBudget} ${t('army.budget.points')}`, army.year].filter(Boolean).join(' · ')}
               />
             </ListItemButton>
           </ListItem>

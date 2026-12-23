@@ -1,5 +1,6 @@
 /**
- * ReservePanel - units that a side has not deployed yet. They are dragged to the table, or chosen to place them there.
+ * ReservePanel - units that a side has not deployed yet, beside the table. Those of the side that deploys are dragged to it,
+ * or chosen to place them there.
  */
 import { Box, Button, Paper, Typography, useTheme } from '@mui/material';
 import type { PointerEvent } from 'react';
@@ -7,13 +8,13 @@ import { useTranslation } from 'react-i18next';
 import { battleRules } from '../../data/battle';
 import { profileOf } from '../../domain/battle/field';
 import { isWaiting } from '../../domain/battle/force';
-import { enemyOf } from '../../domain/battle/orders';
 import type { Battle, Side } from '../../domain/battle/types';
 import { sideName, unitName } from '../../utils/battleText';
-import NatoSymbol from '../symbols/NatoSymbol';
+import UnitImage from '../units/UnitImage';
 
 interface Props {
   battle: Battle;
+  side: Side;
   selectedId?: string;
   onSelect: (id: string) => void;
   /** The pointer goes on being followed out of the panel. */
@@ -25,24 +26,31 @@ interface Props {
   onAll: () => void;
 }
 
-export default function ReservePanel({ battle, selectedId, onSelect, onDragStart, onDragMove, onDragEnd, onDragCancel, onAuto, onAll }: Props) {
+export default function ReservePanel({ battle, side, selectedId, onSelect, onDragStart, onDragMove, onDragEnd, onDragCancel, onAuto, onAll }: Props) {
   const { t } = useTranslation();
   const { colours } = useTheme();
-  const waitingOf = (side: Side) => battle.units.filter((unit) => unit.side === side && isWaiting(unit));
-  const units = waitingOf(battle.active);
-  const other = enemyOf(battle.active);
+  const units = battle.units.filter((unit) => unit.side === side && isWaiting(unit));
+  const isActive = side === battle.active;
+  const name = sideName(battle, side, t);
   return (
-    <Paper component="section" aria-label={t('battle.deploy.available')} sx={{ p: 2 }}>
-      <Typography variant="h5" component="h2">{t('battle.deploy.available')}</Typography>
+    <Paper component="section" aria-label={`${t('battle.deploy.available')}. ${name}`} sx={{ p: 1, borderTop: `3px solid ${isActive ? colours.sand : colours.edge}` }}>
+      <Typography variant="h6" component="h2" sx={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{name}</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-        {t('battle.deploy.left', { count: units.length, other: sideName(battle, other, t), otherCount: waitingOf(other).length })}
+        {t(isActive ? 'battle.deploy.now' : 'battle.deploy.waiting')}. {t('battle.deploy.remaining', { count: units.length })}
       </Typography>
-      <Box sx={{ display: 'grid', gap: 0.75, maxHeight: 300, overflowY: 'auto', p: 0.5, mx: -0.5 }}>
+      {isActive && (
+        <Box sx={{ display: 'grid', gap: 0.5, mb: 1 }}>
+          <Button variant="outlined" size="small" disabled={units.length === 0} onClick={onAuto}>{t('battle.deploy.auto')}</Button>
+          <Button size="small" onClick={onAll}>{t('battle.deploy.all')}</Button>
+        </Box>
+      )}
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(98px, 1fr))', gap: 0.75, maxHeight: isActive ? '34vh' : '66vh', overflowY: 'auto', p: 0.5, m: -0.5 }}>
         {units.map((unit) => (
           <Box
             key={unit.id}
             component="button"
             type="button"
+            disabled={!isActive}
             aria-pressed={unit.id === selectedId}
             onClick={() => onSelect(unit.id)}
             onPointerDown={(event: PointerEvent) => onDragStart(unit.id, event)}
@@ -50,22 +58,22 @@ export default function ReservePanel({ battle, selectedId, onSelect, onDragStart
             onPointerUp={onDragEnd}
             onPointerCancel={onDragCancel}
             sx={{
-              display: 'flex', alignItems: 'center', gap: 1.25, p: 1, font: 'inherit', fontWeight: 600, textAlign: 'left', color: 'text.primary',
+              display: 'flex', flexDirection: 'column', p: 0, font: 'inherit', textAlign: 'left', color: 'text.primary',
               bgcolor: unit.id === selectedId ? colours.raised : colours.ground,
               border: `1px solid ${unit.id === selectedId ? colours.sand : colours.edge}`,
-              cursor: 'grab', userSelect: 'none',
+              outline: unit.id === selectedId ? `1px solid ${colours.sand}` : undefined,
+              cursor: isActive ? 'grab' : 'default', opacity: isActive ? 1 : 0.55, userSelect: 'none',
               // The table is beside the list: a finger scrolls it up and down, and drags sideways.
               touchAction: 'pan-y',
+              // The browser would drag the photograph itself.
+              '& img': { pointerEvents: 'none' },
+              '&:focus-visible': { outline: '3px solid', outlineColor: 'info.main' },
             }}
           >
-            <NatoSymbol symbol={profileOf(unit, battleRules).type} width={34} />
-            <Box component="span" sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>{unitName(unit)}</Box>
+            <UnitImage unit={profileOf(unit, battleRules)} sx={{ aspectRatio: '3 / 2' }} />
+            <Box component="span" sx={{ p: 0.5, fontSize: '0.8rem', fontWeight: 600, lineHeight: 1.2, overflowWrap: 'anywhere' }}>{unitName(unit)}</Box>
           </Box>
         ))}
-      </Box>
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-        <Button variant="outlined" size="small" disabled={units.length === 0} onClick={onAuto}>{t('battle.deploy.auto')}</Button>
-        <Button size="small" onClick={onAll}>{t('battle.deploy.all')}</Button>
       </Box>
     </Paper>
   );

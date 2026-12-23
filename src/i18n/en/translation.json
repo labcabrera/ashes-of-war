@@ -322,9 +322,9 @@
     "hint": {
       "deployment": "The sides place their units one by one. Drag one from the available units to your zone, turn it and confirm.",
       "command": "Morale and recovery have been rolled. The results are in the log.",
-      "movement": "Choose a unit to see where it can go, and drag it there. You can also press a place of the zone and then Move.",
+      "movement": "Choose a unit to see where it can go, and drag it there. Units are turned by dragging the handle in front of them.",
       "actions": "A unit that does an action does not shoot this turn.",
-      "combat": "Choose a unit, its weapon and a target.",
+      "combat": "Choose a unit. In its weapons, choose one and then its target, and shoot when they are ready.",
       "initiative": "Each side rolls a die. The highest has the initiative: it chooses its zone, deploys first and has the first turn.",
       "zone": "It has the initiative. It chooses its deployment zone, here or on the table."
     },
@@ -341,7 +341,7 @@
     "concedeTitle": "Concede the battle?",
     "concedeText": "{{side}} loses the battle. This cannot be undone.",
     "table": "Table",
-    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes.",
+    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes. A click on the map, out of the units, deselects.",
     "units": {
       "title": "Units",
       "pending": "Can still do something",
@@ -372,8 +372,11 @@
       "auto": "Place one automatically",
       "place": "Place",
       "available": "Available units",
-      "left": "Units left: {{count}}. {{other}}: {{otherCount}}.",
-      "all": "Deploy everything (both sides)"
+      "all": "Deploy everything (both sides)",
+      "now": "Deploys now",
+      "waiting": "Waits",
+      "remaining_one": "{{count}} unit left",
+      "remaining_other": "{{count}} units left"
     },
     "turnLeft": "Turn left",
     "turnRight": "Turn right",
@@ -404,17 +407,29 @@
       "reorganise": "Repeats its failed recovery rolls."
     },
     "fire": {
-      "weapon": "Weapon and ammunition",
+      "weapon": "Weapon",
       "targets": "Targets",
       "noWeapons": "This unit has no weapons that can shoot.",
       "option": "{{weapon}}, {{profile}}",
-      "chance": "{{distance}}\", {{chance}}% to hit",
-      "need": "{{shots}} × D6 against {{toHit}}: {{need}} or more on the dice",
-      "always": "{{shots}} × D6 against {{toHit}}: only a 1 misses",
+      "chance": "{{distance}}\", up to {{chance}}% to hit",
       "armour": "Penetration {{penetration}} against armour {{armour}} ({{facing}})",
       "ignored": "Special rules without effect for now: {{rules}}",
       "shoot": "Shoot",
-      "chooseTarget": "Choose a target on the table or in the list."
+      "chooseTarget": "Choose a target on the table or in the list.",
+      "weapons": "Weapons",
+      "weaponsOf": "Weapons of {{name}}",
+      "noTarget": "Without target",
+      "waiting": "Choose its target on the table",
+      "aimed": "{{target}}, up to {{chance}}%",
+      "release": "Remove the target of {{weapon}}",
+      "shootWith_one": "Shoot with {{count}} weapon",
+      "shootWith_other": "Shoot with {{count}} weapons",
+      "chooseWeapon": "Choose a weapon, and then its target.",
+      "given": "{{weapon}}: target {{target}}.",
+      "modeLater": "Its way of shooting is chosen when it is fired.",
+      "chooseMode": "Choose how it shoots",
+      "mode": "Profile of the shot",
+      "modeChance": "{{chance}}% to hit"
     },
     "facing": {
       "front": "front",
@@ -437,7 +452,8 @@
       "exposed": "exposed target",
       "raised": "raised position",
       "aim": "aimed",
-      "watch": "on watch"
+      "watch": "on watch",
+      "smoke": "smoke or dust"
     },
     "reason": {
       "phase": "That cannot be done in this phase.",
@@ -514,6 +530,131 @@
         "left": "left",
         "right": "right"
       }
+    },
+    "turnHandle": "Drag to turn the unit",
+    "unitView": {
+      "symbols": "Show symbols",
+      "photos": "Show photographs"
+    },
+    "undoMove": "Undo its movement",
+    "undone": "{{unit}} is back where it was.",
+    "roll": {
+      "title": {
+        "initiative": "Initiative",
+        "morale": "Morale",
+        "recover": "Recovery",
+        "shot": "Shots",
+        "again": "Extra dice of the sixes",
+        "reliability": "Jams",
+        "suppression": "Suppression",
+        "resilience": "Resilience of the armour",
+        "damage": "Damage",
+        "lost": "Hit points lost"
+      },
+      "help": {
+        "initiative": "Each side rolls a die. The highest has the initiative, and a tie is rolled again.",
+        "morale": "The units that have suffered check their morale.",
+        "recover": "One die for each point of organisation lost.",
+        "shot": "One die for each shot. A 1 always fails and a 6 is rolled again and added.",
+        "again": "The sixes are rolled again and added, with the extra shot of sustained fire.",
+        "reliability": "One die for each 1 of the weapon. It jams if too many fail.",
+        "suppression": "One die for each hit, to keep the organisation.",
+        "resilience": "The armour has stopped the hit. The crew loses organisation if it fails.",
+        "damage": "One die for each hit that penetrates, plus the damage of the weapon.",
+        "lost": "What the vehicle loses for each serious hit."
+      },
+      "outcome": {
+        "pass": "passes",
+        "fail": "fails",
+        "again": "is rolled again"
+      },
+      "random": "Roll at random",
+      "manual": "Enter the results",
+      "empty": "not rolled",
+      "need": "needs {{need}}+",
+      "die": "Die {{number}}: {{state}}",
+      "faces": "Result of the die",
+      "choose": "Result of die {{number}} of {{total}}. Keys 1 to 6 also work.",
+      "results": "Results: {{results}}",
+      "shot": "{{weapon}}, at {{target}}, {{distance}}\" away",
+      "continue": "Continue",
+      "repeated_one": "{{count}} is rolled again",
+      "repeated_other": "{{count}} are rolled again",
+      "passed_one": "{{count}} of {{total}} passes",
+      "passed_other": "{{count}} of {{total}} pass",
+      "dice": "Dice {{numbers}}",
+      "flow": "Steps of the roll",
+      "result": "Result",
+      "total": "Total bonus",
+      "onDie": "Needed on the die",
+      "bonus": "total bonus {{bonus}}",
+      "through": "It penetrates by {{excess}}",
+      "stopped": "It does not penetrate ({{excess}})",
+      "part": {
+        "rolled": "previous sixes",
+        "suppression": "suppression",
+        "damage": "damage of the weapon",
+        "excess": "excess of penetration",
+        "critical": "critical hit",
+        "penetration": "penetration",
+        "angle": "angle",
+        "margin": "margin of the hit",
+        "armour": "armour"
+      },
+      "before": "before: {{values}}",
+      "chooseAgain": "To roll only some again, choose them.",
+      "reroll_one": "Reroll {{count}} die",
+      "reroll_other": "Reroll {{count}} dice",
+      "rerollAll": "Reroll all",
+      "later": "Then, depending on the result: {{steps}}",
+      "hits_zero": "No hits.",
+      "hits_one": "{{count}} hit.",
+      "hits_other": "{{count}} hits.",
+      "close": "Close",
+      "nextWeapon": "Next weapon",
+      "partHelp": {
+        "rolled": "Sum of the sixes already rolled.",
+        "suppression": "Effect of the weapon on the target.",
+        "damage": "It depends on the calibre of the weapon.",
+        "excess": "How much the penetration exceeds the armour.",
+        "critical": "The damage is more than 10.",
+        "penetration": "That of the weapon at this distance.",
+        "angle": "The shot arrives at a slant.",
+        "margin": "How much the shot exceeds what it needed, up to 3.",
+        "armour": "Plate that receives the hit."
+      },
+      "added": "{{name}} (added)",
+      "modifiers": "Modifiers",
+      "impact": "Penetration against armour",
+      "goalName": {
+        "toHit": "To-hit of the target",
+        "resilience": "Resilience of the target"
+      },
+      "because": "The die needs {{need}} or more: {{goal}} of the target, with {{total}} for the shooter.",
+      "becauseCheck": "The die needs {{need}} or more: {{goal}} of resilience, with {{total}}.",
+      "extras": "Add modifiers",
+      "extrasHelp": "Of the rulebook, for what the table does not show. They are chosen before rolling.",
+      "extra": {
+        "aim": "Aimed",
+        "raised": "Raised position",
+        "exposed": "Exposed target",
+        "lightSmoke": "Light smoke or dust",
+        "heavySmoke": "Heavy smoke or dust"
+      },
+      "noModifiers": "Nothing is added."
+    },
+    "phases": "Phases",
+    "modifierHelp": {
+      "ballistic": "Accuracy of the weapon and its crew.",
+      "distance": "The target is beyond the base range of the weapon.",
+      "cover": "The terrain protects the target.",
+      "pace": "The shooter has moved this turn.",
+      "disorder": "The shooter has lost organisation.",
+      "exposed": "Infantry that has moved at dash speed.",
+      "raised": "Shot from a hill at a lower target.",
+      "aim": "The shooter aimed in its last turn.",
+      "watch": "Hurried shot in the turn of the enemy.",
+      "smoke": "Smoke or dust makes it hard to see."
     }
   },
   "keywordDialog": {
@@ -871,7 +1012,8 @@
       "copyName": "{{name}} (copy)",
       "deleteTitle": "Delete list",
       "deletePrompt": "“{{name}}” will be deleted from this browser. This cannot be undone.",
-      "failed": "The last change could not be saved in this browser. Export the list to avoid losing it."
+      "failed": "The last change could not be saved in this browser. Export the list to avoid losing it.",
+      "player": "Player name"
     },
     "export": {
       "success": "Army exported successfully.",

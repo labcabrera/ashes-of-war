@@ -72,6 +72,7 @@ export default function ArmyEditor({ army, list, onEditSettings }: Props) {
     <Box>
       <Stack direction="row" useFlexGap sx={{ alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 2 }}>
         <Typography variant="h6" component="h2">{army.name}</Typography>
+        {army.player && <Typography color="text.secondary">{army.player}</Typography>}
         <Chip size="small" label={t(`army.mode.${army.mode}`)} />
         <Tooltip title={t('army.settings.edit')}>
           <IconButton size="small" onClick={onEditSettings} aria-label={t('army.settings.edit')}>

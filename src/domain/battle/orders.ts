@@ -2,7 +2,7 @@
  * The only way to change a battle: an order gives the next state, or the reason why it is not allowed.
  */
 import type { Point } from '../map/types.ts';
-import { chanceOf, diceFrom, type Dice } from './dice.ts';
+import { chanceOf, diceFrom, diceRolled, RollNeeded, type Dice } from './dice.ts';
 import { distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
 import { firingProblem, fullHitPoints, isOut, planShot, resolveShot, weaponsOf, type Aim } from './fire.ts';
 import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
@@ -56,35 +56,41 @@ const isWorn = (unit: BattleUnit, rules: BattleRules) => {
   return isGun(unit, rules) && 'casualtiesThreshold' in profile && unit.casualties * 2 >= (profile.casualtiesThreshold ?? Infinity);
 };
 
-function checkMorale(battle: Battle, unit: BattleUnit, rules: BattleRules, dice: Dice) {
-  const mustCheck = (unit.bloodied && isWorn(unit, rules)) || unit.disorder >= MAX_DISORDER || unit.alarmed;
-  return () => {
-    unit.bloodied = false;
-    if (!mustCheck) {
-      unit.shaken = false;
-      return;
-    }
+/** Every unit that has to check its morale does it at once. */
+function checkMorale(battle: Battle, units: BattleUnit[], rules: BattleRules, dice: Dice) {
+  const checking = units.filter((unit) => (unit.bloodied && isWorn(unit, rules)) || unit.disorder >= MAX_DISORDER || unit.alarmed);
+  const rolls = dice.ask({ kind: 'morale', dice: checking.map((unit) => ({ unit: unit.id, need: profileOf(unit, rules).morale })) });
+  // What happens during these checks counts for the next ones.
+  for (const unit of units) Object.assign(unit, { alarmed: false, bloodied: false, shaken: unit.shaken && checking.includes(unit) });
+  checking.forEach((unit, index) => {
     const need = profileOf(unit, rules).morale;
-    const roll = dice.roll();
+    const roll = rolls[index]!;
     const result = roll >= need ? 'steady' : unit.shaken ? 'fled' : 'shaken';
     unit.shaken = result === 'shaken';
     battle.log.push({ type: 'morale', unit: unit.id, roll, need, result });
     if (result === 'fled') remove(battle, unit, 'fled', rules);
-  };
+  });
 }
 
 /** Infantry cannot be better organised than its losses allow. */
 const leastDisorder = (unit: BattleUnit, rules: BattleRules) =>
   isInfantry(unit, rules) ? Math.min(MAX_DISORDER, fullHitPoints(unit, rules) - unit.hitPoints) : 0;
 
-function recover(battle: Battle, unit: BattleUnit, count: number, rules: BattleRules, dice: Dice) {
-  const need = profileOf(unit, rules).recover;
-  const rolls = Array.from({ length: count }, () => dice.roll());
-  const passed = rolls.filter((roll) => roll >= need).length;
-  const recovered = Math.min(passed, Math.max(0, unit.disorder - leastDisorder(unit, rules)));
-  unit.disorder -= recovered;
-  unit.failedRecovery = rolls.length - passed;
-  battle.log.push({ type: 'recover', unit: unit.id, rolls, need, recovered });
+/** Rolls the recovery dice of some units at once. */
+function recover(battle: Battle, groups: Array<{ unit: BattleUnit; count: number }>, rules: BattleRules, dice: Dice) {
+  const all = dice.ask({
+    kind: 'recover',
+    dice: groups.flatMap(({ unit, count }) => Array.from({ length: count }, () => ({ unit: unit.id, need: profileOf(unit, rules).recover }))),
+  });
+  for (const { unit, count } of groups) {
+    const need = profileOf(unit, rules).recover;
+    const rolls = all.splice(0, count);
+    const passed = rolls.filter((roll) => roll >= need).length;
+    const recovered = Math.min(passed, Math.max(0, unit.disorder - leastDisorder(unit, rules)));
+    unit.disorder -= recovered;
+    unit.failedRecovery = rolls.length - passed;
+    battle.log.push({ type: 'recover', unit: unit.id, rolls, need, recovered });
+  }
 }
 
 /** Command phase of a side: morale first, then organisation. */
@@ -102,13 +108,9 @@ function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
     unit.fired = [];
     unit.failedRecovery = 0;
   }
-  const checks = own.map((unit) => checkMorale(battle, unit, rules, dice));
-  // What happens during these checks counts for the next ones.
-  for (const unit of own) unit.alarmed = false;
-  checks.forEach((check) => check());
-  for (const unit of own) {
-    if (unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules)) recover(battle, unit, unit.disorder, rules, dice);
-  }
+  checkMorale(battle, own, rules, dice);
+  const recovering = own.filter((unit) => unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules));
+  recover(battle, recovering.map((unit) => ({ unit, count: unit.disorder })), rules, dice);
   if (!hasUnits(battle, side)) finish(battle, rules);
 }
 
@@ -117,7 +119,7 @@ function rollInitiative(battle: Battle, dice: Dice) {
   const rolls: Array<[number, number]> = [];
   let last: [number, number];
   do {
-    last = [dice.roll(), dice.roll()];
+    last = dice.ask({ kind: 'initiative', dice: [{ side: 0 }, { side: 1 }] }) as [number, number];
     rolls.push(last);
   } while (last[0] === last[1]);
   battle.first = last[0] > last[1] ? 0 : 1;
@@ -260,7 +262,7 @@ function act(battle: Battle, rules: BattleRules, unit: Placed, order: Extract<Or
   }
   unit.action = order.action;
   battle.log.push({ type: 'action', unit: unit.id, action: order.action });
-  if (order.action === 'reorganise') recover(battle, unit, unit.failedRecovery, rules, dice);
+  if (order.action === 'reorganise') recover(battle, [{ unit, count: unit.failedRecovery }], rules, dice);
   return undefined;
 }
 
@@ -275,7 +277,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     const watcher = reaction.watchers.find(({ unit }) => unit === order.unit);
     const [unit, target] = [unitIn(battle, order.unit), unitIn(battle, reaction.target)];
     if (!watcher || !unit || !target || !isPlaced(unit) || !isPlaced(target)) return refuse('unit');
-    const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, at: watcher.at, isWatch: true }, dice);
+    const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, at: watcher.at, isWatch: true, extras: order.extras }, dice);
     if (problem) return problem;
     unit.watching = false;
     const watchers = reaction.watchers.filter((other) => other !== watcher);
@@ -324,7 +326,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
       if (isRefusal(plan)) return plan;
       const last = plan.steps[plan.steps.length - 2]!;
       const heading = (Math.atan2(plan.end.y - last.y, plan.end.x - last.x) * 180) / Math.PI;
-      Object.assign(unit, { at: plan.end, pace: order.pace, dugIn: false, angle: Math.round(order.angle ?? (heading + 360) % 360) });
+      Object.assign(unit, { at: plan.end, pace: order.pace, dugIn: false, angle: (Math.round(order.angle ?? heading) + 360) % 360 });
       if (order.pace === 'dash' && isInfantry(unit, rules)) {
         unit.disorder = Math.min(MAX_DISORDER, unit.disorder + rules.values.dashDisorder);
       }
@@ -334,7 +336,6 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     }
     case 'turn':
       if (battle.phase !== 'movement') return refuse('phase');
-      if (isInfantry(unit, rules)) return refuse('path');
       unit.angle = ((Math.round(order.angle) % 360) + 360) % 360;
       return undefined;
     case 'act':
@@ -342,7 +343,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     case 'shoot': {
       const target = unitIn(battle, order.target);
       if (!target || !isPlaced(target) || target.side === unit.side) return refuse('unit');
-      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target }, dice);
+      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, extras: order.extras }, dice);
       if (problem) return problem;
       if (!battle.result) alert(battle, rules, unit, [unit.at]);
       return undefined;
@@ -350,7 +351,19 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
   }
 }
 
-/** Follows an order. The battle given never changes. */
+/** Follows an order with the dice that the players have rolled for it, or gives the next group that it needs. */
+export function followsWith(battle: Battle, order: Order, rules: BattleRules, rolled: ReadonlyArray<readonly number[]>): Battle | Refusal | RollNeeded {
+  const draft = draftOf(battle);
+  const dice = diceRolled(draft.dice, rolled);
+  try {
+    return follow(draft, order, rules, dice) ?? { ...draft, dice: dice.state };
+  } catch (error) {
+    if (error instanceof RollNeeded) return error;
+    throw error;
+  }
+}
+
+/** Follows an order, with random dice. The battle given never changes. */
 export function follows(battle: Battle, order: Order, rules: BattleRules): Battle | Refusal {
   const draft = draftOf(battle);
   const dice = diceFrom(draft.dice);

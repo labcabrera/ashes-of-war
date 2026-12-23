@@ -5,15 +5,15 @@
 import { centreOf, terrainAt } from '../map/geometry.ts';
 import { isLine, type Point } from '../map/types.ts';
 import type { Pace } from '../types.ts';
-import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, profileOf, unitsUnder, type Placed } from './field.ts';
-import type { Battle, BattleRules } from './types.ts';
+import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, planMove, profileOf, unitsUnder, type Placed } from './field.ts';
+import { isRefusal, type Battle, type BattleRules } from './types.ts';
 
 /** Inches between the points that are tried. */
 export const REACH_STEP = 0.5;
 /** Inches between the places where the ground is looked at. */
 const SAMPLE = 0.25;
-/** A place this far out of reach counts as the nearest one that can be reached. */
-const SNAP = 1;
+/** Shorter movements than this are not worth it. */
+const SHORTEST = 0.5;
 /** Units farther away never overlap. */
 const NEAR = 3;
 const BUCKETS = 500;
@@ -28,6 +28,8 @@ export interface Reach {
   mayEnd: (point: Point) => boolean;
   /** Points to go through to a place, or nothing when it cannot be reached. */
   routeTo: (place: Point) => Point[] | undefined;
+  /** The way to the farthest place where it can end, in a straight line to another one. */
+  towards: (place: Point) => Point[] | undefined;
 }
 
 export function reachOf(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace): Reach {
@@ -149,14 +151,32 @@ export function reachOf(battle: Battle, rules: BattleRules, unit: Placed, pace: 
       }
       if (best.from !== undefined) return [...pointsTo(best.from), place];
     }
-    let nearest: { index: number; distance: number } | undefined;
-    used.forEach((cost, index) => {
-      if (cost > 1) return;
-      const distance = distanceBetween(pointAt(index), place);
-      if (distance <= SNAP && distance < (nearest?.distance ?? Infinity)) nearest = { index, distance };
-    });
-    return nearest && pointsTo(nearest.index);
+    return undefined;
   }
 
-  return { columns, rows, used, routeTo, mayEnd: closerCheck(battle, rules, unit) };
+  function towards(place: Point): Point[] | undefined {
+    const length = distanceBetween(unit.at, place);
+    const routeAt = (distance: number) => {
+      const share = distance / length;
+      const target = { x: unit.at.x + (place.x - unit.at.x) * share, y: unit.at.y + (place.y - unit.at.y) * share };
+      const route = routeTo(target);
+      const plan = route && planMove(battle, rules, unit, pace, route);
+      return plan && !isRefusal(plan) && distanceBetween(plan.end, target) < SAMPLE ? route : undefined;
+    };
+    for (let distance = length; distance >= SHORTEST; distance -= SAMPLE) {
+      let route = routeAt(distance);
+      if (!route) continue;
+      // The edge is somewhere between this place and the one before.
+      for (let [near, step] = [distance, SAMPLE / 2]; distance < length && step > 0.02; step /= 2) {
+        const farther = routeAt(near + step);
+        if (!farther) continue;
+        route = farther;
+        near += step;
+      }
+      return route;
+    }
+    return undefined;
+  }
+
+  return { columns, rows, used, routeTo, towards, mayEnd: closerCheck(battle, rules, unit) };
 }

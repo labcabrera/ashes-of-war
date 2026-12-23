@@ -57,11 +57,20 @@ Each roll SHALL appear in a log with its dice, its modifiers and its result, in 
 - **THEN** the result of the shot is the same, and so are the next rolls
 
 ### Requirement: A movement can be undone
-A player SHALL be able to undo their last movements while nothing has been rolled since. What has been rolled MUST NOT be undone.
+A player SHALL be able to undo their last movements while nothing has been rolled since. What has been rolled MUST NOT be undone. In the movement phase, the last unit that has moved SHALL have an
+icon under it that undoes its movement and its turns since then, until another unit moves.
 
 #### Scenario: Movement seen by a unit on watch
 - **WHEN** a movement has caused a shot of an enemy on watch
 - **THEN** it can no longer be undone
+
+#### Scenario: Another unit moves
+- **WHEN** a player moves a unit and then another one
+- **THEN** only the second one has the icon
+
+#### Scenario: Another unit has been turned
+- **WHEN** a player moves a unit, turns another one and undoes the movement
+- **THEN** the first one goes back to its place and the other stays turned
 
 ### Requirement: The battle ends with a result
 At the end, the application SHALL show the cost destroyed by each side and who wins. A difference below 10 percent of the larger force is a draw. A player MUST be able to
@@ -84,7 +93,7 @@ continue or delete it. Failed saves MUST be reported. Data that cannot be read M
 - **THEN** a notice says that values may have changed
 
 ### Requirement: The state of the units can be told apart
-Units SHALL be drawn with their NATO symbol, their side, their facing if they have one, and their hit points and lost organisation. Sides and states
+Units SHALL be drawn with their NATO symbol, or their photograph if the player asks for it, their side, their facing if they have one, and their hit points and lost organisation. Sides and states
 MUST NOT be told apart only by colour.
 
 #### Scenario: Printed in grey
@@ -101,15 +110,20 @@ with the keyboard, with units and targets in lists with names, and results MUST 
 
 ### Requirement: Units are moved by dragging them
 In the movement phase, choosing a unit that can move SHALL show the zone where it can go at the chosen speed, with the terrain, the enemies and its state taken into account. Dragging the unit to a
-place of the zone SHALL move it there by the way that uses least movement. It MUST also be possible to press a place and confirm, and to trace the way by hand or with the keyboard.
+place of the zone SHALL move it there by the way that uses least movement. It MUST also be possible to trace the way by hand or with the keyboard
+and confirm, and on a touch screen to press a place of the zone and confirm.
 
 #### Scenario: Behind a building
 - **WHEN** a player drags a unit to the other side of a building and it has movement enough to go round it
 - **THEN** the unit goes round it, and the distance is that of the whole way
 
 #### Scenario: Out of the zone
-- **WHEN** a player drops a unit where it cannot get
-- **THEN** the unit stays where it was and the application says why
+- **WHEN** a player drags a unit where it cannot get
+- **THEN** the unit stays at the last place where it can end in that direction, and moves there when it is dropped
+
+#### Scenario: Without anywhere to go
+- **WHEN** a player drags a unit in a direction in which it cannot advance
+- **THEN** the unit stays where it was and the application says so
 
 ### Requirement: The rules of the chosen unit are shown
 Choosing a unit of either side SHALL show its game profile beside the table: values, movement, armour, weapons and special rules. Each special rule MUST open its explanation without leaving the battle.
@@ -117,3 +131,145 @@ Choosing a unit of either side SHALL show its game profile beside the table: val
 #### Scenario: Enemy unit
 - **WHEN** a player chooses an enemy unit in the movement phase
 - **THEN** its profile is shown, without orders for it
+
+### Requirement: Units are turned on the table
+The chosen unit SHALL have a handle on the table while its player can turn it. Dragging it MUST show where the unit would look, and releasing it SHALL turn the unit without moving it.
+
+#### Scenario: Turning after moving
+- **WHEN** a player has moved a vehicle and drags its handle
+- **THEN** the vehicle looks there and stays in its place
+
+#### Scenario: Infantry
+- **WHEN** a player turns an infantry unit
+- **THEN** its arrow looks there, and it can still shoot in any direction
+
+### Requirement: The chosen unit is deselected on the map
+Clicking on the map out of the units SHALL deselect the chosen unit without giving it any order. The targets of its weapons MUST be kept. While a unit is being deployed, clicking places it instead.
+
+#### Scenario: Inside its zone
+- **WHEN** a player chooses a unit that can move and clicks on an empty place of its zone
+- **THEN** the unit is deselected and stays where it was
+
+### Requirement: Each weapon is given its target
+In the combat phase, choosing a unit that can shoot SHALL open a dialog with its weapons, without blocking the table. The weapons without a target MUST be grey and say so. The player SHALL choose a
+weapon and then its target, and shoot at once with every weapon that has one. A target MUST be possible to change or take away before shooting.
+
+#### Scenario: Two weapons at two targets
+- **WHEN** a player gives a tank to the gun of a unit and infantry to its machine gun, and shoots
+- **THEN** each weapon shoots at its target and neither can shoot again in the turn
+
+#### Scenario: Enemy without a weapon chosen
+- **WHEN** a player presses an enemy and no weapon is chosen
+- **THEN** the application asks for a weapon, and nothing gets a target
+
+#### Scenario: Weapon that can do nothing
+- **WHEN** a player gives a tank as a target to a machine gun
+- **THEN** the application says why it cannot shoot at it, and the weapon stays without that target
+
+#### Scenario: The enemy is on watch
+- **WHEN** the first shot lets an enemy on watch answer
+- **THEN** that is decided first, and the other weapons keep their targets
+
+### Requirement: The chosen unit stands out
+While a unit of the table is chosen, the other units MUST be dimmed, except its targets and the enemies that its chosen weapon can shoot at. Dimmed units MUST still be
+possible to choose.
+
+#### Scenario: Choosing a unit
+- **WHEN** a player chooses a unit
+- **THEN** the others are dimmed, and it has no circle or light around it
+
+#### Scenario: Choosing a weapon
+- **WHEN** a player chooses a weapon of the unit
+- **THEN** the enemies that it can shoot at are no longer dimmed
+
+### Requirement: Units can be shown with photographs
+A button over the table SHALL change between the symbols of the units and their photographs, and the choice MUST be remembered. With photographs, the side, the facing, the hit points and the state
+of each unit MUST still be seen, around the photograph and not over it.
+
+#### Scenario: Coming back
+- **WHEN** a player chooses photographs and opens the battle again
+- **THEN** the units are shown with photographs
+
+#### Scenario: Photograph that cannot be loaded
+- **WHEN** the photograph of a unit cannot be loaded
+- **THEN** its symbol is shown
+
+### Requirement: Dice are rolled by the players
+When something needs dice, the application SHALL open a dialog that says what they are for and what each one needs, and the player SHALL choose between rolling them at random and entering the results.
+The results MUST be shown as faces of a six-sided die, with a sign other than colour for those that pass, fail or are rolled again. Everything MUST be possible with the keyboard.
+
+#### Scenario: Real dice
+- **WHEN** a player enters a 5 for a shot that needs 3 or more
+- **THEN** the die is shown with its five pips as a pass, and the battle goes on with that result
+
+#### Scenario: Sixes
+- **WHEN** some shots roll a 6
+- **THEN** the dialog asks for those dice again
+
+#### Scenario: Leaving a roll
+- **WHEN** a player closes the dialog of a shot before rolling
+- **THEN** nothing has been fired, and once a group has been rolled the dialog can no longer be closed
+
+#### Scenario: Nothing to roll
+- **WHEN** a command phase starts and no unit has to check its morale or recover
+- **THEN** no dialog is shown
+
+### Requirement: The current phase is always seen
+A battle in progress SHALL show its phases as steps over the table, with the current one marked by more than its colour, together with the turn, the side that plays and the player of its list if
+it has one. The name of the battle MUST NOT take room over the table.
+
+#### Scenario: Going on to the next phase
+- **WHEN** a player goes from movement to actions
+- **THEN** the step of the movement is marked as done and that of the actions as the current one
+
+### Requirement: Units to deploy are beside the table
+During the deployment the units of each side that are not on the table SHALL be shown with their photograph and their name at a different side of it. Only those of the side that deploys can be
+used.
+
+#### Scenario: Turn of the other side
+- **WHEN** side A confirms a unit
+- **THEN** the units of side B can be dragged to the table, and those of side A can only be seen
+
+### Requirement: Bonuses of a roll are explained
+The dialog of the dice SHALL show, for each roll, every value that is added, their total and the result needed on the die. The values MUST be stacked at one
+side with what each one means, and told apart by sign and colour. For a hit on a vehicle it SHALL also show the penetration against the armour.
+
+#### Scenario: Shot with modifiers
+- **WHEN** a unit shoots with +2 for its weapon and -1 for cover at a target that is hit with 5
+- **THEN** the dialog shows both values, a total bonus of +1 and that 4 or more is needed on the die
+
+### Requirement: The way of shooting is chosen with the dice
+When a weapon is fired, the dialog SHALL show its profiles with their shots, ballistic, range, penetration, damage and suppression, and the chance of each one against the target. The player SHALL choose
+one before rolling. The profiles that cannot be used MUST say why, and the chosen one MUST stay in sight until the end of the attack.
+
+#### Scenario: Machine gun
+- **WHEN** a player fires a machine gun and chooses another way of shooting
+- **THEN** the number of dice, the modifiers and what is needed change
+
+### Requirement: Players can add modifiers
+Before the first roll of an attack, players SHALL be able to add the modifiers of the rulebook that the application does not already apply: aimed, raised position, exposed target and smoke or dust. The
+log MUST say which ones have been added.
+
+#### Scenario: Smoke
+- **WHEN** a player adds light smoke to a shot
+- **THEN** the shot has a -2 that is marked as added, and what is needed on the die changes
+
+#### Scenario: Already applied
+- **WHEN** a unit that has aimed shoots
+- **THEN** its +2 is already among the modifiers and cannot be added again
+
+### Requirement: The whole attack is seen
+While the dice of an attack are rolled, the dialog SHALL keep the previous steps with their dice and what they needed, and name the steps that can come next. At the end it SHALL show what the attack
+has done, before the next weapon.
+
+#### Scenario: Damage after a hit
+- **WHEN** a shot penetrates
+- **THEN** the dialog asks for the damage under the dice of the shot
+
+### Requirement: Dice can be rolled again
+Before going on, a player SHALL be able to roll again all the dice of a random roll or only those chosen. When only some are
+rolled again, their previous results MUST be shown.
+
+#### Scenario: Some dice
+- **WHEN** a player chooses two dice of six and rolls again
+- **THEN** only those two change, and each one shows what it had before

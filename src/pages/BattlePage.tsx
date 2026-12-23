@@ -2,7 +2,7 @@
  * BattlePage - a battle: played on large screens, and only shown on small ones.
  */
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Alert, Box, Button, useMediaQuery } from '@mui/material';
+import { Alert, Box, Button, Typography, useMediaQuery } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import BattleGame from '../components/battle/BattleGame';
@@ -12,6 +12,9 @@ import PageHeading from '../components/common/PageHeading';
 import PageLink from '../components/common/PageLink';
 import { ruleset } from '../data/catalogue';
 import { useBattles } from '../hooks/useBattles';
+import { usePageTitle } from '../hooks/usePageTitle';
+
+const HIDDEN = { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' };
 
 export default function BattlePage() {
   const { battleId } = useParams();
@@ -20,21 +23,25 @@ export default function BattlePage() {
   const battles = useBattles();
   const battle = battles.battles.find(({ id }) => id === battleId);
 
+  const [a, b] = battle?.forces ?? [];
+  const title = battle ? t('battle.versus', { a: a?.name, b: b?.name }) : t('battle.notFound');
+  usePageTitle(title);
+
   const back = <Button component={PageLink} to="/battles" startIcon={<ArrowBackIcon />} sx={{ mb: 1 }}>{t('battle.back')}</Button>;
   if (!battle) {
     return (
       <Box>
         {back}
         <BattleNotices battles={battles} />
-        <PageHeading title={t('battle.notFound')} intro={t('battle.notFoundHint')} />
+        <PageHeading title={title} intro={t('battle.notFoundHint')} />
       </Box>
     );
   }
-  const [a, b] = battle.forces;
   return (
     <Box>
-      {back}
-      <PageHeading title={t('battle.versus', { a: a.name, b: b.name })} intro={battle.map.name} />
+      {/* The name takes no room on the screen: it is only read aloud. */}
+      <Typography variant="h1" sx={HIDDEN}>{title}</Typography>
+      {battle.phase === 'finished' && back}
       <BattleNotices battles={battles} />
       {battle.rulesetVersion !== ruleset.version && <Alert severity="info" sx={{ mb: 2 }}>{t('battle.rulesChanged')}</Alert>}
       {!isLarge && battle.phase !== 'finished' && <Alert severity="info" sx={{ mb: 2 }}>{t('battle.smallScreen')}</Alert>}

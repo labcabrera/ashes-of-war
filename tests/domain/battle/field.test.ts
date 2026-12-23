@@ -105,6 +105,12 @@ describe('forces', () => {
 });
 
 describe('movement', () => {
+  it('leaves the unit looking where it went, from 0 to 359 degrees', () => {
+    const battle = scene('movement', [{ unitId: TIGER, side: 0, at: at(20), angle: 90 }]);
+    const angleTo = (x: number, y: number) => unit(play(battle, { type: 'move', unit: '0-1', pace: 'tactical', path: [{ x, y }] }), '0-1').angle;
+    expect([angleTo(24, 23.99), angleTo(24, 24), angleTo(20, 20), angleTo(16, 24)]).toEqual([0, 0, 270, 180]);
+  });
+
   const walkOf = (elements: MapElement[], unitId: string, x: number, others: Parameters<typeof scene>[1] = []) => {
     const battle = scene('movement', [{ unitId, side: 0, at: at(10) }, ...others], elements);
     return walk(battle, rules, unit(battle, '0-1') as Placed, 'tactical', [at(x)]);
@@ -204,4 +210,10 @@ it('finds the side of a turned vehicle that a shot reaches', () => {
   expect(impact(60, 24)).toEqual({ facing: 'side', angle: expect.closeTo(0) as number });
   expect(impact(10, 24).facing).toBe('side');
   expect(impact(48, 36)).toEqual({ facing: 'side', angle: expect.closeTo(45) as number });
+});
+
+it('a battle keeps the names of the players', () => {
+  const [a, b] = [{ ...listOf(T34), player: 'Ana' }, listOf(T34)];
+  const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
+  expect(createBattle({ id: 'b', map, armies: [a, b], dice: 1, rulesetVersion: '1' }, rules.units).forces.map(({ player }) => player)).toEqual(['Ana', undefined]);
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { presetMaps } from '../../../src/data/maps';
-import { chanceOf, diceFrom, openRoll, sum } from '../../../src/domain/battle/dice';
+import { chanceOf, diceFrom, sum } from '../../../src/domain/battle/dice';
 import { groundAt, type Placed } from '../../../src/domain/battle/field';
 import { isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
 import { createBattle } from '../../../src/domain/battle/force';
@@ -10,7 +10,7 @@ import { ACTIONS, isRefusal, type Battle, type BattleEvent, type BattleUnit, typ
 import battleJson from '../../../src/data/battle.json';
 import { PACES } from '../../../src/domain/types';
 import type { MapElement } from '../../../src/domain/map/types';
-import { GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until } from './helpers';
+import { GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until, rollWith } from './helpers';
 
 const at = (x: number, y = 24) => ({ x, y });
 const MAIN = 0;
@@ -35,7 +35,11 @@ describe('dice', () => {
 
   it('agree with the chance shown', () => {
     const dice = diceFrom(3);
-    const rolls = Array.from({ length: 60000 }, () => openRoll(dice));
+    const rolls = Array.from({ length: 60000 }, () => {
+      const roll = [dice.roll()];
+      while (roll[roll.length - 1] === 6) roll.push(dice.roll());
+      return roll;
+    });
     for (const need of [-1, 2, 5, 6, 7, 9, 13]) {
       const share = rolls.filter((roll) => roll[0] !== 1 && sum(roll) >= need).length / rolls.length;
       expect(Math.abs(share - chanceOf(need)), String(need)).toBeLessThan(0.01);
@@ -347,7 +351,10 @@ it('plays whole battles with random orders inside the limits', () => {
     let orders = 0;
     while (battle.phase !== 'finished') {
       orders += 1;
-      const next = follows(battle, orders % 6 === 0 && !battle.reaction ? { type: 'next' } : orderFor(battle), rules);
+      const order: Order = orders % 6 === 0 && !battle.reaction ? { type: 'next' } : orderFor(battle);
+      const next = follows(battle, order, rules);
+      // Asking the players for the dice, and rolling them at random, changes nothing.
+      if (game < 40) expect(rollWith(battle, order, ({ random: values }) => values).battle).toEqual(next);
       if (!isRefusal(next)) battle = next;
       if (orders > 5000) throw new Error('The battle does not end');
     }

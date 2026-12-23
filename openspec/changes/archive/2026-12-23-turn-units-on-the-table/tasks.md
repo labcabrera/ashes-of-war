@@ -1,0 +1,6 @@
+- [x] 1.1 Find the last valid place in a direction; verify with unit tests open ground, a river, other units, a shaken unit and places out of the table
+- [x] 1.2 Leave there the units that are dragged or sent out of their zone; verify with browser tests
+- [x] 1.3 Turn vehicles and guns with a handle; verify with browser tests moving, undoing, cancelling and at the edge of the table
+- [x] 1.4 Turn infantry too, and undo the last movement under its unit; verify with unit and browser tests
+- [x] 1.5 Deselect with a click on the map; verify with browser tests, also with a touch screen
+- [x] 1.6 Run every check and look at the screen in the three themes

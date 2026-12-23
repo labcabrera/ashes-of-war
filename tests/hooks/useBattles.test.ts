@@ -31,7 +31,7 @@ it('saves a battle whole, so that it goes on with the same rolls', () => {
   const again = { ...shoot, unit: '0-2', weapon: 1, profile: 'support', target: '1-2' };
   expect(play(read, again).log).toEqual(play(play(battle, shoot), again).log);
   act(() => result.current.deleteBattle(battle.id));
-  expect(stored()).toEqual({ _version: 1, battles: [] });
+  expect(stored()).toEqual({ _version: 2, battles: [] });
 });
 
 it('keeps apart the battles that are damaged or have units that no longer exist', () => {
@@ -44,7 +44,7 @@ it('keeps apart the battles that are damaged or have units that no longer exist'
   result.current.downloadUnreadable();
   expect(downloadJson).toHaveBeenCalledWith(expect.any(String), [{ id: 'x' }, JSON.parse(JSON.stringify(gone))]);
   act(() => result.current.discardUnreadable());
-  expect(stored()).toEqual({ _version: 1, battles: [] });
+  expect(stored()).toEqual({ _version: 2, battles: [] });
 });
 
 it('never writes over data of an unknown version', () => {

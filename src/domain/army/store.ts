@@ -9,7 +9,9 @@ import { DEFAULT_POINT_BUDGET } from './budget.ts';
 import type { Army, ArmyNode } from './types.ts';
 import { resolveUnitId } from './unit-ids.ts';
 
-export const ARMIES_SCHEMA_VERSION = 5;
+export const ARMIES_SCHEMA_VERSION = 6;
+/** Version 6 only added the name of the player to version 5. */
+const CURRENT_VERSIONS: readonly unknown[] = [5, ARMIES_SCHEMA_VERSION];
 
 /** Army types offered until version 2, whose armies did not store their faction. */
 const LEGACY_ARMY_TYPE_FACTIONS: Readonly<Record<string, FactionId>> = {
@@ -109,6 +111,7 @@ function normalizeArmy(army: Army, isCurrent: boolean, context: MigrationContext
   const normalized = {
     id,
     name,
+    player: optionalText(army.player),
     armyTypeId,
     faction: faction ?? LEGACY_ARMY_TYPE_FACTIONS[armyTypeId],
     pointBudget: pointBudget ?? DEFAULT_POINT_BUDGET,
@@ -146,13 +149,13 @@ export function migrateArmiesStore(raw: unknown, context: MigrationContext): Arm
   if (!isObject(raw) || !Array.isArray(raw.armies)) return undefined;
   const { _version: version, armies: stored } = raw;
   const isLegacy = version === 1;
-  if (!isLegacy && version !== 2 && version !== 3 && version !== 4 && version !== ARMIES_SCHEMA_VERSION) return undefined;
+  if (!isLegacy && version !== 2 && version !== 3 && version !== 4 && !CURRENT_VERSIONS.includes(version)) return undefined;
 
   const armies: Army[] = [];
   const unreadable: unknown[] = Array.isArray(raw.unreadable) ? [...raw.unreadable] : [];
   for (const value of stored as unknown[]) {
     const army = isLegacy && isLegacyArmy(value) ? fromLegacyArmy(value) : value;
-    if (isArmy(army)) armies.push(normalizeArmy(army, version === ARMIES_SCHEMA_VERSION, context));
+    if (isArmy(army)) armies.push(normalizeArmy(army, CURRENT_VERSIONS.includes(version), context));
     else unreadable.push(value);
   }
   return { _version: ARMIES_SCHEMA_VERSION, armies, ...(unreadable.length > 0 && { unreadable }) };

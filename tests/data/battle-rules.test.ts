@@ -23,6 +23,8 @@ it('has the modifiers to hit', () => {
     'Posición elevada': values.raised,
     Apuntado: values.aim,
     Vigilancia: values.watch,
+    'Humo o polvo ligero': values.smoke.light,
+    'Humo o polvo intenso': values.smoke.heavy,
   };
   for (const [title, value] of Object.entries(rows)) expect(cell('shooting', title), title).toBe(signed(value));
   expect(chapter('shooting')).toContain(`cruza a ${values.coverDistance}" o menos`);

@@ -42,7 +42,7 @@ describe('lists without company types', () => {
   it('become free lists from version 1', () => {
     const units = [{ unitId: 'soviet-is-2', quantity: 2 }, { unitId: 'unit-b', quantity: 1 }];
     const migrated = migrate({ _version: 1, armies: [{ id: 'a', name: 'Legacy', armyTypeId: 'ussr-stalingrad', units, savedAt }] });
-    expect(migrated?._version).toBe(5);
+    expect(migrated?._version).toBe(6);
     expect(migrated?.armies[0]).toMatchObject({
       mode: 'free', faction: 'soviet-union', pointBudget: 1000,
       nodes: [{ kind: 'army' }, { kind: 'company' }, { unitId: 'soviet-union-is-2', quantity: 2 }, { unitId: 'unit-b', quantity: 1 }],
@@ -176,4 +176,15 @@ describe('unreadable data', () => {
     expect(readArmyFile({ _version: 4, armies: [listOf(), listOf(), listOf()] }, context)?.armies).toHaveLength(3);
     expect(readArmyFile({ _version: 99, ...listOf() }, context)).toBeUndefined();
   });
+});
+
+it('version 6 adds the player, and lists of version 5 stay as they were', () => {
+  const list = createArmy('german', { name: 'Force', player: 'Ana', pointBudget: 500 }, 'companies');
+  expect(migrate({ _version: 6, armies: [list] })?.armies[0]).toMatchObject({ player: 'Ana', mode: 'companies' });
+  const earlier = { ...list, player: undefined };
+  const [army] = migrate({ _version: 5, armies: [earlier] })!.armies;
+  expect(army).toEqual(earlier);
+  expect(army!.mode).toBe('companies');
+  // A name that is not a text does not make the list unreadable.
+  expect(migrate({ _version: 6, armies: [{ ...list, player: 3 }] })?.armies[0]!.player).toBeUndefined();
 });

@@ -1,0 +1,3 @@
+- [x] 1.1 Highlight the chosen unit and dim the rest; verify with browser tests
+- [x] 1.2 Add the view with photographs and remember it; verify with unit and browser tests
+- [x] 1.3 Run every check and look at the screen in the three themes

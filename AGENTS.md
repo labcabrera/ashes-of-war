@@ -141,9 +141,17 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `force` has who takes part and the deployment, `field` movement, sight, cover and sides, and `fire` the shots.
 - Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
   exchanged so that the first one is always that of side A.
-- `reach.ts` finds where a unit can go and the way there, for the zone and for dragging. It only looks for paths: `walk` and `planMove`
+- The facing of infantry is only drawn: it does not change its fire nor the room it takes. `history.ts` takes back the last unit that has moved.
+- `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
+  the usual orders.
+- `reach.ts` finds where a unit can go and the way there, for the zone and for dragging: out of it, `towards` gives the last valid place in that direction. It only looks for paths: `walk` and `planMove`
   decide the movement. If one of them changes what stops or slows a unit, change the search too.
+- During the deployment each side has its units beside the table, A on the left and B on the right. `PhaseSteps` shows the phases.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
+  The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
+  Each die says what is added to it (`parts`), which must give its `need` or its `bonus`: the dialog only shows it.
+  `EXTRAS` are the modifiers of the rulebook that players can add to a shot; the event marks them with `isAdded`.
+  A new kind of roll goes in `ROLL_KINDS`, with its texts under `battle.roll`.
 - `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
 - The log is made of events. A new kind of event, reason or state needs its text in both languages, under `battle`, and its case in
@@ -184,9 +192,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   differ in their colours. Use palette names, or `colours`, `slotStyles` and `veil` from `useTheme`, never fixed colours.
   `tests/theme.test.ts` checks that every theme is readable. In all of them red is for actions and what is missing, and
   blue for links, focus and what is mandatory. A colour is never the only sign of a state.
-- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user (`aow:display-settings`) and applies it. Tests of
+- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user and the view of the battles (`aow:display-settings`), and applies the theme. Tests of
   components that read those colours need its `DisplaySettingsProvider`.
-- Unit types are always shown with `NatoSymbol`.
+- Unit types are always shown with `NatoSymbol`. Only the table of a battle can show photographs instead, if the player asks for them.
 - Every page has one `h1`, from `PageHeading` or with the `h1` variant. Panels of a profile use `Section`.
 - Nothing is drawn over the photographs of units. Germany is shown with the cross of its vehicles
   (`public/images/factions/german.svg`), never with its flag.

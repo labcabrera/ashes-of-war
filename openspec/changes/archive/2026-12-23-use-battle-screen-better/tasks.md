@@ -1,0 +1,4 @@
+- [x] 1.1 Save the player in lists and battles; verify with unit tests data of earlier versions
+- [x] 1.2 Show the phases as steps, without the name of the battle; verify with browser tests
+- [x] 1.3 Show the units to deploy at both sides of the table with photographs; verify with browser tests
+- [x] 1.4 Run every check and look at the screen in the three themes

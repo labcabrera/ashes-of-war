@@ -1,0 +1,3 @@
+- [x] 1.1 Ask for the dice in groups; verify with unit tests that whole battles end the same with dice asked for and rolled at once
+- [x] 1.2 Show the dialog with random and entered results; verify with browser tests, also with the keyboard
+- [x] 1.3 Run every check and look at the screen in the three themes

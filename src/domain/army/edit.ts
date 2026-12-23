@@ -7,6 +7,7 @@ import type { Army, ArmyMode, ArmyNode, Catalogue } from './types.ts';
 
 export interface ArmySettings {
   name: string;
+  player?: string;
   pointBudget: number;
   year?: number;
 }
@@ -18,11 +19,12 @@ export interface NodeChanges {
 
 const wholeNumber = (value: number) => Math.max(1, Math.floor(value) || 1);
 
-export function createArmy(faction: FactionId, { name, pointBudget, year }: ArmySettings, mode: ArmyMode): Army {
+export function createArmy(faction: FactionId, { name, player, pointBudget, year }: ArmySettings, mode: ArmyMode): Army {
   const root: ArmyNode = { id: uuidv4(), kind: 'army', label: name, parentId: null };
   return {
     id: uuidv4(),
     name,
+    player: player || undefined,
     mode,
     armyTypeId: `custom-${faction}`,
     faction,
@@ -33,10 +35,11 @@ export function createArmy(faction: FactionId, { name, pointBudget, year }: Army
   };
 }
 
-export function changeSettings(army: Army, { name, pointBudget, year }: ArmySettings): Army {
+export function changeSettings(army: Army, { name, player, pointBudget, year }: ArmySettings): Army {
   return {
     ...army,
     name,
+    player: player || undefined,
     pointBudget: wholeNumber(pointBudget),
     year,
     nodes: army.nodes.map((node) => (node.kind === 'army' ? { ...node, label: name } : node)),

@@ -1,5 +1,5 @@
 /**
- * ArmySettingsDialog - name, points, year and, for a new list, faction and mode.
+ * ArmySettingsDialog - name, player, points, year and, for a new list, faction and mode.
  */
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, FormControl, FormControlLabel, FormLabel, MenuItem, Radio, RadioGroup, Stack, TextField, Typography } from '@mui/material';
 import { useState, type FormEvent } from 'react';
@@ -25,6 +25,7 @@ const years = Array.from({ length: 1945 - FIRST_YEAR + 1 }, (_, index) => FIRST_
 export default function ArmySettingsDialog({ army, onSave, onClose }: Props) {
   const { t } = useTranslation();
   const [name, setName] = useState(army?.name ?? '');
+  const [player, setPlayer] = useState(army?.player ?? '');
   const [faction, setFaction] = useState<FactionId>(army?.faction ?? factionIds[0] ?? 'german');
   const [points, setPoints] = useState(String(army?.pointBudget ?? DEFAULT_POINT_BUDGET));
   const [year, setYear] = useState(army?.year);
@@ -33,7 +34,7 @@ export default function ArmySettingsDialog({ army, onSave, onClose }: Props) {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (isValid) onSave({ name: name.trim(), pointBudget: Number(points), year }, faction, mode);
+    if (isValid) onSave({ name: name.trim(), player: player.trim(), pointBudget: Number(points), year }, faction, mode);
   }
 
   return (
@@ -48,6 +49,12 @@ export default function ArmySettingsDialog({ army, onSave, onClose }: Props) {
               label={t('army.save.name')}
               value={name}
               onChange={(event) => setName(event.target.value)}
+            />
+            <TextField
+              size="small"
+              label={t('army.save.player')}
+              value={player}
+              onChange={(event) => setPlayer(event.target.value)}
             />
             {!army && (
               <FormControl>

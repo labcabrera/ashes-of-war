@@ -1,0 +1,3 @@
+- [x] 1.1 Give targets to the weapons and fire them in order; verify with unit tests refusals, ammunition, destroyed targets and the enemy on watch
+- [x] 1.2 Show the weapons in a dialog, and mark the targets on the table; verify with browser tests
+- [x] 1.3 Run every check and look at the screen in the three themes

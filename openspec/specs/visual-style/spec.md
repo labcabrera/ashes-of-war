@@ -147,7 +147,7 @@ valid choice it MUST use the Allied theme.
 
 ### Requirement: Unit types are shown with NATO symbols
 Wherever a unit type has an icon, the application SHALL show its NATO-style symbol, the same in every place. It MUST
-NOT offer another set of icons.
+NOT offer another set of icons. Only the table of a battle can show the photographs of the units instead.
 
 #### Scenario: Company card and profile
 - **WHEN** a user opens the list of companies and one of its profiles

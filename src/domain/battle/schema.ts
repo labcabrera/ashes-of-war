@@ -22,6 +22,7 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   exposed: count,
   raised: count,
   aim: count,
+  smoke: z.strictObject({ light: penalty, heavy: penalty }),
   watch: penalty,
   disorder: z.array(penalty).length(MAX_DISORDER + 1),
   dashDisorder: count,
@@ -63,7 +64,7 @@ const unit = z.object({
   used: z.record(z.string(), count),
   jammed: z.record(z.string(), count),
 });
-const force = z.object({ name: z.string(), cost: z.number() });
+const force = z.object({ name: z.string(), player: z.string().optional(), cost: z.number() });
 
 /** Events are only shown, so only what tells them apart is checked. */
 const event = z.looseObject({ type: z.string() }) as unknown as z.ZodType<BattleEvent>;

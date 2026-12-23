@@ -26,6 +26,8 @@ export interface BattleValues {
   exposed: number;
   raised: number;
   aim: number;
+  /** Chosen by the players, since the maps have no smoke or dust. */
+  smoke: Record<'light' | 'heavy', number>;
   watch: number;
   /** To hit, for each number of points of organisation lost. */
   disorder: number[];
@@ -96,6 +98,7 @@ export interface BattleUnit {
 
 export interface Force {
   name: string;
+  player?: string;
   cost: number;
 }
 
@@ -143,16 +146,22 @@ export type Order =
   | { type: 'move'; unit: string; pace: Pace; path: Point[]; angle?: number }
   | { type: 'turn'; unit: string; angle: number }
   | { type: 'act'; unit: string; action: Action }
-  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string }
-  | { type: 'react'; unit: string; weapon: number; profile: string }
+  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string; extras?: Extra[] }
+  | { type: 'react'; unit: string; weapon: number; profile: string; extras?: Extra[] }
   | { type: 'pass' }
   | { type: 'next' }
   | { type: 'concede' };
 
 export interface Modifier {
-  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'raised' | 'aim' | 'watch';
+  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'raised' | 'aim' | 'watch' | 'smoke';
   value: number;
+  /** Added by the players, and not by the application. */
+  isAdded?: boolean;
 }
+
+/** Modifiers of the rulebook that the players can add to a shot. */
+export const EXTRAS = ['aim', 'raised', 'exposed', 'lightSmoke', 'heavySmoke'] as const;
+export type Extra = (typeof EXTRAS)[number];
 
 export type BattleEvent =
   /** Rolls of both sides. A tie is rolled again. */

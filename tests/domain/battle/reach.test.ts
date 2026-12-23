@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { presetMaps } from '../../../src/data/maps';
-import { distanceBetween, planMove, profileOf, walk, type Placed } from '../../../src/domain/battle/field';
+import { bearing, distanceBetween, planMove, profileOf, walk, type Placed } from '../../../src/domain/battle/field';
 import { reachOf, REACH_STEP } from '../../../src/domain/battle/reach';
 import { isRefusal, type Battle } from '../../../src/domain/battle/types';
 import type { MapElement } from '../../../src/domain/map/types';
@@ -31,12 +31,33 @@ describe('zone where a unit can go', () => {
     expect(routeTo({ x: 38.3, y: 26.1 })).toEqual([{ x: 38.3, y: 26.1 }]);
   });
 
-  it('takes a place just beyond it as its edge, and nothing farther', () => {
-    const battle = scene('movement', [{ unitId: GRENADIERS, side: 0, at: at(36) }]);
-    const speed = profileOf(mover(battle), rules).movement.tactical.crossCountry;
-    expect(endOf(battle, at(36 + speed + 0.8))!.end.x).toBeGreaterThan(36 + speed - 0.6);
-    expect(endOf(battle, at(36 + speed + 3))).toBeUndefined();
-    expect(endOf(battle, at(-1))).toBeUndefined();
+  it('leads as far as possible towards a place out of it', () => {
+    const towards = (battle: Battle, place: { x: number; y: number }) => {
+      const route = reachOf(battle, rules, mover(battle), 'tactical').towards(place);
+      return route && walk(battle, rules, mover(battle), 'tactical', route).end;
+    };
+    const open = scene('movement', [{ unitId: GRENADIERS, side: 0, at: at(36) }]);
+    const speed = profileOf(mover(open), rules).movement.tactical.crossCountry;
+    expect(endOf(open, at(36 + speed + 1))).toBeUndefined();
+    // Also when the place is out of the table, and always in its direction.
+    for (const place of [at(36 + speed + 1), at(200), { x: 60, y: 48 }, { x: -20, y: -9 }]) {
+      const end = towards(open, place)!;
+      expect(distanceBetween(end, at(36))).toBeGreaterThan(speed - 0.1);
+      expect(distanceBetween(end, at(36))).toBeLessThanOrEqual(speed + 0.001);
+      expect(Math.abs(bearing(at(36), end) - bearing(at(36), place))).toBeLessThan(1);
+    }
+    expect(towards(open, at(38))).toEqual(at(38));
+    expect(towards(open, at(36.2))).toBeUndefined();
+
+    // Before a river, before a friend that is in its way, and not closer to the enemy without the will.
+    const beside = { unitId: GRENADIERS, side: 0 as const, at: at(24) };
+    const wet = towards(scene('movement', [beside], [river]), at(40))!;
+    expect(wet.x).toBeGreaterThan(27);
+    expect(wet.x).toBeLessThan(28);
+    const behindFriend = towards(scene('movement', [beside, { unitId: GRENADIERS, side: 0, at: at(29) }]), at(29))!;
+    expect(behindFriend.x).toBeLessThan(26.6);
+    expect(behindFriend.x).toBeGreaterThan(26);
+    expect(towards(scene('movement', [{ ...beside, shaken: true }, { unitId: RIFLES, side: 1, at: at(40) }]), at(40))).toBeUndefined();
   });
 
   it('goes round a building and over a bridge', () => {

@@ -322,9 +322,9 @@
     "hint": {
       "deployment": "Los bandos colocan sus unidades de una en una. Arrastra una desde las unidades disponibles hasta tu zona, gírala y confirma.",
       "command": "Ya se han tirado la moral y la recuperación. Los resultados están en el registro.",
-      "movement": "Elige una unidad para ver hasta dónde puede ir y arrástrala. También puedes pulsar un punto de la zona y después Mover.",
+      "movement": "Elige una unidad para ver hasta dónde puede ir y arrástrala. Las unidades se encaran arrastrando el tirador que tienen delante.",
       "actions": "Una unidad que hace una acción no dispara este turno.",
-      "combat": "Elige una unidad, su arma y un objetivo.",
+      "combat": "Elige una unidad. Entre sus armas, elige una y después su objetivo, y dispara cuando estén listas.",
       "initiative": "Cada bando tira un dado. El más alto tiene la iniciativa: elige su zona, despliega primero y juega el primer turno.",
       "zone": "Tiene la iniciativa. Elige su zona de despliegue, aquí o en la mesa."
     },
@@ -341,7 +341,7 @@
     "concedeTitle": "¿Rendirse?",
     "concedeText": "{{side}} pierde la batalla. No se puede deshacer.",
     "table": "Mesa",
-    "keys": "N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace.",
+    "keys": "N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace. Un clic en el mapa, fuera de las unidades, quita la selección.",
     "units": {
       "title": "Unidades",
       "pending": "Aún puede hacer algo",
@@ -372,8 +372,11 @@
       "auto": "Colocar una automáticamente",
       "place": "Colocar",
       "available": "Unidades disponibles",
-      "left": "Quedan {{count}} unidades. {{other}}: {{otherCount}}.",
-      "all": "Desplegar todo (ambos bandos)"
+      "all": "Desplegar todo (ambos bandos)",
+      "now": "Despliega ahora",
+      "waiting": "Espera",
+      "remaining_one": "Queda {{count}} unidad",
+      "remaining_other": "Quedan {{count}} unidades"
     },
     "turnLeft": "Girar a la izquierda",
     "turnRight": "Girar a la derecha",
@@ -404,17 +407,29 @@
       "reorganise": "Repite sus dados de recuperación fallados."
     },
     "fire": {
-      "weapon": "Arma y munición",
+      "weapon": "Arma",
       "targets": "Objetivos",
       "noWeapons": "Esta unidad no tiene armas que puedan disparar.",
       "option": "{{weapon}}, {{profile}}",
-      "chance": "{{distance}}\", {{chance}} % de impactar",
-      "need": "{{shots}} × D6 contra {{toHit}}: {{need}} o más en el dado",
-      "always": "{{shots}} × D6 contra {{toHit}}: solo falla con un 1",
+      "chance": "{{distance}}\", hasta un {{chance}} % de impactar",
       "armour": "Penetración {{penetration}} contra blindaje {{armour}} ({{facing}})",
       "ignored": "Reglas especiales sin efecto por ahora: {{rules}}",
       "shoot": "Disparar",
-      "chooseTarget": "Elige un objetivo en la mesa o en la lista."
+      "chooseTarget": "Elige un objetivo en la mesa o en la lista.",
+      "weapons": "Armas",
+      "weaponsOf": "Armas de {{name}}",
+      "noTarget": "Sin objetivo",
+      "waiting": "Elige su objetivo en la mesa",
+      "aimed": "{{target}}, hasta un {{chance}} %",
+      "release": "Quitar el objetivo de {{weapon}}",
+      "shootWith_one": "Disparar con {{count}} arma",
+      "shootWith_other": "Disparar con {{count}} armas",
+      "chooseWeapon": "Elige un arma y después su objetivo.",
+      "given": "{{weapon}}: objetivo {{target}}.",
+      "modeLater": "El modo de disparo se elige al disparar.",
+      "chooseMode": "Elige el modo de disparo",
+      "mode": "Perfil del disparo",
+      "modeChance": "{{chance}} % de impactar"
     },
     "facing": {
       "front": "frontal",
@@ -437,7 +452,8 @@
       "exposed": "objetivo expuesto",
       "raised": "posición elevada",
       "aim": "apuntado",
-      "watch": "vigilancia"
+      "watch": "vigilancia",
+      "smoke": "humo o polvo"
     },
     "reason": {
       "phase": "Eso no se puede hacer en esta fase.",
@@ -514,6 +530,131 @@
         "left": "izquierda",
         "right": "derecha"
       }
+    },
+    "turnHandle": "Arrastra para encarar la unidad",
+    "unitView": {
+      "symbols": "Ver iconos",
+      "photos": "Ver imágenes"
+    },
+    "undoMove": "Deshacer su movimiento",
+    "undone": "{{unit}} vuelve a donde estaba.",
+    "roll": {
+      "title": {
+        "initiative": "Iniciativa",
+        "morale": "Moral",
+        "recover": "Recuperación",
+        "shot": "Disparos",
+        "again": "Dados extra por los seises",
+        "reliability": "Encasquillamiento",
+        "suppression": "Supresión",
+        "resilience": "Resistencia del blindaje",
+        "damage": "Daño",
+        "lost": "Puntos de vida perdidos"
+      },
+      "help": {
+        "initiative": "Cada bando tira un dado. El más alto tiene la iniciativa, y un empate se repite.",
+        "morale": "Las unidades que han sufrido comprueban su moral.",
+        "recover": "Un dado por cada punto de organización perdido.",
+        "shot": "Un dado por disparo. Un 1 siempre falla y un 6 se repite y se suma.",
+        "again": "Los seises se repiten y se suman, con el disparo extra del fuego sostenido.",
+        "reliability": "Un dado por cada 1 del arma. Se encasquilla si fallan demasiados.",
+        "suppression": "Un dado por impacto, para mantener la organización.",
+        "resilience": "El blindaje ha parado el impacto. Si falla, se pierde organización.",
+        "damage": "Un dado por cada impacto que penetra, más el daño del arma.",
+        "lost": "Lo que pierde el vehículo por cada impacto grave."
+      },
+      "outcome": {
+        "pass": "acierta",
+        "fail": "falla",
+        "again": "se repite"
+      },
+      "random": "Tirar al azar",
+      "manual": "Meter los resultados",
+      "empty": "sin tirar",
+      "need": "necesita {{need}}+",
+      "die": "Dado {{number}}: {{state}}",
+      "faces": "Resultado del dado",
+      "choose": "Resultado del dado {{number}} de {{total}}. También valen las teclas del 1 al 6.",
+      "results": "Resultados: {{results}}",
+      "shot": "{{weapon}}, a {{target}}, a {{distance}}\"",
+      "continue": "Continuar",
+      "repeated_one": "Se repite {{count}}",
+      "repeated_other": "Se repiten {{count}}",
+      "passed_one": "Acierta {{count}} de {{total}}",
+      "passed_other": "Aciertan {{count}} de {{total}}",
+      "dice": "Dados {{numbers}}",
+      "flow": "Pasos de la tirada",
+      "result": "Resultado",
+      "total": "Bonificador total",
+      "onDie": "Necesario en el dado",
+      "bonus": "bonificador total {{bonus}}",
+      "through": "Penetra por {{excess}}",
+      "stopped": "No penetra ({{excess}})",
+      "part": {
+        "rolled": "seises anteriores",
+        "suppression": "supresión",
+        "damage": "daño del arma",
+        "excess": "exceso de penetración",
+        "critical": "impacto crítico",
+        "penetration": "penetración",
+        "angle": "ángulo",
+        "margin": "margen del impacto",
+        "armour": "blindaje"
+      },
+      "before": "antes: {{values}}",
+      "chooseAgain": "Para repetir solo algunos dados, elígelos.",
+      "reroll_one": "Volver a tirar {{count}} dado",
+      "reroll_other": "Volver a tirar {{count}} dados",
+      "rerollAll": "Volver a tirar todo",
+      "later": "Después, según el resultado: {{steps}}",
+      "hits_zero": "Ningún impacto.",
+      "hits_one": "{{count}} impacto.",
+      "hits_other": "{{count}} impactos.",
+      "close": "Cerrar",
+      "nextWeapon": "Siguiente arma",
+      "partHelp": {
+        "rolled": "Suma de los seises ya tirados.",
+        "suppression": "Efecto del arma sobre el objetivo.",
+        "damage": "Depende del calibre del arma.",
+        "excess": "Lo que la penetración supera al blindaje.",
+        "critical": "El daño es mayor de 10.",
+        "penetration": "La del arma a esta distancia.",
+        "angle": "El disparo llega inclinado.",
+        "margin": "Lo que el disparo supera a lo necesario, hasta 3.",
+        "armour": "Plancha que recibe el impacto."
+      },
+      "added": "{{name}} (añadido)",
+      "modifiers": "Modificadores",
+      "impact": "Penetración contra blindaje",
+      "goalName": {
+        "toHit": "To-hit del objetivo",
+        "resilience": "Resistencia del objetivo"
+      },
+      "because": "El dado necesita {{need}} o más: {{goal}} del objetivo, con {{total}} para quien dispara.",
+      "becauseCheck": "El dado necesita {{need}} o más: {{goal}} de resistencia, con {{total}}.",
+      "extras": "Añadir modificadores",
+      "extrasHelp": "Del reglamento, para lo que la mesa no refleja. Se eligen antes de tirar.",
+      "extra": {
+        "aim": "Apuntado",
+        "raised": "Posición elevada",
+        "exposed": "Objetivo expuesto",
+        "lightSmoke": "Humo o polvo ligero",
+        "heavySmoke": "Humo o polvo intenso"
+      },
+      "noModifiers": "No se suma nada."
+    },
+    "phases": "Fases",
+    "modifierHelp": {
+      "ballistic": "Puntería del arma y de sus tiradores.",
+      "distance": "El objetivo está más allá de la distancia base del arma.",
+      "cover": "El terreno protege al objetivo.",
+      "pace": "Quien dispara se ha movido este turno.",
+      "disorder": "Quien dispara ha perdido organización.",
+      "exposed": "Infantería que se ha movido a velocidad dash.",
+      "raised": "Disparo desde una colina a un objetivo más bajo.",
+      "aim": "Quien dispara apuntó en su último turno.",
+      "watch": "Disparo apresurado en el turno enemigo.",
+      "smoke": "El humo o el polvo dificultan la visión."
     }
   },
   "keywordDialog": {
@@ -871,7 +1012,8 @@
       "copyName": "{{name}} (copia)",
       "deleteTitle": "Eliminar lista",
       "deletePrompt": "Se eliminará «{{name}}» de este navegador. No se puede deshacer.",
-      "failed": "El último cambio no se ha podido guardar en este navegador. Exporta la lista para no perderla."
+      "failed": "El último cambio no se ha podido guardar en este navegador. Exporta la lista para no perderla.",
+      "player": "Nombre del jugador"
     },
     "export": {
       "success": "Ejército exportado correctamente.",

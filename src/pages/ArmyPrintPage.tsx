@@ -168,7 +168,7 @@ function PrintedArmy({ army }: { army: Army }) {
         {army.name}
       </Typography>
       <Typography>
-        {[army.faction && t(`factions.${army.faction}`), army.year].filter(Boolean).join(', ')}
+        {[army.player, army.faction && t(`factions.${army.faction}`), army.year].filter(Boolean).join(', ')}
       </Typography>
       <Typography>
         {[

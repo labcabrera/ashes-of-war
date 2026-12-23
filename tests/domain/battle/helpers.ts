@@ -1,6 +1,7 @@
 import { battleRules as rules } from '../../../src/data/battle';
 import { createBattle } from '../../../src/domain/battle/force';
-import { follows } from '../../../src/domain/battle/orders';
+import { RollNeeded, type RollRequest } from '../../../src/domain/battle/dice';
+import { follows, followsWith } from '../../../src/domain/battle/orders';
 import { isRefusal, type Battle, type BattleUnit, type Order, type Phase } from '../../../src/domain/battle/types';
 import { createMap } from '../../../src/domain/map/edit';
 import type { MapElement } from '../../../src/domain/map/types';
@@ -43,6 +44,18 @@ export function play(battle: Battle, ...orders: Order[]): Battle {
     if (isRefusal(next)) throw new Error(`${order.type}: ${next.reason}`);
     return next;
   }, battle);
+}
+
+/** Follows an order with the dice that a player gives for each group. */
+export function rollWith(battle: Battle, order: Order, answer: (roll: RollNeeded) => number[]) {
+  const rolled: number[][] = [];
+  const requests: RollRequest[] = [];
+  for (;;) {
+    const next = followsWith(battle, order, rules, rolled);
+    if (!(next instanceof RollNeeded)) return { battle: next as Battle, requests };
+    requests.push(next.request);
+    rolled.push(answer(next));
+  }
 }
 
 export const reasonFor = (battle: Battle, order: Order) => {

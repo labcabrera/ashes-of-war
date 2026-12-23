@@ -30,6 +30,8 @@ export type ArmyMode = 'free' | 'companies';
 export interface Army {
   id: string;
   name: string;
+  /** Name of the player who uses the list. */
+  player?: string;
   mode: ArmyMode;
   armyTypeId: string;
   faction?: FactionId;

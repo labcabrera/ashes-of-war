@@ -44,10 +44,12 @@ export function muster(army: Pick<Army, 'nodes'>, catalogue: ReadonlyMap<string,
   return result;
 }
 
+type ArmyOfBattle = Pick<Army, 'name' | 'player' | 'nodes'>;
+
 export interface NewBattle {
   id: string;
   map: BattleMap;
-  armies: [Pick<Army, 'name' | 'nodes'>, Pick<Army, 'name' | 'nodes'>];
+  armies: [ArmyOfBattle, ArmyOfBattle];
   /** State of the dice. */
   dice: number;
   rulesetVersion: string;
@@ -80,7 +82,7 @@ export function createBattle({ armies, ...start }: NewBattle, catalogue: Readonl
         jammed: {},
       };
     }));
-  const force = (side: Side) => ({ name: armies[side].name, cost: musters[side].cost });
+  const force = (side: Side) => ({ name: armies[side].name, player: armies[side].player, cost: musters[side].cost });
   const battle: Battle = {
     ...start,
     forces: [force(0), force(1)],

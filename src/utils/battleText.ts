@@ -1,17 +1,28 @@
 /**
  * Names of the units of a battle, and texts of what happens in it.
  */
+import { outcomeOf, ROLL_PARTS, type DieRequest, type RollPart } from '../domain/battle/dice';
 import { battleRules } from '../data/battle';
-import { fullHitPoints } from '../domain/battle/fire';
+import { fullHitPoints, type Shot } from '../domain/battle/fire';
 import { isGun, profileOf } from '../domain/battle/field';
 import type { Battle, BattleEvent, BattleUnit, Refusal, Side } from '../domain/battle/types';
 import { formatModifier } from './profileFormat';
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
+const isRollPart = (key: RollPart['key']): key is (typeof ROLL_PARTS)[number] => (ROLL_PARTS as readonly string[]).includes(key);
+
+/** Name of something that is added to a die, which says whether the players have added it. */
+export function partName({ key, isAdded }: RollPart, t: Translate): string {
+  const name = t(isRollPart(key) ? `battle.roll.part.${key}` : `battle.modifier.${key}`);
+  return isAdded ? t('battle.roll.added', { name }) : name;
+}
+
+export const partHelp = ({ key }: RollPart, t: Translate) => t(isRollPart(key) ? `battle.roll.partHelp.${key}` : `battle.modifierHelp.${key}`);
+
 export const unitName = (unit: BattleUnit) => `${profileOf(unit, battleRules).name}${unit.number ? ` ${unit.number}` : ''}`;
 export const sideName = ({ forces }: Pick<Battle, 'forces'>, side: Side, t: Translate) =>
-  t('battle.sideNamed', { letter: 'AB'[side], name: forces[side].name });
+  t('battle.sideNamed', { letter: 'AB'[side], name: forces[side].player ? `${forces[side].player} (${forces[side].name})` : forces[side].name });
 export const formatDistance = (distance: number) => String(Math.round(distance * 10) / 10);
 
 export const reasonText = ({ reason, by }: Refusal, t: Translate) =>
@@ -70,7 +81,7 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
         weapon: weaponText(event.weapon, event.profile, t),
         distance: formatDistance(event.distance),
         rolls: event.rolls.map((dice) => dice.join('+')).join(', '),
-        modifiers: event.modifiers.map(({ key, value }) => `${t(`battle.modifier.${key}`)} ${formatModifier(value)}`).join(', ') || t('battle.log.noModifiers'),
+        modifiers: event.modifiers.map((modifier) => `${partName(modifier, t)} ${formatModifier(modifier.value)}`).join(', ') || t('battle.log.noModifiers'),
         toHit: event.toHit,
         hits: event.hits,
       });
@@ -97,3 +108,30 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
       return t('battle.log.end');
   }
 }
+
+/** What an attack has done, without repeating its dice. */
+export function attackTexts(events: BattleEvent[], battle: Pick<Battle, 'forces' | 'units'>, t: Translate): string[] {
+  return events.map((event) => (event.type === 'shot' ? t('battle.roll.hits', { count: event.hits }) : eventText(event, battle, t)));
+}
+
+/** The unit or side that rolls a die. */
+export function dieName(battle: Battle, { unit: id, side }: DieRequest, t: Translate): string {
+  const unit = battle.units.find((candidate) => candidate.id === id);
+  return side !== undefined ? sideName(battle, side, t) : unit ? unitName(unit) : '';
+}
+
+/** What a group of dice has given: how many pass, or the results with their bonus. */
+export function rollSummary(dice: DieRequest[], values: number[], t: Translate): string {
+  if (dice[0]?.need === undefined) {
+    const results = values.map((value, index) => (dice[index]?.bonus ? `${value} ${dice[index].bonus < 0 ? '-' : '+'} ${Math.abs(dice[index].bonus)} = ${value + dice[index].bonus}` : value));
+    return t('battle.roll.results', { results: results.join(', ') });
+  }
+  const outcomes = dice.map((die, index) => outcomeOf(die, values[index]!));
+  const passed = outcomes.filter((outcome) => outcome === 'pass').length;
+  const repeated = outcomes.filter((outcome) => outcome === 'again').length;
+  return [t('battle.roll.passed', { count: passed, total: dice.length }), repeated > 0 && t('battle.roll.repeated', { count: repeated })].filter(Boolean).join('. ');
+}
+
+/** Distance and chance to hit of a shot, with its best way of shooting. */
+export const chanceText = ({ distance, chance }: Shot, t: Translate) =>
+  t('battle.fire.chance', { distance: formatDistance(distance), chance: Math.round(chance * 100) });

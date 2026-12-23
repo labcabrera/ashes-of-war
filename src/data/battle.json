@@ -9,6 +9,7 @@
   "raised": 1,
   "aim": 2,
   "watch": -2,
+  "smoke": { "light": -2, "heavy": -4 },
   "disorder": [0, -1, -1, -2, -2, -3, -3],
   "dashDisorder": 1,
   "frontArc": 90,

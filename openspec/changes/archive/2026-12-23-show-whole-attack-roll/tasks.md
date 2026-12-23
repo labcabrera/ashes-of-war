@@ -1,0 +1,5 @@
+- [x] 1.1 Explain each die in the engine and add rerolls; verify with unit tests
+- [x] 1.2 Show bonuses, steps, rerolls and result in the dialog; verify with browser tests
+- [x] 1.3 Stack the modifiers with their meaning and let players add those of the rulebook; verify with unit and browser tests
+- [x] 1.4 Choose the way of shooting in the dialog; verify with unit and browser tests
+- [x] 1.5 Run every check and look at the dialog in the three themes
