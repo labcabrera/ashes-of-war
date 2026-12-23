@@ -13,13 +13,16 @@ import { deriveCatalogue } from '../src/domain/ruleset/derive.ts';
 import { rulesetSchema } from '../src/domain/schema/ruleset.ts';
 import type { UnitEntry, WeaponEntry } from '../src/domain/types.ts';
 
+/** Coefficients that older revisions do not have. */
+const { damage } = JSON.parse(readFileSync('src/data/ruleset.json', 'utf8')) as { damage: unknown };
+
 function loadCatalogue(root: string) {
   const read = <T>(pattern: string) =>
     globSync(pattern, { cwd: root }).map((file) => JSON.parse(readFileSync(join(root, file), 'utf8')) as T);
 
-  const [rulesetJson] = read('src/data/ruleset.json');
+  const [rulesetJson] = read<object>('src/data/ruleset.json');
   if (!rulesetJson) throw new Error('That revision has no ruleset: it uses an older entry format.');
-  const ruleset = rulesetSchema.parse(rulesetJson);
+  const ruleset = rulesetSchema.parse({ damage, ...rulesetJson });
   const units = ['infantry', 'vehicles', 'towed'].flatMap((kind) => read<UnitEntry>(`src/data/${kind}/*/*.json`));
   if (units.some(({ game }) => !game)) throw new Error('That revision uses an older entry format.');
   return {

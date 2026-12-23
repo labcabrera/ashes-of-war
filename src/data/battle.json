@@ -1,0 +1,31 @@
+{
+  "status": "draft",
+  "turns": 8,
+  "drawShare": 0.1,
+  "cover": { "none": 0, "light": -2, "heavy": -4, "fortified": -6 },
+  "coverDistance": 2,
+  "pace": { "tactical": -2, "cruise": -4 },
+  "exposed": 3,
+  "raised": 1,
+  "aim": 2,
+  "watch": -2,
+  "disorder": [0, -1, -1, -2, -2, -3, -3],
+  "dashDisorder": 1,
+  "frontArc": 90,
+  "maxMargin": 3,
+  "angles": [
+    { "upTo": 15, "modifier": 0 },
+    { "upTo": 30, "modifier": -1 },
+    { "upTo": 45, "modifier": -2 },
+    { "upTo": 90, "modifier": -3 }
+  ],
+  "damage": { "superficialMax": 6, "normalMax": 10, "criticalBonus": 6 },
+  "moraleDistance": 8,
+  "jamFailures": 2,
+  "machineGun": { "shots": 4, "range": 25 },
+  "wreck": { "movement": "rough", "cover": "light", "blocksSight": false },
+  "sizes": {
+    "infantry": { "width": 2.5, "height": 1.5 },
+    "vehicle": { "width": 2.5, "height": 1.25 }
+  }
+}

@@ -1,6 +1,6 @@
 /**
  * AppHeader — top navigation bar with route links, theme menu and language switcher.
- * Navigation: Rules, Units, Companies, Army Builder, Maps, Campaign, Wiki.
+ * Navigation: Rules, Units, Companies, Army Builder, Maps, Battles, Campaign, Wiki.
  * The title links to the home page.
  * Language switcher persists selection to localStorage key "aow:i18n-locale".
  */
@@ -29,7 +29,7 @@ import { LOCALE_KEY } from '../../i18n';
 import ThemeMenu from './ThemeMenu';
 
 /** From this width the links fit in both languages. Below, they are in a menu. */
-const WIDE = '@media (min-width: 960px)';
+const WIDE = '@media (min-width: 1000px)';
 
 const NAV_LINKS = [
   { to: '/rules', label: 'nav.rules', end: false },
@@ -37,6 +37,7 @@ const NAV_LINKS = [
   { to: '/companies', label: 'nav.companies', end: false },
   { to: '/army-builder', label: 'nav.armyBuilder', end: false },
   { to: '/maps', label: 'nav.maps', end: false },
+  { to: '/battles', label: 'nav.battles', end: false },
   { to: '/campaign', label: 'nav.campaign', end: false },
   { to: '/wiki', label: 'nav.wiki', end: false },
 ];

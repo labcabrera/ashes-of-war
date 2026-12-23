@@ -16,7 +16,7 @@ interface Props {
   onChange: (ruleset: unknown) => string[];
 }
 
-const GROUPS = ['movement', 'armour', 'penetration', 'toHit', 'hitPoints', 'cost', 'resources'] as const;
+const GROUPS = ['movement', 'armour', 'penetration', 'toHit', 'damage', 'hitPoints', 'cost', 'resources'] as const;
 
 function numericPaths(value: unknown, path: Path = []): Path[] {
   if (typeof value === 'number') return [path];
@@ -87,6 +87,9 @@ export default function RulesetEditor({ ruleset, published, onChange }: Props) {
   function label([group, ...path]: Path): string {
     if (path[0] === 'vehicleBands') {
       return t(`balance.fields.toHit.band.${path[2]}`, { number: Number(path[1]) + 1 });
+    }
+    if (path[0] === 'calibreBands') {
+      return t(`balance.fields.damage.band.${path[2]}`, { number: Number(path[1]) + 1 });
     }
     if (group === 'resources') {
       const resource = t(`army.resources.${path[path.length - 1]}`);

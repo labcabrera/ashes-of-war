@@ -57,6 +57,18 @@
         "shots": 2,
         "ballistic": 2,
         "rangeModifier": "50/10/-1"
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1",
+        "armourPenetration": 0,
+        "suppressionModifier": -1,
+        "characteristics": [
+          "area-2"
+        ]
       }
     ]
   }

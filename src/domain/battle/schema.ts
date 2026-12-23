@@ -1,0 +1,87 @@
+/**
+ * Schemas of the values of the battle and of the battles that are kept.
+ */
+import { z } from 'zod';
+import { mapSchema } from '../map/schema.ts';
+import { COVERS, MOVEMENT_CLASSES } from '../map/types.ts';
+import { PACES } from '../types.ts';
+import { ACTIONS, MAX_DISORDER, PHASES, UNIT_STATUSES, type Battle, type BattleEvent, type BattleValues } from './types.ts';
+
+const count = z.int().min(0);
+const positive = z.number().positive();
+const size = z.strictObject({ width: positive, height: positive });
+const penalty = z.int().max(0);
+
+export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'reviewed' }> = z.strictObject({
+  status: z.enum(['draft', 'reviewed']),
+  turns: z.int().min(1),
+  drawShare: z.number().min(0).max(1),
+  cover: z.strictObject({ none: penalty, light: penalty, heavy: penalty, fortified: penalty }),
+  coverDistance: positive,
+  pace: z.strictObject({ tactical: penalty, cruise: penalty }),
+  exposed: count,
+  raised: count,
+  aim: count,
+  watch: penalty,
+  disorder: z.array(penalty).length(MAX_DISORDER + 1),
+  dashDisorder: count,
+  frontArc: positive.max(360),
+  maxMargin: count,
+  angles: z.array(z.strictObject({ upTo: positive.max(90), modifier: penalty })).min(1),
+  damage: z.strictObject({ superficialMax: count, normalMax: count, criticalBonus: count }),
+  moraleDistance: positive,
+  jamFailures: z.int().min(1),
+  machineGun: z.strictObject({ shots: z.int().min(1), range: positive }),
+  wreck: z.strictObject({ movement: z.enum(MOVEMENT_CLASSES), cover: z.enum(COVERS), blocksSight: z.boolean() }),
+  sizes: z.strictObject({ infantry: size, vehicle: size }),
+});
+
+const side = z.union([z.literal(0), z.literal(1)]);
+const point = z.object({ x: z.number(), y: z.number() });
+const unit = z.object({
+  id: z.string(),
+  unitId: z.string(),
+  side,
+  number: count.optional(),
+  status: z.enum(UNIT_STATUSES),
+  at: point.optional(),
+  angle: z.number(),
+  hitPoints: count,
+  casualties: count,
+  disorder: count.max(MAX_DISORDER),
+  shaken: z.boolean(),
+  bloodied: z.boolean(),
+  alarmed: z.boolean(),
+  pace: z.enum(PACES).optional(),
+  previousPace: z.enum(PACES).optional(),
+  failedRecovery: count,
+  action: z.enum(ACTIONS).optional(),
+  aimTurn: count.optional(),
+  watching: z.boolean(),
+  dugIn: z.boolean(),
+  fired: z.array(count),
+  used: z.record(z.string(), count),
+  jammed: z.record(z.string(), count),
+});
+const force = z.object({ name: z.string(), cost: z.number() });
+
+/** Events are only shown, so only what tells them apart is checked. */
+const event = z.looseObject({ type: z.string() }) as unknown as z.ZodType<BattleEvent>;
+
+export const battleSchema: z.ZodType<Battle> = z.object({
+  id: z.string().min(1),
+  map: mapSchema,
+  forces: z.tuple([force, force]),
+  units: z.array(unit),
+  first: side,
+  active: side,
+  phase: z.enum(PHASES),
+  playerTurn: count,
+  dice: z.int().min(0),
+  deploying: z.string().optional(),
+  reaction: z.object({ target: z.string(), watchers: z.array(z.object({ unit: z.string(), at: point })) }).optional(),
+  log: z.array(event),
+  result: z.object({ destroyed: z.tuple([z.number(), z.number()]), winner: side.optional(), conceded: side.optional() }).optional(),
+  rulesetVersion: z.string(),
+  savedAt: z.string(),
+});

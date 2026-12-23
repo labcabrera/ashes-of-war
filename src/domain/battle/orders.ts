@@ -1,0 +1,359 @@
+/**
+ * The only way to change a battle: an order gives the next state, or the reason why it is not allowed.
+ */
+import type { Point } from '../map/types.ts';
+import { chanceOf, diceFrom, type Dice } from './dice.ts';
+import { distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
+import { firingProblem, fullHitPoints, isOut, planShot, resolveShot, weaponsOf, type Aim } from './fire.ts';
+import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
+import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type Order, type Refusal, type Side } from './types.ts';
+
+const refuse = (reason: Refusal['reason']): Refusal => ({ reason });
+export const enemyOf = (side: Side): Side => (side === 0 ? 1 : 0);
+/** Number of the round that both players share, from 1. */
+export const roundOf = ({ playerTurn }: Pick<Battle, 'playerTurn'>) => Math.ceil(playerTurn / 2);
+
+/** A copy that can be changed. The map is never changed. */
+const draftOf = (battle: Battle): Battle => ({ ...battle, units: battle.units.map((unit) => ({ ...unit })), log: [...battle.log] });
+const unitIn = (battle: Battle, id: string) => battle.units.find((unit) => unit.id === id);
+
+/** Costs destroyed by each side, and who wins with them. */
+export function resultOf(battle: Battle, rules: BattleRules, conceded?: Side): BattleResult {
+  const lostBy = (side: Side) => battle.units
+    .filter((unit) => unit.side === side && (unit.status === 'destroyed' || unit.status === 'fled'))
+    .reduce((total, unit) => total + profileOf(unit, rules).cost, 0);
+  const destroyed: [number, number] = [lostBy(1), lostBy(0)];
+  if (conceded !== undefined) return { destroyed, conceded, winner: enemyOf(conceded) };
+  const difference = destroyed[0] - destroyed[1];
+  const isDraw = Math.abs(difference) < rules.values.drawShare * Math.max(battle.forces[0].cost, battle.forces[1].cost);
+  return isDraw || difference === 0 ? { destroyed } : { destroyed, winner: difference > 0 ? 0 : 1 };
+}
+
+function finish(battle: Battle, rules: BattleRules, conceded?: Side) {
+  battle.phase = 'finished';
+  battle.reaction = undefined;
+  battle.result = resultOf(battle, rules, conceded);
+  battle.log.push({ type: 'end' });
+}
+
+const hasUnits = (battle: Battle, side: Side) => battle.units.some((unit) => unit.side === side && unit.status === 'ready');
+
+/** Its friends nearby will have to check their morale. */
+function remove(battle: Battle, unit: BattleUnit, status: 'destroyed' | 'fled', rules: BattleRules) {
+  unit.status = status;
+  unit.watching = false;
+  if (status === 'destroyed') battle.log.push({ type: 'lost', unit: unit.id });
+  for (const friend of battle.units) {
+    if (friend.side === unit.side && isPlaced(friend) && unit.at && distanceBetween(friend.at, unit.at) <= rules.values.moraleDistance) {
+      friend.alarmed = true;
+    }
+  }
+}
+
+const isWorn = (unit: BattleUnit, rules: BattleRules) => {
+  if (unit.hitPoints * 2 <= fullHitPoints(unit, rules)) return true;
+  const profile = profileOf(unit, rules);
+  return isGun(unit, rules) && 'casualtiesThreshold' in profile && unit.casualties * 2 >= (profile.casualtiesThreshold ?? Infinity);
+};
+
+function checkMorale(battle: Battle, unit: BattleUnit, rules: BattleRules, dice: Dice) {
+  const mustCheck = (unit.bloodied && isWorn(unit, rules)) || unit.disorder >= MAX_DISORDER || unit.alarmed;
+  return () => {
+    unit.bloodied = false;
+    if (!mustCheck) {
+      unit.shaken = false;
+      return;
+    }
+    const need = profileOf(unit, rules).morale;
+    const roll = dice.roll();
+    const result = roll >= need ? 'steady' : unit.shaken ? 'fled' : 'shaken';
+    unit.shaken = result === 'shaken';
+    battle.log.push({ type: 'morale', unit: unit.id, roll, need, result });
+    if (result === 'fled') remove(battle, unit, 'fled', rules);
+  };
+}
+
+/** Infantry cannot be better organised than its losses allow. */
+const leastDisorder = (unit: BattleUnit, rules: BattleRules) =>
+  isInfantry(unit, rules) ? Math.min(MAX_DISORDER, fullHitPoints(unit, rules) - unit.hitPoints) : 0;
+
+function recover(battle: Battle, unit: BattleUnit, count: number, rules: BattleRules, dice: Dice) {
+  const need = profileOf(unit, rules).recover;
+  const rolls = Array.from({ length: count }, () => dice.roll());
+  const passed = rolls.filter((roll) => roll >= need).length;
+  const recovered = Math.min(passed, Math.max(0, unit.disorder - leastDisorder(unit, rules)));
+  unit.disorder -= recovered;
+  unit.failedRecovery = rolls.length - passed;
+  battle.log.push({ type: 'recover', unit: unit.id, rolls, need, recovered });
+}
+
+/** Command phase of a side: morale first, then organisation. */
+function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
+  battle.active = side;
+  battle.phase = 'command';
+  battle.playerTurn += 1;
+  battle.log.push({ type: 'turn', side, turn: roundOf(battle) });
+  const own = battle.units.filter((unit) => unit.side === side && isPlaced(unit));
+  for (const unit of own) {
+    unit.previousPace = unit.pace;
+    unit.pace = undefined;
+    unit.action = undefined;
+    unit.watching = false;
+    unit.fired = [];
+    unit.failedRecovery = 0;
+  }
+  const checks = own.map((unit) => checkMorale(battle, unit, rules, dice));
+  // What happens during these checks counts for the next ones.
+  for (const unit of own) unit.alarmed = false;
+  checks.forEach((check) => check());
+  for (const unit of own) {
+    if (unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules)) recover(battle, unit, unit.disorder, rules, dice);
+  }
+  if (!hasUnits(battle, side)) finish(battle, rules);
+}
+
+/** Each side rolls a die, and again if they tie. */
+function rollInitiative(battle: Battle, dice: Dice) {
+  const rolls: Array<[number, number]> = [];
+  let last: [number, number];
+  do {
+    last = [dice.roll(), dice.roll()];
+    rolls.push(last);
+  } while (last[0] === last[1]);
+  battle.first = last[0] > last[1] ? 0 : 1;
+  battle.active = battle.first;
+  battle.phase = 'zone';
+  battle.log.push({ type: 'initiative', side: battle.first, rolls });
+}
+
+/** The first zone of the map is always that of side A, so they are exchanged if needed. */
+function chooseZone(battle: Battle, zone: Side) {
+  const [first, second] = battle.map.zones;
+  if (zone !== battle.active) battle.map = { ...battle.map, zones: [second, first] };
+  battle.units = facingEnemy(battle);
+  battle.phase = 'deployment';
+  battle.log.push({ type: 'zone', side: battle.active });
+}
+
+/** Passes to the other side, unless only one has units left. The battle starts when nobody has. */
+function endDeployment(battle: Battle, rules: BattleRules, dice: Dice) {
+  battle.deploying = undefined;
+  const hasWaiting = (side: Side) => battle.units.some((unit) => unit.side === side && isWaiting(unit));
+  if (hasWaiting(enemyOf(battle.active))) battle.active = enemyOf(battle.active);
+  else if (!hasWaiting(battle.active)) startTurn(battle, battle.first, rules, dice);
+}
+
+/** Changes the unit placed in this go, if there was another. */
+function place(battle: Battle, unit: BattleUnit, at: Point, angle: number) {
+  const other = battle.units.find(({ id }) => id === battle.deploying && id !== unit.id);
+  if (other) other.at = undefined;
+  battle.deploying = unit.id;
+  Object.assign(unit, { at, angle });
+}
+
+function autoPlace(battle: Battle, rules: BattleRules, unit: BattleUnit, dice: Dice) {
+  const others = battle.units.filter(({ id }) => id !== battle.deploying);
+  const spot = freeSpot({ ...battle, units: others }, rules, unit);
+  if (spot) {
+    place(battle, unit, spot, unit.angle);
+    return;
+  }
+  unit.status = 'absent';
+  endDeployment(battle, rules, dice);
+}
+
+/** Stops before the last confirmation, so that the battle does not start by surprise. */
+function placeAll(battle: Battle, rules: BattleRules, dice: Dice) {
+  while (battle.phase === 'deployment' && battle.units.some(isWaiting)) {
+    if (battle.deploying) endDeployment(battle, rules, dice);
+    const unit = nextToPlace(battle, rules);
+    if (unit) autoPlace(battle, rules, unit, dice);
+  }
+}
+
+function next(battle: Battle, rules: BattleRules, dice: Dice): Refusal | undefined {
+  switch (battle.phase) {
+    case 'initiative':
+      rollInitiative(battle, dice);
+      return undefined;
+    case 'deployment': {
+      if (!battle.deploying && battle.units.some((unit) => unit.side === battle.active && isWaiting(unit))) return refuse('unplaced');
+      endDeployment(battle, rules, dice);
+      return undefined;
+    }
+    case 'command':
+      battle.phase = 'movement';
+      return undefined;
+    case 'movement':
+      battle.phase = 'actions';
+      return undefined;
+    case 'actions':
+      battle.phase = 'combat';
+      return undefined;
+    case 'combat':
+      if (battle.playerTurn >= 2 * rules.values.turns) finish(battle, rules);
+      else startTurn(battle, enemyOf(battle.active), rules, dice);
+      return undefined;
+    default:
+      return refuse('phase');
+  }
+}
+
+/** Where each unit on watch would shoot best at an enemy, among the places where it has been. */
+function watchersOf(battle: Battle, rules: BattleRules, target: Placed, places: Point[]) {
+  return battle.units.flatMap((unit) => {
+    if (unit.side === target.side || !isPlaced(unit) || !unit.watching || firingProblem(battle, unit, true)) return [];
+    let best: { at: Point; chance: number } | undefined;
+    for (const at of places) {
+      weaponsOf(unit, rules).forEach(({ id }, weapon) => {
+        for (const { id: profile } of rules.weapons.get(id)?.profiles ?? []) {
+          const shot = planShot(battle, rules, unit, { weapon, profile, target, at, isWatch: true });
+          if (!isRefusal(shot) && shot.chance > (best?.chance ?? 0)) best = { at, chance: chanceOf(shot.need) };
+        }
+      });
+    }
+    return best ? [{ unit: unit.id, at: best.at }] : [];
+  });
+}
+
+function alert(battle: Battle, rules: BattleRules, target: BattleUnit, places: Point[]) {
+  if (!isPlaced(target)) return;
+  const watchers = watchersOf(battle, rules, target, places);
+  battle.reaction = watchers.length > 0 ? { target: target.id, watchers } : undefined;
+}
+
+/** One place for every inch of a walk, with its end. */
+const sampled = (steps: Point[]) => steps.filter((_, index) => index > 0 && (index % 4 === 0 || index === steps.length - 1));
+
+function shoot(battle: Battle, rules: BattleRules, unit: Placed, aim: Aim, dice: Dice): Refusal | undefined {
+  const shot = planShot(battle, rules, unit, aim);
+  if (isRefusal(shot)) return shot;
+  battle.log.push(...resolveShot(battle, rules, unit, aim, shot, dice));
+  if (isOut(aim.target, rules)) {
+    if (aim.at) aim.target.at = aim.at;
+    remove(battle, aim.target, 'destroyed', rules);
+    if (!hasUnits(battle, aim.target.side)) finish(battle, rules);
+  }
+  return undefined;
+}
+
+function act(battle: Battle, rules: BattleRules, unit: Placed, order: Extract<Order, { type: 'act' }>, dice: Dice): Refusal | undefined {
+  if (unit.action) return refuse('acted');
+  switch (order.action) {
+    case 'aim':
+      unit.aimTurn = battle.playerTurn + 2;
+      break;
+    case 'watch':
+      if (unit.pace) return refuse('mustStay');
+      if (unit.shaken) return refuse('shaken');
+      if (unit.disorder >= MAX_DISORDER) return refuse('disordered');
+      unit.watching = true;
+      break;
+    case 'digIn':
+      if (!isInfantry(unit, rules)) return refuse('infantryOnly');
+      if (unit.pace) return refuse('mustStay');
+      unit.dugIn = true;
+      break;
+    case 'reorganise':
+      if (unit.failedRecovery === 0 || unit.disorder <= leastDisorder(unit, rules)) return refuse('nothingToRecover');
+      break;
+  }
+  unit.action = order.action;
+  battle.log.push({ type: 'action', unit: unit.id, action: order.action });
+  if (order.action === 'reorganise') recover(battle, unit, unit.failedRecovery, rules, dice);
+  return undefined;
+}
+
+function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): Refusal | undefined {
+  if (battle.phase === 'finished') return refuse('phase');
+  if (order.type === 'concede') return void finish(battle, rules, battle.reaction ? enemyOf(battle.active) : battle.active);
+
+  const { reaction } = battle;
+  if (reaction) {
+    if (order.type === 'pass') return void (battle.reaction = undefined);
+    if (order.type !== 'react') return refuse('reaction');
+    const watcher = reaction.watchers.find(({ unit }) => unit === order.unit);
+    const [unit, target] = [unitIn(battle, order.unit), unitIn(battle, reaction.target)];
+    if (!watcher || !unit || !target || !isPlaced(unit) || !isPlaced(target)) return refuse('unit');
+    const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, at: watcher.at, isWatch: true }, dice);
+    if (problem) return problem;
+    unit.watching = false;
+    const watchers = reaction.watchers.filter((other) => other !== watcher);
+    const goesOn = !battle.result && isPlaced(target) && watchers.length > 0;
+    battle.reaction = goesOn ? { ...reaction, watchers } : undefined;
+    return undefined;
+  }
+
+  if (order.type === 'next') return next(battle, rules, dice);
+  if (order.type === 'react' || order.type === 'pass') return refuse('reaction');
+  if (order.type === 'placeAll') {
+    if (battle.phase !== 'deployment') return refuse('phase');
+    placeAll(battle, rules, dice);
+    return undefined;
+  }
+  if (order.type === 'chooseZone') return battle.phase === 'zone' ? void chooseZone(battle, order.zone) : refuse('phase');
+  if (order.type === 'autoPlace') {
+    if (battle.phase !== 'deployment') return refuse('phase');
+    const chosen = order.unit === undefined ? nextToPlace(battle, rules) : unitIn(battle, order.unit);
+    if (!chosen) return refuse('unit');
+    if (chosen.side !== battle.active) return refuse('side');
+    if (!isWaiting(chosen)) return refuse('deployed');
+    return void autoPlace(battle, rules, chosen, dice);
+  }
+
+  const unit = unitIn(battle, order.unit);
+  if (!unit || unit.status !== 'ready') return refuse('unit');
+  if (unit.side !== battle.active) return refuse('side');
+  if (order.type === 'place') {
+    if (battle.phase !== 'deployment') return refuse('phase');
+    if (unit.at && unit.id !== battle.deploying) return refuse('deployed');
+    // The unit that it replaces leaves its place free.
+    const others = { ...battle, units: battle.units.filter(({ id }) => id !== battle.deploying || id === unit.id) };
+    const problem = placeProblem(others, rules, unit, order.at, order.angle);
+    if (problem) return refuse(problem);
+    place(battle, unit, order.at, order.angle);
+    return undefined;
+  }
+  if (!isPlaced(unit)) return refuse('unit');
+
+  switch (order.type) {
+    case 'move': {
+      if (battle.phase !== 'movement') return refuse('phase');
+      if (unit.pace) return refuse('moved');
+      const plan = planMove(battle, rules, unit, order.pace, order.path, order.angle);
+      if (isRefusal(plan)) return plan;
+      const last = plan.steps[plan.steps.length - 2]!;
+      const heading = (Math.atan2(plan.end.y - last.y, plan.end.x - last.x) * 180) / Math.PI;
+      Object.assign(unit, { at: plan.end, pace: order.pace, dugIn: false, angle: Math.round(order.angle ?? (heading + 360) % 360) });
+      if (order.pace === 'dash' && isInfantry(unit, rules)) {
+        unit.disorder = Math.min(MAX_DISORDER, unit.disorder + rules.values.dashDisorder);
+      }
+      battle.log.push({ type: 'move', unit: unit.id, pace: order.pace, distance: plan.distance });
+      alert(battle, rules, unit, sampled(plan.steps));
+      return undefined;
+    }
+    case 'turn':
+      if (battle.phase !== 'movement') return refuse('phase');
+      if (isInfantry(unit, rules)) return refuse('path');
+      unit.angle = ((Math.round(order.angle) % 360) + 360) % 360;
+      return undefined;
+    case 'act':
+      return battle.phase === 'actions' ? act(battle, rules, unit, order, dice) : refuse('phase');
+    case 'shoot': {
+      const target = unitIn(battle, order.target);
+      if (!target || !isPlaced(target) || target.side === unit.side) return refuse('unit');
+      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target }, dice);
+      if (problem) return problem;
+      if (!battle.result) alert(battle, rules, unit, [unit.at]);
+      return undefined;
+    }
+  }
+}
+
+/** Follows an order. The battle given never changes. */
+export function follows(battle: Battle, order: Order, rules: BattleRules): Battle | Refusal {
+  const draft = draftOf(battle);
+  const dice = diceFrom(draft.dice);
+  const refusal = follow(draft, order, rules, dice);
+  return refusal ?? { ...draft, dice: dice.state };
+}

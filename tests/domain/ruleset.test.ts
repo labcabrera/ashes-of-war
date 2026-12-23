@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ruleset } from '../../src/data/catalogue';
 import { compareCatalogues } from '../../src/domain/ruleset/compare';
+import { damageBonus } from '../../src/domain/ruleset/damage';
 import { deriveCatalogue, deriveUnit, deriveWeapon } from '../../src/domain/ruleset/derive';
 import { penetrationAt, penetrationFromTable } from '../../src/domain/ruleset/penetration';
 import type { VehicleEntry, WeaponEntry } from '../../src/domain/types';
@@ -150,5 +151,18 @@ describe('comparing catalogues', () => {
 
     expect(units.map(({ id }) => id)).toEqual(['german-tank']);
     expect(units[0]?.fields).toContainEqual({ field: 'armour.front', before: 9, after: 5 });
+  });
+});
+
+describe('weapon damage', () => {
+  it.each([
+    [30, 0], [31, 1], [60, 1], [75, 2], [80, 2], [105, 3], [130, 4], [152, 5],
+  ])('of %i mm is %i', (calibre, value) => {
+    expect(damageBonus({ id: 'ap' }, calibre, ruleset)).toBe(value);
+  });
+
+  it('is the same for every shaped charge', () => {
+    expect(damageBonus({ id: 'heat' }, 60, ruleset)).toBe(3);
+    expect(damageBonus({ id: 'rocket', characteristics: ['heat', 'one-shot'] }, 149, ruleset)).toBe(3);
   });
 });

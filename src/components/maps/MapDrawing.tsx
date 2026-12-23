@@ -12,6 +12,8 @@ interface Props extends SVGProps<SVGSVGElement> {
   map: Pick<BattleMap, 'width' | 'height' | 'elements' | 'zones'>;
   /** Without it, the drawing only accompanies a text. */
   label?: string;
+  /** Names of the zones, when they do not belong to a side yet. */
+  zoneNames?: [string, string];
   /** Shows also the lines of every inch. */
   fineGrid?: boolean;
   /** Space around the table, in inches, for what is drawn at its edges. */
@@ -22,7 +24,7 @@ interface Props extends SVGProps<SVGSVGElement> {
   children?: ReactNode;
 }
 
-const MapDrawing = forwardRef<SVGSVGElement, Props>(function MapDrawing({ map, label, fineGrid = false, margin = 0, chosenPart, children, ...svg }, ref) {
+const MapDrawing = forwardRef<SVGSVGElement, Props>(function MapDrawing({ map, label, zoneNames = ['A', 'B'], fineGrid = false, margin = 0, chosenPart, children, ...svg }, ref) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
   const id = useId().replace(/[^\w-]/g, '');
@@ -66,7 +68,7 @@ const MapDrawing = forwardRef<SVGSVGElement, Props>(function MapDrawing({ map, l
               strokeWidth={0.35}
               strokeDasharray={index === 0 ? '2 1' : '0.5 0.8'}
             />
-            <text x={zone.x + 1} y={zone.y + 3} fontSize={2.6} fontWeight={700} fill={zoneColours[index]}>{'AB'[index]}</text>
+            <text x={zone.x + 1} y={zone.y + 3} fontSize={2.6} fontWeight={700} fill={zoneColours[index]}>{zoneNames[index]}</text>
           </g>
         ))}
         {elements.map((element) => (

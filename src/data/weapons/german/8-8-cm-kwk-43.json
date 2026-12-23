@@ -74,6 +74,18 @@
         "characteristics": [
           "sustained-fire-5-plus"
         ]
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 1,
+        "ballistic": 2,
+        "rangeModifier": "50/10/-1",
+        "armourPenetration": 4,
+        "suppressionModifier": -3,
+        "characteristics": [
+          "area-8"
+        ]
       }
     ]
   }

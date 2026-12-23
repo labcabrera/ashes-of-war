@@ -3,6 +3,8 @@
 :toclevels: 3
 :toc-title: Contenido
 
+La organización refleja el entrenamiento de una unidad y su capacidad para actuar de forma coordinada. Su voluntad de seguir combatiendo es la link:/rules/morale[moral].
+
 A nivel de juego las unidades tendrán dos contadores que determinarán el estado de la unidad:
 
 - *Organización*: Representa la capacidad de la unidad para mantener la cohesión y efectividad en combate.
@@ -16,15 +18,16 @@ El valor de organización de una unidad representa su capacidad para mantener la
 
 A efectos de juego la organización funciona como un valor de energía que se va recuperando cada turno.
 
+[cols="1,2", options="header"]
 |===
-|Organización | Efecto
-|0            | Ninguno
-|1            | -1 Acciones
-|2            | -1 Acciones
-|3            | -2 Acciones
-|4            | -2 Acciones
-|5            | -3 Acciones
-|6            | -3 Acciones y efectos adicionales
+|Puntos perdidos |Efecto
+|0 |Ninguno
+|1 |-1 al impactar
+|2 |-1 al impactar
+|3 |-2 al impactar
+|4 |-2 al impactar
+|5 |-3 al impactar
+|6 |No puede disparar ni acercarse a un enemigo a la vista
 |===
 
 El sufrir fuego enemigo o el realizar acciones provocará un chequeo de organización de la unidad.
@@ -34,7 +37,7 @@ Hay muchos valores que determinarán el nivel de organización de una unidad, co
 Cada perfil de unidad tendrá dos atributos expresados como X+.
 
 - *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse.
-- *Recuperación (RENOMBRAR)*: la capacidad de una unidad de recuperar cada turno la organización perdida.
+- *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada punto perdido, y recupera uno por cada dado que llegue a este valor.
 
 TIP: Mientras que una unidad bien entrenada de la Wehrmacht en 1941 podría recuperar por ejemplo 3 puntos de organización por turno, una unidad de infantería inexperta podría recuperar solo 1 punto de organización por turno.
 
@@ -66,9 +69,11 @@ Durante la fase de mantenimiento cada unidad recuperará una cantidad de puntos 
 
 A diferencia de la organización, las bajas de una unidad representan el número de bajas no recuperables sufridas por una unidad de infantería ya sean muertos, heridos o simplemente en un estado de shock emocional incapacitante.
 
-El valor de organización de una unidad nunca podrá ser superior al número de bajas sufridas por la unidad. Por ejemplo, si una unidad de infantería sufre 3 bajas, el valor máximo de organización que podrá tener esta unidad será 3.
+Una unidad de infantería no puede recuperar los puntos de organización que corresponden a sus bajas. Por ejemplo, si ha perdido 3 puntos de vida, tendrá siempre al menos 3 puntos de organización perdidos.
 
 ## Pericia (Proficiency)
+
+WARNING: Regla en estudio. Los perfiles aún no tienen este valor.
 
 Este valor representa la capacidad de una unidad para realizar acciones de forma cohesionada y efectiva. El valor de competencia de una unidad se representará como un valor numérico que se usará para ver si al realizar una acción la unidad pierde puntos de organización o no.
 

@@ -41,6 +41,19 @@ export const rulesetSchema = z.strictObject({
     /** Vehicles heavier than every band. */
     heavierVehicles: positiveInt,
   }),
+  /** Damage bonus of the weapons that can penetrate armour. */
+  damage: z.strictObject({
+    /** The first band whose calibre is not exceeded applies. */
+    calibreBands: z
+      .array(z.strictObject({ maxMM: positive, value: z.int() }))
+      .refine((bands) => bands.every((band, i) => i === 0 || band.maxMM > bands[i - 1]!.maxMM), {
+        message: 'must be sorted by calibre',
+      }),
+    /** Weapons with a larger calibre than every band. */
+    largerCalibres: z.int(),
+    /** Shaped charges, whatever their calibre. */
+    shapedCharge: z.int(),
+  }),
   hitPoints: z.strictObject({ base: positiveInt, tonsPerPoint: positive, max: positiveInt }),
   /** Points added to the cost of a vehicle for each point of the value. */
   cost: z.strictObject({

@@ -3,6 +3,14 @@
 :toclevels: 3
 :toc-title: Contenido
 
+== Antes de la partida
+
+Cada jugador tira un D6, y se repite la tirada en caso de empate. Quien saca más tiene la iniciativa: elige su zona de despliegue, despliega primero y juega el primer turno.
+
+Los jugadores despliegan sus unidades de una en una, de forma alternada, dentro de su zona. Cuando a uno no le quedan unidades, el otro coloca seguidas las que le falten. Una unidad desplegada no se puede recolocar.
+
+== Fases del turno
+
 Durante la partida cada jugador irá jugando su turno de forma alternada con el rival.
 
 Los turnos se dividen en las siguientes fases:
@@ -12,24 +20,34 @@ Los turnos se dividen en las siguientes fases:
 - *Acciones*
 - *Combate*
 
-== Comandancia
+=== Comandancia
 
-En esta fase realizaremos las acciones de recuperación de organización, declaración de acciones de comandancia, chequeos de moral del ejército y otras acciones de mantenimiento de las unidades.
+Cada unidad resuelve esta fase en este orden:
+
+. Chequeo de link:/rules/morale[moral], si tiene motivos para hacerlo.
+. Recuperación de link:/rules/organizacion[organización].
+
+Después se declaran las acciones de comandancia.
 
 Los oficiales que puedan realizar acciones de mando aplicarán las bonificaciones de mando a las unidades bajo su control.
 
-== Movimiento
+=== Movimiento
 
 En la fase de movimiento realizaremos el movimiento de todas la unidades que pudieran hacerlo.
 
-== Acciones
+=== Acciones
 
-En la fase de acciones cada unidad podrá declarar una acción diferente a la de combate. Estas acciones pueden ser por ejemplo solicitar apoyo de artillería, atrincherarse o declarar fuego de reacción.
+En la fase de acciones cada unidad podrá declarar una link:/rules/actions[acción]. La unidad que lo haga no podrá disparar en la fase de combate.
 
-== Combate
+=== Combate
 
-Durante la fase de disparo resolveremos todas las acciones de combate simultaneamente.
-TODO: moral y demás
+En la fase de combate dispara, en el orden que quiera el jugador, cada unidad que no haya hecho una acción. Los resultados se aplican al momento.
+
+== Final de la partida
+
+La partida termina después de 8 turnos de cada jugador, o cuando un bando se queda sin unidades.
+
+Gana quien haya destruido más puntos del rival. Si la diferencia es menor del 10 % de la fuerza más grande, la partida es un empate.
 
 == Notas de diseño
 

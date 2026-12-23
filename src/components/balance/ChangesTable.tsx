@@ -39,6 +39,7 @@ export default function ChangesTable({ kind, changes }: Props) {
 
   function fieldLabel(field: string): string {
     const parts = field.split('.');
+    if (kind === 'weapons' && parts[1] === 'damage') return t('balance.change.damage', { profile: parts[0] });
     if (kind === 'weapons') return t('balance.change.penetration', { profile: parts[0], part: t(`balance.change.${parts[2]}`) });
     if (parts[0] === 'movement') return `${t(`units.detail.movement.${parts[1]}`)}: ${t(`units.detail.movement.${parts[2]}`)}`;
     if (parts[0] === 'armour') return `${t('balance.groups.armour')}: ${t(`units.detail.${parts[1]}`)}`;

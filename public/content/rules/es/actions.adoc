@@ -7,7 +7,7 @@ WARNING: Borrador en desarrollo.
 
 == Acciones
 
-Al realizar una acción dicha unidad no podrá combatir dicho turno.
+Cada unidad puede hacer una acción en la fase de acciones. Si la hace, no puede disparar en ese turno.
 
 === Controlar objetivo
 
@@ -17,19 +17,19 @@ Determinadas misiones pueden requerir de realizar una determinada acción en un 
 
 _Una dotación de un PaK 40 decide apuntar concienzudamente contra un T-34 calculando con precisión los parámetros de disparo antes de disparar apresuradamente._
 
-Esta acción consume la próxima fase de disparo para obtener un bonificador al impactar en la siguiente.
+La unidad tendrá un +2 al impactar en su siguiente turno, si en ese turno ni ella ni su objetivo se han movido.
 
-=== Overwatch
+=== Vigilancia (Overwatch)
 
 _La unidad permanece apostada esperando la posibilidad de disparar a un rival._
 
-La unidad no debe de haber movido durante su fase de movimiento. Esta unidad podrá realizar un disparo de oportunidad durante la fase de disparo del rival con un bonus negativo.
+La unidad no debe haberse movido este turno, y tiene que poder disparar. Durante el turno del rival podrá disparar una vez, con un arma y un -2 al impactar, a un enemigo que se mueva o dispare a la vista.
 
-Esta habilidad permite por ejemplo disparar a un tanque mientras pasa por una calle que de otro modo sería imposible de ser disparado y evitar que las unidades se vayan moviendo a través de zonas sin linea de visión.
+Si el enemigo se mueve, el disparo se hace en cualquier punto de su recorrido. Esta acción permite, por ejemplo, disparar a un tanque mientras pasa por una calle, que de otro modo sería imposible de alcanzar.
 
 === Atrincherarse
 
-Una unidad de infantería consumirá una activación buscando la mejor cobertura posible.
+Solo la infantería que no se ha movido este turno. Su cobertura mejora un nivel, hasta cobertura pesada como máximo, mientras no se mueva.
 
 === Solicitar apoyo
 
@@ -37,7 +37,7 @@ Las unidades con la keyword correspondiente podrán comunicarse con la unidad de
 
 === Reorganización
 
-Una unidad de la cadena de mando puede tratar de coordinar un plan táctico con las unidades en mando. Las unidades de la cadena de mando afectadas no podrán realizar ninguna otra acción o combatir ya que estarán organizándo su próximo plan.
+La unidad se detiene a rehacer sus filas: repite los dados de recuperación de organización que ha fallado en la fase de mando de este turno.
 
 === Detección
 
@@ -53,9 +53,6 @@ Esta acción también se puede realizar para detectar zonas minadas y trampas.
 WARNING: Versión anterior pendiente de ser borrada
 
 * *Órdenes de ataque* (muchas unidades que no tienen orden de atacar no podrán hacerlo a menos que un oficial intermedio les de la orden). Dependiendo de la cantidad de tiempo en la planificación del ataque se tendrá un bonus a las acciones. No es lo mismo gritar: “¡Todos adelante!” que decir: “Cabo X, usted y dos hombres avanzan hasta esa esquina mientras les damos apoyo de cobertura, después Y y Z se acercarán hacia esa ruina y apoyarán con granadas las posiciones de las MGs)”.
-* *Atrincherarse*
-* *Emboscar* (para antitanques poder aplicar un disparo reactivo)
-* *Apuntado* (ganar precisión perdiendo cadencia de disparo)
 * *Comunicación por radio* (transmitir órdenes a unidades lejanas, centro de control de artillería, comandantes de tanques)
 * *Primeros auxilios*: algunas unidades morirán pero otras sufrirán daños de diferente consideración. En principio no debería influir mucho de cara a la escaramuza pero si si se plantea un modo campaña. Si que debería tener efecto sobre la moral de las tropas. No sientes lo mismo si hay unidades médicas cerca que te puedan atender que si ves que vas a estar desangrándose y agonizando sin un chute de morfina.
 * *Alentar*: maniobra para subir la moral de unidades.

@@ -19,15 +19,17 @@ La mayoría de unidades pueden elegir entre diferentes velocidades de movimiento
 
 === Tactical
 
-Velocidad a la que una unidad puede moverse realizando acciones como disparar, asaltar, etc. Esta es la velocidad a la que se moverán normalmente las unidades.
+Velocidad a la que una unidad puede moverse realizando acciones como disparar, asaltar, etc. Esta es la velocidad a la que se moverán normalmente las unidades. Tienen un -2 al impactar en ese turno.
 
 === Cruise
 
-Velocidad superior a la táctica que aún permite realizar determinadas acciones de combate con determinadas limitaciones. Esta es la velocidad con la que realizaremos maniobras de posicionamiento fuera del rango de disparo enemigo o para realizar asaltos a posiciones enemigas.
+Velocidad superior a la táctica que aún permite realizar determinadas acciones de combate con determinadas limitaciones. Esta es la velocidad con la que realizaremos maniobras de posicionamiento fuera del rango de disparo enemigo o para realizar asaltos a posiciones enemigas. Las unidades tienen un -4 al impactar en ese turno.
 
 === Dash
 
 Velocidad máxima que no permite realizar ninguna acción de combate y aumenta la vulnerabilidad al fuego enemigo y el riesgo de problemas mecánicos y pérdida de organización. Esta velocidad se utiliza para maniobrar, asaltar o correr en situaciones de emergencia. Esta acción tendrá un impacto negativo en la organización de la unidad y en determinados vehículos puede suponer un riesgo de avería.
+
+La unidad no puede disparar en ese turno. La infantería pierde un punto de organización, y es más fácil de impactar (+3) hasta su siguiente turno.
 
 == Perfiles de terreno
 
@@ -54,6 +56,10 @@ Terreno que no puede ser atravesado por unidades salvo excepciones muy puntuales
 
 Cada unidad tendrá definido el su perfil los diferentes valores de movimiento expresados en pulgadas para cada tipo de terreno. Por ejemplo, un tanque puede moverse a su velocidad táctica por carretera pero a una velocidad reducida por terreno accidentado.
 
+Si el camino cruza terrenos distintos, cada tramo gasta la parte del movimiento que le corresponde. Por ejemplo, una unidad que mueve 8" en campo abierto y 4" en terreno accidentado gasta la mitad de su movimiento en cruzar 4" de campo, y con la otra mitad avanza 2" dentro de un bosque.
+
+Una unidad no puede cruzar unidades enemigas, terminar encima de otra ni salir de la mesa.
+
 Por ejemplo, el perfil de un Panzer IV Ausf. G es, en pulgadas:
 
 [cols="1,1,1,1", options="header"]
@@ -66,9 +72,7 @@ Por ejemplo, el perfil de un Panzer IV Ausf. G es, en pulgadas:
 
 == Vehículos
 
-Los vehículos tienen más complicado el cambiar la velocidad que la infantería. Para representar este factor un vehículo solo podrá aumentar en un punto la velocidad que tuviera. Por ejemplo, un vehículo estacionario sólo podría moverse a velocidad _Tactical_.
-
-WARNING: Considerar quitar esta regla para simplificar el juego ya que esto obligaría a tener que estar marcando todas las unidades con un token de la velocidad actual. O considerar simplemente que no se puede pasar de estacionario a velocidad _Dash_ para evitar por ejemplo estar quieto para disparar, luego avanzar una gran distancia y volver a estar quieto. Considerar el uso de una keyword para representar vehiculos con muy poca movilidad para esto o con gran movilidad.
+Un vehículo que no se ha movido en su último turno no puede moverse a velocidad _Dash_. La infantería sí.
 
 == Transportes
 
@@ -147,5 +151,3 @@ Tabla orientativa de velocidades reales de movimiento en combate para diferentes
 |T-34 |55 km/h |25 - 30 km/h |40
 |IS-2 |37 km/h |18 - 25 km/h |22
 |===
-
-WARNING: La infanteria moviendose a velocidad dash deberia quedar agotada y requerir de cierta recuperación para volver a estar operativa. Esto podemos representarlo con el nivel de orgaización de la unidad.

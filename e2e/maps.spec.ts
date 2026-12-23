@@ -277,15 +277,15 @@ test('a map that cannot be saved stays on the screen', async ({ page }) => {
 for (const language of ['en', 'es'] as const) {
   test.describe(language, () => {
     test.use({ language });
-    for (const width of [900, 960]) {
+    for (const width of [900, 1000]) {
       test(`the header fits in ${width} pixels`, async ({ page, isMobile }) => {
         test.skip(isMobile, 'only large screens');
         await page.setViewportSize({ width, height: 800 });
         await page.goto('/maps');
         await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor();
         const header = page.getByRole('banner');
-        await expect(header.getByRole('link', { name: /Maps|Mapas/ })).toBeVisible({ visible: width >= 960 });
-        await expect(header.getByRole('button', { name: /Open navigation|Abrir navegación/ })).toBeVisible({ visible: width < 960 });
+        await expect(header.getByRole('link', { name: /Maps|Mapas/ })).toBeVisible({ visible: width >= 1000 });
+        await expect(header.getByRole('button', { name: /Open navigation|Abrir navegación/ })).toBeVisible({ visible: width < 1000 });
         const problems = await header.evaluate((element) => {
           const items = Array.from(element.querySelectorAll('a, button'), (item) => item.getBoundingClientRect()).filter((box) => box.width > 0);
           return items.filter(({ right, left, height }, index) => right > innerWidth || height > 50 || (items[index - 1]?.right ?? 0) > left + 1).length;

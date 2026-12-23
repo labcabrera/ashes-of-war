@@ -96,7 +96,11 @@ export type Penetration = { base: number } & (
   | { calculated: false }
 );
 
-export type WeaponProfile = Omit<WeaponProfileEntry, 'armourPenetration'> & { penetration?: Penetration };
+export type WeaponProfile = Omit<WeaponProfileEntry, 'armourPenetration'> & {
+  penetration?: Penetration;
+  /** Added to the roll of damage. Only profiles that can penetrate armour have it. */
+  damage?: number;
+};
 
 export interface Weapon {
   id: string;

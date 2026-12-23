@@ -13,7 +13,7 @@ const weapon: Weapon = {
   type: 'hard',
   profiles: [
     { id: 'ap', name: 'AP', shots: 1, ballistic: 3, rangeModifier: '50/20/-1',
-      penetration: { base: 12, baseDistance: 24, step: 20, modifier: -1, calculated: true } },
+      penetration: { base: 12, baseDistance: 24, step: 20, modifier: -1, calculated: true }, damage: 2 },
     { id: 'heat', name: 'HEAT', shots: 1, ballistic: -1, rangeModifier: '25/10/-2', penetration: { base: 10, calculated: false } },
   ],
 };
@@ -31,6 +31,15 @@ describe('WeaponProfilesTable', () => {
       expect(screen.getByRole('cell', { name: cell })).toBeInTheDocument();
     }
     expect(screen.getByText(note)).toBeInTheDocument();
+  });
+
+  it('shows the damage only when a profile has it', async () => {
+    await i18n.changeLanguage('en');
+    const { rerender } = render(<WeaponProfilesTable weapon={weapon} />);
+    expect(screen.getByRole('columnheader', { name: 'Damage' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '+2' })).toBeInTheDocument();
+    rerender(<WeaponProfilesTable weapon={{ ...weapon, profiles: [weapon.profiles[1]!] }} />);
+    expect(screen.queryByRole('columnheader', { name: 'Damage' })).toBeNull();
   });
 
   it('identifies the weapons of a unit, even unknown ones', async () => {

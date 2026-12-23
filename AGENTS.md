@@ -45,7 +45,7 @@ Only run these when explicitly asked:
 | `src/App.tsx`, `src/pages` | Router and route-level views |
 | `src/components/<area>` | Components grouped by feature |
 | `src/hooks` | State, filters and persistence |
-| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists), `map` (maps and terrain). No React, DOM or app imports |
+| `src/domain` | Game logic and types: `schema` (Zod), `ruleset` (formulas), `search` (filters and sorting), `army` (saved lists), `map` (maps and terrain), `battle` (battles by turns). No React, DOM or app imports |
 | `src/data` | Game data, bundled at build time; `catalogue.ts` loads it and exposes the calculated units and weapons |
 | `src/i18n/{en,es}` | UI strings (`translation.json`) and unit/weapon texts (`descriptions.json`) |
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
@@ -81,6 +81,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
   only for exceptions. `draft` marks companies the owner has not reviewed.
 - `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.
+- `damage` of the ruleset gives what each weapon adds to the damage of a penetration, by its calibre.
 - Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
   hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
@@ -131,6 +132,27 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   `LIMITS`, or removing a kind of terrain, can make maps that are valid today unreadable.
 - Kinds of terrain are told apart by shape or pattern, not only by colour, and never look like a NATO symbol.
 - The editor needs 900 pixels. Everything it does with the pointer is also possible with the keyboard.
+
+## Battles
+
+- `src/domain/battle` resolves a battle without React or data: `follows` (`orders.ts`) takes a battle and an order, and gives the next
+  battle or the reason why it is not allowed. It never changes the battle it receives. The screen (`src/components/battle`) only sends
+  orders and draws: never put a rule there.
+- `force` has who takes part and the deployment, `field` movement, sight, cover and sides, and `fire` the shots.
+- Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
+  exchanged so that the first one is always that of side A.
+- Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
+- `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
+  The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
+- The log is made of events. A new kind of event, reason or state needs its text in both languages, under `battle`, and its case in
+  `src/utils/battleText.ts`.
+- Key `aow:battles`, read and written by `src/hooks/useBattles.ts`. A battle keeps its own map and the ids of its units, so changing a
+  list or a map does not affect it. Their values come from the catalogue.
+- As with lists and maps, battles that cannot be read are kept in `unreadable`, and data of an unknown version blocks saving, until the
+  user discards them. A battle with a unit id that no longer exists cannot be read.
+- Any change to the saved format, events included, needs a bump of `BATTLES_SCHEMA_VERSION`, a migration and a test.
+- Aircraft, medics, mortars and artillery do not take part yet (`leftOutReason`).
+- Playing needs 900 pixels. Everything is also possible with the keyboard.
 
 ## Text and content
 

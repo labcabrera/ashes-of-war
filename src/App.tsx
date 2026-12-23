@@ -55,6 +55,8 @@ const router = createBrowserRouter([
       { path: 'balance', ...page(() => import('./pages/BalancePage')) },
       { path: 'maps', ...page(() => import('./pages/MapsPage')) },
       { path: 'maps/:mapId', ...page(() => import('./pages/MapPage')) },
+      { path: 'battles', ...page(() => import('./pages/BattlesPage')) },
+      { path: 'battles/:battleId', ...page(() => import('./pages/BattlePage')) },
       { path: 'campaign', element: <CampaignPage /> },
       { path: 'wiki', ...page(() => import('./pages/WikiPage')), ...wikiTexts },
       { path: 'wiki/:articleId', ...page(() => import('./pages/WikiArticlePage')), ...wikiTexts },

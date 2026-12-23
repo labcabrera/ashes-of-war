@@ -21,7 +21,7 @@ const maps = globSync('src/data/maps/*.json').sort().map((file): string => read(
 
 const addresses = [
   '/', '/units', '/units?view=table', '/units?tab=weapons', '/units?tab=weapons&view=table', '/companies',
-  '/army-builder', '/balance', '/campaign', '/wiki', '/rules', '/company-editor', '/maps',
+  '/army-builder', '/balance', '/campaign', '/wiki', '/rules', '/company-editor', '/maps', '/battles',
   '/units/german-tiger-i/compare/soviet-union-is-2',
   ...chapters.flatMap(({ id, children = [] }) => [`/rules/${id}`, ...children.map((child) => `/rules/${id}/${child.id}`)]),
   ...articles.map(({ id }) => `/wiki/${id}`),
@@ -93,7 +93,7 @@ test('no page is wider than a phone', async ({ page }) => {
   for (const address of [
     '/', '/units', '/units?view=table', '/units?tab=weapons&view=table', '/units/german-tiger-i', '/companies',
     '/units/german-tiger-i/compare/soviet-union-is-2', '/weapons/german-kwk-36-l56', '/companies/german-infantry-company',
-    '/army-builder', '/balance', '/campaign', '/maps', '/maps/river-crossing', '/wiki', '/wiki/german-companies', '/rules/introduction',
+    '/army-builder', '/balance', '/campaign', '/maps', '/maps/river-crossing', '/battles', '/wiki', '/wiki/german-companies', '/rules/introduction',
   ]) {
     await page.goto(address);
     await page.getByRole('main').getByRole('heading').first().waitFor();

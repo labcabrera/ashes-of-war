@@ -8,7 +8,8 @@
     "companies": "Companies",
     "maps": "Maps",
     "campaign": "Campaign",
-    "wiki": "Wiki"
+    "wiki": "Wiki",
+    "battles": "Battles"
   },
   "home": {
     "title": "Ashes of War",
@@ -112,7 +113,8 @@
       "maps": "Maps",
       "wiki": "Historical wiki",
       "source": "Source code",
-      "balance": "Balance lab (design tool)"
+      "balance": "Balance lab (design tool)",
+      "battles": "Battles"
     },
     "legal": {
       "title": "Legal information",
@@ -253,7 +255,263 @@
       },
       "defended-line": {
         "name": "Defended line",
-        "description": "Side A defends trenches in front of two hills. Side B attacks over broken ground."
+        "description": "Zone A has trenches in front of two hills. Zone B has to attack over broken ground."
+      }
+    }
+  },
+  "battle": {
+    "title": "Battles",
+    "intro": "Play a battle between two of your lists on the same screen, by turns. The rules are a draft and will change after the first games.",
+    "back": "All battles",
+    "inProgress": "Your battles",
+    "none": "You have no battles yet.",
+    "versus": "{{a}} against {{b}}",
+    "continue": "Continue",
+    "view": "View",
+    "delete": "Delete",
+    "deleteTitle": "Delete the battle?",
+    "deleteText": "“{{name}}” will be deleted from this browser. This cannot be undone.",
+    "notFound": "Battle not found",
+    "notFoundHint": "It may have been deleted, or saved in another browser.",
+    "smallScreen": "To play, open the battle on a larger screen.",
+    "smallSetup": "To start a battle, use a larger screen.",
+    "rulesChanged": "The rules have changed since this battle started. Some values may be different.",
+    "saveFailed": "The last step could not be saved in the browser. Do not close the page if you want to go on playing.",
+    "unreadableStore": "The saved battles are from another version and cannot be read. Nothing will be saved until you discard them.",
+    "unreadable_one": "{{count}} saved battle cannot be read.",
+    "unreadable_other": "{{count}} saved battles cannot be read.",
+    "download": "Download",
+    "discard": "Discard",
+    "discardTitle": "Discard the battles that cannot be read?",
+    "discardText": "They will be deleted from this browser. Download them first if you want to keep them.",
+    "setup": {
+      "title": "New battle",
+      "noLists": "You need at least one saved list to play.",
+      "toBuilder": "Create a list",
+      "map": "Map",
+      "list0": "List of side A",
+      "list1": "List of side B",
+      "points": "{{cost}} points, {{units}} units",
+      "empty": "This list has no units that can fight.",
+      "uneven": "One side has more than 10% more points than the other.",
+      "leftOut": "These units will not take part, and their points do not count:",
+      "reasons": {
+        "aircraft": "no rules for aircraft yet",
+        "medic": "no rules for medics yet",
+        "indirect": "no rules for indirect fire yet",
+        "unknown": "no longer in the catalogue"
+      },
+      "start": "Start the battle"
+    },
+    "side": {
+      "0": "Side A",
+      "1": "Side B"
+    },
+    "sideNamed": "Side {{letter}}: {{name}}",
+    "turnOf": "Turn {{turn}} of {{total}}",
+    "phase": {
+      "deployment": "Deployment",
+      "command": "Command",
+      "movement": "Movement",
+      "actions": "Actions",
+      "combat": "Combat",
+      "finished": "Finished",
+      "initiative": "Initiative",
+      "zone": "Choice of zone"
+    },
+    "hint": {
+      "deployment": "The sides place their units one by one. Drag one from the available units to your zone, turn it and confirm.",
+      "command": "Morale and recovery have been rolled. The results are in the log.",
+      "movement": "Choose a unit and press on the table where it has to go. Several points make a path.",
+      "actions": "A unit that does an action does not shoot this turn.",
+      "combat": "Choose a unit, its weapon and a target.",
+      "initiative": "Each side rolls a die. The highest has the initiative: it chooses its zone, deploys first and has the first turn.",
+      "zone": "It has the initiative. It chooses its deployment zone, here or on the table."
+    },
+    "next": {
+      "deployment": "Confirm and pass",
+      "command": "Go to movement",
+      "movement": "Go to actions",
+      "actions": "Go to combat",
+      "combat": "End turn",
+      "initiative": "Roll the dice"
+    },
+    "undo": "Undo",
+    "concede": "Concede",
+    "concedeTitle": "Concede the battle?",
+    "concedeText": "{{side}} loses the battle. This cannot be undone.",
+    "table": "Table",
+    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P adds a point, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes.",
+    "units": {
+      "title": "Units",
+      "pending": "Can still do something",
+      "next": "Next unit",
+      "none": "Choose a unit on the table or in the list.",
+      "profile": "See its profile",
+      "profileNewTab": "See the profile of {{name}} in a new tab"
+    },
+    "state": {
+      "hitPoints": "Hit points {{current}} of {{total}}",
+      "casualties": "Crew casualties {{current}} of {{total}}",
+      "disorder": "Organisation lost {{count}}",
+      "shaken": "Shaken",
+      "watching": "On watch",
+      "dugIn": "Dug in",
+      "aiming": "Aiming",
+      "unplaced": "Not placed",
+      "destroyed": "Destroyed",
+      "fled": "Fled",
+      "absent": "Did not fit in its zone",
+      "paces": {
+        "tactical": "Moved at tactical pace",
+        "cruise": "Moved at cruise pace",
+        "dash": "Dashed"
+      }
+    },
+    "deploy": {
+      "auto": "Place one automatically",
+      "place": "Place",
+      "available": "Available units",
+      "left": "Units left: {{count}}. {{other}}: {{otherCount}}.",
+      "all": "Deploy everything (both sides)"
+    },
+    "turnLeft": "Turn left",
+    "turnRight": "Turn right",
+    "move": {
+      "pace": "Pace",
+      "distance": "Goes {{distance}}\" and uses {{used}}% of its movement.",
+      "stopped": {
+        "reach": "It cannot go further.",
+        "impassable": "Impassable ground stops it.",
+        "edge": "It stops at the edge of the table.",
+        "enemy": "An enemy stops it."
+      },
+      "do": "Move",
+      "clear": "Clear the path",
+      "position": "{{name}}: {{x}}, {{y}}"
+    },
+    "action": {
+      "aim": "Aim",
+      "watch": "Watch",
+      "digIn": "Dig in",
+      "reorganise": "Reorganise"
+    },
+    "actionHelp": {
+      "aim": "+{{aim}} to hit in its next turn, if neither it nor its target moves.",
+      "watch": "Shoots once in the enemy turn, with {{watch}}, at an enemy that moves or shoots in sight.",
+      "digIn": "Its cover improves one level while it does not move.",
+      "reorganise": "Repeats its failed recovery rolls."
+    },
+    "fire": {
+      "weapon": "Weapon and ammunition",
+      "targets": "Targets",
+      "noWeapons": "This unit has no weapons that can shoot.",
+      "option": "{{weapon}}, {{profile}}",
+      "chance": "{{distance}}\", {{chance}}% to hit",
+      "need": "{{shots}} × D6 against {{toHit}}: {{need}} or more on the dice",
+      "always": "{{shots}} × D6 against {{toHit}}: only a 1 misses",
+      "armour": "Penetration {{penetration}} against armour {{armour}} ({{facing}})",
+      "ignored": "Special rules without effect for now: {{rules}}",
+      "shoot": "Shoot",
+      "chooseTarget": "Choose a target on the table or in the list."
+    },
+    "facing": {
+      "front": "front",
+      "side": "side",
+      "rear": "rear",
+      "exposed": "exposed"
+    },
+    "watch": {
+      "title": "{{side}} is on watch",
+      "text": "{{target}} can be shot before the battle goes on.",
+      "unit": "Unit that shoots",
+      "pass": "Do not shoot"
+    },
+    "modifier": {
+      "ballistic": "ballistic",
+      "distance": "distance",
+      "cover": "cover",
+      "pace": "movement",
+      "disorder": "organisation",
+      "exposed": "exposed target",
+      "raised": "raised position",
+      "aim": "aimed",
+      "watch": "on watch"
+    },
+    "reason": {
+      "phase": "That cannot be done in this phase.",
+      "side": "It is the turn of the other side.",
+      "reaction": "The side on watch has to decide first.",
+      "unit": "That unit is no longer on the table.",
+      "moved": "It has already moved.",
+      "acted": "It has already done an action.",
+      "fired": "This weapon has already been fired.",
+      "shaken": "It is shaken.",
+      "disordered": "It has no organisation left.",
+      "immobile": "It cannot move at that pace.",
+      "dashStart": "A vehicle that did not move in its last turn cannot dash.",
+      "path": "It cannot go there.",
+      "closer": "It cannot move closer to an enemy in sight.",
+      "occupied": "There is another unit there.",
+      "impassable": "That ground is impassable.",
+      "zone": "It is outside its deployment zone.",
+      "unplaced": "Place a unit first.",
+      "mustStay": "It has moved this turn.",
+      "infantryOnly": "Only infantry can do it.",
+      "nothingToRecover": "It has no failed recovery rolls that it could use.",
+      "dashed": "It has dashed this turn.",
+      "jammed": "The weapon is jammed.",
+      "ammunition": "No ammunition left.",
+      "arc": "Out of its front arc.",
+      "sight": "{{terrain}} blocks the sight.",
+      "profile": "This weapon cannot shoot at ground targets.",
+      "harmless": "It does nothing against armour.",
+      "notWatching": "It is not on watch.",
+      "deployed": "It is already deployed."
+    },
+    "log": {
+      "title": "Log",
+      "empty": "Nothing has happened yet.",
+      "turn": "Turn {{turn}}. {{side}}",
+      "morale": {
+        "steady": "{{unit}} checks its morale: {{roll}} ({{need}}+). It stands firm.",
+        "shaken": "{{unit}} checks its morale: {{roll}} ({{need}}+). It is shaken.",
+        "fled": "{{unit}} checks its morale: {{roll}} ({{need}}+). It flees."
+      },
+      "recover": "{{unit}} recovers {{recovered}} of organisation: {{rolls}} ({{need}}+).",
+      "move": "{{unit}} moves {{distance}}\" ({{pace}}).",
+      "action": "{{unit}}: {{action}}.",
+      "shot": "{{unit}} shoots {{weapon}} at {{target}}, at {{distance}}\". Dice: {{rolls}}. Modifiers: {{modifiers}}. It needs {{toHit}}. Hits: {{hits}}.",
+      "noModifiers": "none",
+      "jam": "{{weapon}} of {{unit}} jams.",
+      "armour": "Hit on {{target}} ({{facing}}): penetration {{total}} ({{parts}}) against armour {{armour}}.",
+      "penetrated": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. It loses {{lost}} hit points and 1 of organisation.",
+      "stopped": {
+        "true": "It does not penetrate. Resilience: {{roll}} ({{need}}+), passed.",
+        "false": "It does not penetrate. Resilience: {{roll}} ({{need}}+), failed: 1 of organisation lost."
+      },
+      "light": "{{target}} loses {{lost}} hit points.",
+      "check": "{{target}} checks its resilience: {{rolls}} (suppression {{suppression}}, {{need}}+). Organisation lost: {{disorder}}. Casualties: {{casualties}}.",
+      "lost": "{{unit}} is destroyed.",
+      "end": "End of the battle.",
+      "initiative": "Initiative: {{rolls}}. It goes to {{side}}.",
+      "zone": "{{side}} chooses its zone."
+    },
+    "result": {
+      "winner": "{{side}} wins",
+      "draw": "Draw",
+      "conceded": "{{side}} has conceded.",
+      "destroyed": "{{side}} has destroyed {{points}} of {{total}} points.",
+      "drawRule": "A difference below {{share}}% of the larger force is a draw."
+    },
+    "zone": {
+      "choose": "Zone {{number}} ({{place}})",
+      "label": "Zone {{number}}",
+      "place": {
+        "top": "top",
+        "bottom": "bottom",
+        "left": "left",
+        "right": "right"
       }
     }
   },
@@ -534,6 +792,7 @@
     "caliber": "Caliber",
     "barrelLength": "Barrel length",
     "penetration": "Pen.",
+    "damage": "Damage",
     "penetrationMm": "Penetration (mm)",
     "penetrationAngle": "Penetration angle",
     "suppression": "Suppression",
@@ -816,6 +1075,7 @@
       "draft": "Draft",
       "difference": "Difference",
       "penetration": "Penetration {{profile}}: {{part}}",
+      "damage": "Damage {{profile}}",
       "base": "base",
       "baseDistance": "base distance",
       "step": "step",
@@ -826,6 +1086,7 @@
       "armour": "Armour",
       "penetration": "Penetration",
       "toHit": "To-hit",
+      "damage": "Weapon damage",
       "hitPoints": "Vehicle hit points",
       "cost": "Vehicle cost",
       "resources": "Resources per 100 points"
@@ -857,6 +1118,14 @@
           "maxTons": "Band {{number}}: up to (t)",
           "value": "Band {{number}}: to-hit"
         }
+      },
+      "damage": {
+        "band": {
+          "maxMM": "Band {{number}}: up to (mm)",
+          "value": "Band {{number}}: damage"
+        },
+        "largerCalibres": "Larger calibres",
+        "shapedCharge": "Shaped charge"
       },
       "hitPoints": {
         "base": "Base",

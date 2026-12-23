@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "movement": {
     "paces": { "tactical": 0.45, "cruise": 0.8, "dash": 1 },
     "roughFactor": 0.5
@@ -16,6 +16,17 @@
       { "maxTons": 40, "value": 4 }
     ],
     "heavierVehicles": 3
+  },
+  "damage": {
+    "calibreBands": [
+      { "maxMM": 30, "value": 0 },
+      { "maxMM": 60, "value": 1 },
+      { "maxMM": 80, "value": 2 },
+      { "maxMM": 105, "value": 3 },
+      { "maxMM": 130, "value": 4 }
+    ],
+    "largerCalibres": 5,
+    "shapedCharge": 3
   },
   "hitPoints": { "base": 4, "tonsPerPoint": 8, "max": 12 },
   "cost": {

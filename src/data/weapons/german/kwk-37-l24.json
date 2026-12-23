@@ -66,6 +66,18 @@
         "characteristics": [
           "area-3"
         ]
+      },
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "40/20/-1",
+        "armourPenetration": 3,
+        "suppressionModifier": -2,
+        "characteristics": [
+          "area-4"
+        ]
       }
     ]
   }

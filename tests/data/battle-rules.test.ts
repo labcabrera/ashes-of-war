@@ -1,0 +1,66 @@
+/**
+ * The rulebook explains the values that the battles use. Changing one of them means changing both.
+ */
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { battleValues as values } from '../../src/data/battle';
+import { ruleset } from '../../src/data/catalogue';
+
+const chapter = (name: string) => readFileSync(`public/content/rules/es/${name}.adoc`, 'utf8');
+const signed = (value: number) => (value < 0 ? String(value) : `+${value}`);
+/** Second cell of the row of a table that starts with a text. */
+const cell = (name: string, title: string) =>
+  chapter(name).split('\n').find((line) => line.startsWith(`|${title} |`))?.split('|')[2]?.trim();
+
+it('has the modifiers to hit', () => {
+  const rows = {
+    'Cobertura ligera': values.cover.light,
+    'Cobertura pesada': values.cover.heavy,
+    Atrincherado: values.cover.fortified,
+    'Movimiento táctico': values.pace.tactical,
+    'Movimiento de crucero': values.pace.cruise,
+    'Objetivo expuesto': values.exposed,
+    'Posición elevada': values.raised,
+    Apuntado: values.aim,
+    Vigilancia: values.watch,
+  };
+  for (const [title, value] of Object.entries(rows)) expect(cell('shooting', title), title).toBe(signed(value));
+  expect(chapter('shooting')).toContain(`cruza a ${values.coverDistance}" o menos`);
+  expect(chapter('shooting')).toContain(`arco frontal de ${values.frontArc}º`);
+});
+
+it('has the effects of the organisation', () => {
+  for (const [points, modifier] of values.disorder.entries()) {
+    const expected = points === 0 ? 'Ninguno' : points < 6 ? `${modifier} al impactar` : 'No puede disparar ni acercarse a un enemigo a la vista';
+    expect(cell('organization', String(points))).toBe(expected);
+  }
+});
+
+it('has the penetration and the damage', () => {
+  const heavy = chapter('heavy-fire');
+  const { superficialMax, normalMax, criticalBonus } = values.damage;
+  expect(heavy).toContain(`hasta un máximo de +${values.maxMargin}`);
+  expect(heavy).toContain(`|0-${superficialMax} |Daño superficial |1`);
+  expect(heavy).toContain(`|${superficialMax + 1}-${normalMax} |Daño normal |D6`);
+  expect(heavy).toContain(`|>${normalMax} |Daño crítico |D6+${criticalBonus}`);
+  const [straight, ...angles] = values.angles;
+  expect(straight).toEqual({ upTo: 15, modifier: 0 });
+  expect(angles.map(({ upTo }) => upTo)).toEqual([30, 45, 90]);
+  expect([...heavy.matchAll(/^\|Desenfilado \S+ +\| (-\d)/gm)].map(([, value]) => Number(value))).toEqual(angles.map(({ modifier }) => modifier));
+
+  const { calibreBands, largerCalibres, shapedCharge } = ruleset.damage;
+  for (const { maxMM, value } of calibreBands) expect(cell('heavy-fire', `Hasta ${maxMM} mm`)).toBe(`+${value}`);
+  expect(cell('heavy-fire', `Más de ${calibreBands[calibreBands.length - 1]!.maxMM} mm`)).toBe(`+${largerCalibres}`);
+  expect(heavy).toContain(`cargas huecas tienen siempre un +${shapedCharge}`);
+});
+
+it('has the rules of morale, movement, actions and turns', () => {
+  expect(chapter('morale')).toContain(`a ${values.moraleDistance}" o menos`);
+  expect(chapter('movement')).toContain(`Tienen un ${values.pace.tactical} al impactar`);
+  expect(chapter('movement')).toContain(`tienen un ${values.pace.cruise} al impactar`);
+  expect(chapter('movement')).toContain(`(+${values.exposed})`);
+  expect(chapter('actions')).toContain(`un +${values.aim} al impactar`);
+  expect(chapter('actions')).toContain(`un ${values.watch} al impactar`);
+  expect(chapter('round')).toContain(`después de ${values.turns} turnos`);
+  expect(chapter('round')).toContain(`menor del ${values.drawShare * 100} %`);
+});

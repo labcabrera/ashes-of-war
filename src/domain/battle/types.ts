@@ -1,0 +1,211 @@
+/**
+ * State of a battle, orders of the players and events that explain what happened. Distances are in inches.
+ */
+import type { BattleMap, Point, TerrainEffects, TerrainKind, TerrainRules } from '../map/types.ts';
+import type { Facing, Pace, Unit, Weapon } from '../types.ts';
+
+export type Side = 0 | 1;
+export const PHASES = ['initiative', 'zone', 'deployment', 'command', 'movement', 'actions', 'combat', 'finished'] as const;
+export type Phase = (typeof PHASES)[number];
+export const ACTIONS = ['aim', 'watch', 'digIn', 'reorganise'] as const;
+export type Action = (typeof ACTIONS)[number];
+
+type Cover = TerrainEffects['cover'];
+interface Size { width: number; height: number }
+
+/** Values of src/data/battle.json. */
+export interface BattleValues {
+  turns: number;
+  /** Differences below this share of the larger force are a draw. */
+  drawShare: number;
+  cover: Record<Cover, number>;
+  /** How near the target an element on the line has to be to give cover. */
+  coverDistance: number;
+  pace: Record<'tactical' | 'cruise', number>;
+  /** To hit infantry that dashed. */
+  exposed: number;
+  raised: number;
+  aim: number;
+  watch: number;
+  /** To hit, for each number of points of organisation lost. */
+  disorder: number[];
+  dashDisorder: number;
+  frontArc: number;
+  maxMargin: number;
+  /** Reduction of the penetration by the angle of the impact, in degrees. */
+  angles: Array<{ upTo: number; modifier: number }>;
+  damage: { superficialMax: number; normalMax: number; criticalBonus: number };
+  moraleDistance: number;
+  jamFailures: number;
+  /** A light weapon is a machine gun with a profile that reaches both. */
+  machineGun: { shots: number; range: number };
+  wreck: TerrainEffects;
+  sizes: Record<'infantry' | 'vehicle', Size>;
+}
+
+/** What the rules need to know besides the battle. */
+export interface BattleRules {
+  values: BattleValues;
+  terrain: TerrainRules;
+  units: ReadonlyMap<string, Unit>;
+  weapons: ReadonlyMap<string, Weapon>;
+}
+
+export const MAX_DISORDER = 6;
+
+/** `absent` units did not fit in their zone. */
+export const UNIT_STATUSES = ['ready', 'destroyed', 'fled', 'absent'] as const;
+
+export interface BattleUnit {
+  id: string;
+  unitId: string;
+  side: Side;
+  /** Tells apart the equal units of a side. */
+  number?: number;
+  status: (typeof UNIT_STATUSES)[number];
+  /** Undefined until it is deployed. */
+  at?: Point;
+  /** Degrees, clockwise. 0 faces the right edge. Infantry has no facing. */
+  angle: number;
+  hitPoints: number;
+  /** Losses of the crew of a gun. */
+  casualties: number;
+  /** Points of organisation lost. */
+  disorder: number;
+  shaken: boolean;
+  /** Reasons to check its morale in its next command phase. */
+  bloodied: boolean;
+  alarmed: boolean;
+  /** Pace of its last turn with the word, until its next one starts. Undefined when it did not move. */
+  pace?: Pace;
+  previousPace?: Pace;
+  /** Recovery rolls that failed this turn. */
+  failedRecovery: number;
+  action?: Action;
+  /** Player turn in which its aim counts. */
+  aimTurn?: number;
+  watching: boolean;
+  dugIn: boolean;
+  /** Positions, in the list of weapons of the unit, of those that shot this turn. */
+  fired: number[];
+  /** Shots made with scarce ammunition, by weapon and profile. */
+  used: Record<string, number>;
+  /** Last player turn in which each weapon cannot shoot, by its position. */
+  jammed: Record<string, number>;
+}
+
+export interface Force {
+  name: string;
+  cost: number;
+}
+
+/** Units on watch that can shoot before anything else happens. */
+export interface Reaction {
+  target: string;
+  watchers: Array<{ unit: string; at: Point }>;
+}
+
+export interface BattleResult {
+  /** Cost destroyed by each side. */
+  destroyed: [number, number];
+  winner?: Side;
+  conceded?: Side;
+}
+
+export interface Battle {
+  id: string;
+  map: BattleMap;
+  forces: [Force, Force];
+  units: BattleUnit[];
+  /** Side with the initiative: it chooses its zone, deploys first and has the first turn. */
+  first: Side;
+  active: Side;
+  phase: Phase;
+  /** Turns of a player already started, from 1. Both players share a round. */
+  playerTurn: number;
+  /** State of the dice: the same one gives the same rolls. */
+  dice: number;
+  /** Unit placed in this go of the deployment. It can be changed until it is confirmed. */
+  deploying?: string;
+  reaction?: Reaction;
+  log: BattleEvent[];
+  result?: BattleResult;
+  rulesetVersion: string;
+  savedAt: string;
+}
+
+export type Order =
+  | { type: 'place'; unit: string; at: Point; angle: number }
+  /** Finds a place for one unit, or for the rest of both sides. */
+  | { type: 'autoPlace'; unit?: string }
+  | { type: 'placeAll' }
+  | { type: 'chooseZone'; zone: Side }
+  | { type: 'move'; unit: string; pace: Pace; path: Point[]; angle?: number }
+  | { type: 'turn'; unit: string; angle: number }
+  | { type: 'act'; unit: string; action: Action }
+  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string }
+  | { type: 'react'; unit: string; weapon: number; profile: string }
+  | { type: 'pass' }
+  | { type: 'next' }
+  | { type: 'concede' };
+
+export interface Modifier {
+  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'raised' | 'aim' | 'watch';
+  value: number;
+}
+
+export type BattleEvent =
+  /** Rolls of both sides. A tie is rolled again. */
+  | { type: 'initiative'; side: Side; rolls: Array<[number, number]> }
+  | { type: 'zone'; side: Side }
+  | { type: 'turn'; side: Side; turn: number }
+  | { type: 'morale'; unit: string; roll: number; need: number; result: 'steady' | 'shaken' | 'fled' }
+  | { type: 'recover'; unit: string; rolls: number[]; need: number; recovered: number }
+  | { type: 'move'; unit: string; pace: Pace; distance: number }
+  | { type: 'action'; unit: string; action: Action }
+  | {
+      type: 'shot';
+      unit: string;
+      target: string;
+      weapon: string;
+      profile: string;
+      distance: number;
+      modifiers: Modifier[];
+      toHit: number;
+      /** Each shot with its dice: sixes are rolled again. */
+      rolls: number[][];
+      hits: number;
+    }
+  | { type: 'jam'; unit: string; weapon: string }
+  | {
+      type: 'armour';
+      target: string;
+      facing: Facing;
+      penetration: number;
+      angle: number;
+      margin: number;
+      armour: number;
+      /** Only when it penetrates. */
+      damage?: { roll: number; total: number; lost: number };
+      /** Resilience check when it does not. */
+      check?: { roll: number; need: number };
+    }
+  | { type: 'light'; target: string; lost: number }
+  | { type: 'check'; target: string; rolls: number[]; suppression: number; need: number; disorder: number; casualties: number }
+  | { type: 'lost'; unit: string }
+  | { type: 'end' };
+
+/** Why something cannot be done. The interface has a text for each one. */
+export const REASONS = [
+  'phase', 'side', 'reaction', 'unit', 'moved', 'acted', 'fired', 'shaken', 'disordered', 'immobile', 'dashStart', 'path', 'closer', 'occupied', 'impassable', 'zone',
+  'unplaced', 'deployed', 'mustStay', 'infantryOnly', 'nothingToRecover', 'dashed', 'jammed', 'ammunition', 'arc', 'sight', 'profile', 'harmless', 'notWatching',
+] as const;
+export type ReasonKey = (typeof REASONS)[number];
+
+export interface Refusal {
+  reason: ReasonKey;
+  /** What blocks the sight. */
+  by?: TerrainKind;
+}
+
+export const isRefusal = (value: object): value is Refusal => 'reason' in value;

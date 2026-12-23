@@ -34,6 +34,7 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
   const profiles = rows.flatMap(({ weapon }) => weapon?.profiles ?? []);
   const show = {
     penetration: profiles.some(({ penetration }) => penetration),
+    damage: profiles.some(({ damage }) => damage !== undefined),
     suppression: profiles.some(({ suppressionModifier }) => suppressionModifier !== undefined),
     characteristics: profiles.some(({ characteristics }) => characteristics?.length),
   };
@@ -56,6 +57,7 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
               <TableCell align="right">{t('weapons.ballistic')}</TableCell>
               <TableCell>{t('weapons.range')}</TableCell>
               {show.penetration && <TableCell align="right">{t('weapons.penetration')}</TableCell>}
+              {show.damage && <TableCell align="right">{t('weapons.damage')}</TableCell>}
               {show.suppression && <TableCell align="right">{t('weapons.suppression')}</TableCell>}
               {show.characteristics && <TableCell>{t('weapons.characteristics')}</TableCell>}
             </TableRow>
@@ -83,6 +85,9 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
                       <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
                         {formatPenetration(profile.penetration)}
                       </TableCell>
+                    )}
+                    {show.damage && (
+                      <TableCell align="right">{profile.damage === undefined ? '-' : formatModifier(profile.damage)}</TableCell>
                     )}
                     {show.suppression && <TableCell align="right">{profile.suppressionModifier ?? '-'}</TableCell>}
                     {show.characteristics && (

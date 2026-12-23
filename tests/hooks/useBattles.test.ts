@@ -1,0 +1,73 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { Battle } from '../../src/domain/battle/types';
+import { BATTLES_KEY, useBattles } from '../../src/hooks/useBattles';
+import { downloadJson, downloadText } from '../../src/utils/files';
+import { GRENADIERS, play, RIFLES, scene, T34, TIGER } from '../domain/battle/helpers';
+
+vi.mock('../../src/utils/files', () => ({ downloadJson: vi.fn(), downloadText: vi.fn() }));
+
+const battle = scene('combat', [
+  { unitId: TIGER, side: 0, at: { x: 10, y: 10 } }, { unitId: GRENADIERS, side: 0, at: { x: 10, y: 20 } },
+  { unitId: T34, side: 1, at: { x: 40, y: 10 } }, { unitId: RIFLES, side: 1, at: { x: 40, y: 20 } },
+]);
+const open = () => renderHook(() => useBattles()).result;
+const stored = () => JSON.parse(localStorage.getItem(BATTLES_KEY) ?? 'null');
+const keep = (...battles: unknown[]) => localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version: 1, battles }));
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+});
+afterEach(() => vi.restoreAllMocks());
+
+it('saves a battle whole, so that it goes on with the same rolls', () => {
+  const shoot = { type: 'shoot', unit: '0-1', weapon: 0, profile: 'apcbc', target: '1-1' } as const;
+  const result = open();
+  act(() => result.current.addBattle(battle));
+  act(() => result.current.saveBattle(play(battle, shoot)));
+  const [read] = open().current.battles as [Battle];
+  expect({ ...read, savedAt: '' }).toEqual({ ...JSON.parse(JSON.stringify(play(battle, shoot))), savedAt: '' });
+  const again = { ...shoot, unit: '0-2', weapon: 1, profile: 'support', target: '1-2' };
+  expect(play(read, again).log).toEqual(play(play(battle, shoot), again).log);
+  act(() => result.current.deleteBattle(battle.id));
+  expect(stored()).toEqual({ _version: 1, battles: [] });
+});
+
+it('keeps apart the battles that are damaged or have units that no longer exist', () => {
+  const gone = { ...battle, id: 'gone', units: [{ ...battle.units[0], unitId: 'german-gone' }] };
+  keep({ id: 'x' }, battle, gone);
+  const result = open();
+  expect(result.current).toMatchObject({ unreadableCount: 2, isBlocked: false, battles: [{ id: battle.id }] });
+  act(() => result.current.deleteBattle(battle.id));
+  expect(stored().unreadable).toHaveLength(2);
+  result.current.downloadUnreadable();
+  expect(downloadJson).toHaveBeenCalledWith(expect.any(String), [{ id: 'x' }, JSON.parse(JSON.stringify(gone))]);
+  act(() => result.current.discardUnreadable());
+  expect(stored()).toEqual({ _version: 1, battles: [] });
+});
+
+it('never writes over data of an unknown version', () => {
+  const text = JSON.stringify({ _version: 9, battles: [] });
+  localStorage.setItem(BATTLES_KEY, text);
+  const result = open();
+  act(() => result.current.addBattle(battle));
+  expect(result.current).toMatchObject({ isBlocked: true, battles: [] });
+  expect(localStorage.getItem(BATTLES_KEY)).toBe(text);
+  result.current.downloadUnreadable();
+  expect(downloadText).toHaveBeenCalledWith(expect.any(String), text);
+  act(() => result.current.discardUnreadable());
+  expect(result.current.isBlocked).toBe(false);
+});
+
+it('reports a save that failed and goes on with the battle', () => {
+  const result = open();
+  const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('full');
+  });
+  act(() => result.current.addBattle(battle));
+  expect(result.current).toMatchObject({ saveFailed: true, battles: [{ id: battle.id }] });
+  setItem.mockRestore();
+  act(() => result.current.saveBattle(battle));
+  expect(result.current.saveFailed).toBe(false);
+});

@@ -16,16 +16,25 @@ _Balistic_: bonificación que se suma a la tirada para impactar. El fuego de apo
 
 Modificador por distancia. Este valor estará expresado de la misma forma que en las armas pesadas como 20/30/-1.
 
-Factor de supresión: número que indica el resultado de forzar un chequeo de organización en la unidad rival
+Factor de supresión: número que se suma a los chequeos de resistencia que provoca el arma.
 
-Modificadores base al impactar:
-Expuesto: +3 hit
-Bunker o cobertura pesada: -3 hit
-Unidad disparando en movimiento: -2 hit
-Emboscada / mejora de posición: +2 hit
-En posición elevada: +1 hit
+Los modificadores para impactar son los de link:/rules/shooting[Disparo].
 
-En primer lugar se calculan los impactos. Por cada impacto la unidad objetivo tiene que hacer un chequeo de supresión indicado por su perfil. En caso de fallarlo la unidad se considerará suprimida y también tendrá que hacer un chequeo para bajar la organización de la unidad.
+=== Impactos en la infantería
+
+Por cada impacto, la unidad objetivo hace un chequeo: un D6 más la supresión del arma, contra su resistencia.
+
+* Si lo supera, no ocurre nada.
+* Si lo falla, pierde un punto de organización.
+* Si además el dado es un 1, o la unidad ya había perdido 6 puntos de organización, pierde también un punto de vida.
+
+Los puntos de vida de una unidad de infantería son los de su perfil por cada peana. Con la mitad o menos, solo dispara la mitad de sus armas individuales, redondeando hacia arriba. Las ametralladoras siguen disparando.
+
+La dotación de un arma remolcada hace los mismos chequeos. El arma queda fuera de combate cuando sus bajas llegan al límite de su perfil.
+
+=== Impactos en vehículos
+
+El fuego ligero no hace nada a un vehículo blindado. A uno sin blindaje le quita un punto de vida por impacto.
 
 [NOTE]
 ====
@@ -33,14 +42,23 @@ En primer lugar se calculan los impactos. Por cada impacto la unidad objetivo ti
 
 Un pelotón alemán dispara a 30" una MG-34 y seis fusiles Kar 98k contra una unidad de infantería regular (_to-hit_ 7, resistencia 3+).
 
-La MG-34 usa su perfil de máxima cadencia: 18 disparos, _balistic_ -2, distancia 30/20/-1 y un -2 en el chequeo de supresión. Necesita un 9 para impactar (9 - 2 = 7), es decir, un 6 seguido de 3+. Tira 18 dados y saca tres seises. Al repetirlos saca un 2, un 5 y un 5, de modo que consigue dos impactos.
+La MG-34 usa su perfil de máxima cadencia: 18 disparos, _balistic_ -2, distancia 30/20/-1 y una supresión de -2. Necesita un 9 para impactar (9 - 2 = 7), es decir, un 6 seguido de 3+. Tira 18 dados y saca tres seises. Al repetirlos saca un 2, un 5 y un 5, de modo que consigue dos impactos.
 
-El jugador soviético realiza primero las tiradas de supresión, una por impacto. Saca un 4 y un 6, que con el -2 quedan en 2 y 4: falla la primera y la unidad se considera suprimida. Al quedar suprimida realiza un chequeo de organización a 3+ y saca un 5, con lo que supera el chequeo y no pierde organización.
+El jugador soviético realiza un chequeo de resistencia por impacto. Saca un 4 y un 6, que con el -2 quedan en 2 y 4: falla el primero y la unidad pierde un punto de organización. No sufre bajas, porque no ha sacado ningún 1.
 
 Después disparan los seis fusiles. Cada uno tiene 1 disparo, _balistic_ +2 y distancia 50/10/-1, de modo que impacta con 5+. Saca 1, 2, 2, 3, 4 y 5: consigue un impacto.
 ====
 
+=== Fiabilidad
+
+Una ametralladora con “Fiabilidad X+” hace un chequeo a X+ por cada 1 que saque al disparar. Con dos chequeos fallados se encasquilla y no puede disparar en su siguiente turno.
+
+=== Fuego sostenido
+
+Un arma con “Fuego sostenido 5+” dispara una vez más si el primer dado de su disparo es un 5 o un 6.
+
 === Sobrecalentamiento
+
 Algunas armas podrán sobrecalentarse si se utilizan disparando ráfagas continuas. En este caso estará indicado en el perfil con la keyword “Sobrecalentamiento x+ (y)”. El primer valor será el valor utilizado para realizar el chequeo, el segundo el número de chequeos fallados que inutilizarían el arma.
 
 Ejemplo:

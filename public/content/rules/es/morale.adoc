@@ -2,15 +2,29 @@
 
 WARNING: Borrador en desarrollo.
 
-WARNING: El perfil de "organizacion" implicitamente contiene elementos propios de la moral de modo que puede quitarse esta sección y añadir en los chequeos de organización los aspectos de la moral.
+La moral es la voluntad de seguir combatiendo de una unidad. No depende de su entrenamiento, que se refleja en su link:/rules/organizacion[organización]: una unidad fanática puede seguir en su puesto aunque ya no sea capaz de actuar de forma coordinada.
 
-Cada unidad comienza la partida con un D10 de moral definido por su perfil. Este valor puede modificarse por el tipo de partida y el desgaste. Utilizaremos un dado al lado de la unidad para llevar este contador.
-Cuando una unidad recibe fuego o a su alrededor otras unidades amigas sufren daño se restará el valor al dado. Del mismo modo, cada turno recuperará un D3/D6 puntos de moral.
+Es un valor del perfil, expresado como X+.
 
-Si la moral baja de 5 la unidad tiene que chequear una tirada de acobardamiento.
-Si la moral baja de 1 la unidad intentará huir del campo de batalla o se quedará en una posición a cubierto si es posible no realizando otras acciones.
+== Chequeo de moral
 
-Modificadores:
-Por cada baja en los miembros de la unidad: -D3
-Por cada baja en unidades cercanas: -1
-Siendo objetivo de armas de supresión o artillería (infantería): -2
+Al comienzo de su fase de mando, antes de recuperar organización, una unidad tira un D6 contra su moral si se cumple alguna de estas condiciones:
+
+* Tiene la mitad de sus puntos de vida o menos, y ha perdido alguno desde su última fase de mando.
+* Ha perdido 6 puntos de organización.
+* Una unidad amiga ha sido destruida o ha huido a 8" o menos de ella desde su última fase de mando.
+
+Se hace un solo chequeo, aunque se cumplan varias.
+
+* Si lo supera, sigue combatiendo con normalidad.
+* Si lo falla, queda *acobardada*: ese turno no puede disparar ni acercarse a un enemigo a la vista.
+* Si ya estaba acobardada y vuelve a fallar, *huye*: se retira de la mesa y cuenta como destruida.
+
+Una unidad acobardada que no tiene que hacer el chequeo deja de estarlo.
+
+[NOTE]
+====
+*Ejemplo*
+
+Una escuadra de fusileros con moral 4+ ha perdido 6 puntos de organización, pero ninguna baja. En su fase de mando saca un 5: no se acobarda, y después intenta recuperarse. Si no recupera ningún punto seguirá en su posición sin poder disparar.
+====

@@ -1,0 +1,188 @@
+/**
+ * What happens on the table: room for the units, movement, sight, cover and facing.
+ */
+import { contains, crosses, effectsOf, rotate, terrainAt, toLocal } from '../map/geometry.ts';
+import { COVERS, type AreaElement, type MapElement, type Point, type TerrainEffects, type TerrainKind } from '../map/types.ts';
+import type { Facing, Pace } from '../types.ts';
+import { MAX_DISORDER, type Battle, type BattleRules, type BattleUnit, type ReasonKey, type Refusal } from './types.ts';
+
+/** A unit on the table. */
+export type Placed = BattleUnit & { at: Point };
+
+export const isPlaced = (unit: BattleUnit): unit is Placed => unit.status === 'ready' && unit.at !== undefined;
+export const distanceBetween = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+export const profileOf = (unit: BattleUnit, rules: BattleRules) => rules.units.get(unit.unitId)!;
+export const isGun = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, rules).type.startsWith('towed-');
+export const isInfantry = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, rules).type === 'infantry';
+export const isVehicle = (unit: BattleUnit, rules: BattleRules) => !isInfantry(unit, rules) && !isGun(unit, rules);
+export const sizeOf = (unit: BattleUnit, { values, ...rules }: BattleRules) =>
+  values.sizes[isInfantry(unit, { values, ...rules }) ? 'infantry' : 'vehicle'];
+
+/** Direction from one point to another, in degrees clockwise from the right. */
+export const bearing = (from: Point, to: Point) => ((Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI + 360) % 360;
+/** Difference between two directions, from 0 to 180. */
+export const turnBetween = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+
+/** Terrain of the map plus the vehicles destroyed on it. */
+export function elementsOf(battle: Battle, rules: BattleRules): MapElement[] {
+  const wrecks = battle.units
+    .filter((unit) => unit.status === 'destroyed' && unit.at && isVehicle(unit, rules))
+    .map((unit): AreaElement => ({
+      id: `wreck-${unit.id}`, kind: 'ruins', ...unit.at!, ...sizeOf(unit, rules), angle: unit.angle, effects: rules.values.wreck,
+    }));
+  return [...battle.map.elements, ...wrecks];
+}
+
+export const groundAt = (battle: Battle, rules: BattleRules, point: Point): TerrainEffects =>
+  terrainAt({ elements: elementsOf(battle, rules) }, point, rules.terrain);
+
+/** Corners of a unit at a place. */
+function corners(unit: BattleUnit, at: Point, angle: number, rules: BattleRules): Point[] {
+  const { width, height } = sizeOf(unit, rules);
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => {
+    const corner = rotate({ x: (x! * width) / 2, y: (y! * height) / 2 }, angle);
+    return { x: at.x + corner.x, y: at.y + corner.y };
+  });
+}
+
+/** Two rectangles are apart when they are along the direction of one of their sides. */
+function rectanglesOverlap(a: Point[], b: Point[]): boolean {
+  return [a, b].every((shape) =>
+    [0, 1].every((side) => {
+      const axis = { x: shape[side + 1]!.x - shape[side]!.x, y: shape[side + 1]!.y - shape[side]!.y };
+      const along = (points: Point[]) => points.map(({ x, y }) => x * axis.x + y * axis.y);
+      const [first, second] = [along(a), along(b)];
+      return Math.max(...first) > Math.min(...second) && Math.max(...second) > Math.min(...first);
+    }));
+}
+
+const facingOf = (unit: BattleUnit, angle: number, rules: BattleRules) => (isInfantry(unit, rules) ? 0 : angle);
+
+/** Units that occupy the place where another one would be. */
+export function unitsUnder(battle: Battle, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): BattleUnit[] {
+  const shape = corners(unit, at, facingOf(unit, angle, rules), rules);
+  return battle.units.filter((other) =>
+    other.id !== unit.id && isPlaced(other) && distanceBetween(other.at, at) < 3
+      && rectanglesOverlap(shape, corners(other, other.at, facingOf(other, other.angle, rules), rules)));
+}
+
+const isOnTable = ({ map }: Battle, { x, y }: Point) => x >= 0 && y >= 0 && x <= map.width && y <= map.height;
+
+/** Why a unit cannot be left at a place of its zone. */
+export function placeProblem(battle: Battle, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): ReasonKey | undefined {
+  const zone = battle.map.zones[unit.side];
+  if (at.x < zone.x || at.y < zone.y || at.x > zone.x + zone.width || at.y > zone.y + zone.height) return 'zone';
+  if (groundAt(battle, rules, at).movement === 'impassable') return 'impassable';
+  return unitsUnder(battle, rules, unit, at, angle).length > 0 ? 'occupied' : undefined;
+}
+
+export interface Walk {
+  /** Places gone through, from the start to the end. */
+  steps: Point[];
+  end: Point;
+  distance: number;
+  /** Share of the movement that was used, from 0 to 1. */
+  used: number;
+  /** What stopped it before the end of the path. */
+  stoppedBy?: 'reach' | 'impassable' | 'edge' | 'enemy';
+}
+
+const STEP = 0.25;
+
+/** Follows a path until its end, or as far as the unit can go. */
+export function walk(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace, path: Point[]): Walk {
+  const speeds = profileOf(unit, rules).movement[pace];
+  const elements = elementsOf(battle, rules);
+  const steps = [unit.at];
+  let [used, distance] = [0, 0];
+  let here = unit.at;
+  const done = (stoppedBy?: Walk['stoppedBy']): Walk => ({ steps, end: here, distance, used, stoppedBy });
+  for (const target of path) {
+    const angle = bearing(here, target);
+    for (let left = distanceBetween(here, target); left > 1e-6; left = distanceBetween(here, target)) {
+      let length = Math.min(STEP, left);
+      const after = (inches: number) => ({ x: here.x + ((target.x - here.x) * inches) / left, y: here.y + ((target.y - here.y) * inches) / left });
+      let next = after(length);
+      if (!isOnTable(battle, next)) return done('edge');
+      if (terrainAt({ elements }, next, rules.terrain).movement === 'impassable') return done('impassable');
+      // Each step costs what the terrain in its middle does.
+      const { movement } = terrainAt({ elements }, { x: (here.x + next.x) / 2, y: (here.y + next.y) / 2 }, rules.terrain);
+      if (movement === 'impassable') return done('impassable');
+      const speed = speeds[movement];
+      // The last step may be shorter.
+      const isLast = length > (1 - used) * speed + 1e-6;
+      if (isLast) {
+        length = (1 - used) * speed;
+        if (length < 0.01) return done('reach');
+        next = after(length);
+      }
+      if (unitsUnder(battle, rules, unit, next, angle).some(({ side }) => side !== unit.side)) return done('enemy');
+      used += length / speed;
+      distance += length;
+      here = next;
+      steps.push(next);
+      if (isLast) return done('reach');
+    }
+  }
+  // Without the dust that adding many steps leaves.
+  here = { x: Math.round(here.x * 1000) / 1000, y: Math.round(here.y * 1000) / 1000 };
+  steps[steps.length - 1] = here;
+  return done();
+}
+
+/** What cuts the line between two units, leaving out the terrain where one of them is. */
+export function sightBlocker(battle: Battle, rules: BattleRules, from: Point, to: Point): TerrainKind | undefined {
+  return elementsOf(battle, rules).find((element) =>
+    effectsOf(element, rules.terrain).blocksSight && !contains(element, from) && !contains(element, to) && crosses(element, from, to))?.kind;
+}
+
+/** Cover of a unit against a shot: that of its place, of what the line crosses beside it, and of digging in. */
+export function coverOf(battle: Battle, rules: BattleRules, target: Placed, from: Point, at: Point = target.at): (typeof COVERS)[number] {
+  const distance = distanceBetween(from, at);
+  const share = Math.min(1, rules.values.coverDistance / Math.max(distance, 1e-6));
+  const near = { x: at.x + (from.x - at.x) * share, y: at.y + (from.y - at.y) * share };
+  const best = Math.max(0, ...elementsOf(battle, rules)
+    .filter((element) => contains(element, at) || crosses(element, at, near))
+    .map((element) => COVERS.indexOf(effectsOf(element, rules.terrain).cover)));
+  const dug = target.dugIn && best < COVERS.indexOf('heavy') ? best + 1 : best;
+  return COVERS[dug]!;
+}
+
+export const isRaised = (battle: Battle, point: Point) =>
+  battle.map.elements.some((element) => element.kind === 'hill' && contains(element, point));
+
+/** Side of a unit that a shot reaches, given by its diagonals, and the angle with that side: 0 is a straight impact. */
+export function impactOn(target: Placed, from: Point, rules: BattleRules, at: Point = target.at): { facing: Facing; angle: number } {
+  const { width, height } = sizeOf(target, rules);
+  const { x, y } = toLocal({ ...at, width, height, angle: target.angle, id: '', kind: 'ruins' }, from);
+  const isEnd = Math.abs(x) * height >= Math.abs(y) * width;
+  const angle = (Math.atan2(...(isEnd ? [Math.abs(y), Math.abs(x)] : [Math.abs(x), Math.abs(y)]) as [number, number]) * 180) / Math.PI;
+  return { facing: isEnd ? (x >= 0 ? 'front' : 'rear') : 'side', angle };
+}
+
+/** Units without the will or the order to attack cannot come closer to the enemies they see. */
+function comesCloser(battle: Battle, rules: BattleRules, unit: Placed, to: Point): boolean {
+  return battle.units.some((enemy) =>
+    isPlaced(enemy) && enemy.side !== unit.side && !sightBlocker(battle, rules, unit.at, enemy.at)
+      && distanceBetween(to, enemy.at) < distanceBetween(unit.at, enemy.at) - 0.01);
+}
+
+/** Why a unit cannot move at a pace. */
+export function paceProblem(rules: BattleRules, unit: BattleUnit, pace: Pace): ReasonKey | undefined {
+  if (Object.values(profileOf(unit, rules).movement[pace]).every((speed) => speed === 0)) return 'immobile';
+  return pace === 'dash' && isVehicle(unit, rules) && !unit.previousPace ? 'dashStart' : undefined;
+}
+
+/** Where a movement would end, or why it is not allowed. */
+export function planMove(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace, path: Point[], angle?: number): Walk | Refusal {
+  const problem = paceProblem(rules, unit, pace);
+  if (problem) return { reason: problem };
+  const result = walk(battle, rules, unit, pace, path);
+  if (result.distance === 0) {
+    return { reason: result.stoppedBy === 'impassable' ? 'impassable' : result.stoppedBy === 'enemy' ? 'occupied' : 'path' };
+  }
+  const last = result.steps[result.steps.length - 2] ?? unit.at;
+  if (unitsUnder(battle, rules, unit, result.end, angle ?? bearing(last, result.end)).length > 0) return { reason: 'occupied' };
+  if ((unit.shaken || unit.disorder >= MAX_DISORDER) && comesCloser(battle, rules, unit, result.end)) return { reason: 'closer' };
+  return result;
+}

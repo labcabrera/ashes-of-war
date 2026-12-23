@@ -9,6 +9,7 @@ import { FACINGS, type Facing } from '../schema/values.ts';
 import type { CalculatedField, CalculatedValues, Penetration, Unit, UnitArmorProfile, UnitExceptions, Weapon, WeaponProfile } from '../types.ts';
 import { armourValue } from './armour.ts';
 import { calculatedFields } from './calculated.ts';
+import { damageBonus } from './damage.ts';
 import { movementFromSpeed } from './movement.ts';
 import { penetrationFromTable } from './penetration.ts';
 import { toHitValue } from './to-hit.ts';
@@ -150,10 +151,10 @@ export function deriveWeapon(entry: WeaponEntry, ruleset: Ruleset): Weapon {
     to: entry.to,
     type: entry.type,
     rateOfFirePerMinute: entry.historical.rateOfFirePerMinute,
-    profiles: entry.game.profiles.map(({ armourPenetration, ...profile }) => ({
-      ...profile,
-      penetration: penetrationOf(profile.id, armourPenetration),
-    })),
+    profiles: entry.game.profiles.map(({ armourPenetration, ...profile }) => {
+      const penetration = penetrationOf(profile.id, armourPenetration);
+      return { ...profile, penetration, damage: penetration && damageBonus(profile, entry.historical.caliberMM, ruleset) };
+    }),
   };
 }
 

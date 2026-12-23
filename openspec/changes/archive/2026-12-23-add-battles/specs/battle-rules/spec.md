@@ -1,0 +1,162 @@
+# Spec Delta
+
+## Purpose
+Defines how a battle is resolved: movement, sight, fire, damage, organisation, morale and actions, with the same rules that
+the rulebook explains.
+
+## ADDED Requirements
+
+### Requirement: The rules of a battle can be adjusted in one place
+The modifiers, distances and limits of a battle SHALL be defined in a single data file marked as draft, checked by a schema.
+The rulebook MUST give the same values.
+
+#### Scenario: Changing heavy cover
+- **WHEN** the owner changes the modifier of heavy cover in the file
+- **THEN** every battle uses the new value, and no code changes
+
+### Requirement: Turns have four phases
+Each player SHALL play a whole turn, alternating, with the phases command, movement, actions and combat in that order. The
+battle ends after eight turns of each player, or when one side has no units left.
+
+#### Scenario: End of a turn
+- **WHEN** a player ends their combat phase
+- **THEN** the turn of the other player starts with its command phase
+
+### Requirement: Movement depends on pace and terrain
+A unit SHALL move up to the value of its profile for the chosen pace, and each stretch MUST use the part that corresponds to its
+terrain. Units MUST NOT enter impassable ground, leave the table, cross enemies or end over another unit. A vehicle that did not move in
+its last turn MUST NOT dash.
+
+#### Scenario: From open ground into a wood
+- **WHEN** a unit that moves 8 inches in open ground and 4 in rough ground crosses 4 inches of open ground and enters a wood
+- **THEN** it can advance 2 more inches
+
+#### Scenario: River
+- **WHEN** a path crosses a river outside a bridge
+- **THEN** the unit stops before the river
+
+### Requirement: Pace affects fire
+Moving at tactical or cruise pace SHALL subtract 2 or 4 from the rolls to hit of that turn, and a unit that dashes MUST NOT shoot.
+Infantry that dashes loses one point of organisation, and is hit with +3 until its next turn.
+
+#### Scenario: Tank that advances and fires
+- **WHEN** a tank moves at tactical pace and shoots in the same turn
+- **THEN** its roll to hit has a -2
+
+### Requirement: Sight is needed to shoot
+Direct fire SHALL need a line between the centres of both units that no element blocking sight cuts, except the ones that contain
+one of them. Weapons in the hull and towed guns MUST only shoot at targets in their front arc of 90 degrees.
+
+#### Scenario: Behind a building
+- **WHEN** a building lies on the line between two units, and neither is in it
+- **THEN** they cannot shoot at each other
+
+#### Scenario: At the edge of a wood
+- **WHEN** a unit inside a wood shoots at one in the open
+- **THEN** that wood does not block the shot
+
+### Requirement: Cover protects the target
+A target SHALL have the best cover among the elements that contain it and those that the line crosses 2 inches or less from it: -2 for
+light, -4 for heavy and -6 for fortified.
+
+#### Scenario: Behind a wall
+- **WHEN** the line crosses a wall 1 inch away from the target
+- **THEN** the roll to hit has a -2
+
+### Requirement: Hitting uses an open roll
+A shot SHALL hit when a D6, plus the ballistic value and the modifiers, equals or exceeds the to-hit of the target. Each 6 is rolled again and
+added, and a first roll of 1 MUST always miss. The modifiers are distance, cover, pace, lost organisation (-1 for 1 or 2 points, -2 for 3 or 4, -3 for 5 or 6),
+an exposed target, a raised position (+1) and aiming. Each weapon shoots once in a turn, with one profile.
+
+#### Scenario: Disorganised shooter
+- **WHEN** a unit with 3 points of organisation lost shoots
+- **THEN** its rolls to hit have a -2
+
+### Requirement: Armour is penetrated with distance, angle and margin
+A heavy hit SHALL penetrate when the penetration at that distance, minus the reduction for the angle, plus the margin of the hit, exceeds the armour
+of the side it reaches. The margin MUST add 3 at most. A hit that does not penetrate causes a resilience check that can cost one point of organisation.
+Light weapons MUST NOT penetrate armour, and take one hit point from a vehicle without it.
+
+#### Scenario: T-34/76 against the front of a Tiger I
+- **WHEN** a T-34/76 of 1942 hits the front of a Tiger I at 24 inches with the best possible roll
+- **THEN** it does not penetrate
+
+#### Scenario: The same shot from the side
+- **WHEN** it hits the side with a margin of 2 or more and no reduction for the angle
+- **THEN** it penetrates
+
+### Requirement: Damage takes hit points from vehicles
+A penetration SHALL add a D6, the damage of the weapon and what exceeds the armour. Up to 6 takes 1 hit point, from 7 to 10 a D6, and more than 10 a
+D6 plus 6. It also takes one point of organisation. A destroyed vehicle MUST stay on the table as rough ground with light cover.
+
+#### Scenario: Normal damage
+- **WHEN** a penetration adds up to 8
+- **THEN** the vehicle loses a D6 of hit points and one point of organisation
+
+### Requirement: Infantry is worn down before it is destroyed
+Each hit on infantry or on the crew of a gun SHALL cause one check: a D6 with the suppression of the weapon against its resilience. Failing costs one
+point of organisation, and also one hit point with a natural 1 or when 6 points were already lost. The hit points of infantry are those of its
+profile for each base.
+
+#### Scenario: Suppressed without casualties
+- **WHEN** a squad with resilience 3+ takes a hit without suppression and rolls a 2
+- **THEN** it loses one point of organisation and no hit points
+
+#### Scenario: Weakened squad
+- **WHEN** a squad has half of its hit points or less
+- **THEN** half of its individual weapons shoot, rounded up, and its machine guns still shoot
+
+### Requirement: High explosive causes several hits
+A direct hit with area X SHALL count as X/2 hits, rounded up, on infantry or the crew of a gun, and only on the target.
+
+#### Scenario: Shell of a Panther
+- **WHEN** a high explosive shell with area 4 hits a squad
+- **THEN** the squad makes 2 checks with the suppression of the shell
+
+### Requirement: Guns are lost with their crew
+A towed gun SHALL be out of action with as many casualties as its threshold. A hit with armour-piercing ammunition on it MUST follow the damage of vehicles.
+
+#### Scenario: Crew under fire
+- **WHEN** the crew of a gun with a threshold of 3 has its third casualty
+- **THEN** the gun is out of action and its cost counts for the enemy
+
+### Requirement: Organisation is recovered in the command phase
+Lost organisation SHALL go from 0 to 6. In its command phase a unit rolls a D6 for each lost point and recovers those that reach its recover value, but MUST NOT go
+below its lost hit points in infantry. A unit with 6 points lost MUST NOT shoot or move closer to an enemy in sight.
+
+#### Scenario: Squad with casualties
+- **WHEN** a squad with 3 hit points lost recovers organisation with the best rolls
+- **THEN** it still has 3 points lost
+
+### Requirement: Morale decides whether a unit keeps fighting
+At the start of its command phase, a unit SHALL roll a D6 against its morale, once, if it has half of its hit points or less and lost some since its last command phase, if
+it has 6 points of organisation lost, or if a friendly unit was destroyed or fled within 8 inches since then. Failing leaves it shaken: that turn it MUST NOT shoot
+or move closer to an enemy in sight. A shaken unit that fails again flees, and counts as destroyed. In any other case it stops being shaken.
+
+#### Scenario: Losing the will to fight
+- **WHEN** a shaken unit must check its morale again and fails
+- **THEN** it leaves the table and its cost counts for the enemy
+
+#### Scenario: Disorganised but determined
+- **WHEN** a unit with 6 points of organisation lost passes its check
+- **THEN** it stays on the table without being shaken, but cannot shoot until it recovers organisation
+
+### Requirement: A unit can act instead of shooting
+In the action phase a unit SHALL be able to do one action, and then it MUST NOT shoot in that turn:
+
+- Aim: +2 to hit in its next turn if neither it nor its target has moved.
+- Watch: without having moved, one shooting with -2 during the enemy turn, at an enemy that moves or shoots in its sight.
+- Dig in: only infantry that has not moved; its cover improves one level, up to heavy, until it moves.
+- Reorganise: repeats the failed recovery rolls of that turn.
+
+#### Scenario: Tank crossing a street
+- **WHEN** an enemy tank crosses the sight of a unit on watch
+- **THEN** its player can shoot at it at a point of its path where it was in sight, before it goes on
+
+### Requirement: Special rules of weapons have an effect
+Weapons with limited ammunition SHALL shoot that many times in the battle. Those with sustained fire shoot once more with a natural 5 or 6 in the first shot. A machine
+gun with reliability X rolls a check for each natural 1, and with two failures MUST NOT shoot in its next turn. The rest have no effect yet, and the application MUST say so.
+
+#### Scenario: Single-shot weapon
+- **WHEN** a Panzerfaust has been fired
+- **THEN** it cannot be fired again in that battle

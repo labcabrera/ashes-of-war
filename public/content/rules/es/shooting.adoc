@@ -15,7 +15,7 @@ Las armas de disparo se dividen en las siguientes categorías:
 
 == Línea de visión
 
-La linea de visión se trazará desde el punto de disparo hasta el objetivo. En los casos de disparos de armas instaladas en la torreta será necesario que el cañon tenga línea de visión al objetivo, mientras que en el caso de armas instaladas en la barcaza o en el casco del vehículo se trazará la línea de visión desde el punto de disparo hasta el objetivo. En el caso de disparos realizados por infantería se trazará la línea de visión desde la miniatura del soldado que dispara hasta el objetivo.
+La linea de visión se trazará desde el punto de disparo hasta el objetivo. La corta cualquier elemento de terreno que tape la visión, salvo aquel en el que esté una de las dos unidades: una unidad dentro de un bosque puede disparar hacia fuera y recibir disparos. En los casos de disparos de armas instaladas en la torreta será necesario que el cañon tenga línea de visión al objetivo, mientras que en el caso de armas instaladas en la barcaza o en el casco del vehículo se trazará la línea de visión desde el punto de disparo hasta el objetivo. En el caso de disparos realizados por infantería se trazará la línea de visión desde la miniatura del soldado que dispara hasta el objetivo.
 
 == Tirada para impactar
 
@@ -37,9 +37,11 @@ El disparo involucra dos valores definidos en el perfil de las unidades:
 
 Al realizar una acción de disparo tiraremos un D6 sumando a este valor el valor de _balistic_ del atacante y los modificadores adicionales y si el resultado es igual o superior al valor de _to-hit_ del objetivo, el disparo impacta con éxito.
 
-Un impacto de 6 se considera un impacto crítico y dependiendo del arma puede añadir efectos adicionales.
+La tirada es abierta: cada 6 se vuelve a tirar y se suma al resultado anterior. Un 1 en el primer dado siempre falla.
 
-El valor de _balistic_ puede ser negativo. En ese caso solo se impactará a la infantería con tiradas abiertas, como se explica en link:/rules/shooting/light-fire[Fuego ligero].
+El valor de _balistic_ puede ser negativo. En ese caso solo se impactará a la infantería sacando algún 6.
+
+Cada arma dispara una vez por turno, con uno solo de sus perfiles. Los cañones remolcados y las armas instaladas en el casco solo disparan a objetivos dentro de su arco frontal de 90º.
 
 === Distancia al objetivo
 
@@ -68,22 +70,28 @@ Ejemplo: Al disparar con arma con un perfil de 24/6/-1 la penalización de dispa
 
 ====
 
-WARNING: sección sin actualizar copiada de las notas iniciales.
-
 === Modificadores de disparo
 
+[cols="3,1,6", options="header"]
 |===
-|Modificador                         |Valor |Descripción
-|Nivel de organización               |-X    |6 menos el nivel de organización de la unidad que dispara.
-|Cobertura ligera                    |-2    |Cobertura parcial o ligera.
-|Cobertura pesada                    |-4    |Cobertura parcial o ligera.
-|Bunker / emplazamiento atrincherado |-6    |Cobertura parcial o ligera.
-|Disparando en movimiento            |-X    |Dependiente del perfil del arma. Por ejemplo "Heavy 2" indicará un -2 al disparo si la unidad no permanece estacionaria.
-|Humo / Polvo ligero                 |-2    |Condiciones de humo, polvo o niebla que dificultan la visibilidad.
-|Humo / Polvo intenso                |-4    |Condiciones de humo, polvo o niebla que dificultan la visibilidad.
-|Aputado preciso                     |+X    |Algunos perfiles de arma pueden sacrificar cadencia de fuego para mejorar la puntería. Por ejemplo "Aimed +2" indicará que el arma obtiene un bonus de +2 al disparo si realiza un disparo apuntado.
-|
+|Modificador |Valor |Descripción
+|Cobertura ligera |-2 |Bosques, muros o cráteres.
+|Cobertura pesada |-4 |Edificios o ruinas.
+|Atrincherado |-6 |Trincheras y fortificaciones.
+|Movimiento táctico |-2 |La unidad que dispara se ha movido este turno a velocidad _Tactical_.
+|Movimiento de crucero |-4 |La unidad que dispara se ha movido este turno a velocidad _Cruise_.
+|Organización perdida |-1 a -3 |-1 con 1 o 2 puntos perdidos, -2 con 3 o 4 y -3 con 5 o 6.
+|Objetivo expuesto |+3 |Infantería que se ha movido a velocidad _Dash_, hasta su siguiente turno.
+|Posición elevada |+1 |Disparo desde una colina a un objetivo que no está en ella.
+|Apuntado |+2 |Véase link:/rules/actions[Acciones].
+|Vigilancia |-2 |Véase link:/rules/actions[Acciones].
+|Humo o polvo ligero |-2 |Condiciones que dificultan la visibilidad.
+|Humo o polvo intenso |-4 |Condiciones que dificultan la visibilidad.
 |===
+
+Una unidad que se ha movido a velocidad _Dash_ no puede disparar.
+
+El objetivo tiene la mejor cobertura entre la del terreno en el que está y la de los elementos que la línea de visión cruza a 2" o menos de él.
 
 
 [NOTE]

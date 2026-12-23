@@ -70,3 +70,42 @@ export function centreOf(element: MapElement): Point {
 
 export const overlap = (a: Zone, b: Zone): boolean =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+  const side = (from: Point, to: Point, { x, y }: Point) => Math.sign((to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x));
+  return side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b);
+}
+
+/** Whether a straight line between two points touches an element. */
+export function crosses(element: MapElement, from: Point, to: Point): boolean {
+  if (isLine(element)) {
+    return element.points.some((end, index) => {
+      const start = element.points[index - 1];
+      if (!start) return false;
+      const gap = Math.min(
+        distanceToSegment(from, start, end), distanceToSegment(to, start, end),
+        distanceToSegment(start, from, to), distanceToSegment(end, from, to),
+      );
+      return gap <= element.width / 2 || segmentsCross(from, to, start, end);
+    });
+  }
+  // The element becomes a circle or a square of radius 1 around the origin.
+  const scaled = (point: Point) => {
+    const { x, y } = toLocal(element, point);
+    return { x: (2 * x) / element.width, y: (2 * y) / element.height };
+  };
+  const [a, b] = [scaled(from), scaled(to)];
+  if (ELLIPSES.includes(element.kind)) return distanceToSegment({ x: 0, y: 0 }, a, b) <= 1;
+  let [enter, leave] = [0, 1];
+  for (const axis of ['x', 'y'] as const) {
+    const change = b[axis] - a[axis];
+    if (change === 0) {
+      if (Math.abs(a[axis]) > 1) return false;
+      continue;
+    }
+    const limits = [(-1 - a[axis]) / change, (1 - a[axis]) / change];
+    enter = Math.max(enter, Math.min(...limits));
+    leave = Math.min(leave, Math.max(...limits));
+  }
+  return enter <= leave;
+}

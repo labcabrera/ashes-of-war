@@ -1,7 +1,7 @@
 # Ashes of War
 
 Ashes of War is a frontend-only companion application for a World War II tabletop wargame system.
-It provides a searchable rules reference, a curated catalogue of historical units and weapons, an army builder for composing force lists directly in the browser, and maps with configurable terrain.
+It provides a searchable rules reference, a curated catalogue of historical units and weapons, an army builder for composing force lists directly in the browser, maps with configurable terrain, and battles between two lists on the same screen.
 
 The application is deployed at <https://aow.labcabrera.com/>
 

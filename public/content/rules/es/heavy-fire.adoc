@@ -29,7 +29,7 @@ La tirada para impactar estará modificada por valores que implican la puntería
 
 La tirada de penetración dependerá del perfil de penetración del arma, el blindaje del vehículo, la distancia al objetivo y el ángulo de impacto.
 
-La tirada de daño dependerá del valor destructivo del arma y el resultado de la tirada de penetración. Cuanto mayor haya sido la diferencia entre la penetracion requerida y el resultado de la tirada mayores serán los daños causados.
+La tirada de daño dependerá del valor destructivo del arma y de cuánto se haya superado el blindaje. Cuanto mayor haya sido la diferencia entre la penetracion requerida y el resultado de la tirada mayores serán los daños causados.
 
 == Penetración
 
@@ -87,14 +87,15 @@ El valor de cada cara se calcula con el espesor y la inclinación de la plancha,
 
 Cada vehículo tiene cuatro niveles de blindaje. Cuando un vehiculo recibe un impacto se determinará el lugar del impacto. Para ello proyectaremos las lineas del los vértices del modelo.
 
-Resolución de impactos en carros de combate
+=== Resolución de impactos en carros de combate
+
 Cada perfil tiene 4 valores de blindaje: frontal, lateral, trasero y expuesto. Dependiendo del éxito del disparo y del ángulo desde el que recibe el disparo se determinará el tipo de blindaje.
 
 Funcionará del mismo modo que en disparo, tiras un dado, aplicas los bonificadores y resuelves el blindaje afectado.
 
-Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 en la tirada de impacto (por ejemplo, un resultado de 6 contra un _to-hit_ de 3 da un +3).
+Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 a la penetración, hasta un máximo de +3 (por ejemplo, un resultado de 6 contra un _to-hit_ de 3 da un +3).
 
-Considerar una penalización por encarado de modo que se añada un -X si el tanque está encarado a 45º.
+El impacto penetra si el total supera el blindaje de la cara afectada. Si no lo supera, el vehículo hace un chequeo de resistencia con un D6, y si lo falla pierde un punto de organización.
 
 [NOTE]
 ====
@@ -111,47 +112,60 @@ Un Panzer IV Ausf. G dispara su KwK 40 L/48, con penetración 11 24/15/-1, al fr
 Como el valor es superior al blindaje del objetivo, penetra la armadura.
 ====
 
-Daño en carros de combate
-Este valor vendrá dado por el valor destructivo base determinado en el perfil del arma. Se tirará un dado y se sumarán los bonificadores. Cada punto en la tirada de penetración superior a la armadura añadirá +1.
+== Daño en vehículos
 
+Cuando un impacto penetra se tira un D6 y se suman el daño del arma y los puntos en los que la penetración ha superado el blindaje:
 
+[cols="1,2,2", options="header"]
 |===
-|0-6     |Daño superficial
-|7-10    |Daño normal
-|>10     |Daño crítico
+|Total |Resultado |Puntos de vida perdidos
+|0-6 |Daño superficial |1
+|7-10 |Daño normal |D6
+|>10 |Daño crítico |D6+6
 |===
 
-_Ejemplo:
-	Tirada: 5
-	Bonificación base KwK 40 L/48: +2
-	Bonificación penetración (15 vs 14): +1
-	Total: 8
-Se realizará una tirada en la tabla de resolución de daños normal_
+El vehículo pierde también un punto de organización. Sin puntos de vida queda destruido, y sus restos se quedan en la mesa como terreno accidentado con cobertura ligera.
 
+[NOTE]
+====
+*Ejemplo*
 
+El Panzer IV del ejemplo anterior saca un 5:
 
-Tablas de daño en carros de combate:
+* Tirada: 5
+* Daño del KwK 40 L/48: +2
+* Penetración (15 contra 14): +1
+* Total: 8
 
-Superficial:
-1-2: Sin efecto. El proyectil no afecta a la tripulación
-3-4: Tripulación acobardada
-5: Tripulación herida (D3 integrantes a determinar)
-6: Tripulación muerta (D3 integrantes a determinar) + Chequeo de fuego/explosión -3
+El daño es normal: el IS-1 pierde un D6 de puntos de vida y un punto de organización.
+====
 
-Normal:
-1-3: D3 Tripulación muerta + daños internos
-4-5: Tripulación muerta
-6: Explosión interna
+=== Daño de las armas
 
-Crítico:
-	1: D3 integrantes muertos
-2-3: Tripulación muerta y vehículo inutilizado
-4-5: Explosión interna. La tripulación muere
-6: Explosión completa: Las unidades sin blindaje a X pulgadas reciben una tirada de daño de explosión
+El daño depende del calibre. Las cargas huecas tienen siempre un +3.
 
+[cols="2,1", options="header"]
+|===
+|Calibre |Daño
+|Hasta 30 mm |+0
+|Hasta 60 mm |+1
+|Hasta 80 mm |+2
+|Hasta 105 mm |+3
+|Hasta 130 mm |+4
+|Más de 130 mm |+5
+|===
 
-Cadencia
-Idea de que cada turno tengas 3 puntos de acción. Cada arma principal tiene que gastar X puntos de acción en el disparo (apuntado aparte). De este modo tanques alemanes entrenados podrán disparar 3 veces en los que un ISU-152 realizará un disparo. De los sturmtiger con tiempos de recarga medios de 15 minutos no hablamos. Serán como unidades de prácticamente un uso y luego se convertirán en un bunker andante.
+== Impactos en infantería y armas remolcadas
+
+La infantería hace un chequeo por impacto, como en el link:/rules/shooting/light-fire[fuego ligero]. Un proyectil de alto explosivo con área X cuenta como X/2 impactos, redondeando hacia arriba, y solo afecta a su objetivo.
+
+Un impacto de munición perforante en un arma remolcada se resuelve como el de un vehículo sin blindaje. Los de alto explosivo afectan a su dotación.
+
+== Notas de diseño
+
+=== Cadencia
+
+Por ahora la cadencia de cada arma son los disparos de su perfil. Queda por valorar la idea de que cada turno tengas 3 puntos de acción. Cada arma principal tiene que gastar X puntos de acción en el disparo (apuntado aparte). De este modo tanques alemanes entrenados podrán disparar 3 veces en los que un ISU-152 realizará un disparo. De los sturmtiger con tiempos de recarga medios de 15 minutos no hablamos. Serán como unidades de prácticamente un uso y luego se convertirán en un bunker andante.
 
 |===
 |Carro               |Cañón principal             |Cadencia teórica (disparos/minuto) |Cadencia real en combate (disparos/minuto)
