@@ -30,8 +30,8 @@ describe('terrain at a point', () => {
     expect(terrainAt(map, { x: 36, y: 28 }, rules).blocksSight).toBe(true);
     expect(terrainAt(map, { x: 40, y: 24 }, rules).blocksSight).toBe(false);
     const wood = withAll('woods');
-    expect(terrainAt(wood, { x: 40.5, y: 24 }, rules).cover).toBe('light');
-    expect(terrainAt(wood, { x: 40.5, y: 27.5 }, rules).cover).toBe('none');
+    expect(terrainAt(wood, { x: 39, y: 24 }, rules).cover).toBe('light');
+    expect(terrainAt(wood, { x: 39, y: 26 }, rules).cover).toBe('none');
   });
 
   it('follows the bends of a road, which keeps the cover of a wood', () => {
@@ -63,7 +63,7 @@ describe('changes of a map', () => {
 
   it('changes sizes, angles and points inside their limits', () => {
     const map = withAll('woods', 'river');
-    expect(area(edit.updateElement(map, 'woods', { width: 0, angle: -30 }), 'woods')).toMatchObject({ width: 1, height: 8, angle: 330 });
+    expect(area(edit.updateElement(map, 'woods', { width: 0, angle: -30 }), 'woods')).toMatchObject({ width: 0.5, height: 5, angle: 330 });
     expect(line(edit.updateElement(map, 'river', { width: 99 }), 'river').width).toBe(24);
     expect(line(edit.deletePoint(map, 'river', 0), 'river').points).toHaveLength(2);
     expect(line(edit.deletePoint(edit.addPoint(map, 'river', 0), 'river', 0), 'river').points[0]).toEqual({ x: 36, y: 24 });
@@ -82,7 +82,7 @@ describe('changes of a map', () => {
     expect(ids(edit.reorderElement(map, 'woods', 'forward'))).toEqual(['hill', 'woods', 'wall']);
     expect(ids(edit.reorderElement(map, 'wall', 'back'))).toEqual(['wall', 'woods', 'hill']);
     expect(edit.reorderElement(map, 'woods', 'backward')).toBe(map);
-    expect(area(edit.duplicateElement(map, 'woods', 'copy'), 'copy')).toMatchObject({ x: 38, y: 26, width: 10 });
+    expect(area(edit.duplicateElement(map, 'woods', 'copy'), 'copy')).toMatchObject({ x: 38, y: 26, width: 7 });
     expect(ids(edit.deleteElement(map, 'hill'))).toEqual(['woods', 'wall']);
   });
 

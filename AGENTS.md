@@ -121,6 +121,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   counts, and any of them can block sight.
 - `src/data/terrain.json` has the effects of each kind. They are a draft of the owner: do not change them without asking.
   An element stores only the effects that differ from its kind.
+- Tables are 72 by 48 inches and terrain has the size of the usual pieces for 15 mm (1:100): houses of about 3 inches, roads
+  of 2. `AREA_SIZES` and `LINE_WIDTHS` in `edit.ts` have the starting sizes: follow them in the ready-made maps.
 - Ready-made maps are in `src/data/maps`, one JSON file each, with their texts in both translation files, under
   `maps.presets.<id>`. New files are picked up automatically.
 - Key `aow:maps`, read and written by `src/hooks/useMaps.ts`, apart from the lists. As with them, maps that cannot be read

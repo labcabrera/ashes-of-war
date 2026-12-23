@@ -71,7 +71,7 @@ export interface BattleMap {
 export const LIMITS = {
   side: { min: 24, max: 120 },
   zone: 6,
-  element: { min: 1, max: 120 },
+  element: { min: 0.5, max: 120 },
   lineWidth: { min: 1, max: 24 },
   points: 50,
   elements: 300,

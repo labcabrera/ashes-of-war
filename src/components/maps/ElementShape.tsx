@@ -11,7 +11,7 @@ export function TerrainPatterns({ id }: { id: string }) {
   const { colours, palette } = useTheme();
   return (
     <>
-      <pattern id={`${id}-trees`} width={2.6} height={2.6} patternUnits="userSpaceOnUse">
+      <pattern id={`${id}-trees`} width={2.6} height={2.6} patternUnits="userSpaceOnUse" patternTransform="scale(0.7)">
         <circle cx={0.8} cy={0.8} r={0.6} fill={alpha(palette.success.main, 0.75)} />
         <circle cx={2.1} cy={2.1} r={0.45} fill={alpha(palette.success.main, 0.5)} />
       </pattern>
@@ -83,7 +83,8 @@ function AreaShape({ element, id }: { element: AreaElement; id: string }) {
       return (
         <>
           <rect {...box} fill={colours.muted} stroke={colours.sand} strokeWidth={0.15} />
-          <rect {...box} fill={`url(#${id}-bricks)`} />
+          {/* The edge is not seen: it makes a thin wall easier to pick. */}
+          <rect {...box} fill={`url(#${id}-bricks)`} stroke="transparent" strokeWidth={0.8} />
         </>
       );
     case 'trench': {

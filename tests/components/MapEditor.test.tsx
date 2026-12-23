@@ -42,7 +42,7 @@ it('changes the numbers, the order and the copies of an element, and undoes them
   await userEvent.clear(width);
   await userEvent.type(width, '14{Enter}');
   await press('Bring to front');
-  expect(saved().elements.map(({ kind, width: size }) => [kind, size])).toEqual([['road', 3], ['woods', 14]]);
+  expect(saved().elements.map(({ kind, width: size }) => [kind, size])).toEqual([['road', 2], ['woods', 14]]);
   await press('Duplicate');
   expect(saved().elements).toHaveLength(3);
   await press('Delete');

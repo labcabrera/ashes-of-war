@@ -24,17 +24,18 @@ type Range = Readonly<{ min: number; max: number }>;
 
 export const DEFAULT_SIZE: Size = { width: 72, height: 48 };
 
+/** Sizes of the usual terrain for miniatures of 15 mm (1:100). */
 const AREA_SIZES: Record<AreaKind, Size> = {
-  woods: { width: 10, height: 8 },
-  building: { width: 5, height: 4 },
-  ruins: { width: 5, height: 4 },
-  hill: { width: 16, height: 12 },
-  wall: { width: 8, height: 1 },
-  trench: { width: 8, height: 2 },
-  crater: { width: 3, height: 3 },
-  bridge: { width: 6, height: 3 },
+  woods: { width: 7, height: 5 },
+  building: { width: 3, height: 2.5 },
+  ruins: { width: 3, height: 2.5 },
+  hill: { width: 12, height: 8 },
+  wall: { width: 6, height: 0.5 },
+  trench: { width: 7, height: 1.5 },
+  crater: { width: 2, height: 2 },
+  bridge: { width: 7, height: 2.5 },
 };
-const LINE_WIDTHS: Record<LineKind, number> = { road: 3, river: 5 };
+const LINE_WIDTHS: Record<LineKind, number> = { road: 2, river: 4 };
 /** From end to end of a new road or river. */
 const LINE_LENGTH = 24;
 
