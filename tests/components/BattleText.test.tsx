@@ -5,6 +5,7 @@ import { render, screen } from '@testing-library/react';
 import { afterAll, describe, expect, it } from 'vitest';
 import BattleLog from '../../src/components/battle/BattleLog';
 import BattleUnits from '../../src/components/battle/BattleUnits';
+import { ROLL_KINDS, ROLL_PARTS } from '../../src/domain/battle/dice';
 import { ACTIONS, PHASES, REASONS, type BattleEvent } from '../../src/domain/battle/types';
 import { DisplaySettingsProvider } from '../../src/hooks/useDisplaySettings';
 import i18n from '../../src/i18n';
@@ -40,7 +41,10 @@ const examples: { [Type in BattleEvent['type']]: Array<Extract<BattleEvent, { ty
     { ...armour, check: { roll: 4, need: 3 } },
   ],
   light: [{ type: 'light', target: '1-1', lost: 2 }],
-  check: [{ type: 'check', target: '1-2', rolls: [1, 4], suppression: -2, need: 3, disorder: 2, casualties: 1 }],
+  check: [
+    { type: 'check', target: '1-2', rolls: [1, 4], suppression: -2, need: 3, disorder: 2, casualties: 1 },
+    ...[[3, 1], [3, 4], [1, 2]].map((rolls) => ({ type: 'check' as const, target: '1-2', rolls: [1, 1], suppression: 0, need: 3, disorder: 4, casualties: 1, saves: { rolls, need: 3 } })),
+  ],
   lost: [{ type: 'lost', unit: '1-1' }],
   end: [{ type: 'end' }],
 };
@@ -65,10 +69,24 @@ describe.each(['en', 'es'])('in %s', (language) => {
       ...REASONS.map((reason) => `reason.${reason}`),
       ...PHASES.map((phase) => `phase.${phase}`),
       ...ACTIONS.flatMap((action) => [`action.${action}`, `actionHelp.${action}`]),
-      ...['ballistic', 'distance', 'cover', 'pace', 'disorder', 'exposed', 'raised', 'aim', 'watch'].map((key) => `modifier.${key}`),
+      ...['ballistic', 'distance', 'cover', 'pace', 'disorder', 'exposed', 'open', 'raised', 'aim', 'watch', 'smoke'].flatMap((key) => [`modifier.${key}`, `modifierHelp.${key}`]),
+      ...ROLL_KINDS.flatMap((kind) => [`roll.title.${kind}`, `roll.help.${kind}`]),
+      ...ROLL_PARTS.flatMap((part) => [`roll.part.${part}`, `roll.partHelp.${part}`]),
     ].filter((key) => !i18n.exists(`battle.${key}`, { lng: language, fallbackLng: [] }));
     expect(missing).toEqual([]);
   });
+});
+
+it.each(['symbols', 'photos'] as const)('turns the box of each unit with its arrow, with %s', (view) => {
+  const turned = { ...battle, units: battle.units.map((unit) => ({ ...unit, angle: 30 })) };
+  const { container } = render(<DisplaySettingsProvider><svg><BattleUnits battle={turned} view={view} /></svg></DisplaySettingsProvider>);
+  const turnOf = (id: string) => container.querySelector(`[data-part="unit:${id}"] g[transform^="rotate"]`)!;
+  expect(['0-1', '0-2', '0-4'].map((id) => turnOf(id).getAttribute('transform'))).toEqual(['rotate(30)', 'rotate(120)', 'rotate(120)']);
+  // The symbol of a vehicle stays upright, and photographs always turn but are never upside down.
+  const inside = view === 'photos' ? 'image' : 'svg';
+  expect(turnOf('0-2').querySelector(inside)).not.toBeNull();
+  expect(turnOf('0-1').querySelector(inside) !== null).toBe(view === 'photos');
+  if (view === 'photos') expect(['0-1', '0-2'].map((id) => turnOf(id).querySelector('image')!.getAttribute('transform'))).toEqual([null, 'rotate(180)']);
 });
 
 it('names the units with their side and state', async () => {

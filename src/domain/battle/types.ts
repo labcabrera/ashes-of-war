@@ -24,6 +24,14 @@ export interface BattleValues {
   pace: Record<'tactical' | 'cruise', number>;
   /** To hit infantry that dashed. */
   exposed: number;
+  /** To hit infantry without cover, and with the automatic fire of a machine gun. Only the highest of these and `exposed` counts. */
+  open: Record<'infantry' | 'machineGun', number>;
+  /** Points of the modifier for cover that automatic fire ignores against infantry and crews. */
+  automaticIgnoresCover: number;
+  /** Points of organisation that a natural 1 costs in a check. */
+  naturalOneDisorder: number;
+  /** Result that avoids a casualty in each cover, how much harder explosives make it, and distance up to which there is none. */
+  save: Record<Exclude<Cover, 'none'> | 'explosive' | 'closeRange', number>;
   raised: number;
   aim: number;
   /** Chosen by the players, since the maps have no smoke or dust. */
@@ -153,7 +161,7 @@ export type Order =
   | { type: 'concede' };
 
 export interface Modifier {
-  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'raised' | 'aim' | 'watch' | 'smoke';
+  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'open' | 'raised' | 'aim' | 'watch' | 'smoke';
   value: number;
   /** Added by the players, and not by the application. */
   isAdded?: boolean;
@@ -200,7 +208,17 @@ export type BattleEvent =
       check?: { roll: number; need: number };
     }
   | { type: 'light'; target: string; lost: number }
-  | { type: 'check'; target: string; rolls: number[]; suppression: number; need: number; disorder: number; casualties: number }
+  | {
+      type: 'check';
+      target: string;
+      rolls: number[];
+      suppression: number;
+      need: number;
+      disorder: number;
+      casualties: number;
+      /** Only when cover could avoid some casualty. */
+      saves?: { rolls: number[]; need: number };
+    }
   | { type: 'lost'; unit: string }
   | { type: 'end' };
 

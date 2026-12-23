@@ -19,6 +19,8 @@ it('has the modifiers to hit', () => {
     Atrincherado: values.cover.fortified,
     'Movimiento táctico': values.pace.tactical,
     'Movimiento de crucero': values.pace.cruise,
+    'Infantería a descubierto': values.open.infantry,
+    'Ametralladora contra infantería a descubierto': values.open.machineGun,
     'Objetivo expuesto': values.exposed,
     'Posición elevada': values.raised,
     Apuntado: values.aim,
@@ -29,6 +31,23 @@ it('has the modifiers to hit', () => {
   for (const [title, value] of Object.entries(rows)) expect(cell('shooting', title), title).toBe(signed(value));
   expect(chapter('shooting')).toContain(`cruza a ${values.coverDistance}" o menos`);
   expect(chapter('shooting')).toContain(`arco frontal de ${values.frontArc}º`);
+});
+
+it('says that a 1 never completes a hit', () => {
+  expect(chapter('shooting')).toContain('para llegar a un 7 hace falta un 6 seguido de 2+');
+});
+
+it('has the saves and the automatic fire', () => {
+  const { light, heavy, fortified, explosive, closeRange } = values.save;
+  for (const [title, save] of [['Ligera', light], ['Pesada', heavy], ['Atrincherado', fortified]] as const) {
+    expect(chapter('shooting')).toContain(`|${title} |${save}+ |${save + explosive}+`);
+  }
+  expect(chapter('shooting')).toContain(`A ${closeRange}" o menos de quien dispara no hay salvación`);
+  expect(chapter('shooting')).toContain(`ignora hasta ${values.automaticIgnoresCover} puntos de cobertura`);
+  expect(chapter('shooting')).toContain(`atrincherado tiene un ${values.cover.fortified + values.automaticIgnoresCover}.`);
+  expect(chapter('heavy-fire')).toContain(`empeora en ${explosive} la`);
+  expect(chapter('light-fire')).toContain(`pierde ${values.naturalOneDisorder} puntos de organización en vez de uno`);
+  expect(chapter('organization')).toContain(`o ${values.naturalOneDisorder} si el dado es un 1`);
 });
 
 it('has the effects of the organisation', () => {

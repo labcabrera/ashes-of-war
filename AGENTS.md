@@ -141,7 +141,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `force` has who takes part and the deployment, `field` movement, sight, cover and sides, and `fire` the shots.
 - Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
   exchanged so that the first one is always that of side A.
-- The facing of infantry is only drawn: it does not change its fire nor the room it takes. `history.ts` takes back the last unit that has moved.
+- The facing of infantry is only drawn: it does not change its fire nor the room it takes. Infantry and guns are drawn looking to the top of their box, which turns whole with its arrow, and
+  vehicles along their length. Photographs fill the same box and turn with it. `history.ts` takes back the last unit that has moved.
 - `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
   the usual orders.
 - `reach.ts` finds where a unit can go and the way there, for the zone and for dragging: out of it, `towards` gives the last valid place in that direction. It only looks for paths: `walk` and `planMove`
@@ -154,6 +155,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   A new kind of roll goes in `ROLL_KINDS`, with its texts under `battle.roll`.
 - `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
+- Infantry without cover is easy to hit, and most of all for the automatic fire of machine guns (`open`). Cover saves casualties (`save`, one roll for each, after every
+  check) but not organisation, and automatic fire ignores part of it. `shelterModifiers` and `saveFor` in `fire.ts` have these rules.
 - The log is made of events. A new kind of event, reason or state needs its text in both languages, under `battle`, and its case in
   `src/utils/battleText.ts`.
 - Key `aow:battles`, read and written by `src/hooks/useBattles.ts`. A battle keeps its own map and the ids of its units, so changing a

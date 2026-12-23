@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { presetMaps } from '../../../src/data/maps';
 import { chanceOf, diceFrom, sum } from '../../../src/domain/battle/dice';
 import { groundAt, type Placed } from '../../../src/domain/battle/field';
-import { isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
+import { extrasFor, isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
 import { createBattle } from '../../../src/domain/battle/force';
 import { follows } from '../../../src/domain/battle/orders';
 import { battleValuesSchema } from '../../../src/domain/battle/schema';
@@ -40,8 +40,9 @@ describe('dice', () => {
       while (roll[roll.length - 1] === 6) roll.push(dice.roll());
       return roll;
     });
+    expect([6, 7, 8, 13].map((need) => Math.round(chanceOf(need) * 216))).toEqual([36, 30, 30, 5]);
     for (const need of [-1, 2, 5, 6, 7, 9, 13]) {
-      const share = rolls.filter((roll) => roll[0] !== 1 && sum(roll) >= need).length / rolls.length;
+      const share = rolls.filter((roll) => roll[0] !== 1 && sum(roll) - (roll[roll.length - 1] === 1 ? 1 : 0) >= need).length / rolls.length;
       expect(Math.abs(share - chanceOf(need)), String(need)).toBeLessThan(0.01);
     }
   });
@@ -63,6 +64,26 @@ describe('roll to hit', () => {
     expect(modifiers(duel({}, {}, [hill]))).toEqual({ ballistic: 2, raised: 1 });
     expect(modifiers(duel({}, { unitId: RIFLES, pace: 'dash' }))).toEqual({ ballistic: 2, exposed: 3 });
     expect(modifiers(duel({}, {}, [{ ...hill, kind: 'ruins', x: 40 }]))).toEqual({ ballistic: 2, cover: -4 });
+  });
+
+  it('is never completed by a 1, also after a 6', () => {
+    const shoot = (enemy: Partial<BattleUnit>, elements: MapElement[], ...rolls: number[]) => {
+      const asked: Array<number | undefined> = [];
+      const { battle } = rollWith(duel({}, { angle: 0, ...enemy }, elements), { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' }, ({ request: { kind, dice }, random }) => {
+        if (kind !== 'shot' && kind !== 'again') return random;
+        asked.push(dice[0]!.need);
+        // The second shot of sustained fire always misses.
+        return dice.map((_, index) => (index === 0 ? rolls.shift()! : 1));
+      });
+      const { toHit, hits } = last(battle, 'shot');
+      return { toHit, hits, asked };
+    };
+    const ruins: MapElement = { ...hill, kind: 'ruins', x: 40 };
+    expect(shotOf(duel({}, {}, [ruins]))).toMatchObject({ need: 7, chance: 5 / 36 });
+    expect(shoot({}, [ruins], 6, 1).hits).toBe(0);
+    expect(shoot({}, [ruins], 6, 2).hits).toBe(1);
+    // Here the 6 was already enough.
+    expect(shoot({}, [], 6, 1).hits).toBe(1);
   });
 
   it('is refused with a reason', () => {
@@ -141,10 +162,12 @@ describe('infantry and crews', () => {
 
   it('lose organisation, and hit points only with a 1', () => {
     expect(unit(until(rifles, checked([2])), '1-1')).toMatchObject({ disorder: 1, hitPoints: 6 });
-    expect(unit(until(rifles, checked([1])), '1-1')).toMatchObject({ disorder: 1, hitPoints: 5, bloodied: true });
+    expect(unit(until(rifles, checked([1])), '1-1')).toMatchObject({ disorder: 2, hitPoints: 5, bloodied: true });
     expect(unit(until(rifles, checked([3])), '1-1')).toMatchObject({ disorder: 0, hitPoints: 6 });
     const broken = fire(RIFLES, 2, 'support', GRENADIERS, { disorder: 6 });
     expect(unit(until(broken, checked([2])), '1-1')).toMatchObject({ disorder: 6, hitPoints: 5 });
+    const almost = fire(RIFLES, 2, 'support', GRENADIERS, { disorder: 5 });
+    expect(unit(until(almost, checked([1])), '1-1')).toMatchObject({ disorder: 6, hitPoints: 5 });
   });
 
   it('make several checks against high explosive', () => {
@@ -171,6 +194,94 @@ describe('infantry and crews', () => {
     expect(unit(crew, '1-1')).toMatchObject({ status: 'destroyed', casualties: 3, hitPoints: 8 });
     const shell = until(fire(PAK, MAIN, 'apcbc', PANZER), ({ log }) => log.some(({ type }) => type === 'armour'));
     expect(unit(shell, '1-1').hitPoints).toBeLessThan(8);
+  });
+});
+
+describe('infantry in the open and in cover', () => {
+  const [WOODS, RUINS, TRENCH] = (['woods', 'ruins', 'trench'] as const).map((kind): MapElement => ({ id: kind, kind, x: 36, y: 24, width: 6, height: 6, angle: 0 })) as [MapElement, MapElement, MapElement];
+  const PPSH = 'soviet-union-assault-squad';
+  const facing = (target: Partial<BattleUnit> & { unitId: string }, element?: MapElement, shooter: string = GRENADIERS, x = 12) =>
+    scene('combat', [{ unitId: shooter, side: 0, at: at(x) }, { side: 1, at: at(36), ...target }], element && [element]);
+  const [RIFLE, GUN] = [2, 1];
+
+  it('changes the bonus with the weapon and its way of shooting', () => {
+    const squad = facing({ unitId: RIFLES });
+    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, open: 1 });
+    expect(modifiers(squad, GUN, 'support-high')).toEqual({ ballistic: -2, open: 4 });
+    expect(shotOf(squad, GUN, 'support-high')).toMatchObject({ need: 5 });
+    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 4 });
+    expect(modifiers(squad, GUN, 'precision')).toEqual({ ballistic: 1, open: 1 });
+    expect(modifiers(facing({ unitId: GRENADIERS }, undefined, PPSH, 30), 0, 'saturation')).toEqual({ ballistic: 0, open: 1 });
+  });
+
+  it('gives only the highest bonus to infantry that dashes', () => {
+    const squad = facing({ unitId: RIFLES, pace: 'dash' });
+    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, exposed: 3 });
+    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 4 });
+    expect(modifiers(facing({ unitId: RIFLES, pace: 'dash' }, WOODS), GUN, 'support')).toEqual({ ballistic: 0, exposed: 3 });
+  });
+
+  it('is not for crews, vehicles nor infantry that has dug in', () => {
+    expect(modifiers(facing({ unitId: PAK }), GUN, 'support')).toEqual({ ballistic: 0 });
+    expect(modifiers(facing({ unitId: 'soviet-union-zis-5' }), GUN, 'support')).toEqual({ ballistic: 0 });
+    expect(modifiers(facing({ unitId: RIFLES, dugIn: true }), RIFLE, 'support')).toEqual({ ballistic: 2, cover: -2 });
+    expect(modifiers(facing({ unitId: RIFLES, dugIn: true }), GUN, 'support')).toEqual({ ballistic: 0 });
+  });
+
+  it('lets automatic fire reach into the cover of infantry and crews, but not of vehicles', () => {
+    for (const unitId of [RIFLES, PAK]) {
+      expect(modifiers(facing({ unitId }, WOODS), GUN, 'support')).toEqual({ ballistic: 0 });
+      expect(modifiers(facing({ unitId }, RUINS), GUN, 'support')).toEqual({ ballistic: 0 });
+      expect(modifiers(facing({ unitId }, TRENCH), GUN, 'support')).toEqual({ ballistic: 0, cover: -2 });
+      expect(modifiers(facing({ unitId }, RUINS), GUN, 'precision')).toEqual({ ballistic: 1, cover: -4 });
+      expect(modifiers(facing({ unitId }, RUINS), RIFLE, 'support')).toEqual({ ballistic: 2, cover: -4 });
+    }
+    expect(modifiers(facing({ unitId: 'soviet-union-zis-5' }, RUINS), GUN, 'support')).toEqual({ ballistic: 0, cover: -4 });
+  });
+
+  it('does not let players add the exposed target to a bonus for being in the open', () => {
+    const options = (battle: Battle) => extrasFor((shotOf(battle, RIFLE, 'support') as Shot).modifiers, unit(battle, '1-1'), rules);
+    expect(options(facing({ unitId: RIFLES }))).not.toContain('exposed');
+    expect(options(facing({ unitId: RIFLES }, WOODS))).toContain('exposed');
+  });
+
+  /** Everything hits, and the dice of the checks and the saves are those given. */
+  const attack = (battle: Battle, weapon: number, profile: string, checks: number, saves: number) =>
+    rollWith(battle, { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' }, ({ request: { kind, dice } }) =>
+      dice.map(() => ({ shot: 6, again: 5, suppression: checks, save: saves } as Record<string, number>)[kind] ?? 6));
+  const savesOf = ({ requests }: ReturnType<typeof attack>) => requests.filter(({ kind }) => kind === 'save').map(({ dice }) => [dice.length, dice[0]!.need]);
+
+  it('saves casualties, but not organisation, in one step', () => {
+    const saved = attack(facing({ unitId: RIFLES }, WOODS), GUN, 'precision', 1, 3);
+    expect(savesOf(saved)).toEqual([[3, 3]]);
+    expect(unit(saved.battle, '1-1')).toMatchObject({ hitPoints: 6, disorder: 6, casualties: 0, bloodied: false });
+    expect(last(saved.battle, 'check')).toMatchObject({ disorder: 6, casualties: 0, saves: { rolls: [3, 3, 3], need: 3 } });
+    const lost = attack(facing({ unitId: RIFLES }, WOODS), GUN, 'precision', 1, 2);
+    expect(unit(lost.battle, '1-1')).toMatchObject({ hitPoints: 3, disorder: 6 });
+  });
+
+  it.each([
+    ['woods', WOODS, 3, 4], ['ruins', RUINS, 2, 3], ['a trench', TRENCH, 2, 3],
+  ])('needs more against explosives in %s', (_, element, light, explosive) => {
+    expect(savesOf(attack(facing({ unitId: RIFLES }, element), GUN, 'support', 1, 6))[0]![1]).toBe(light);
+    expect(savesOf(attack(facing({ unitId: RIFLES }, element, PANZER), MAIN, 'he', 1, 6))[0]![1]).toBe(explosive);
+    expect(savesOf(attack(facing({ unitId: PAK }, element, PANZER), MAIN, 'he', 1, 6))[0]![1]).toBe(explosive);
+  });
+
+  it('has no saves in the open, at close range nor without casualties', () => {
+    expect(savesOf(attack(facing({ unitId: RIFLES }), GUN, 'precision', 1, 6))).toEqual([]);
+    expect(savesOf(attack(facing({ unitId: RIFLES }, RUINS, GRENADIERS, 28), GUN, 'precision', 1, 6))).toEqual([]);
+    expect(savesOf(attack(facing({ unitId: RIFLES }, RUINS, GRENADIERS, 27.9), GUN, 'precision', 1, 6))).toHaveLength(1);
+    const checked = attack(facing({ unitId: RIFLES }, RUINS), GUN, 'support', 2, 6);
+    expect(savesOf(checked)).toEqual([]);
+    expect(last(checked.battle, 'check')).not.toHaveProperty('saves');
+  });
+
+  it('stops when the unit is lost, with saves that are not used', () => {
+    const { battle, requests } = attack(facing({ unitId: RIFLES, hitPoints: 1, disorder: 5 }, WOODS), GUN, 'precision', 1, 1);
+    expect(requests.find(({ kind }) => kind === 'save')!.dice).toHaveLength(3);
+    expect(last(battle, 'check')).toMatchObject({ rolls: [1], casualties: 1, saves: { rolls: [1] } });
+    expect(unit(battle, '1-1')).toMatchObject({ status: 'destroyed', hitPoints: 0 });
   });
 });
 
@@ -295,12 +406,19 @@ describe('end of the battle', () => {
   const pieces: Parameters<typeof scene>[1] = [{ unitId: TIGER, side: 0, at: at(10) }, { unitId: T34, side: 1, at: at(60) }];
 
   it('comes after the last turn, and with little difference it is a draw', () => {
-    const battle = { ...scene('combat', pieces), playerTurn: 16, active: 1 as const };
+    const battle = { ...scene('combat', pieces), playerTurn: 2 * rules.values.turns, active: 1 as const };
     expect(play(battle, { type: 'next' })).toMatchObject({ phase: 'finished', result: { destroyed: [0, 0] } });
     expect(play(battle, { type: 'next' }).result!.winner).toBeUndefined();
     const lost = { ...battle, units: battle.units.map((member) => (member.side === 1 ? { ...member, status: 'fled' as const } : member)) };
     expect(play(lost, { type: 'next' }).result!.winner).toBe(0);
     expect(play({ ...lost, forces: [{ name: '', cost: 500 }, { name: '', cost: 500 }] }, { type: 'next' }).result!.winner).toBeUndefined();
+  });
+
+  it('comes at the end of the turn in a battle that was started when they were longer', () => {
+    const battle = { ...scene('movement', pieces), playerTurn: 13 };
+    const combat = play(battle, { type: 'next' }, { type: 'next' });
+    expect(combat.phase).toBe('combat');
+    expect(play(combat, { type: 'next' })).toMatchObject({ phase: 'finished', playerTurn: 13 });
   });
 
   it('comes when a side concedes, and nothing else can be done', () => {
@@ -359,7 +477,7 @@ it('plays whole battles with random orders inside the limits', () => {
       if (orders > 5000) throw new Error('The battle does not end');
     }
     battle.log.forEach(({ type }) => seen.add(type));
-    expect(battle.playerTurn).toBeLessThanOrEqual(16);
+    expect(battle.playerTurn).toBeLessThanOrEqual(2 * rules.values.turns);
     for (const member of battle.units) {
       expect(member.disorder).toBeGreaterThanOrEqual(0);
       expect(member.disorder).toBeLessThanOrEqual(6);
@@ -396,27 +514,29 @@ describe('averages of the approved rules', () => {
     expect(Math.abs(turnsToDestroy(shooter, target, distance) / expected - 1)).toBeLessThan(0.1);
   });
 
-  it.each([['open ground', [], 1.3], ['light cover', ['woods'], 3.3], ['heavy cover', ['ruins'], 4.3]] as const)('a squad in %s keeps its hit points', (_, cover, expected) => {
-    const GAMES = 1200;
-    let total = 0;
-    const elements = cover.map((kind): MapElement => ({ id: kind, kind, x: 34, y: 24, width: 8, height: 8, angle: 0 }));
-    for (let game = 0; game < GAMES; game += 1) {
-      let battle = scene('combat', [{ unitId: GRENADIERS, side: 0, at: at(10) }, { unitId: RIFLES, side: 1, at: at(34) }], elements, game * 7919);
-      for (let turn = 0; turn < 8 && battle.phase !== 'finished'; turn += 1) {
-        for (const weapon of [0, 1, 2]) {
-          if (battle.phase === 'finished') break;
-          const next = follows(battle, { type: 'shoot', unit: '0-1', weapon, profile: 'support', target: '1-1' }, rules);
-          if (!isRefusal(next)) battle = next;
+  /** Hit points and organisation that an intact squad loses in one turn of fire at 24 inches. */
+  it.each([
+    ['an MG team', 'german-mg42-team', ['support-high', 'support'], RIFLES, [[1.8, 4.95], [0.13, 1.94], [0.06, 1.88]]],
+    ['a grenadier squad', GRENADIERS, ['support', 'support-high', 'support'], RIFLES, [[2.39, 5.4], [0.17, 2.22], [0.09, 2.11]]],
+    ['a rifle squad', RIFLES, ['support', 'support'], GRENADIERS, [[1.25, 3.77], [0.1, 1], [0.05, 0.9]]],
+  ])('%s wears down infantry in the open and suppresses it in cover', (_, shooter, profiles, target, expected) => {
+    const GAMES = 3000;
+    for (const [index, kind] of ([undefined, 'woods', 'ruins'] as const).entries()) {
+      const elements = kind ? [{ id: kind, kind, x: 34, y: 24, width: 4, height: 4, angle: 0 }] : [];
+      const lost = [0, 0];
+      for (let game = 0; game < GAMES; game += 1) {
+        let battle = scene('combat', [{ unitId: shooter, side: 0, at: at(10) }, { unitId: target, side: 1, at: at(34) }], elements, game * 7919);
+        for (const [weapon, profile] of profiles.entries()) {
+          if (battle.phase !== 'finished') battle = play(battle, { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' });
         }
-        if (battle.phase === 'finished' || turn === 7) break;
-        // Without morale, as in the calculation: only the organisation is recovered.
-        battle = play({ ...battle, units: battle.units.map((member) => ({ ...member, bloodied: false, alarmed: false })) }, { type: 'next' });
-        if (battle.phase === 'finished') break;
-        battle = { ...battle, phase: 'combat', active: 0, units: battle.units.map((member) => ({ ...member, fired: [], shaken: false, jammed: {} })) };
+        const squad = unit(battle, '1-1');
+        lost[0]! += (6 - squad.hitPoints) / GAMES;
+        lost[1]! += (squad.status === 'ready' ? squad.disorder : 6) / GAMES;
       }
-      const squad = unit(battle, '1-1');
-      total += squad.status === 'fled' ? 1 : squad.hitPoints;
+      // Very small values change more with the dice.
+      for (const [value, goal] of [[lost[0]!, expected[index]![0]!], [lost[1]!, expected[index]![1]!]] as const) {
+        expect(Math.abs(value - goal), `${kind ?? 'open'}: ${value} instead of ${goal}`).toBeLessThan(Math.max(goal * 0.1, 0.03));
+      }
     }
-    expect(Math.abs(total / GAMES / expected - 1)).toBeLessThan(0.1);
-  });
+  }, 30000);
 });

@@ -4664,7 +4664,7 @@ united-states-m1-bazooka/heat penetration.base 8
 united-states-m1-bazooka/heat penetration.calculated false
 united-states-m1-bazooka/heat rangeModifier "30/10/-1"
 united-states-m1-bazooka/heat shots 1
-united-states-m1-garand/support ballistic 2
+united-states-m1-garand/support ballistic 1
 united-states-m1-garand/support characteristics ["reliability-3-plus"]
 united-states-m1-garand/support rangeModifier "40/20/-1"
 united-states-m1-garand/support shots 2

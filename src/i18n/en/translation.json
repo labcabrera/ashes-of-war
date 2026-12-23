@@ -450,6 +450,7 @@
       "pace": "movement",
       "disorder": "organisation",
       "exposed": "exposed target",
+      "open": "target in the open",
       "raised": "raised position",
       "aim": "aimed",
       "watch": "on watch",
@@ -509,6 +510,8 @@
       },
       "light": "{{target}} loses {{lost}} hit points.",
       "check": "{{target}} checks its resilience: {{rolls}} (suppression {{suppression}}, {{need}}+). Organisation lost: {{disorder}}. Casualties: {{casualties}}.",
+      "saved_one": "Saves of {{need}}+: {{rolls}}. Cover avoids {{count}} casualty.",
+      "saved_other": "Saves of {{need}}+: {{rolls}}. Cover avoids {{count}} casualties.",
       "lost": "{{unit}} is destroyed.",
       "end": "End of the battle.",
       "initiative": "Initiative: {{rolls}}. It goes to {{side}}.",
@@ -547,6 +550,7 @@
         "again": "Extra dice of the sixes",
         "reliability": "Jams",
         "suppression": "Suppression",
+        "save": "Cover save",
         "resilience": "Resilience of the armour",
         "damage": "Damage",
         "lost": "Hit points lost"
@@ -556,9 +560,10 @@
         "morale": "The units that have suffered check their morale.",
         "recover": "One die for each point of organisation lost.",
         "shot": "One die for each shot. A 1 always fails and a 6 is rolled again and added.",
-        "again": "The sixes are rolled again and added, with the extra shot of sustained fire.",
+        "again": "The sixes are rolled again and added, with the extra shot of sustained fire. A 1 fails, unless the 6 was already enough to hit.",
         "reliability": "One die for each 1 of the weapon. It jams if too many fail.",
         "suppression": "One die for each hit, to keep the organisation.",
+        "save": "One die for each casualty. If it passes, cover avoids it, but not the organisation lost.",
         "resilience": "The armour has stopped the hit. The crew loses organisation if it fails.",
         "damage": "One die for each hit that penetrates, plus the damage of the weapon.",
         "lost": "What the vehicle loses for each serious hit."
@@ -593,6 +598,7 @@
       "part": {
         "rolled": "previous sixes",
         "suppression": "suppression",
+        "explosive": "high explosive",
         "damage": "damage of the weapon",
         "excess": "excess of penetration",
         "critical": "critical hit",
@@ -615,6 +621,7 @@
       "partHelp": {
         "rolled": "Sum of the sixes already rolled.",
         "suppression": "Effect of the weapon on the target.",
+        "explosive": "Fragments reach those in cover.",
         "damage": "It depends on the calibre of the weapon.",
         "excess": "How much the penetration exceeds the armour.",
         "critical": "The damage is more than 10.",
@@ -628,10 +635,12 @@
       "impact": "Penetration against armour",
       "goalName": {
         "toHit": "To-hit of the target",
-        "resilience": "Resilience of the target"
+        "resilience": "Resilience of the target",
+        "save": "Save of the cover"
       },
       "because": "The die needs {{need}} or more: {{goal}} of the target, with {{total}} for the shooter.",
       "becauseCheck": "The die needs {{need}} or more: {{goal}} of resilience, with {{total}}.",
+      "becauseSave": "The die needs {{need}} or more: {{goal}} of the cover, with {{total}}.",
       "extras": "Add modifiers",
       "extrasHelp": "Of the rulebook, for what the table does not show. They are chosen before rolling.",
       "extra": {
@@ -647,10 +656,11 @@
     "modifierHelp": {
       "ballistic": "Accuracy of the weapon and its crew.",
       "distance": "The target is beyond the base range of the weapon.",
-      "cover": "The terrain protects the target.",
+      "cover": "The terrain protects the target, less from automatic fire.",
       "pace": "The shooter has moved this turn.",
       "disorder": "The shooter has lost organisation.",
       "exposed": "Infantry that has moved at dash speed.",
+      "open": "Infantry without cover. More with machine gun bursts.",
       "raised": "Shot from a hill at a lower target.",
       "aim": "The shooter aimed in its last turn.",
       "watch": "Hurried shot in the turn of the enemy.",

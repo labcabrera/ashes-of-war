@@ -29,7 +29,7 @@ Velocidad superior a la táctica que aún permite realizar determinadas acciones
 
 Velocidad máxima que no permite realizar ninguna acción de combate y aumenta la vulnerabilidad al fuego enemigo y el riesgo de problemas mecánicos y pérdida de organización. Esta velocidad se utiliza para maniobrar, asaltar o correr en situaciones de emergencia. Esta acción tendrá un impacto negativo en la organización de la unidad y en determinados vehículos puede suponer un riesgo de avería.
 
-La unidad no puede disparar en ese turno. La infantería pierde un punto de organización, y es más fácil de impactar (+3) hasta su siguiente turno.
+La unidad no puede disparar en ese turno. La infantería pierde un punto de organización, y es más fácil de impactar (+3) hasta su siguiente turno. Este modificador no se suma al de estar link:/rules/shooting[a descubierto]: se aplica el más alto.
 
 == Perfiles de terreno
 

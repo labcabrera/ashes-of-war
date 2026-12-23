@@ -45,7 +45,7 @@ En la fase de combate dispara, en el orden que quiera el jugador, cada unidad qu
 
 == Final de la partida
 
-La partida termina después de 8 turnos de cada jugador, o cuando un bando se queda sin unidades.
+La partida termina después de 6 turnos de cada jugador, o cuando un bando se queda sin unidades.
 
 Gana quien haya destruido más puntos del rival. Si la diferencia es menor del 10 % de la fuerza más grande, la partida es un empate.
 

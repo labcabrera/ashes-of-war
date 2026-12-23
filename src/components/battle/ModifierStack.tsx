@@ -16,6 +16,9 @@ interface Props {
   totalLabel: string;
 }
 
+/** Room for the name and two lines of help, so that every modifier is as high as the rest, also between stacks. */
+const ROW_HEIGHT = 74;
+
 export default function ModifierStack({ title, parts, totalLabel }: Props) {
   const { t } = useTranslation();
   const { colours } = useTheme();
@@ -34,7 +37,7 @@ export default function ModifierStack({ title, parts, totalLabel }: Props) {
   return (
     <Box role="group" aria-label={title}>
       <Typography sx={{ fontWeight: 700, mb: 0.75 }}>{title}</Typography>
-      <Box component="ul" sx={{ display: 'grid', gap: 0.5, m: 0, p: 0, listStyle: 'none' }}>
+      <Box component="ul" sx={{ display: 'grid', gridAutoRows: parts.length > 0 ? `minmax(${ROW_HEIGHT}px, 1fr)` : undefined, gap: 0.5, m: 0, p: 0, listStyle: 'none' }}>
         {parts.map((part, index) => {
           return (
             <Box
@@ -42,7 +45,7 @@ export default function ModifierStack({ title, parts, totalLabel }: Props) {
               component="li"
               sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 64px', bgcolor: colours.ground, border: '1px solid', borderColor: colourOf(part.value) }}
             >
-              <Box sx={{ px: 1.25, py: 0.75 }}>
+              <Box sx={{ px: 1.25, py: 0.75, alignSelf: 'center' }}>
                 <Typography sx={{ fontWeight: 700, lineHeight: 1.25, '&::first-letter': { textTransform: 'uppercase' } }}>{partName(part, t)}</Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.3 }}>{partHelp(part, t)}</Typography>
               </Box>
@@ -52,8 +55,8 @@ export default function ModifierStack({ title, parts, totalLabel }: Props) {
         })}
         {parts.length === 0 && <Typography component="li" variant="body2" color="text.secondary">{t('battle.roll.noModifiers')}</Typography>}
       </Box>
-      <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 64px', mt: 0.75, border: `2px solid ${colours.sand}` }}>
-        <Typography sx={{ px: 1.25, py: 0.75, fontWeight: 700, '&::first-letter': { textTransform: 'uppercase' } }}>{totalLabel}</Typography>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 64px', mt: 0.75, minHeight: ROW_HEIGHT, border: `2px solid ${colours.sand}` }}>
+        <Typography sx={{ px: 1.25, py: 0.75, alignSelf: 'center', fontSize: '1.15rem', fontWeight: 700, '&::first-letter': { textTransform: 'uppercase' } }}>{totalLabel}</Typography>
         {badge(total)}
       </Box>
     </Box>

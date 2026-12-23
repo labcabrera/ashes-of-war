@@ -13,7 +13,7 @@ import { effectRolls, ignoredRules, impactFor, type FireMode } from '../../domai
 import { isRefusal } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
 import type { Weapon, WeaponProfile } from '../../domain/types';
-import { reasonText } from '../../utils/battleText';
+import { partName, reasonText } from '../../utils/battleText';
 import { formatModifier, formatPenetration } from '../../utils/profileFormat';
 
 export interface FireModesProps {
@@ -32,6 +32,8 @@ export interface FireModesProps {
 export default function FireModes({ weapon, modes, chosen, target, from, at, onChange }: FireModesProps) {
   const { t } = useTranslation();
   const { colours } = useTheme();
+  /** Large while it is chosen. Afterwards the room is for the dice. */
+  const isLarge = onChange !== undefined;
   const shown = onChange ? modes : modes.filter(({ profile }) => profile.id === chosen);
   const usable = modes.filter(({ shot }) => !isRefusal(shot));
 
@@ -68,6 +70,8 @@ export default function FireModes({ weapon, modes, chosen, target, from, at, onC
           const isChosen = profile.id === chosen;
           const isOut = isRefusal(shot);
           const impact = effectRolls(target, profile, battleRules).includes('damage') ? impactFor(target, from, profile, battleRules, at) : undefined;
+          // The one of the weapon is among its values.
+          const others = isOut ? [] : shot.modifiers.filter(({ key }) => key !== 'ballistic');
           const ignored = ignoredRules(weapon, profile, battleRules);
           const Icon = isChosen ? RadioButtonCheckedIcon : RadioButtonUncheckedIcon;
           return (
@@ -79,27 +83,33 @@ export default function FireModes({ weapon, modes, chosen, target, from, at, onC
                 onClick: () => onChange(profile.id),
               })}
               sx={{
-                display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', width: '100%', p: 1.25, font: 'inherit', textAlign: 'left', color: isOut ? 'text.secondary' : 'text.primary',
+                display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', width: '100%', p: isLarge ? 2 : 1.25, font: 'inherit', textAlign: 'left', color: isOut ? 'text.secondary' : 'text.primary',
                 bgcolor: isChosen ? colours.raised : colours.ground, border: '2px solid', borderColor: isChosen ? colours.sand : colours.line,
                 cursor: onChange && !isOut ? 'pointer' : 'default',
               }}
             >
-              <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.75, mb: 0.75 }}>
-                {onChange && <Icon aria-hidden fontSize="small" />}
-                <Box component="span" sx={{ flex: 1, fontWeight: 700 }}>{profile.name}</Box>
-                {!isOut && <Box component="span" sx={{ fontWeight: 700 }}>{t('battle.fire.modeChance', { chance: Math.round(shot.chance * 100) })}</Box>}
+              <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: isLarge ? 0.5 : 0.75 }}>
+                {onChange && <Icon aria-hidden />}
+                <Box component="span" sx={{ flex: 1, fontSize: isLarge ? '1.2rem' : undefined, fontWeight: 700, lineHeight: 1.2 }}>{profile.name}</Box>
+                {!isOut && !isLarge && <Box component="span" sx={{ fontWeight: 700 }}>{t('battle.fire.modeChance', { chance: Math.round(shot.chance * 100) })}</Box>}
               </Box>
-              <Box component="span" sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2, rowGap: 0.5 }}>
+              {!isOut && isLarge && <Box component="span" sx={{ mb: 1.25, fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.2 }}>{t('battle.fire.modeChance', { chance: Math.round(shot.chance * 100) })}</Box>}
+              <Box component="span" sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: isLarge ? 1 : 0.5 }}>
                 {valuesOf(profile).map(([label, value]) => (
                   <Box key={label} component="span">
                     <Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'block' }}>{label}</Typography>
-                    <Box component="span" sx={{ fontWeight: 700 }}>{value}</Box>
+                    <Box component="span" sx={{ fontSize: isLarge ? '1.3rem' : undefined, fontWeight: 700, lineHeight: isLarge ? 1.2 : undefined }}>{value}</Box>
                   </Box>
                 ))}
               </Box>
-              {isOut && <Typography component="span" variant="body2" sx={{ display: 'block', mt: 0.75 }}>{reasonText(shot, t)}</Typography>}
+              {isOut && <Typography component="span" variant={isLarge ? 'body1' : 'body2'} sx={{ display: 'block', mt: isLarge ? 1.25 : 0.75 }}>{reasonText(shot, t)}</Typography>}
+              {others.length > 0 && (
+                <Typography component="span" variant={isLarge ? 'body1' : 'body2'} sx={{ display: 'block', mt: isLarge ? 1.25 : 0.75, '&::first-letter': { textTransform: 'uppercase' } }}>
+                  {others.map((modifier) => `${partName(modifier, t)} ${formatModifier(modifier.value)}`).join(', ')}
+                </Typography>
+              )}
               {!isOut && impact && (
-                <Typography component="span" variant="body2" sx={{ display: 'block', mt: 0.75 }}>
+                <Typography component="span" variant={isLarge ? 'body1' : 'body2'} sx={{ display: 'block', mt: isLarge ? 1.25 : 0.75 }}>
                   {t('battle.fire.armour', {
                     penetration: impact.angle ? `${impact.penetration} ${formatModifier(impact.angle)}` : impact.penetration,
                     armour: impact.armour,

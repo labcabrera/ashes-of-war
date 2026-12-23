@@ -116,7 +116,7 @@ test.describe('on a large screen', () => {
     await expect.poll(async () => (await stored(page))[0].active).toBe(1 - before.first);
     await page.getByRole('button', { name: 'Deploy everything (both sides)' }).click();
     await confirm.click();
-    await expect(page.getByRole('heading', { name: /^Turn 1 of 8 · Side/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Turn 1 of 6 · Side/ })).toBeVisible();
     await expect(phase(page)).toHaveText(/Command/);
     const [saved] = await stored(page);
     expect(saved.units).toHaveLength(5);
@@ -613,6 +613,60 @@ test.describe('on a large screen', () => {
     await dialog.getByRole('button', { name: 'Close' }).click();
     await expect(log(page).getByText(/Tiger I \(A\) shoots .* 5\b/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
+  });
+
+  test('cover saves casualties in its own step, without a pointer', async ({ page }) => {
+    const woods = { id: 'w', kind: 'woods', x: 34, y: 24, width: 6, height: 6, angle: 0 };
+    await keepBattle(page, 'combat', [piece('0-1', GRENADIERS!, [10, 24]), piece('1-1', RIFLES!, [34, 24]), piece('1-2', RIFLES!, [34, 4])], {
+      map: { ...river, name: 'Empty', savedAt: '', elements: [woods] },
+    });
+    await page.goto('/battles/b1');
+    const dialog = page.getByRole('dialog').filter({ has: page.getByRole('list', { name: 'Steps of the roll' }) });
+    const modifiers = dialog.getByRole('group', { name: 'Modifiers', exact: true });
+    const step = (name: string) => dialog.getByRole('heading', { name, exact: true });
+    const shootAt = async (weapon: RegExp, target: [number, number]) => {
+      await press(page, [10, 24]);
+      await page.getByRole('dialog').getByRole('button', { name: weapon }).click();
+      await press(page, target);
+      await page.getByRole('button', { name: 'Shoot with 1 weapon' }).click();
+      await expect(dialog).toBeVisible();
+    };
+    /** Gives the same result to every die of a step, with the keys. */
+    const enterAll = async (value: string) => {
+      await dialog.getByRole('button', { name: 'Enter the results' }).press('Enter');
+      const count = await dialog.getByRole('button', { name: /^Die \d+:/ }).count();
+      for (let die = 0; die < count; die += 1) await page.keyboard.press(value);
+      await expect(dialog.getByRole('button', { name: 'Continue' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      return count;
+    };
+
+    await shootAt(/^\d x .*98k/, [34, 24]);
+    await expect(modifiers).toContainText(/cover/);
+    await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toBeVisible();
+    await enterAll('6');
+    await expect(step('Extra dice of the sixes')).toBeVisible();
+    // With a 7, a 1 is not enough after the 6.
+    await expect(dialog.getByText('The die needs 2 or more: 7 of the target, with +6 for the shooter.')).toBeVisible();
+    await enterAll('5');
+    await expect(step('Suppression')).toBeVisible();
+    const casualties = await enterAll('1');
+    await expect(step('Cover save')).toBeVisible();
+    await expect(dialog.getByText('The die needs 3 or more: 3 of the cover, with 0.')).toBeVisible();
+    expect(await enterAll('3')).toBe(casualties);
+    await expect(dialog.getByText(new RegExp(`Saves of 3\\+: .* Cover avoids ${casualties} casualties`))).toBeVisible();
+    await page.keyboard.press('Enter');
+    expect(await storedUnit(page, '1-1')).toMatchObject({ hitPoints: 6, disorder: 6 });
+    await expect(log(page).getByText(/Saves of 3\+/)).toBeVisible();
+
+    // In the open, the bonus of the machine gun is explained and nothing else can be added for it.
+    await shootAt(/^\d x MG/, [34, 4]);
+    await expect(modifiers).toContainText(/target in the open/i);
+    await expect(modifiers).toContainText('Infantry without cover.');
+    const modes = dialog.getByRole('radio');
+    await expect(modes.filter({ hasText: 'Support' }).first()).toContainText(/target in the open \+4/i);
+    await expect(modes.filter({ hasText: 'Precision' })).toContainText(/target in the open \+1/i);
+    await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toHaveCount(0);
   });
 
   test('conceding has to be confirmed, and shows the result', async ({ page }) => {

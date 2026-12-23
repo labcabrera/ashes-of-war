@@ -157,7 +157,7 @@ El daño depende del calibre. Las cargas huecas tienen siempre un +3.
 
 == Impactos en infantería y armas remolcadas
 
-La infantería hace un chequeo por impacto, como en el link:/rules/shooting/light-fire[fuego ligero]. Un proyectil de alto explosivo con área X cuenta como X/2 impactos, redondeando hacia arriba, y solo afecta a su objetivo.
+La infantería hace un chequeo por impacto, como en el link:/rules/shooting/light-fire[fuego ligero]. Un proyectil de alto explosivo con área X cuenta como X/2 impactos, redondeando hacia arriba, y solo afecta a su objetivo. La metralla empeora en 1 la link:/rules/shooting[salvación por cobertura].
 
 Un impacto de munición perforante en un arma remolcada se resuelve como el de un vehículo sin blindaje. Los de alto explosivo afectan a su dotación.
 

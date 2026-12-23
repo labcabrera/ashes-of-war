@@ -14,8 +14,10 @@ import { stateTexts, unitName } from '../../utils/battleText';
 import { unitImageUrl } from '../../utils/images';
 import { natoSymbols } from '../symbols/NatoSymbol';
 
-/** Size of the photographs, in inches. They are always upright, so they do not show the room that a unit takes. */
+/** Size of the boxes with photographs, in inches. They are larger than the room that a unit takes, to be recognised. */
 const PHOTO = { width: 3.2, height: 2.2 };
+/** Room of the mark of a unit on watch, over it. */
+const WATCH = 0.9;
 /** Opacity of the units that have nothing to do with the chosen one. */
 const DIMMED = 0.4;
 
@@ -52,7 +54,7 @@ function Badge({ x, y, text, fill, ink }: { x: number; y: number; text: string; 
   );
 }
 
-function StateMarks({ unit, side, low }: { unit: Placed; /** Distance to the marks beside the unit. */ side: { x: number; y: number }; low: number }) {
+function StateMarks({ unit, side, high, low }: { unit: Placed; /** Distance to the marks beside the unit. */ side: { x: number; y: number }; high: number; low: number }) {
   const { colours, palette } = useTheme();
   const share = unit.hitPoints / fullHitPoints(unit, battleRules);
   return (
@@ -61,52 +63,12 @@ function StateMarks({ unit, side, low }: { unit: Placed; /** Distance to the mar
       <rect x={-1.2} y={low} width={2.4 * share} height={0.36} fill={colours.sand} />
       {unit.disorder > 0 && <Badge x={side.x} y={-side.y} text={String(unit.disorder)} fill={colours.ground} ink={colours.sand} />}
       {unit.shaken && <Badge x={-side.x} y={-side.y} text="!" fill={palette.primary.main} ink={colours.ground} />}
-      {unit.watching && <circle cx={0} cy={-side.y - 0.2} r={0.35} fill="none" stroke={colours.sand} strokeWidth={0.15} />}
+      {unit.watching && <circle cx={0} cy={-high - WATCH / 2} r={0.35} fill="none" stroke={colours.sand} strokeWidth={0.15} />}
       {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 0.55}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
     </>
   );
 }
 
-type Room = { width: number; height: number };
-
-/** Distance to the edge of something upright in the direction that the unit looks. */
-function edgeOf({ angle }: Placed, { width, height }: Room): number {
-  const radians = (angle * Math.PI) / 180;
-  return Math.min(width / 2 / Math.abs(Math.cos(radians)), height / 2 / Math.abs(Math.sin(radians)));
-}
-
-/** Whether the arrow of a unit is under it. */
-const looksDown = (unit: Placed, room: Room) => Math.sin((unit.angle * Math.PI) / 180) * (edgeOf(unit, room) + 0.3) > room.height / 2;
-
-/** Where a unit looks, around something that does not turn. */
-function Arrow({ unit, box, gap, colour }: { unit: Placed; box: Room; gap: number; colour: string }) {
-  const edge = edgeOf(unit, box) + gap;
-  return <path transform={`rotate(${unit.angle})`} d={`M${edge} -0.6L${edge + 0.75} 0L${edge} 0.6Z`} fill={colour} />;
-}
-
-/** The photograph of a unit, with the outline of its side and its facing around it. The symbol is seen when it cannot be loaded. */
-function UnitPhoto({ unit, colour }: { unit: Placed; colour: string }) {
-  const { colours } = useTheme();
-  const [hasFailed, setHasFailed] = useState(false);
-  const profile = profileOf(unit, battleRules);
-  const { width, height } = PHOTO;
-  const box = { x: -width / 2, y: -height / 2, width, height };
-  return (
-    <>
-      <Arrow unit={unit} box={PHOTO} gap={0.3} colour={colour} />
-      <rect {...box} fill={colours.ground} />
-      {hasFailed
-        ? <UnitSymbol unit={unit} />
-        : <image {...box} href={profile.imageUrl ?? unitImageUrl(profile.faction, profile.id)} preserveAspectRatio="xMidYMid slice" onError={() => setHasFailed(true)} />}
-      <rect {...box} fill="none" stroke={colour} strokeWidth={0.2} />
-      {/* The outline of side B is double. */}
-      {unit.side === 1 && <rect x={box.x - 0.25} y={box.y - 0.25} width={width + 0.5} height={height + 0.5} fill="none" stroke={colour} strokeWidth={0.1} />}
-      <StateMarks unit={unit} side={{ x: 2, y: 1.5 }} low={height / 2 + (looksDown(unit, PHOTO) ? 1.15 : 0.35)} />
-    </>
-  );
-}
-
-/** The symbol is always upright. */
 function UnitSymbol({ unit }: { unit: Placed }) {
   const { colours } = useTheme();
   return (
@@ -118,37 +80,71 @@ function UnitSymbol({ unit }: { unit: Placed }) {
   );
 }
 
-function UnitShape({ unit, colour }: { unit: Placed; colour: string }) {
+/** How much the box of a unit is turned: vehicles look along their length, and the others to the top of their box. */
+const turnOf = (unit: Placed) => unit.angle + (isVehicle(unit, battleRules) ? 0 : 90);
+
+/** The photograph fills the box and turns with it, but it is never upside down. The symbol is seen when it cannot be loaded. */
+function UnitPhoto({ unit }: { unit: Placed }) {
+  const [hasFailed, setHasFailed] = useState(false);
+  const profile = profileOf(unit, battleRules);
+  const { width, height } = PHOTO;
+  if (hasFailed) return <UnitSymbol unit={unit} />;
+  return (
+    <image
+      x={-width / 2}
+      y={-height / 2}
+      width={width}
+      height={height}
+      transform={Math.cos((turnOf(unit) * Math.PI) / 180) < -0.001 ? 'rotate(180)' : undefined}
+      href={profile.imageUrl ?? unitImageUrl(profile.faction, profile.id)}
+      preserveAspectRatio="xMidYMid slice"
+      onError={() => setHasFailed(true)}
+    />
+  );
+}
+
+const boxOf = (unit: Placed, view: BattleView) => (view === 'photos' ? PHOTO : sizeOf(unit, battleRules));
+
+/** How far a unit and its arrow reach over and under its centre, whatever its facing. */
+function reachOf(unit: Placed, view: BattleView): { high: number; low: number } {
+  const { width, height } = boxOf(unit, view);
+  const turn = (turnOf(unit) * Math.PI) / 180;
+  const box = (Math.abs(Math.cos(turn)) * height + Math.abs(Math.sin(turn)) * width) / 2 + (unit.side === 1 ? 0.2 : 0);
+  const arrow = Math.sin((unit.angle * Math.PI) / 180) * ((isVehicle(unit, battleRules) ? width : height) / 2 + 0.85);
+  return { high: Math.max(box, -arrow) + 0.15, low: Math.max(box, arrow) + 0.15 };
+}
+
+function UnitShape({ unit, colour, view }: { unit: Placed; colour: string; view: BattleView }) {
   const { colours } = useTheme();
-  const { width, height } = sizeOf(unit, battleRules);
-  // Infantry takes the same room wherever it looks, as in the rules, and only its arrow turns.
-  const turns = !isInfantry(unit, battleRules);
-  const down = Math.sin((unit.angle * Math.PI) / 180);
+  const { width, height } = boxOf(unit, view);
+  const isPhoto = view === 'photos';
+  const isLong = isVehicle(unit, battleRules);
+  const turn = turnOf(unit);
   const box = { x: -width / 2, y: -height / 2, width, height };
-  // Below the unit whatever its facing, and below its arrow.
-  const low = turns
-    ? Math.max(0.75, Math.abs(down) * (width / 2 + (down > 0.6 ? 0.75 : 0)) + 0.15)
-    : height / 2 + (looksDown(unit, box) ? 0.95 : 0.15);
   return (
     <>
-      <g transform={`rotate(${turns ? unit.angle : 0})`}>
-        {turns && <path d={`M${width / 2} ${-height / 2}L${width / 2 + 0.75} 0L${width / 2} ${height / 2}Z`} fill={colour} />}
-        <rect {...box} fill={colours.ground} stroke={colour} strokeWidth={0.2} />
+      <g transform={`rotate(${turn})`}>
+        {isLong
+          ? <path d={`M${width / 2} ${-height / 2}L${width / 2 + 0.75} 0L${width / 2} ${height / 2}Z`} fill={colour} />
+          : <path d={`M-0.6 ${box.y - 0.1}L0 ${box.y - 0.85}L0.6 ${box.y - 0.1}Z`} fill={colour} />}
+        <rect {...box} fill={colours.ground} />
+        {isPhoto && <UnitPhoto unit={unit} />}
+        <rect {...box} fill="none" stroke={colour} strokeWidth={0.2} />
         {/* The outline of side B is double. */}
         {unit.side === 1 && <rect x={box.x - 0.25} y={box.y - 0.25} width={width + 0.5} height={height + 0.5} fill="none" stroke={colour} strokeWidth={0.1} />}
+        {!isPhoto && !isLong && <UnitSymbol unit={unit} />}
       </g>
-      {!turns && <Arrow unit={unit} box={box} gap={0.1} colour={colour} />}
-      <UnitSymbol unit={unit} />
-      <StateMarks unit={unit} side={{ x: 1.45, y: 1.05 }} low={low} />
+      {/* The symbol of a vehicle does not turn with it. */}
+      {!isPhoto && isLong && <UnitSymbol unit={unit} />}
+      <StateMarks unit={unit} side={isPhoto ? { x: 2, y: 1.5 } : { x: 1.45, y: 1.05 }} {...reachOf(unit, view)} />
     </>
   );
 }
 
 function Backing({ unit, view }: { unit: Placed; view: BattleView }) {
   const { colours } = useTheme();
-  const { width, height } = view === 'photos' ? PHOTO : sizeOf(unit, battleRules);
-  const angle = view === 'photos' || isInfantry(unit, battleRules) ? 0 : unit.angle;
-  return <rect x={-width / 2} y={-height / 2} width={width} height={height} transform={`rotate(${angle})`} fill={colours.ground} />;
+  const { width, height } = boxOf(unit, view);
+  return <rect x={-width / 2} y={-height / 2} width={width} height={height} transform={`rotate(${turnOf(unit)})`} fill={colours.ground} />;
 }
 
 export default function BattleUnits({ battle, view = 'symbols', selectedId, targetIds, inRange, pending }: Props) {
@@ -159,7 +155,6 @@ export default function BattleUnits({ battle, view = 'symbols', selectedId, targ
   const hasChosen = battle.units.some((unit) => unit.id === selectedId && isPlaced(unit));
   /** The chosen unit stands out because the others are dimmed, except its targets. */
   const opacityOf = ({ id }: BattleUnit) => (!hasChosen || id === selectedId || targetIds?.has(id) || inRange?.has(id) ? undefined : DIMMED);
-  const Shape = view === 'photos' ? UnitPhoto : UnitShape;
   return (
     <>
       {battle.units.filter((unit) => unit.status === 'destroyed' && unit.at && isVehicle(unit, battleRules)).map((unit) => (
@@ -194,9 +189,11 @@ export default function BattleUnits({ battle, view = 'symbols', selectedId, targ
             {/* The terrain is not seen through a dimmed unit. */}
             {opacityOf(unit) !== undefined && <Backing unit={unit} view={view} />}
             <g opacity={opacityOf(unit)}>
-              <Shape unit={unit} colour={sideColours[unit.side]!} />
+              <UnitShape unit={unit} colour={sideColours[unit.side]!} view={view} />
             </g>
-            {pending?.has(unit.id) && <path d="M-0.35 -2L0.35 -2L0 -1.45Z" fill={colours.sand} />}
+            {pending?.has(unit.id) && (
+              <path transform={`translate(0 ${-Math.max(1.45, reachOf(unit, view).high + (unit.watching ? WATCH : 0))})`} d="M-0.35 -0.55L0.35 -0.55L0 0Z" fill={colours.sand} />
+            )}
           </g>
         );
       })}

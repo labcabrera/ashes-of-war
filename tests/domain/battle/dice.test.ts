@@ -100,7 +100,7 @@ describe('dice given by the players', () => {
 });
 
 it('a result passes, fails or is rolled again', () => {
-  expect(outcomeOf({ need: 1, isFirst: true, isOpen: true }, 1)).toBe('fail');
+  expect(outcomeOf({ need: 1, failsOnOne: true, isOpen: true }, 1)).toBe('fail');
   expect(outcomeOf({ need: 1, isOpen: true }, 1)).toBe('pass');
   expect(outcomeOf({ need: 3, isOpen: true }, 6)).toBe('again');
   expect(outcomeOf({ need: 3 }, 6)).toBe('pass');

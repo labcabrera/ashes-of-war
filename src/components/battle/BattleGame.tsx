@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { useTranslation } from 'react-i18next';
 import { battleRules as rules, battleValues } from '../../data/battle';
 import { aimAt, aimsOf, nextShot, type Aims } from '../../domain/battle/aims';
-import { effectRolls, extrasFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
+import { effectRolls, extrasFor, saveFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
 import { RollNeeded } from '../../domain/battle/dice';
 import { lastMove } from '../../domain/battle/history';
 import { bearing, distanceBetween, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
@@ -314,7 +314,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
         modes: fireModes(from, rules, firing, { weapon: order.weapon, target, at, isWatch: order.type === 'react', extras: order.extras }),
         onChange: isFirst ? (id: string) => void carryOut({ from, order: { ...order, profile: id }, done, shooter: shooterId }) : undefined,
       },
-      effects: effectRolls(target, profile, rules),
+      effects: effectRolls(target, profile, rules, saveFor(from, rules, target, firing.at, profile, at) !== undefined),
       // The first roll of the attack is the only one that they change.
       extras: isFirst ? {
         options: extrasFor(roll.request.dice[0]?.parts ?? [], target, rules),

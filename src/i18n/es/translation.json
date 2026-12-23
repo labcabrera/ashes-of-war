@@ -450,6 +450,7 @@
       "pace": "movimiento",
       "disorder": "organización",
       "exposed": "objetivo expuesto",
+      "open": "objetivo a descubierto",
       "raised": "posición elevada",
       "aim": "apuntado",
       "watch": "vigilancia",
@@ -509,6 +510,8 @@
       },
       "light": "{{target}} pierde {{lost}} puntos de vida.",
       "check": "{{target}} comprueba su resistencia: {{rolls}} (supresión {{suppression}}, {{need}}+). Organización perdida: {{disorder}}. Bajas: {{casualties}}.",
+      "saved_one": "Salvaciones de {{need}}+: {{rolls}}. La cobertura evita {{count}} baja.",
+      "saved_other": "Salvaciones de {{need}}+: {{rolls}}. La cobertura evita {{count}} bajas.",
       "lost": "{{unit}} queda destruida.",
       "end": "Fin de la batalla.",
       "initiative": "Iniciativa: {{rolls}}. La tiene el {{side}}.",
@@ -547,6 +550,7 @@
         "again": "Dados extra por los seises",
         "reliability": "Encasquillamiento",
         "suppression": "Supresión",
+        "save": "Salvación por cobertura",
         "resilience": "Resistencia del blindaje",
         "damage": "Daño",
         "lost": "Puntos de vida perdidos"
@@ -556,9 +560,10 @@
         "morale": "Las unidades que han sufrido comprueban su moral.",
         "recover": "Un dado por cada punto de organización perdido.",
         "shot": "Un dado por disparo. Un 1 siempre falla y un 6 se repite y se suma.",
-        "again": "Los seises se repiten y se suman, con el disparo extra del fuego sostenido.",
+        "again": "Los seises se repiten y se suman, con el disparo extra del fuego sostenido. Un 1 falla, salvo que el 6 ya bastara para impactar.",
         "reliability": "Un dado por cada 1 del arma. Se encasquilla si fallan demasiados.",
         "suppression": "Un dado por impacto, para mantener la organización.",
+        "save": "Un dado por cada baja. Si se consigue, la cobertura la evita, pero no la organización perdida.",
         "resilience": "El blindaje ha parado el impacto. Si falla, se pierde organización.",
         "damage": "Un dado por cada impacto que penetra, más el daño del arma.",
         "lost": "Lo que pierde el vehículo por cada impacto grave."
@@ -593,6 +598,7 @@
       "part": {
         "rolled": "seises anteriores",
         "suppression": "supresión",
+        "explosive": "alto explosivo",
         "damage": "daño del arma",
         "excess": "exceso de penetración",
         "critical": "impacto crítico",
@@ -615,6 +621,7 @@
       "partHelp": {
         "rolled": "Suma de los seises ya tirados.",
         "suppression": "Efecto del arma sobre el objetivo.",
+        "explosive": "La metralla llega a quien está a cubierto.",
         "damage": "Depende del calibre del arma.",
         "excess": "Lo que la penetración supera al blindaje.",
         "critical": "El daño es mayor de 10.",
@@ -628,10 +635,12 @@
       "impact": "Penetración contra blindaje",
       "goalName": {
         "toHit": "To-hit del objetivo",
-        "resilience": "Resistencia del objetivo"
+        "resilience": "Resistencia del objetivo",
+        "save": "Salvación de la cobertura"
       },
       "because": "El dado necesita {{need}} o más: {{goal}} del objetivo, con {{total}} para quien dispara.",
       "becauseCheck": "El dado necesita {{need}} o más: {{goal}} de resistencia, con {{total}}.",
+      "becauseSave": "El dado necesita {{need}} o más: {{goal}} de la cobertura, con {{total}}.",
       "extras": "Añadir modificadores",
       "extrasHelp": "Del reglamento, para lo que la mesa no refleja. Se eligen antes de tirar.",
       "extra": {
@@ -647,10 +656,11 @@
     "modifierHelp": {
       "ballistic": "Puntería del arma y de sus tiradores.",
       "distance": "El objetivo está más allá de la distancia base del arma.",
-      "cover": "El terreno protege al objetivo.",
+      "cover": "El terreno protege al objetivo, menos del fuego automático.",
       "pace": "Quien dispara se ha movido este turno.",
       "disorder": "Quien dispara ha perdido organización.",
       "exposed": "Infantería que se ha movido a velocidad dash.",
+      "open": "Infantería sin cobertura. Más con ráfagas de ametralladora.",
       "raised": "Disparo desde una colina a un objetivo más bajo.",
       "aim": "Quien dispara apuntó en su último turno.",
       "watch": "Disparo apresurado en el turno enemigo.",

@@ -117,15 +117,15 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
 
   const extraButtons = extras && extras.options.length > 0 && !mode && (
     <Box role="group" aria-label={t('battle.roll.extras')}>
-      <Typography variant="body2" sx={{ fontWeight: 700 }}>{t('battle.roll.extras')}</Typography>
-      <Typography variant="caption" component="div" color="text.secondary" sx={{ mb: 0.5, lineHeight: 1.25 }}>{t('battle.roll.extrasHelp')}</Typography>
+      <Typography sx={{ fontWeight: 700 }}>{t('battle.roll.extras')}</Typography>
+      <Typography variant="body2" component="div" color="text.secondary" sx={{ mb: 0.75, lineHeight: 1.3 }}>{t('battle.roll.extrasHelp')}</Typography>
       <Box sx={{ display: 'grid', gap: 0.5 }}>
         {extras.options.map((extra) => {
           const { value } = extraModifier(battleValues, extra);
           return (
-            <ToggleButton key={extra} value={extra} size="small" selected={extras.chosen.includes(extra)} onChange={() => changeExtra(extra)} sx={{ justifyContent: 'space-between', gap: 1, py: 0.25, textTransform: 'none' }}>
+            <ToggleButton key={extra} value={extra} selected={extras.chosen.includes(extra)} onChange={() => changeExtra(extra)} sx={{ justifyContent: 'space-between', gap: 1, px: 1.25, py: 0.75, fontSize: '1rem', textTransform: 'none' }}>
               <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                {extras.chosen.includes(extra) && <CheckIcon aria-hidden sx={{ fontSize: 16 }} />}
+                {extras.chosen.includes(extra) && <CheckIcon aria-hidden sx={{ fontSize: 20 }} />}
                 {t(`battle.roll.extra.${extra}`)}
               </Box>
               <Box component="span" sx={{ fontWeight: 700, color: value > 0 ? 'success.main' : 'error.main' }}>{formatModifier(value)}</Box>

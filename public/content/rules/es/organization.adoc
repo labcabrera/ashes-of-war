@@ -36,7 +36,7 @@ Hay muchos valores que determinarán el nivel de organización de una unidad, co
 
 Cada perfil de unidad tendrá dos atributos expresados como X+.
 
-- *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse.
+- *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse. Cada chequeo fallado cuesta un punto de organización, o 2 si el dado es un 1.
 - *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada punto perdido, y recupera uno por cada dado que llegue a este valor.
 
 TIP: Mientras que una unidad bien entrenada de la Wehrmacht en 1941 podría recuperar por ejemplo 3 puntos de organización por turno, una unidad de infantería inexperta podría recuperar solo 1 punto de organización por turno.

@@ -12,13 +12,13 @@ Estas armas indicarán tendrán los siguientes perfiles:
 
 Número de ataques en cada tipo de estancia (por ejemplo una ametralladora podrá disparar ráfagas cortas apuntando o vaciar el cargador en un corto periodo de tiempo con la posibilidad de sobrecalentar el cañon y que tenga que ser cambiado).
 
-_Balistic_: bonificación que se suma a la tirada para impactar. El fuego de apoyo con mucha cadencia tiene valores de 0 o negativos, de modo que contra infantería (_to-hit_ 7) solo se acierta con tiradas abiertas: cada 6 se vuelve a tirar y se suma al resultado anterior.
+_Balistic_: bonificación que se suma a la tirada para impactar. El fuego de apoyo con mucha cadencia tiene valores de 0 o negativos, de modo que contra infantería a cubierto (_to-hit_ 7) solo se acierta con tiradas abiertas: cada 6 se vuelve a tirar y se suma al resultado anterior.
 
 Modificador por distancia. Este valor estará expresado de la misma forma que en las armas pesadas como 20/30/-1.
 
 Factor de supresión: número que se suma a los chequeos de resistencia que provoca el arma.
 
-Los modificadores para impactar son los de link:/rules/shooting[Disparo].
+Los modificadores para impactar son los de link:/rules/shooting[Disparo]. Las ametralladoras son muy peligrosas para la infantería a descubierto, y su fuego automático sigue suprimiendo a la que está a cubierto.
 
 === Impactos en la infantería
 
@@ -26,7 +26,8 @@ Por cada impacto, la unidad objetivo hace un chequeo: un D6 más la supresión d
 
 * Si lo supera, no ocurre nada.
 * Si lo falla, pierde un punto de organización.
-* Si además el dado es un 1, o la unidad ya había perdido 6 puntos de organización, pierde también un punto de vida.
+* Si el dado es un 1, pierde 2 puntos de organización en vez de uno.
+* Si el dado es un 1, o la unidad ya había perdido 6 puntos de organización, sufre también una baja: pierde un punto de vida, salvo que la evite con su link:/rules/shooting[salvación por cobertura].
 
 Los puntos de vida de una unidad de infantería son los de su perfil por cada peana. Con la mitad o menos, solo dispara la mitad de sus armas individuales, redondeando hacia arriba. Las ametralladoras siguen disparando.
 
@@ -40,13 +41,19 @@ El fuego ligero no hace nada a un vehículo blindado. A uno sin blindaje le quit
 ====
 *Ejemplo*
 
-Un pelotón alemán dispara a 30" una MG-34 y seis fusiles Kar 98k contra una unidad de infantería regular (_to-hit_ 7, resistencia 3+).
+Un pelotón alemán dispara a 30" una MG-34 y seis fusiles Kar 98k contra una unidad de infantería regular (_to-hit_ 7, resistencia 3+) que cruza un campo a descubierto.
 
-La MG-34 usa su perfil de máxima cadencia: 18 disparos, _balistic_ -2, distancia 30/20/-1 y una supresión de -2. Necesita un 9 para impactar (9 - 2 = 7), es decir, un 6 seguido de 3+. Tira 18 dados y saca tres seises. Al repetirlos saca un 2, un 5 y un 5, de modo que consigue dos impactos.
+La MG-34 usa su perfil de máxima cadencia: 18 disparos, _balistic_ -2, distancia 30/20/-1 y una supresión de -2. Contra infantería a descubierto tiene un +4, de modo que impacta con 5+ (5 - 2 + 4 = 7). Tira 18 dados y consigue seis impactos.
 
-El jugador soviético realiza un chequeo de resistencia por impacto. Saca un 4 y un 6, que con el -2 quedan en 2 y 4: falla el primero y la unidad pierde un punto de organización. No sufre bajas, porque no ha sacado ningún 1.
+El jugador soviético realiza un chequeo de resistencia por impacto. Con el -2 necesita un 5 en el dado. Saca 1, 2, 3, 4, 5 y 6: falla los cuatro primeros. El 1 le cuesta dos puntos de organización y uno de vida, y los demás un punto de organización cada uno. En total pierde cinco puntos de organización y uno de vida.
 
-Después disparan los seis fusiles. Cada uno tiene 1 disparo, _balistic_ +2 y distancia 50/10/-1, de modo que impacta con 5+. Saca 1, 2, 2, 3, 4 y 5: consigue un impacto.
+Después disparan los seis fusiles. Cada uno tiene 1 disparo, _balistic_ +2 y distancia 50/10/-1. Con el +1 por disparar a descubierto, impacta con 4+. Saca 1, 2, 2, 3, 4 y 5: consigue dos impactos.
+
+*La misma unidad en un bosque*
+
+La cobertura ligera no afecta a la ráfaga de la MG-34, pero ya no tiene el +4: necesita un 9, es decir, un 6 seguido de 3+. De los 18 dados consigue dos impactos.
+
+El jugador soviético saca un 1 y un 4, y falla los dos chequeos: pierde tres puntos de organización. Para evitar la baja del 1 tira un dado y saca un 3. En cobertura ligera basta, así que no pierde ningún punto de vida.
 ====
 
 === Fiabilidad

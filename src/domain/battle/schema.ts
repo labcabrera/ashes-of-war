@@ -11,6 +11,7 @@ const count = z.int().min(0);
 const positive = z.number().positive();
 const size = z.strictObject({ width: positive, height: positive });
 const penalty = z.int().max(0);
+const d6 = z.int().min(2).max(6);
 
 export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'reviewed' }> = z.strictObject({
   status: z.enum(['draft', 'reviewed']),
@@ -20,6 +21,10 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   coverDistance: positive,
   pace: z.strictObject({ tactical: penalty, cruise: penalty }),
   exposed: count,
+  open: z.strictObject({ infantry: count, machineGun: count }),
+  automaticIgnoresCover: count,
+  naturalOneDisorder: z.int().min(1),
+  save: z.strictObject({ light: d6, heavy: d6, fortified: d6, explosive: count, closeRange: z.number().min(0) }),
   raised: count,
   aim: count,
   smoke: z.strictObject({ light: penalty, heavy: penalty }),

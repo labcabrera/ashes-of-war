@@ -4,7 +4,7 @@
  */
 import type { Modifier } from './types.ts';
 
-export const ROLL_KINDS = ['initiative', 'morale', 'recover', 'shot', 'again', 'reliability', 'suppression', 'resilience', 'damage', 'lost'] as const;
+export const ROLL_KINDS = ['initiative', 'morale', 'recover', 'shot', 'again', 'reliability', 'suppression', 'save', 'resilience', 'damage', 'lost'] as const;
 export type RollKind = (typeof ROLL_KINDS)[number];
 
 /** Something that is added to a die, or compared to decide it. */
@@ -14,7 +14,7 @@ export interface RollPart {
   /** Added by the players. */
   isAdded?: boolean;
 }
-export const ROLL_PARTS = ['rolled', 'suppression', 'damage', 'excess', 'critical', 'penetration', 'angle', 'margin', 'armour'] as const;
+export const ROLL_PARTS = ['rolled', 'suppression', 'explosive', 'damage', 'excess', 'critical', 'penetration', 'angle', 'margin', 'armour'] as const;
 
 /** What a die is rolled for. */
 export interface DieRequest {
@@ -30,8 +30,8 @@ export interface DieRequest {
   parts?: RollPart[];
   /** How a hit compares with the armour: it goes through when they add up to more than 0. */
   impact?: RollPart[];
-  /** A 1 always fails. */
-  isFirst?: boolean;
+  /** A 1 fails, even when it would be enough. */
+  failsOnOne?: boolean;
   /** A 6 is rolled again. */
   isOpen?: boolean;
 }
@@ -101,19 +101,17 @@ export function diceRolled(state: number, groups: ReadonlyArray<readonly number[
 export type Outcome = 'pass' | 'fail' | 'again';
 
 /** What a result means, if it is compared with something. */
-export function outcomeOf({ need, isFirst, isOpen }: DieRequest, value: number): Outcome | undefined {
+export function outcomeOf({ need, failsOnOne, isOpen }: DieRequest, value: number): Outcome | undefined {
   if (need === undefined) return undefined;
-  if (isFirst && value === 1) return 'fail';
+  if (failsOnOne && value === 1) return 'fail';
   if (isOpen && value === 6) return 'again';
   return value >= need ? 'pass' : 'fail';
 }
 
 export const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
-const reaches = (total: number): number => (total <= 1 ? 1 : total <= 6 ? (7 - total) / 6 : reaches(total - 6) / 6);
-
-/** Chance that an open roll reaches a total, when a first 1 always fails. */
-export const chanceOf = (total: number): number => reaches(Math.max(2, total));
+/** Chance that an open roll reaches a total, which a 1 never completes. */
+export const chanceOf = (total: number): number => (total <= 6 ? (7 - Math.max(2, total)) / 6 : chanceOf(total - 6) / 6);
 
 /** Dice in a row that are rolled for the same thing. */
 export function groupsOf(dice: readonly DieRequest[]): Array<{ die: DieRequest; indexes: number[] }> {

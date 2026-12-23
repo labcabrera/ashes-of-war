@@ -7,12 +7,18 @@ import { sum, type DieRequest, type RollKind } from '../../domain/battle/dice';
 import { formatModifier } from '../../utils/profileFormat';
 import ModifierStack from './ModifierStack';
 
-function useTotals({ parts, impact, isFirst, bonus, need }: DieRequest) {
+/** Texts of the rolls whose value to reach is not the to-hit. */
+const GOALS: Partial<Record<RollKind, { name: string; because: string }>> = {
+  suppression: { name: 'resilience', because: 'becauseCheck' },
+  save: { name: 'save', because: 'becauseSave' },
+};
+
+function useTotals({ parts, impact, failsOnOne, bonus, need }: DieRequest) {
   const { t } = useTranslation();
   const excess = impact && sum(impact.map(({ value }) => value));
   return {
     total: parts ? sum(parts.map(({ value }) => value)) : bonus,
-    need: need === undefined ? undefined : Math.max(isFirst ? 2 : 1, need),
+    need: need === undefined ? undefined : Math.max(failsOnOne ? 2 : 1, need),
     impactText: excess !== undefined && t(excess > 0 ? 'battle.roll.through' : 'battle.roll.stopped', { excess: formatModifier(excess) }),
   };
 }
@@ -33,6 +39,7 @@ export function RollFigures({ kind, die }: { kind: RollKind; die: DieRequest }) 
   const { colours } = useTheme();
   const { total, need, impactText } = useTotals(die);
   const { goal } = die;
+  const { name, because } = GOALS[kind] ?? { name: 'toHit', because: 'because' };
   const figure = (label: string, value: string) => (
     <Box sx={{ px: 1.5, py: 0.5, bgcolor: colours.ground, border: `1px solid ${colours.edge}`, minWidth: 120 }}>
       <Typography variant="body2" color="text.secondary">{label}</Typography>
@@ -42,14 +49,14 @@ export function RollFigures({ kind, die }: { kind: RollKind; die: DieRequest }) 
   return (
     <Box sx={{ mb: 1 }}>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-        {goal !== undefined && figure(t(`battle.roll.goalName.${kind === 'suppression' ? 'resilience' : 'toHit'}`), String(goal))}
+        {goal !== undefined && figure(t(`battle.roll.goalName.${name}`), String(goal))}
         {total !== undefined && figure(t('battle.roll.total'), formatModifier(total))}
         {need !== undefined && figure(t('battle.roll.onDie'), `${need}+`)}
       </Box>
       {impactText && <Typography sx={{ mt: 0.75, fontWeight: 600 }}>{impactText}</Typography>}
       {goal !== undefined && total !== undefined && (
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-          {t(kind === 'suppression' ? 'battle.roll.becauseCheck' : 'battle.roll.because', { need, goal, total: formatModifier(total) })}
+          {t(`battle.roll.${because}`, { need, goal, total: formatModifier(total) })}
         </Typography>
       )}
     </Box>

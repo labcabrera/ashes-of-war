@@ -100,8 +100,12 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
     }
     case 'light':
       return t('battle.log.light', { target: name(event.target), lost: event.lost });
-    case 'check':
-      return t('battle.log.check', { ...event, target: name(event.target), rolls: event.rolls.join(', '), suppression: formatModifier(event.suppression) });
+    case 'check': {
+      const { saves } = event;
+      const check = t('battle.log.check', { ...event, target: name(event.target), rolls: event.rolls.join(', '), suppression: formatModifier(event.suppression) });
+      if (!saves) return check;
+      return `${check} ${t('battle.log.saved', { rolls: saves.rolls.join(', '), need: saves.need, count: saves.rolls.filter((roll) => roll >= saves.need).length })}`;
+    }
     case 'lost':
       return t('battle.log.lost', { unit: name(event.unit) });
     case 'end':
