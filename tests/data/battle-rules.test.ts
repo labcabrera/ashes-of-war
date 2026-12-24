@@ -111,8 +111,18 @@ it('has the rules of morale, movement, actions and turns', () => {
   expect(chapter('movement')).toContain(`(+${values.exposed})`);
   expect(chapter('actions')).toContain(`un +${values.aim} al impactar`);
   expect(chapter('actions')).toContain(`un ${values.watch} al impactar`);
-  expect(chapter('round')).toContain(`después de ${values.turns} turnos`);
-  expect(chapter('round')).toContain(`menor del ${values.drawShare * 100} %`);
+  expect(chapter('round')).toContain(`normalmente ${values.turns}`);
+});
+
+it('has the points of the objectives and of the destroyed units', () => {
+  const { range, command, hold, contest } = values.objectives;
+  const { low, medium, high } = values.destroyed;
+  expect(chapter('missions')).toContain(`a ${range}" o menos`);
+  const rows = {
+    'Lo controla al empezar su fase de comandancia': command, 'Lo controla al acabar su turno': hold, 'Lo controlaba el rival al empezar el turno, y al acabarlo ya no': contest,
+    [`Hasta ${low.upTo}`]: low.points, [`De ${low.upTo + 1} a ${medium.upTo}`]: medium.points, [`Más de ${medium.upTo}`]: high.points,
+  };
+  for (const [title, points] of Object.entries(rows)) expect(cell('missions', title), title).toBe(String(points));
 });
 
 it('has the bonus of command', () => {

@@ -4,6 +4,7 @@
 import type { Point } from '../../map/types.ts';
 import { bearing, commandOf, distanceBetween, isPlaced, profileOf, type Placed } from '../field.ts';
 import { leastDisorder } from '../fire.ts';
+import { turnsOf } from '../objectives.ts';
 import { MAX_DISORDER, type Action, type BattleView, type Order } from '../types.ts';
 import { withLuck } from './choose.ts';
 import { seenFrom, threatsTo } from './places.ts';
@@ -19,7 +20,7 @@ const ownUnits = (view: BattleView) => view.units.filter(isPlaced).filter(({ sid
 
 /** What each enemy could take from the side in its next turn from where it is, if there is one. */
 function dangersOf({ view, rules, weights, ...mind }: Mind, enemies: readonly Placed[]): ReadonlyMap<string, number> | undefined {
-  if (!weights.plan?.danger || view.playerTurn >= 2 * rules.values.turns) return undefined;
+  if (!weights.plan?.danger || view.playerTurn >= 2 * turnsOf(view, rules)) return undefined;
   const units = ownUnits(view);
   return new Map(enemies.map((enemy) => [enemy.id, weights.plan!.danger * Math.max(0, ...units.map((unit) => {
     const turned = { ...rested(enemy), angle: bearing(enemy.at, unit.at) };

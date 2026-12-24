@@ -241,7 +241,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
 
   function accept(next: Battle, from: Battle, isNext: boolean, isByComputer = false) {
     // What has been rolled cannot be undone, and neither can a decision of the other player.
-    const canGoBack = next.dice === from.dice && next.active === from.active && next.phase !== 'finished';
+    const canGoBack = next.dice === from.dice && next.playerTurn === from.playerTurn && next.active === from.active && next.phase !== 'finished';
     setPast(!canGoBack || isByComputer ? [] : from.reaction ? past : [...past, from]);
     clearDraft();
     const news = next.log.slice(from.log.length).map((event) => eventText(event, next, t));
@@ -249,8 +249,9 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     if (next.phase !== phase) news.push(t(`battle.phase.${next.phase}`));
     setAnnouncement(news.join(' '));
     setNews(isByComputer ? news : []);
-    if (next.active !== active || (phase === 'deployment' && isNext)) setSelectedId(undefined);
-    if (next.active !== active || next.phase !== phase) {
+    const isNewTurn = next.active !== active || next.playerTurn !== battle.playerTurn;
+    if (isNewTurn || (phase === 'deployment' && isNext)) setSelectedId(undefined);
+    if (isNewTurn || next.phase !== phase) {
       setAims({});
       setWeapon(undefined);
     }
@@ -798,6 +799,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
                   hasPending: pending.size > 0,
                   onNextUnit: selectNext,
                 } : undefined}
+                hasObjectives={battle.objectives !== undefined}
                 onConcede={isOver || phase === 'initiative' ? undefined : () => setIsConceding(true)}
                 handOver={isOver || computerSide === undefined ? undefined : { isTaken: !isAgainstComputer, onChange: changeHands }}
               />

@@ -16,8 +16,14 @@ interface Size { width: number; height: number }
 
 /** Values of src/data/battle.json. */
 export interface BattleValues {
+  /** Turns of each player, and those that can be chosen. */
   turns: number;
-  /** Differences below this share of the larger force are a draw. */
+  turnOptions: number[];
+  /** Range in inches, and points for each objective: at the start of the command phase, at the end of the turn, and for taking its control from the rival. */
+  objectives: { range: number; command: number; hold: number; contest: number };
+  /** Points for destroying a unit, by its cost. */
+  destroyed: { low: { upTo: number; points: number }; medium: { upTo: number; points: number }; high: { points: number } };
+  /** Differences below this share of the larger force are a draw. Only in battles saved without objectives. */
   drawShare: number;
   cover: Record<Cover, number>;
   /** How near the target an element on the line has to be to give cover. */
@@ -129,7 +135,20 @@ export interface Reaction {
   watchers: Array<{ unit: string; at: Point }>;
 }
 
+/** A place that gives points to the side that controls it. */
+export interface Objective extends Point {
+  id: string;
+}
+
+/** Relative places, for any map: shares of half the front, and of the distance from the middle line to a zone. */
+export interface ObjectiveLayout {
+  id: string;
+  objectives: Array<{ along: number; across: number }>;
+}
+
 export interface BattleResult {
+  /** Points of each side. Battles saved before version 8 have none. */
+  points?: [number, number];
   /** Cost destroyed by each side. */
   destroyed: [number, number];
   winner?: Side;
@@ -144,6 +163,12 @@ export interface Battle {
   /** Side with the initiative: it chooses its zone, deploys first and has the first turn. */
   first: Side;
   active: Side;
+  /** Battles saved before version 8 have none, and are decided by the cost destroyed. */
+  objectives?: Objective[];
+  /** Who controlled each objective when the turn started. */
+  held?: Array<Side | null>;
+  /** Turns of each player. Without them, those of the rules. */
+  turns?: number;
   phase: Phase;
   /** Turns of a player already started, from 1. Both players share a round. */
   playerTurn: number;
@@ -241,6 +266,9 @@ export type BattleEvent =
       saves?: { rolls: number[]; need: number };
     }
   | { type: 'lost'; unit: string }
+  /** `command` and `hold` are for controlling some objectives, `contest` for taking them from the rival, and `destroyed` for a unit. */
+  | { type: 'score'; side: Side; points: number; reason: 'command' | 'hold' | 'contest'; objectives: string[] }
+  | { type: 'score'; side: Side; points: number; reason: 'destroyed'; unit: string }
   | { type: 'end' };
 
 /** Why something cannot be done. The interface has a text for each one. */

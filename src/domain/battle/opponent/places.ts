@@ -6,6 +6,7 @@ import type { Pace } from '../../types.ts';
 import { bearing, commandOf, coverOf, distanceBetween, isGun, isInfantry, profileOf, sightBlocker, type Placed } from '../field.ts';
 import { weaponsOf } from '../fire.ts';
 import type { BattleRules, BattleView } from '../types.ts';
+import { objectiveGain } from './objectives.ts';
 import type { Mind } from './types.ts';
 import { asCombat, choicesOf, enemiesOf, friendsOf, nearestTo, rested, volleyOf } from './worth.ts';
 
@@ -92,6 +93,7 @@ export function placeOf(mind: Mind, view: BattleView, unit: Placed, at: Point, p
   }
   if (commandOf(asCombat(view, there), there, rules)) position += weights.command;
   position -= weights.crowding * friendsOf(view, unit).filter((friend) => distanceBetween(friend.at, at) < CROWD).length;
+  position += weights.objective * objectiveGain(mind, view, unit, at);
   // Infantry pays for running, and everyone will be seen running.
   if (pace === 'dash' && isInfantry(unit, rules)) position -= (weights.organisation * profileOf(unit, rules).cost * rules.values.dashDisorder) / 6;
   return { at, angle, pace, shot, next, threat, position, score: shot + weights.nextShot * next - risk * threat + position };

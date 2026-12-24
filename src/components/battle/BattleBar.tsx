@@ -5,12 +5,14 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Button, IconButton, Paper, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { battleValues } from '../../data/battle';
+import { battleRules } from '../../data/battle';
+import { turnsOf } from '../../domain/battle/objectives';
 import { roundOf } from '../../domain/battle/orders';
 import type { Battle, Side } from '../../domain/battle/types';
 import { sideName } from '../../utils/battleText';
 import PageLink from '../common/PageLink';
 import PhaseSteps from './PhaseSteps';
+import ScoreBoard from './ScoreBoard';
 
 interface Props {
   battle: Battle;
@@ -38,11 +40,12 @@ export default function BattleBar({ battle, isPlayable, hasPending, onNext, onZo
         <Typography variant="h6" component="h2" sx={{ lineHeight: 1.2, ...(isPlayable ? { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } : { overflowWrap: 'anywhere' }) }}>
           {phase === 'initiative'
             ? t('battle.phase.initiative')
-            : [battle.playerTurn > 0 && t('battle.turnOf', { turn: roundOf(battle), total: battleValues.turns }), sideName(battle, active, t)].filter(Boolean).join(' · ')}
+            : [battle.playerTurn > 0 && t('battle.turnOf', { turn: roundOf(battle), total: turnsOf(battle, battleRules) }), sideName(battle, active, t)].filter(Boolean).join(' · ')}
         </Typography>
         {/* One line: the rest is read by pointing at it. */}
         {isPlayable && <Typography variant="body2" color="text.secondary" noWrap title={hint}>{hint}</Typography>}
       </Box>
+      <ScoreBoard battle={battle} />
       <PhaseSteps phase={phase} />
       {computer?.controls}
       {isPlayable && !computer && phase === 'zone' && ([0, 1] as const).map((zone) => (

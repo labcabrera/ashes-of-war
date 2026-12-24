@@ -4,6 +4,7 @@
     "easy": {
       "organisation": 0.3,
       "finish": 0,
+      "objective": 0.6,
       "nextShot": 0.2,
       "threat": 0.1,
       "closer": { "assault": 0.05, "support": 0, "command": 0.01 },
@@ -20,6 +21,7 @@
     "normal": {
       "organisation": 0.3,
       "finish": 0.4,
+      "objective": 1,
       "nextShot": 0.6,
       "threat": 0.7,
       "closer": { "assault": 0.03, "support": 0, "command": 0.01 },

@@ -1,6 +1,9 @@
 {
   "status": "draft",
   "turns": 6,
+  "turnOptions": [3, 4, 5, 6, 8, 10],
+  "objectives": { "range": 6, "command": 10, "hold": 3, "contest": 5 },
+  "destroyed": { "low": { "upTo": 20, "points": 1 }, "medium": { "upTo": 40, "points": 2 }, "high": { "points": 3 } },
   "drawShare": 0.1,
   "cover": { "none": 0, "light": -2, "heavy": -4, "fortified": -6 },
   "coverDistance": 2,

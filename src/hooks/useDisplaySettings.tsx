@@ -17,6 +17,8 @@ interface Settings {
   hasUnitNames: boolean;
   /** Whether the distance of the units in command is drawn. */
   hasCommandAuras: boolean;
+  /** Whether the range of the objectives is drawn. */
+  hasObjectiveRanges: boolean;
   computerSpeed: ComputerSpeed;
 }
 
@@ -25,6 +27,7 @@ interface DisplaySettings extends Settings {
   setBattleView: (view: BattleView) => void;
   setHasUnitNames: (hasUnitNames: boolean) => void;
   setHasCommandAuras: (hasCommandAuras: boolean) => void;
+  setHasObjectiveRanges: (hasObjectiveRanges: boolean) => void;
   setComputerSpeed: (computerSpeed: ComputerSpeed) => void;
 }
 
@@ -35,17 +38,18 @@ const DisplaySettingsContext = createContext<DisplaySettings | undefined>(undefi
 /** Settings of earlier versions, or that cannot be read, give the default ones. */
 function readSettings(): Settings {
   try {
-    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown; hasUnitNames?: unknown; hasCommandAuras?: unknown; computerSpeed?: unknown } | null;
+    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown; hasUnitNames?: unknown; hasCommandAuras?: unknown; hasObjectiveRanges?: unknown; computerSpeed?: unknown } | null;
     return {
       theme: THEME_IDS.find((id) => id === stored?.theme) ?? DEFAULT_THEME,
       battleView: stored?.battleView === 'photos' ? 'photos' : 'symbols',
       hasUnitNames: stored?.hasUnitNames === true,
       hasCommandAuras: stored?.hasCommandAuras === true,
+      hasObjectiveRanges: stored?.hasObjectiveRanges !== false,
       computerSpeed: COMPUTER_SPEEDS.find((speed) => speed === stored?.computerSpeed) ?? 'normal',
     };
   } catch (error) {
     console.warn('[display-settings] Failed to read settings:', error);
-    return { theme: DEFAULT_THEME, battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false, computerSpeed: 'normal' };
+    return { theme: DEFAULT_THEME, battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false, hasObjectiveRanges: true, computerSpeed: 'normal' };
   }
 }
 
@@ -69,6 +73,7 @@ export function DisplaySettingsProvider({ children }: { children: ReactNode }) {
       setBattleView: (battleView) => change({ battleView }),
       setHasUnitNames: (hasUnitNames) => change({ hasUnitNames }),
       setHasCommandAuras: (hasCommandAuras) => change({ hasCommandAuras }),
+      setHasObjectiveRanges: (hasObjectiveRanges) => change({ hasObjectiveRanges }),
       setComputerSpeed: (computerSpeed) => change({ computerSpeed }),
     };
   }, [settings]);

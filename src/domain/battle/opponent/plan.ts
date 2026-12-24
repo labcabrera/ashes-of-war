@@ -5,6 +5,7 @@
 import type { Point } from '../../map/types.ts';
 import type { Pace } from '../../types.ts';
 import { bearing, distanceBetween, type Placed } from '../field.ts';
+import { turnsOf } from '../objectives.ts';
 import { reachOf, REACH_STEP } from '../reach.ts';
 import type { BattleView } from '../types.ts';
 import { averageShot } from './average.ts';
@@ -97,7 +98,7 @@ function answersOf(mind: Mind, view: BattleView, enemy: Placed, most: number): P
 export function planOf(mind: Mind, units: readonly Placed[], risk: number, weights: PlanWeights, placesOf: (unit: Placed) => Place[]): Plan {
   const { view, rules } = mind;
   // At the end there is nothing to fear, or nothing left to prepare.
-  const left = 2 * rules.values.turns - view.playerTurn;
+  const left = 2 * turnsOf(view, rules) - view.playerTurn;
   const [answer, following, position] = [left > 0 ? weights.answer * risk : 0, left > 1 ? weights.next : 0, left > 0 ? weights.position : 0];
   const enemies = enemiesOf(view, units[0]!.side);
   const candidates = units.map((unit) => candidatesOf(placesOf(unit), left > 0 ? risk : 0, weights.places));

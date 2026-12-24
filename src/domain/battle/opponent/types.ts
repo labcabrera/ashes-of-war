@@ -31,6 +31,8 @@ export interface Weights {
   organisation: number;
   /** Share of the cost that is only won by destroying it, and not by its hit points. */
   finish: number;
+  /** Cost that a point of the battle is worth. */
+  objective: number;
   /** What the shots of the next turn count, next to those of this one. */
   nextShot: number;
   /** What the shots that a place receives count. */

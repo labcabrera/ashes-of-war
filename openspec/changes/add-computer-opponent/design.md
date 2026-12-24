@@ -100,8 +100,8 @@ the dice of the battle: so it neither changes the next rolls nor reads them. Bon
 
 ### 7. The hard level plans ahead
 
-> The trial (`plan.ts`) compares plans with averages instead of rolling dice for each one, which was too slow and noisy. It is paused until
-> the new scoring of battles is decided. This section has to be reviewed then.
+> The trial (`plan.ts`) compares plans with averages instead of rolling dice for each one, which was too slow and noisy. It is paused since
+> battles are now won by the points of `score-with-objectives`. This section has to be reviewed then.
 
 It chooses among whole plans for the side, not among orders, at the start of its movement phase:
 
@@ -154,7 +154,7 @@ An attack is saved when it ends, as now. After reloading in the middle, the comp
 ### 11. What is saved
 
 `Force` gets `computer?: { level, isAway? }`. The version goes to 7, and versions 1 to 6 are read without changes. `isAway` says that a person has taken over the side, so that it can be given back with its level. The `plan` of the hard
-level comes with it, in version 8: it only exists during its turn, and taking over the side drops it.
+level comes with it, in version 9: it only exists during its turn, and taking over the side drops it.
 
 `concede` ends the battle for the side that has to decide. During the turn of the computer that would make it concede, so the order gets the side.
 

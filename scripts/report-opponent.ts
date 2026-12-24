@@ -2,8 +2,8 @@
  * Plays battles between two levels of the computer, with equal lists and changing sides, and reports who wins. `still` is a player
  * that shoots well but never moves. A player can also be a JSON file with some weights, which are tried over those of the normal level.
  *
- * Usage: pnpm run report:opponent <player> <player> [battles] [first dice]
- * Weights chosen with some dice have to be confirmed with others.
+ * Usage: pnpm run report:opponent <player> <player> [battles] [first dice] [layout]
+ * Without a layout of src/data/objectives.json, each battle has one, by turns. Weights chosen with some dice have to be confirmed with others.
  */
 import { globSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -14,7 +14,7 @@ import { createMind, decide, decidingSide, simplestOrder, viewOf } from '../src/
 import { opponentSchema } from '../src/domain/battle/opponent/schema.ts';
 import { LEVELS, type Level, type Weights } from '../src/domain/battle/opponent/types.ts';
 import { follows } from '../src/domain/battle/orders.ts';
-import { isRefusal, type Battle, type BattleRules, type BattleView, type Order, type Side } from '../src/domain/battle/types.ts';
+import { isRefusal, type Battle, type BattleRules, type BattleView, type ObjectiveLayout, type Order, type Side } from '../src/domain/battle/types.ts';
 import type { BattleMap } from '../src/domain/map/types.ts';
 import { deriveCatalogue } from '../src/domain/ruleset/derive.ts';
 import type { UnitEntry, WeaponEntry } from '../src/domain/types.ts';
@@ -29,8 +29,8 @@ const LISTS: string[][] = [
   ['united-states-m4-sherman', 'united-states-m4-sherman', 'united-states-57mm-m1', 'united-states-company-headquarters', 'united-states-rifle-squad', 'united-states-rifle-squad', 'united-states-bazooka-team', 'united-states-light-mg-team'],
 ];
 
-interface Job { players: [string, string]; games: number[]; dice: number }
-interface Result { game: number; winner?: 0 | 1; destroyed: number; lost: number; orders: number; refused: number; slowest: number; thinking: number }
+interface Job { players: [string, string]; games: number[]; dice: number; layout?: string }
+interface Result { game: number; points: number; pointsLost: number; winner?: 0 | 1; destroyed: number; lost: number; orders: number; refused: number; slowest: number; thinking: number }
 
 const read = <T>(pattern: string) => globSync(pattern).sort().map((file) => JSON.parse(readFileSync(file, 'utf8')) as T);
 const one = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T;
@@ -44,7 +44,7 @@ function loadRules(): BattleRules {
   };
 }
 
-function playGames({ players, games, dice }: Job): Result[] {
+function playGames({ players, games, dice, layout }: Job): Result[] {
   const rules = loadRules();
   const { status, levels } = opponentSchema.parse(one('src/data/opponent.json'));
   const weightsOf = (player: string): Weights => {
@@ -52,6 +52,7 @@ function playGames({ players, games, dice }: Job): Result[] {
     return levels[player === 'still' ? 'normal' : player as Level];
   };
   const maps = read<Omit<BattleMap, 'name' | 'savedAt'>>('src/data/maps/*.json');
+  const layouts = one<{ layouts: ObjectiveLayout[] }>('src/data/objectives.json').layouts.filter(({ id }) => layout === undefined || id === layout);
   const minds = players.map((player) => createMind(rules, weightsOf(player)));
   const ask = (index: 0 | 1, view: BattleView): Order =>
     (players[index] === 'still' && view.phase === 'movement' && !view.reaction ? { type: 'next' } : decide(view, minds[index]!));
@@ -61,8 +62,8 @@ function playGames({ players, games, dice }: Job): Result[] {
     const pair = Math.floor(game / 2);
     const first = (game % 2) as Side;
     const list = { name: 'List', nodes: LISTS[Math.floor(pair / maps.length) % LISTS.length]!.map((unitId, index) => ({ id: String(index), kind: 'unit' as const, label: '', parentId: null, unitId, quantity: 1 })) };
-    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], dice: dice + pair, rulesetVersion: '' }, rules.units);
-    const result: Result = { game, destroyed: 0, lost: 0, orders: 0, refused: 0, slowest: 0, thinking: 0 };
+    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], layout: layouts[(pair + Math.floor(pair / maps.length)) % layouts.length], dice: dice + pair, rulesetVersion: '' }, rules.units);
+    const result: Result = { game, points: 0, pointsLost: 0, destroyed: 0, lost: 0, orders: 0, refused: 0, slowest: 0, thinking: 0 };
     while (battle.phase !== 'finished') {
       const view = viewOf(battle);
       const start = performance.now();
@@ -79,7 +80,8 @@ function playGames({ players, games, dice }: Job): Result[] {
       }
       battle = next as Battle;
     }
-    const { destroyed, winner } = battle.result!;
+    const { destroyed, winner, points = [0, 0] } = battle.result!;
+    [result.points, result.pointsLost] = first === 0 ? points : [points[1], points[0]];
     result.destroyed = destroyed[first] / battle.forces[0].cost;
     result.lost = destroyed[first === 0 ? 1 : 0] / battle.forces[0].cost;
     if (winner !== undefined) result.winner = winner === first ? 0 : 1;
@@ -88,18 +90,19 @@ function playGames({ players, games, dice }: Job): Result[] {
 }
 
 async function main() {
-  const [a, b, count = '64', firstDice = '1000'] = process.argv.slice(2);
+  const [a, b, count = '64', firstDice = '1000', layout] = process.argv.slice(2);
   const isPlayer = (name?: string): name is string => name !== undefined && (PLAYERS.includes(name) || name.endsWith('.json'));
+  const layoutIds = one<{ layouts: ObjectiveLayout[] }>('src/data/objectives.json').layouts.map(({ id }) => id);
   const [total, dice] = [Number(count), Number(firstDice)];
-  if (!isPlayer(a) || !isPlayer(b) || !Number.isInteger(total) || total < 1 || !Number.isInteger(dice)) {
-    console.error(`Usage: pnpm run report:opponent <player> <player> [battles] [first dice]\nPlayers: ${PLAYERS.join(', ')}, or a JSON file with weights`);
+  if (!isPlayer(a) || !isPlayer(b) || !Number.isInteger(total) || total < 1 || !Number.isInteger(dice) || (layout !== undefined && !layoutIds.includes(layout))) {
+    console.error(`Usage: pnpm run report:opponent <player> <player> [battles] [first dice] [layout]\nPlayers: ${PLAYERS.join(', ')}, or a JSON file with weights\nLayouts: ${layoutIds.join(', ')}`);
     process.exit(2);
   }
   // Half of the computer is left free.
   const workers = Math.max(1, Math.min(total, Math.floor(availableParallelism() / 2)));
   const results = (await Promise.all(Array.from({ length: workers }, (_, worker) => new Promise<Result[]>((resolve, reject) => {
     const games = Array.from({ length: total }, (__, game) => game).filter((game) => Math.floor(game / 2) % workers === worker);
-    new Worker(fileURLToPath(import.meta.url), { workerData: { players: [a, b], games, dice } satisfies Job }).on('message', resolve).on('error', reject);
+    new Worker(fileURLToPath(import.meta.url), { workerData: { players: [a, b], games, dice, layout } satisfies Job }).on('message', resolve).on('error', reject);
   })))).flat();
 
   const sum = (value: (result: Result) => number) => results.reduce((all, result) => all + value(result), 0);
@@ -107,6 +110,7 @@ async function main() {
   const percent = (value: number) => `${Math.round(100 * value)} %`;
   console.log(`${a} against ${b}, ${results.length} battles`);
   console.log(`  won ${won(0)}, drawn ${won()}, lost ${won(1)} (${percent(won(0) / Math.max(1, won(0) + won(1)))} of those not drawn)`);
+  console.log(`  scores ${(sum(({ points }) => points) / results.length).toFixed(1)} points and the other ${(sum(({ pointsLost }) => pointsLost) / results.length).toFixed(1)}`);
   console.log(`  destroys ${percent(sum(({ destroyed }) => destroyed) / results.length)} of the enemy and loses ${percent(sum(({ lost }) => lost) / results.length)}`);
   // Battles of a pair only change the sides, so what one side of the map gives is taken out.
   const pairs = Array.from({ length: Math.floor(total / 2) }, (_, pair) => results.filter(({ game }) => Math.floor(game / 2) === pair));

@@ -5,6 +5,7 @@ import type { Point } from '../map/types.ts';
 import { chanceOf, diceFrom, diceRolled, RollNeeded, type Dice } from './dice.ts';
 import { commandOf, distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
 import { firingProblem, fullHitPoints, isOut, leastDisorder, planShot, resolveShot, type Aim, weaponsOf } from './fire.ts';
+import { controlOf, lossPoints, pointsOf, turnsOf } from './objectives.ts';
 import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
 import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type BattleView, type Order, type Refusal, type Side } from './types.ts';
 
@@ -17,13 +18,15 @@ export const roundOf = ({ playerTurn }: Pick<Battle, 'playerTurn'>) => Math.ceil
 const draftOf = (battle: Battle): Battle => ({ ...battle, units: battle.units.map((unit) => ({ ...unit })), log: [...battle.log] });
 const unitIn = (battle: Battle, id: string) => battle.units.find((unit) => unit.id === id);
 
-/** Costs destroyed by each side, and who wins with them. */
+/** Points and cost destroyed by each side, and who wins with the points. Battles saved without objectives are decided by the cost. */
 export function resultOf(battle: BattleView, rules: BattleRules, conceded?: Side): BattleResult {
   const lostBy = (side: Side) => battle.units
     .filter((unit) => unit.side === side && (unit.status === 'destroyed' || unit.status === 'fled'))
     .reduce((total, unit) => total + profileOf(unit, rules).cost, 0);
   const destroyed: [number, number] = [lostBy(1), lostBy(0)];
-  if (conceded !== undefined) return { destroyed, conceded, winner: enemyOf(conceded) };
+  const points = battle.objectives && pointsOf(battle);
+  if (conceded !== undefined) return { destroyed, ...(points && { points }), conceded, winner: enemyOf(conceded) };
+  if (points) return { destroyed, points, ...(points[0] !== points[1] && { winner: points[0] > points[1] ? 0 : 1 }) };
   const difference = destroyed[0] - destroyed[1];
   const isDraw = Math.abs(difference) < rules.values.drawShare * Math.max(battle.forces[0].cost, battle.forces[1].cost);
   return isDraw || difference === 0 ? { destroyed } : { destroyed, winner: difference > 0 ? 0 : 1 };
@@ -38,11 +41,21 @@ function finish(battle: Battle, rules: BattleRules, conceded?: Side) {
 
 const hasUnits = (battle: Battle, side: Side) => battle.units.some((unit) => unit.side === side && unit.status === 'ready');
 
+/** Points of a side for some of the objectives, by who controls each one. */
+function score(battle: Battle, rules: BattleRules, reason: 'command' | 'hold' | 'contest', doesCount: (control: Side | null, index: number) => boolean) {
+  const objectives = (battle.objectives ?? []).filter((objective, index) => doesCount(controlOf(battle, rules, objective), index)).map(({ id }) => id);
+  if (objectives.length > 0) battle.log.push({ type: 'score', side: battle.active, points: objectives.length * rules.values.objectives[reason], reason, objectives });
+}
+
+/** Without objectives, a side without units ends the battle. With them, the other one goes on scoring. */
+const isDecided = (battle: Battle) => (battle.objectives ? !hasUnits(battle, 0) && !hasUnits(battle, 1) : !hasUnits(battle, 0) || !hasUnits(battle, 1));
+
 /** Its friends nearby will have to check their morale. */
 function remove(battle: Battle, unit: BattleUnit, status: 'destroyed' | 'fled', rules: BattleRules) {
   unit.status = status;
   unit.watching = false;
   if (status === 'destroyed') battle.log.push({ type: 'lost', unit: unit.id });
+  if (battle.objectives) battle.log.push({ type: 'score', side: enemyOf(unit.side), points: lossPoints(unit, rules), reason: 'destroyed', unit: unit.id });
   for (const friend of battle.units) {
     if (friend.side === unit.side && isPlaced(friend) && unit.at && distanceBetween(friend.at, unit.at) <= rules.values.moraleDistance) {
       friend.alarmed = true;
@@ -93,12 +106,14 @@ function recover(battle: Battle, groups: Array<{ unit: BattleUnit; count: number
   }
 }
 
-/** Command phase of a side: morale first, then organisation. */
+/** Command phase of a side: points of its objectives, morale, and organisation. */
 function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
   battle.active = side;
   battle.phase = 'command';
   battle.playerTurn += 1;
   battle.log.push({ type: 'turn', side, turn: roundOf(battle) });
+  battle.held = battle.objectives?.map((objective) => controlOf(battle, rules, objective));
+  score(battle, rules, 'command', (control) => control === side);
   const own = battle.units.filter((unit) => unit.side === side && isPlaced(unit));
   for (const unit of own) {
     unit.previousPace = unit.pace;
@@ -111,7 +126,23 @@ function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
   checkMorale(battle, own, rules, dice);
   const recovering = own.filter((unit) => unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules));
   recover(battle, recovering.map((unit) => ({ unit, count: unit.disorder, command: commandOf(battle, unit, rules) })), rules, dice);
-  if (!hasUnits(battle, side)) finish(battle, rules);
+  if (isDecided(battle)) finish(battle, rules);
+  else if (!hasUnits(battle, side)) endTurn(battle, rules, dice);
+}
+
+/** Points of the end of a turn, and start of the next one. The turns of a side without units are passed over. */
+function endTurn(battle: Battle, rules: BattleRules, dice: Dice) {
+  const { active, held } = battle;
+  score(battle, rules, 'hold', (control) => control === active);
+  score(battle, rules, 'contest', (control, index) => held?.[index] === enemyOf(active) && control !== enemyOf(active));
+  const last = 2 * turnsOf(battle, rules);
+  let side = enemyOf(active);
+  if (battle.playerTurn < last && !hasUnits(battle, side)) {
+    battle.playerTurn += 1;
+    side = active;
+  }
+  if (battle.playerTurn >= last || isDecided(battle)) finish(battle, rules);
+  else startTurn(battle, side, rules, dice);
 }
 
 /** Each side rolls a die, and again if they tie. */
@@ -193,8 +224,7 @@ function next(battle: Battle, rules: BattleRules, dice: Dice): Refusal | undefin
       battle.phase = 'combat';
       return undefined;
     case 'combat':
-      if (battle.playerTurn >= 2 * rules.values.turns) finish(battle, rules);
-      else startTurn(battle, enemyOf(battle.active), rules, dice);
+      endTurn(battle, rules, dice);
       return undefined;
     default:
       return refuse('phase');
@@ -234,7 +264,7 @@ function shoot(battle: Battle, rules: BattleRules, unit: Placed, aim: Aim, dice:
   if (isOut(aim.target, rules)) {
     if (aim.at) aim.target.at = aim.at;
     remove(battle, aim.target, 'destroyed', rules);
-    if (!hasUnits(battle, aim.target.side)) finish(battle, rules);
+    if (isDecided(battle)) finish(battle, rules);
   }
   return undefined;
 }

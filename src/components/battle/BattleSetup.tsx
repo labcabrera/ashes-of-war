@@ -5,15 +5,19 @@ import { Alert, Box, Button, MenuItem, Paper, Stack, TextField, Typography } fro
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
+import { battleValues } from '../../data/battle';
 import { ruleset, unitsById } from '../../data/catalogue';
 import { presetMaps } from '../../data/maps';
+import { objectiveLayouts } from '../../data/objectives';
 import type { Army } from '../../domain/army/types';
 import { createBattle, muster } from '../../domain/battle/force';
 import { LEVELS, type Level } from '../../domain/battle/opponent/types';
+import { placeLayout } from '../../domain/battle/objectives';
 import type { Battle, Side } from '../../domain/battle/types';
 import type { BattleMap } from '../../domain/map/types';
 import PageLink from '../common/PageLink';
 import MapDrawing from '../maps/MapDrawing';
+import ObjectiveMarks from './ObjectiveMarks';
 
 /** Above this difference of points, the preparation warns. */
 const EVEN_SHARE = 0.1;
@@ -31,6 +35,8 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
     [maps, t],
   );
   const [mapId, setMapId] = useState(presetMaps[0]!.id);
+  const [layoutId, setLayoutId] = useState(objectiveLayouts[0]!.id);
+  const [turns, setTurns] = useState(battleValues.turns);
   /** The computer plays one side at most. */
   const [computer, setComputer] = useState<{ side: Side; level: Level }>();
   const [armyIds, setArmyIds] = useState<[string, string]>(['', '']);
@@ -44,6 +50,7 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
   }
 
   const map = allMaps.find(({ id }) => id === mapId) ?? allMaps[0]!;
+  const layout = objectiveLayouts.find(({ id }) => id === layoutId) ?? objectiveLayouts[0]!;
   const chosen = armyIds.map((armyId) => armies.find(({ id }) => id === armyId));
   const musters = chosen.map((army) => army && muster(army, unitsById));
   const [costA = 0, costB = 0] = musters.map((force) => force?.cost);
@@ -57,6 +64,8 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
     onStart(createBattle({
       id: uuidv4(),
       map,
+      layout,
+      turns,
       armies: chosen as [Army, Army],
       computers: [levelOf(0), levelOf(1)],
       dice: seed,
@@ -70,6 +79,14 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
         <TextField select label={t('battle.setup.map')} value={map.id} onChange={(event) => setMapId(event.target.value)}>
           {allMaps.map(({ id, name }) => <MenuItem key={id} value={id}>{name}</MenuItem>)}
         </TextField>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
+          <TextField select label={t('battle.setup.layout')} value={layout.id} onChange={(event) => setLayoutId(event.target.value)}>
+            {objectiveLayouts.map(({ id }) => <MenuItem key={id} value={id}>{t(`battle.objectives.layouts.${id}`)}</MenuItem>)}
+          </TextField>
+          <TextField select label={t('battle.setup.turns')} value={turns} onChange={(event) => setTurns(Number(event.target.value))}>
+            {battleValues.turnOptions.map((count) => <MenuItem key={count} value={count}>{t('battle.setup.turnsOption', { count })}</MenuItem>)}
+          </TextField>
+        </Box>
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2 }}>
           {([0, 1] as const).map((side) => {
             const force = musters[side];
@@ -125,7 +142,9 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
         </Box>
       </Stack>
       <Box sx={{ alignSelf: 'start', bgcolor: 'background.default', p: 1, '& svg': { display: 'block', width: '100%', height: 'auto' } }}>
-        <MapDrawing map={map} zoneNames={['1', '2']} />
+        <MapDrawing map={map} zoneNames={['1', '2']}>
+          <ObjectiveMarks objectives={placeLayout(layout, map)} table={map} hasRange />
+        </MapDrawing>
       </Box>
     </Paper>
   );

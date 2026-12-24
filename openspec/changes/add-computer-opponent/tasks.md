@@ -24,8 +24,8 @@ Each group leaves the application working. The computer can be chosen on the scr
 
 ## 4. Hard level
 
-- [ ] 4.1 Trial: plans, `imagine` and quick answer of the enemy, against the normal level in 200 battles or more. Review with the owner if it does not win 60 % in time. *Paused: the preliminary planner is in `plan.ts`, without a result, until the new scoring of battles is decided*
-- [ ] 4.2 Following the plan, saved in version 8, and making another one when it fails
+- [ ] 4.1 Trial: plans, `imagine` and quick answer of the enemy, against the normal level in 200 battles or more. Review with the owner if it does not win 60 % in time. *Paused: the preliminary planner is in `plan.ts`, without a result, and has to be adapted to the objectives of `score-with-objectives`*
+- [ ] 4.2 Following the plan, saved in version 9, and making another one when it fails
 - [ ] 4.3 Deployment with plans
 - [ ] 4.4 Scenes of the specification, and the same plan for the same battle
 

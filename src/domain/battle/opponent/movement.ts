@@ -4,6 +4,7 @@
 import type { Point } from '../../map/types.ts';
 import { PACES } from '../../types.ts';
 import { bearing, distanceBetween, isInfantry, isPlaced, paceProblem, planMove, turnBetween, type Placed } from '../field.ts';
+import { pointsOf } from '../objectives.ts';
 import { reachOf, REACH_STEP, type Reach } from '../reach.ts';
 import { isRefusal, type BattleView, type Order, type Side } from '../types.ts';
 import { withLuck } from './choose.ts';
@@ -95,7 +96,7 @@ function optionsOf(mind: Mind, view: BattleView, unit: Placed): Option[] {
 
 /** Everything that the places of a unit depend on. Where its friends look does not count, since they turn at the end. */
 const situationOf = (view: BattleView, unit: Placed) =>
-  JSON.stringify([unit.id, view.playerTurn, view.units.map((other) => ({ ...other, angle: other.side === unit.side ? 0 : other.angle }))]);
+  JSON.stringify([unit.id, view.playerTurn, view.held, view.objectives && pointsOf(view), view.units.map((other) => ({ ...other, angle: other.side === unit.side ? 0 : other.angle }))]);
 
 function moveOf(mind: Mind, unit: Placed): Order | undefined {
   const { view, rules, places } = mind;
@@ -143,7 +144,7 @@ function plannedMove(mind: Mind, unit: Placed, { places }: Plan): Order | undefi
 export function movementOrder(mind: Mind): Order {
   const { view, rules } = mind;
   const sequence = sequenceOf(mind, view.active);
-  if (enemiesOf(view, view.active).length === 0) return { type: 'next' };
+  if (enemiesOf(view, view.active).length === 0 && !view.objectives) return { type: 'next' };
   const plan = mind.weights.plan && currentPlan(mind, sequence);
   const last = sequence.findIndex(({ id }) => id === lastMoved(view));
   for (const unit of sequence.slice(last + 1)) {

@@ -10,7 +10,8 @@ import BattleSetup from '../components/battle/BattleSetup';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import PageHeading from '../components/common/PageHeading';
 import PageLink from '../components/common/PageLink';
-import { battleValues } from '../data/battle';
+import { battleRules } from '../data/battle';
+import { pointsOf, turnsOf } from '../domain/battle/objectives';
 import { computerOf, computerSideOf } from '../domain/battle/players';
 import { roundOf } from '../domain/battle/orders';
 import type { Battle } from '../domain/battle/types';
@@ -31,7 +32,7 @@ export default function BattlesPage() {
   const stateOf = (battle: Battle) => {
     const phase = t(`battle.phase.${battle.phase}`);
     const isPlaying = battle.playerTurn > 0 && battle.phase !== 'finished';
-    return isPlaying ? `${t('battle.turnOf', { turn: roundOf(battle), total: battleValues.turns })}, ${phase.toLowerCase()}` : phase;
+    return isPlaying ? `${t('battle.turnOf', { turn: roundOf(battle), total: turnsOf(battle, battleRules) })}, ${phase.toLowerCase()}` : phase;
   };
   const opponentOf = (battle: Battle) => {
     const side = computerSideOf(battle);
@@ -53,7 +54,7 @@ export default function BattlesPage() {
             <Box sx={{ flex: '1 1 260px', minWidth: 0 }}>
               <Typography variant="h5" component="h3" sx={{ overflowWrap: 'anywhere' }}>{nameOf(battle)}</Typography>
               <Typography variant="body2" color="text.secondary">
-                {[battle.map.name, opponentOf(battle), stateOf(battle), new Date(battle.savedAt).toLocaleDateString(i18n.resolvedLanguage)].filter(Boolean).join(' · ')}
+                {[battle.map.name, opponentOf(battle), stateOf(battle), battle.objectives && battle.playerTurn > 0 && t('battle.score.open', { a: pointsOf(battle)[0], b: pointsOf(battle)[1] }), new Date(battle.savedAt).toLocaleDateString(i18n.resolvedLanguage)].filter(Boolean).join(' · ')}
               </Typography>
             </Box>
             <Button variant="outlined" component={PageLink} to={`/battles/${battle.id}`}>

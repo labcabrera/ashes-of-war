@@ -11,6 +11,7 @@ import KeyboardIcon from '@mui/icons-material/KeyboardOutlined';
 import PhotoIcon from '@mui/icons-material/PhotoOutlined';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
 import SmartToyIcon from '@mui/icons-material/SmartToyOutlined';
+import TourIcon from '@mui/icons-material/TourOutlined';
 import UndoIcon from '@mui/icons-material/Undo';
 import WifiTetheringIcon from '@mui/icons-material/WifiTethering';
 import { Box, Divider, IconButton, Paper } from '@mui/material';
@@ -32,14 +33,15 @@ interface Props {
   onDrawer: (drawer?: Drawer) => void;
   /** Without them, the battle is only looked at. */
   play?: { canUndo: boolean; onUndo: () => void; hasPending: boolean; onNextUnit: () => void };
+  hasObjectives: boolean;
   onConcede?: () => void;
   /** Takes over the side of the computer, or gives it back. */
   handOver?: { isTaken: boolean; onChange: () => void };
 }
 
-export default function TableTools({ zoom, camera, drawer, onDrawer, play, onConcede, handOver }: Props) {
+export default function TableTools({ zoom, camera, drawer, onDrawer, play, hasObjectives, onConcede, handOver }: Props) {
   const { t } = useTranslation();
-  const { battleView, setBattleView, hasUnitNames, setHasUnitNames, hasCommandAuras, setHasCommandAuras } = useDisplaySettings();
+  const { battleView, setBattleView, hasUnitNames, setHasUnitNames, hasCommandAuras, setHasCommandAuras, hasObjectiveRanges, setHasObjectiveRanges } = useDisplaySettings();
   const button = (label: string, icon: ReactNode, act: () => void, isDisabled = false) => (
     <IconButton aria-label={label} title={label} disabled={isDisabled} onClick={act}>{icon}</IconButton>
   );
@@ -72,6 +74,7 @@ export default function TableTools({ zoom, camera, drawer, onDrawer, play, onCon
       {button(t(isPhotos ? 'battle.unitView.symbols' : 'battle.unitView.photos'), isPhotos ? <CropLandscapeIcon /> : <PhotoIcon />, () => setBattleView(isPhotos ? 'symbols' : 'photos'))}
       {toggle(t('battle.unitView.names'), <LabelIcon />, hasUnitNames, setHasUnitNames)}
       {toggle(t('battle.unitView.auras'), <WifiTetheringIcon />, hasCommandAuras, setHasCommandAuras)}
+      {hasObjectives && toggle(t('battle.unitView.ranges'), <TourIcon />, hasObjectiveRanges, setHasObjectiveRanges)}
       <Divider sx={{ my: 0.25 }} />
       {opener('units', t('battle.units.title'), <FormatListBulletedIcon />)}
       {opener('log', t('battle.log.title'), <HistoryIcon />)}

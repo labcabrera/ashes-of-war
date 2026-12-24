@@ -92,6 +92,7 @@ interface only sends orders and draws the result. This gives undo, saving after 
 | Module | Answers |
 | --- | --- |
 | `orders.ts` | What each order does, phases, turns and result |
+| `objectives.ts` | Places of the objectives on a map, who controls them, and points |
 | `force.ts` | Who takes part, and the deployment |
 | `field.ts` | Movement, sight, cover, sides and command |
 | `reach.ts` | Where a unit can go, and the way there |
@@ -111,7 +112,8 @@ flowchart LR
 ```
 
 A unit on watch can interrupt the movement or the combat of the enemy. The battle then has a `reaction`, and only accepts
-`react` or `pass` from the other side until it is resolved. A battle also ends when a side has no units left or concedes.
+`react` or `pass` from the other side until it is resolved. A battle ends after the turns chosen in its preparation,
+or when a side concedes or neither has units. If only one has units, it goes on playing its turns to score.
 
 ### Dice
 

@@ -1,0 +1,12 @@
+{
+  "status": "draft",
+  "layouts": [
+    { "id": "line", "objectives": [{ "along": -0.6, "across": 0 }, { "along": 0, "across": 0 }, { "along": 0.6, "across": 0 }] },
+    { "id": "centre", "objectives": [{ "along": 0, "across": 0 }] },
+    { "id": "diagonal", "objectives": [{ "along": -0.6, "across": -0.67 }, { "along": 0, "across": 0 }, { "along": 0.6, "across": 0.67 }] },
+    {
+      "id": "sectors",
+      "objectives": [{ "along": -0.45, "across": -0.67 }, { "along": 0.45, "across": -0.67 }, { "along": -0.45, "across": 0.67 }, { "along": 0.45, "across": 0.67 }]
+    }
+  ]
+}

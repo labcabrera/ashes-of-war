@@ -5,6 +5,7 @@ import { COVERS, type Point } from '../../map/types.ts';
 import { bearing, distanceBetween, groundAt, isGun, isInfantry, isPlaced, isRaised, placeProblem, profileOf, sightBlocker, type Placed } from '../field.ts';
 import { frontOf, isWaiting } from '../force.ts';
 import type { BattleUnit, Order, Side } from '../types.ts';
+import { objectiveGain } from './objectives.ts';
 import { placeOf, roleOf } from './places.ts';
 import { riskOf } from './posture.ts';
 import type { Mind } from './types.ts';
@@ -103,7 +104,7 @@ export function deploymentOrder(mind: Mind): Order {
         // Spread along the zone.
         - friends.filter((friend) => distanceBetween(friend.at, at) < 6).length * 0.3;
       const faced = isSeen ? placeOf(mind, view, there, at, undefined, risk) : undefined;
-      return { at, gain: alone + (faced?.score ?? 0) + guessAt(mind, there, risk), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
+      return { at, gain: alone + (faced?.score ?? mind.weights.objective * objectiveGain(mind, view, there, at)) + guessAt(mind, there, risk), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
     })
     .sort((a, b) => b.gain - a.gain);
   const least = Math.min(...options.map(({ gain }) => gain));

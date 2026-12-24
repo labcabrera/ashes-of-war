@@ -31,10 +31,10 @@ it('saves a battle whole, so that it goes on with the same rolls', () => {
   const again = { ...shoot, unit: '0-2', weapon: 1, profile: 'support', target: '1-2' };
   expect(play(read, again).log).toEqual(play(play(battle, shoot), again).log);
   act(() => result.current.deleteBattle(battle.id));
-  expect(stored()).toEqual({ _version: 7, battles: [] });
+  expect(stored()).toEqual({ _version: 8, battles: [] });
 });
 
-it.each([1, 2, 3, 4, 5, 6])('reads the battles of version %i as they are', (_version) => {
+it.each([1, 2, 3, 4, 5, 6, 7])('reads the battles of version %i as they are', (_version) => {
   const check = { type: 'check', target: '1-2', rolls: [1, 4], suppression: -2, need: 3, disorder: 2, casualties: 1 };
   const old = JSON.parse(JSON.stringify({ ...battle, log: [check] }));
   localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version, battles: [old] }));
@@ -43,7 +43,7 @@ it.each([1, 2, 3, 4, 5, 6])('reads the battles of version %i as they are', (_ver
   expect(result.current.battles).toEqual([old]);
   const saved = { ...old, log: [{ ...check, saves: { rolls: [3], need: 3 } }] };
   act(() => result.current.saveBattle(saved));
-  expect(stored()).toMatchObject({ _version: 7, battles: [{ log: saved.log }] });
+  expect(stored()).toMatchObject({ _version: 8, battles: [{ log: saved.log }] });
   expect(open().current.battles[0]!.log).toEqual(saved.log);
 });
 
@@ -76,7 +76,7 @@ it('keeps apart the battles that are damaged or have units that no longer exist'
   result.current.downloadUnreadable();
   expect(downloadJson).toHaveBeenCalledWith(expect.any(String), [{ id: 'x' }, JSON.parse(JSON.stringify(gone))]);
   act(() => result.current.discardUnreadable());
-  expect(stored()).toEqual({ _version: 7, battles: [] });
+  expect(stored()).toEqual({ _version: 8, battles: [] });
 });
 
 it('never writes over data of an unknown version', () => {
@@ -122,4 +122,18 @@ it('keeps who plays each side, and gives both to people in the battles from befo
 
   localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version: 6, battles: [battle] }));
   expect(open().current.battles[0]!.forces.some(({ computer }) => computer)).toBe(false);
+});
+
+it('keeps the objectives, the points and the turns', () => {
+  const start: Battle = {
+    ...battle, phase: 'combat', turns: 4, objectives: [{ id: '1', x: battle.units[0]!.at!.x, y: battle.units[0]!.at!.y }, { id: '2', x: 1, y: 1 }], held: [1, null],
+  };
+  const scored = play(start, { type: 'next' });
+  expect(scored.log.some(({ type }) => type === 'score')).toBe(true);
+  const result = open();
+  act(() => result.current.addBattle(scored));
+  expect(open().current.battles[0]).toEqual({ ...JSON.parse(JSON.stringify(scored)), savedAt: expect.any(String) });
+  const ended = play(scored, { type: 'concede' });
+  act(() => result.current.saveBattle(ended));
+  expect(open().current.battles[0]!.result!.points).toEqual(ended.result!.points);
 });

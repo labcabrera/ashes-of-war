@@ -31,11 +31,11 @@ application MUST be able to place one unit, or all the remaining ones, by itself
 - **THEN** the unit returns to where it was and the application says why
 
 ### Requirement: The battle ends with a result
-At the end, the application SHALL show the cost destroyed by each side and who wins. A difference below 10 percent of the larger force is a draw. A player MUST be able to
+At the end, the application SHALL show who wins, the points of each side and the cost that it has destroyed. A player MUST be able to
 concede, after confirming it. Against the computer, it is always the person who concedes.
 
 #### Scenario: Close battle
-- **WHEN** two forces of 500 points end with 180 and 210 points destroyed
+- **WHEN** a battle ends with the same points for both sides
 - **THEN** the result is a draw
 
 #### Scenario: Conceding in the turn of the computer

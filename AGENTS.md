@@ -148,7 +148,12 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `src/domain/battle` resolves a battle without React or data: `follows` (`orders.ts`) takes a battle and an order, and gives the next
   battle or the reason why it is not allowed. It never changes the battle it receives. The screen (`src/components/battle`) only sends
   orders and draws: never put a rule there.
-- `force` has who takes part and the deployment, `field` movement, sight, cover and sides, and `fire` the shots.
+- `force` has who takes part and the deployment, `field` movement, sight, cover and sides, `fire` the shots, and `objectives` the objectives, who controls
+  them and the points.
+- Battles are won by points: objectives, scored by `startTurn` and `endTurn` (`orders.ts`), and destroyed units, by `remove`. The points are the sum of the `score`
+  events: do not save them elsewhere. A side without units does not end the battle, and its turns are passed over (`endTurn`).
+  Battles saved before version 8 have no `objectives`, and are still decided by the cost destroyed.
+- `src/data/objectives.json` has the layouts, in shares of the front and of the distance to the zones (`placeLayout`). They have to be the same after half a turn.
 - Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
   exchanged so that the first one is always that of side A.
 - The facing of infantry is only drawn: it does not change its fire nor the room it takes. Infantry and guns are drawn looking to the top of their box, which turns whole with its arrow, and
@@ -222,7 +227,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   differ in their colours. Use palette names, or `colours`, `slotStyles` and `veil` from `useTheme`, never fixed colours.
   `tests/theme.test.ts` checks that every theme is readable. In all of them red is for actions and what is missing, and
   blue for links, focus and what is mandatory. A colour is never the only sign of a state.
-- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units in battles (`aow:display-settings`), and applies the theme. Tests of
+- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units and the range of the objectives in battles (`aow:display-settings`), and applies the theme. Tests of
   components that read those colours need its `DisplaySettingsProvider`.
 - `GameIcon` (`src/components/symbols`) has the icons of values, resources, sections and modifiers, always beside their name (`IconLabel`). Do not use one of MUI for
   something that it already has. A new part of a roll needs its icon there.

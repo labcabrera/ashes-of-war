@@ -51,10 +51,16 @@ score = shots now + nextShot × shots of the next turn
         − closer × distance to the nearest enemy
         + cover (if nothing threatens it) + command
         − crowding − organisation lost by dashing
+        + objective × points
 ```
 
 The **threat** is what matters most. It is what the three worst enemies that see the place could take from the unit, from where
 they are and turned towards it. In an early prototype, advancing without counting it was worse than not moving at all.
+
+The **points** (`opponent/objectives.ts`) are what the unit adds to the control of the objectives in its range: those of the end of the
+turn, the 10 of the next command phase by the chance of still being there, and the 10 that the rival would score. A second unit makes that
+chance higher, and a fourth one adds little. A share of the best objective that it could reach later is added too, so units advance.
+Shots also count the points of destroying the target, and more if it is on an objective.
 
 The place also decides the facing: guns and tanks without a turret look at their best target, and the rest at their worst threat.
 
@@ -66,7 +72,7 @@ The place also decides the facing: guns and tanks without a turret look at their
 risk = threat weight × (1 + posture × lead × share of the battle already played)
 ```
 
-`lead` goes from −1 to 1. Near the end, the computer takes risks if it is losing and protects what it has if it is winning.
+`lead` goes from −1 to 1, by the difference of points. Near the end, the computer takes risks if it is losing and protects what it has if it is winning.
 
 ## Each phase
 
@@ -97,6 +103,7 @@ It never concedes, adds modifiers or changes the cover of the table: those are f
 | --- | --- | --- | --- |
 | `threat` | 0.1 | 0.7 | How much it avoids enemy fire |
 | `nextShot` | 0.2 | 0.6 | How much it prepares the next turn |
+| `objective` | 0.6 | 1 | Cost that a point of the battle is worth |
 | `finish` | 0 | 0.4 | Preference for finishing targets |
 | `posture` | 0 | 0.5 | How much the result changes its risk |
 | `precision` | 0.25 | 1 | 1 takes the best option. Less takes any that reaches that share of the best one |
@@ -122,7 +129,8 @@ the enemies that could do most harm in their next turn, and `guess` counts the e
 { "plan": { "places": 10, "answers": 8, "answer": 1, "next": 0.6, "danger": 1, "guess": 1, "position": 1 } }
 ```
 
-The trial is **paused without a result**, since the scoring of battles is going to change. It won between 48 % and 59 % of the battles
+The trial is **paused without a result**, since the scoring of battles has changed. Its plans only count the
+objectives unit by unit, not the control that several units win together. It won between 48 % and 59 % of the battles
 that were not drawn, in samples of 96 against the normal level, below the 60 % that was asked for. Those battles were played before
 correcting the deployment (see below) and without `guess`, which has not been measured. Its slowest order took under 4 seconds.
 
@@ -145,21 +153,22 @@ pnpm run report:opponent normal still 32       # against one that shoots but nev
 pnpm run report:opponent weights.json normal   # weights of a file, over those of the normal level
 ```
 
-A fourth argument changes the first dice: weights chosen with some dice have to be confirmed with others. It also gives the difference in
+Each battle takes one layout of objectives, by turns, or the one of the fifth argument. A fourth argument changes the first dice: weights chosen with some dice have to be confirmed with others. It also gives the difference in
 cost with its error, and the results by list and by map.
 
-It plays equal lists on the ready-made maps, changing sides. Results of 24 December 2026, with ruleset 0.9.0:
+It plays equal lists on the ready-made maps, changing sides. Results of 24 December 2026, with ruleset 0.9.0 and objectives:
 
-| Player | Against | Battles | Won / drawn / lost | Won, without draws |
-| --- | --- | --- | --- | --- |
-| Normal | Still | 32 | 23 / 6 / 3 | 88 % |
-| Normal | Easy | 96 | 55 / 12 / 29 | 65 % |
-| Easy | Still | 48 | 24 / 5 / 19 | 56 % |
+| Player | Against | Battles | Won / drawn / lost | Won, without draws | Points |
+| --- | --- | --- | --- | --- | --- |
+| Normal | Still | 16 | 16 / 0 / 0 | 100 % | 135 to 15 |
+| Normal | Easy | 64 | 39 / 0 / 25 | 61 % | 95 to 63 |
+| Normal without `objective` | Normal | 64 | 6 / 1 / 57 | 10 % | 26 to 114 |
+| Normal with `objective` 0.5 | Normal | 64 | 21 / 0 / 43 | 33 % | 71 to 87 |
+| Normal with `objective` 2 | Normal | 64 | 37 / 0 / 27 | 58 % | 90 to 81 |
+| Normal with `objective` 4 | Normal | 64 | 32 / 0 / 32 | 50 % | 90 to 86 |
 
-These battles were played before a correction: during the deployment, the computer did not count any shot. They have to be repeated.
-
-The last row is too close, for so few battles, to say that the easy level plays better than one that never moves. An order took 14 ms on
-average on a desktop computer, and the slowest one half a second.
+With 64 battles the error is of about 6 points of percentage: 1, 2 and 4 cannot be told apart. An order takes about 50 ms on average with
+8 battles at once.
 
 The tests also check that whole battles on every map only have valid orders and end, and some situations with a clear answer: finishing a
 damaged tank, looking for the side of a Tiger I, or not shooting at what cannot be harmed.
@@ -168,7 +177,7 @@ damaged tank, looking for the side of a Tiger I, or not shooting at what cannot 
 
 - It does not coordinate units: a flanking movement only appears if it is good for each unit by itself.
 - It looks no further than its own next shots, and assumes that enemies do not move.
-- Battles have no objectives, so it can be passive when it is winning.
+- It thinks of the objectives unit by unit, and does not plan which ones to give up.
 - The weights are a draft, chosen by playing it against itself and not yet against people.
 
 ## Where to change things

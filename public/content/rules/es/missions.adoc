@@ -5,6 +5,53 @@
 
 WARNING: Borrador en desarrollo.
 
+== Control de objetivos
+
+Es la misión que se juega en el simulador.
+
+Los objetivos se reparten por el mapa de forma simétrica, a la misma distancia de los dos bandos. Gana quien sume más puntos al final de la partida.
+
+=== Quién controla un objetivo
+
+Controla un objetivo el bando que tiene más unidades a 6" o menos de él, midiendo entre centros. Cada unidad cuenta como una, sea cual sea su tipo. Las unidades link:/rules/morale[acobardadas] no cuentan. Con las mismas unidades, no lo controla nadie.
+
+=== Puntos por los objetivos
+
+Cada bando suma puntos solo en su turno, por cada objetivo:
+
+[cols="3,1"]
+|===
+|Situación |Puntos
+
+|Lo controla al empezar su fase de comandancia |10
+|Lo controla al acabar su turno |3
+|Lo controlaba el rival al empezar el turno, y al acabarlo ya no |5
+|===
+
+Los dos últimos se suman: quitarle un objetivo al rival da 8 puntos. Para disputárselo basta con empatar en unidades, que da 5.
+
+Los puntos de la fase de comandancia se cuentan antes de los chequeos de moral.
+
+=== Puntos por unidades destruidas
+
+Al destruir una unidad, el rival suma puntos según su coste. Las que huyen cuentan como destruidas.
+
+[cols="3,1"]
+|===
+|Coste |Puntos
+
+|Hasta 20 |1
+|De 21 a 40 |2
+|Más de 40 |3
+|===
+
+=== Distribuciones
+
+* *Línea:* tres objetivos en la línea central.
+* *Centro:* uno solo, en medio de la mesa.
+* *Diagonal:* uno en el centro y otro cerca de cada bando, en lados opuestos.
+* *Cuatro sectores:* dos cerca de cada bando.
+
 == Aniquilación
 
 Estas misiones estarán centradas en la destrucción mútua de las fuerzas enemigas. Más allá de cualquier consideración estrateǵica, el objetivo de esa misión es eliminar cuantas mas unidades del objetivo mejor y el ganador será aquel que finalizada la partida haya destruido mas unidades del objetivo rival.
@@ -24,9 +71,3 @@ El atacante contará con una ventaja en su capacidad de despliegue.
 En estas misiones el defensor utilizará las reglas de llegada de reservas.
 
 Tipos de mapa: asimétricos.
-
-== Control de objetivos
-
-El objetivo de esta misión es ir controlando los objetivos repartidos por el mapa. Cada turno el control de los objetivos aportará una cantidad de puntos al jugador que los controle. Al finalizar los turnos de juego ganará el jugador que haya acumulado mas puntos.
-
-Tipos de mapa: simétricos.

@@ -137,6 +137,14 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
     }
     case 'lost':
       return t('battle.log.lost', { unit: name(event.unit) });
+    case 'score':
+      return t(`battle.log.score.${event.reason}`, {
+        side: sideName(battle, event.side, t),
+        points: event.points,
+        ...(event.reason === 'destroyed'
+          ? { unit: name(event.unit) }
+          : { objectives: event.objectives.map((number) => t('battle.log.objective', { number })).join(', ') }),
+      });
     case 'end':
       return t('battle.log.end');
   }

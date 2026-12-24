@@ -4,8 +4,10 @@
 import { Box, useTheme } from '@mui/material';
 import { useCallback, useState, type ComponentProps, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { battleRules } from '../../data/battle';
 import type { WeaponAim } from '../../domain/battle/aims';
 import type { Placed, walk } from '../../domain/battle/field';
+import { controlOf } from '../../domain/battle/objectives';
 import type { Reach as ReachArea } from '../../domain/battle/reach';
 import type { Battle, BattleUnit } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
@@ -16,6 +18,7 @@ import MapFrame, { type MapCamera } from '../maps/MapFrame';
 import ZoomFrame, { ZoomButtons } from '../maps/ZoomFrame';
 import BattleUnits from './BattleUnits';
 import CommandAuras from './CommandAuras';
+import ObjectiveMarks from './ObjectiveMarks';
 import Reach from './Reach';
 import TurnHandle, { handleOf } from './TurnHandle';
 import UndoMove from './UndoMove';
@@ -70,7 +73,7 @@ export default function BattleTable({
 }: Props) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
-  const { battleView, hasUnitNames, hasCommandAuras } = useDisplaySettings();
+  const { battleView, hasUnitNames, hasCommandAuras, hasObjectiveRanges } = useDisplaySettings();
   const [zoom, setZoom] = useState(1);
   const { map, phase } = battle;
   const isChoosing = phase === 'initiative' || phase === 'zone';
@@ -91,6 +94,9 @@ export default function BattleTable({
       {...handlers}
       style={{ userSelect: 'none' }}
     >
+      {shown.objectives && (
+        <ObjectiveMarks objectives={shown.objectives} table={map} control={shown.objectives.map((objective) => controlOf(shown, battleRules, objective))} hasRange={hasObjectiveRanges} />
+      )}
       {hasCommandAuras && <CommandAuras battle={shown} />}
       {reach && <Reach reach={reach} />}
       {origin && <circle cx={origin.x} cy={origin.y} r={1.3} fill="none" stroke={colours.muted} strokeWidth={0.2} strokeDasharray="0.5 0.35" pointerEvents="none" />}

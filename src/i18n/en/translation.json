@@ -307,7 +307,10 @@
       "start": "Start the battle",
       "player0": "Who plays side A",
       "player1": "Who plays side B",
-      "person": "A person"
+      "person": "A person",
+      "layout": "Objectives",
+      "turns": "Turns",
+      "turnsOption": "{{count}} turns for each side"
     },
     "side": {
       "0": "Side A",
@@ -327,7 +330,7 @@
     },
     "hint": {
       "deployment": "The sides place their units one by one. Drag one from the available units to your zone, turn it and confirm.",
-      "command": "Morale and recovery have been rolled. The results are in the log.",
+      "command": "The objectives have been scored, and morale and recovery have been rolled. The results are in the log.",
       "movement": "Choose a unit to see where it can go, and drag it there. Units are turned by dragging the handle in front of them.",
       "actions": "A unit that does an action does not shoot this turn.",
       "combat": "Choose a unit. In its weapons, choose one and then its target, and shoot when they are ready.",
@@ -524,14 +527,23 @@
       "end": "End of the battle.",
       "initiative": "Initiative: {{rolls}}. It goes to {{side}}.",
       "zone": "{{side}} chooses its zone.",
-      "coverChosen": "{{cover}} (chosen)"
+      "coverChosen": "{{cover}} (chosen)",
+      "score": {
+        "command": "{{side}} scores {{points}} for controlling when its command starts: {{objectives}}.",
+        "hold": "{{side}} scores {{points}} for controlling when its turn ends: {{objectives}}.",
+        "contest": "{{side}} scores {{points}} for disputing with the rival: {{objectives}}.",
+        "destroyed": "{{side}} scores {{points}} for the loss of {{unit}}."
+      },
+      "objective": "objective {{number}}"
     },
     "result": {
       "winner": "{{side}} wins",
       "draw": "Draw",
       "conceded": "{{side}} has conceded.",
       "destroyed": "{{side}} has destroyed {{points}} of {{total}} points.",
-      "drawRule": "A difference below {{share}}% of the larger force is a draw."
+      "drawRule": "A difference below {{share}}% of the larger force is a draw.",
+      "points": "{{side}} has {{points}} points.",
+      "cost": "{{side}} has destroyed {{points}} of {{total}} of cost."
     },
     "zone": {
       "choose": "Zone {{number}} ({{place}})",
@@ -548,7 +560,8 @@
       "names": "Names of the units",
       "auras": "Command range",
       "symbols": "Show symbols",
-      "photos": "Show photographs"
+      "photos": "Show photographs",
+      "ranges": "Range of the objectives"
     },
     "undoMove": "Undo its movement",
     "undone": "{{unit}} is back where it was.",
@@ -755,6 +768,25 @@
       "failed": "The computer cannot play in this browser.",
       "retry": "Try again",
       "shoots": "The computer shoots: {{shot}}"
+    },
+    "objectives": {
+      "layouts": {
+        "line": "Line: three in the middle",
+        "centre": "Centre: one",
+        "diagonal": "Diagonal: one in the middle and one near each side",
+        "sectors": "Four sectors: two near each side"
+      },
+      "nobody": "nobody",
+      "mark": "Objective {{number}}: {{holder}}"
+    },
+    "score": {
+      "title": "Score",
+      "open": "Score: side A {{a}}, side B {{b}}",
+      "turn": "Turn",
+      "objectives": "Objectives",
+      "destroyed": "Destroyed",
+      "total": "Total",
+      "rules": "For each objective that you control: {{command}} when your command starts and {{hold}} when your turn ends. {{contest}} more if the rival controlled it and no longer does. For each destroyed unit: {{low}} (cost up to {{lowCost}}), {{medium}} (up to {{mediumCost}}) or {{high}}."
     }
   },
   "keywordDialog": {

@@ -6,6 +6,7 @@ import { coverOf, distanceBetween, isPlaced, profileOf, type Placed } from '../f
 import { firingProblem, groundProfiles, isScarce, weaponsOf, type Aim } from '../fire.ts';
 import { MAX_DISORDER, type BattleView, type Cover, type Side } from '../types.ts';
 import { averageShot } from './average.ts';
+import { removalPoints } from './objectives.ts';
 import type { Mind } from './types.ts';
 
 export const enemiesOf = (view: BattleView, side: Side): Placed[] => view.units.filter(isPlaced).filter((unit) => unit.side !== side);
@@ -29,10 +30,10 @@ export const rested = (unit: Placed): Placed => ({ ...unit, pace: undefined, act
 export function worthOf({ rules, weights, memory, dangers }: Mind, view: BattleView, unit: Placed, aim: Aim): number {
   const average = averageShot(view, rules, unit, aim, memory);
   if (!average) return 0;
-  const { organisation, finish } = weights;
+  const { organisation, finish, objective } = weights;
   // Without all its organisation it does not shoot either.
   const stopped = average.destroyed + ((1 - average.destroyed) * average.disorder) / MAX_DISORDER;
-  return (dangers?.get(aim.target.id) ?? 0) * stopped + profileOf(aim.target, rules).cost
+  return (dangers?.get(aim.target.id) ?? 0) * stopped + objective * average.destroyed * removalPoints(view, rules, aim.target) + profileOf(aim.target, rules).cost
     * ((1 - finish) * average.lost + finish * average.destroyed + (organisation * average.disorder) / MAX_DISORDER);
 }
 

@@ -17,6 +17,11 @@ const d6 = z.int().min(2).max(6);
 export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'reviewed' }> = z.strictObject({
   status: z.enum(['draft', 'reviewed']),
   turns: z.int().min(1),
+  turnOptions: z.array(z.int().min(1)).min(1),
+  objectives: z.strictObject({ range: positive, command: count, hold: count, contest: count }),
+  destroyed: z.strictObject({
+    low: z.strictObject({ upTo: positive, points: count }), medium: z.strictObject({ upTo: positive, points: count }), high: z.strictObject({ points: count }),
+  }),
   drawShare: z.number().min(0).max(1),
   cover: z.strictObject({ none: penalty, light: penalty, heavy: penalty, fortified: penalty }),
   coverDistance: positive,
@@ -43,6 +48,12 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   machineGun: z.strictObject({ shots: z.int().min(1), range: positive }),
   wreck: z.strictObject({ movement: z.enum(MOVEMENT_CLASSES), cover: z.enum(COVERS), blocksSight: z.boolean() }),
   sizes: z.strictObject({ infantry: size, vehicle: size }),
+});
+
+const share = z.number().min(-1).max(1);
+export const objectiveLayoutsSchema = z.strictObject({
+  status: z.enum(['draft', 'reviewed']),
+  layouts: z.array(z.strictObject({ id: z.string().min(1), objectives: z.array(z.strictObject({ along: share, across: share })).min(1) })).min(1),
 });
 
 const side = z.union([z.literal(0), z.literal(1)]);
@@ -85,13 +96,16 @@ export const battleSchema: z.ZodType<Battle> = z.object({
   units: z.array(unit),
   first: side,
   active: side,
+  objectives: z.array(point.extend({ id: z.string() })).optional(),
+  held: z.array(side.nullable()).optional(),
+  turns: z.int().min(1).optional(),
   phase: z.enum(PHASES),
   playerTurn: count,
   dice: z.int().min(0),
   deploying: z.string().optional(),
   reaction: z.object({ target: z.string(), watchers: z.array(z.object({ unit: z.string(), at: point })) }).optional(),
   log: z.array(event),
-  result: z.object({ destroyed: z.tuple([z.number(), z.number()]), winner: side.optional(), conceded: side.optional() }).optional(),
+  result: z.object({ points: z.tuple([z.number(), z.number()]).optional(), destroyed: z.tuple([z.number(), z.number()]), winner: side.optional(), conceded: side.optional() }).optional(),
   rulesetVersion: z.string(),
   savedAt: z.string(),
 });

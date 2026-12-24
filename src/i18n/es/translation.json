@@ -307,7 +307,10 @@
       "start": "Empezar la batalla",
       "player0": "Quién juega el bando A",
       "player1": "Quién juega el bando B",
-      "person": "Una persona"
+      "person": "Una persona",
+      "layout": "Objetivos",
+      "turns": "Turnos",
+      "turnsOption": "{{count}} turnos por bando"
     },
     "side": {
       "0": "Bando A",
@@ -327,7 +330,7 @@
     },
     "hint": {
       "deployment": "Los bandos colocan sus unidades de una en una. Arrastra una desde las unidades disponibles hasta tu zona, gírala y confirma.",
-      "command": "Ya se han tirado la moral y la recuperación. Los resultados están en el registro.",
+      "command": "Ya se han sumado los puntos de los objetivos y tirado la moral y la recuperación. Los resultados están en el registro.",
       "movement": "Elige una unidad para ver hasta dónde puede ir y arrástrala. Las unidades se encaran arrastrando el tirador que tienen delante.",
       "actions": "Una unidad que hace una acción no dispara este turno.",
       "combat": "Elige una unidad. Entre sus armas, elige una y después su objetivo, y dispara cuando estén listas.",
@@ -524,14 +527,23 @@
       "end": "Fin de la batalla.",
       "initiative": "Iniciativa: {{rolls}}. La tiene el {{side}}.",
       "zone": "El {{side}} elige su zona.",
-      "coverChosen": "{{cover}} (elegida)"
+      "coverChosen": "{{cover}} (elegida)",
+      "score": {
+        "command": "El {{side}} suma {{points}} por controlar al empezar su mando: {{objectives}}.",
+        "hold": "El {{side}} suma {{points}} por controlar al acabar su turno: {{objectives}}.",
+        "contest": "El {{side}} suma {{points}} por disputar al rival: {{objectives}}.",
+        "destroyed": "El {{side}} suma {{points}} por la pérdida de {{unit}}."
+      },
+      "objective": "objetivo {{number}}"
     },
     "result": {
       "winner": "Gana el {{side}}",
       "draw": "Empate",
       "conceded": "El {{side}} se ha rendido.",
       "destroyed": "El {{side}} ha destruido {{points}} de {{total}} puntos.",
-      "drawRule": "Una diferencia menor del {{share}} % de la fuerza más grande es un empate."
+      "drawRule": "Una diferencia menor del {{share}} % de la fuerza más grande es un empate.",
+      "points": "El {{side}} tiene {{points}} puntos.",
+      "cost": "El {{side}} ha destruido {{points}} de {{total}} de coste."
     },
     "zone": {
       "choose": "Zona {{number}} ({{place}})",
@@ -548,7 +560,8 @@
       "names": "Nombres de las unidades",
       "auras": "Alcance de mando",
       "symbols": "Ver iconos",
-      "photos": "Ver imágenes"
+      "photos": "Ver imágenes",
+      "ranges": "Alcance de los objetivos"
     },
     "undoMove": "Deshacer su movimiento",
     "undone": "{{unit}} vuelve a donde estaba.",
@@ -755,6 +768,25 @@
       "failed": "El ordenador no puede jugar en este navegador.",
       "retry": "Reintentar",
       "shoots": "El ordenador dispara: {{shot}}"
+    },
+    "objectives": {
+      "layouts": {
+        "line": "Línea: tres en el centro",
+        "centre": "Centro: uno",
+        "diagonal": "Diagonal: uno en el centro y uno cerca de cada bando",
+        "sectors": "Cuatro sectores: dos cerca de cada bando"
+      },
+      "nobody": "nadie",
+      "mark": "Objetivo {{number}}: {{holder}}"
+    },
+    "score": {
+      "title": "Puntuación",
+      "open": "Puntuación: bando A {{a}}, bando B {{b}}",
+      "turn": "Turno",
+      "objectives": "Objetivos",
+      "destroyed": "Destruidas",
+      "total": "Total",
+      "rules": "Por cada objetivo que controlas: {{command}} al empezar tu mando y {{hold}} al acabar tu turno. {{contest}} más si lo controlaba el rival y ya no. Por unidad destruida: {{low}} (hasta {{lowCost}} de coste), {{medium}} (hasta {{mediumCost}}) o {{high}}."
     }
   },
   "keywordDialog": {

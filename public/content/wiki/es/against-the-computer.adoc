@@ -9,6 +9,8 @@ Al preparar la batalla, elige quién juega cada bando: una persona o el ordenado
 * *Fácil:* se arriesga mucho y no siempre elige lo mejor.
 * *Normal:* tiene en cuenta el fuego que recibirá, y arriesga más cuando va perdiendo y menos cuando va ganando.
 
+Los dos niveles van a por los objetivos, los mantienen y los disputan.
+
 == Quién tira cada dado
 
 Cada bando tira los suyos, al azar o con dados reales. Los del ordenador se tiran solos.

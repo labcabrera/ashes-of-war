@@ -6,7 +6,8 @@ import type { Army } from '../army/types.ts';
 import type { BattleMap, Point } from '../map/types.ts';
 import type { Unit } from '../types.ts';
 import { bearing, placeProblem, profileOf } from './field.ts';
-import type { Battle, BattleRules, BattleUnit, BattleView, Side } from './types.ts';
+import { placeLayout } from './objectives.ts';
+import type { Battle, BattleRules, BattleUnit, BattleView, ObjectiveLayout, Side } from './types.ts';
 
 export type LeftOutReason = 'aircraft' | 'medic' | 'indirect' | 'unknown';
 
@@ -53,12 +54,15 @@ export interface NewBattle {
   armies: [ArmyOfBattle, ArmyOfBattle];
   /** Level of the computer, for the side that it plays. */
   computers?: readonly [Level | undefined, Level | undefined];
+  /** Layout of the objectives, and turns of each player. */
+  layout?: ObjectiveLayout;
+  turns?: number;
   /** State of the dice. */
   dice: number;
   rulesetVersion: string;
 }
 
-export function createBattle({ armies, computers, ...start }: NewBattle, catalogue: ReadonlyMap<string, Unit>): Battle {
+export function createBattle({ armies, computers, layout, ...start }: NewBattle, catalogue: ReadonlyMap<string, Unit>): Battle {
   const musters = armies.map((army) => muster(army, catalogue)) as [Muster, Muster];
   const units = musters.flatMap(({ units: members }, side) =>
     members.map((unit, index): BattleUnit => {
@@ -91,6 +95,7 @@ export function createBattle({ armies, computers, ...start }: NewBattle, catalog
   };
   const battle: Battle = {
     ...start,
+    ...(layout && { objectives: placeLayout(layout, start.map) }),
     forces: [force(0), force(1)],
     units,
     first: 0,
