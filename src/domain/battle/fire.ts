@@ -4,7 +4,8 @@
 import { penetrationAt } from '../ruleset/penetration.ts';
 import { COVERS, type Point } from '../map/types.ts';
 import type { UnitWeapon, Weapon, WeaponProfile } from '../types.ts';
-import { chanceOf, sum, worthOf, type DieRequest, type Dice, type RollKind, type RollPart } from './dice.ts';
+import { chanceOf, MAX_ROLL, openTotal, sum, worthOf, type DieRequest, type Dice, type RollKind, type RollPart } from './dice.ts';
+import { crewProblem, isFullFire, noteFire, turretProblem } from './crew.ts';
 import {
   bearing, coverOf, distanceBetween, impactOn, isGun, isInfantry, isPlaced, isRaised, profileOf, sightBlocker, turnBetween, type Placed,
 } from './field.ts';
@@ -116,6 +117,8 @@ export interface Aim {
   extras?: readonly Extra[];
   /** Cover of the target that the players choose, instead of that of the table. */
   cover?: Cover;
+  /** The vehicle fires everything this turn. It has to be declared with its first shot. */
+  isFull?: boolean;
 }
 
 export function extraModifier({ aim, raised, exposed, smoke }: BattleValues, extra: Extra): Modifier {
@@ -171,7 +174,7 @@ export const coverChoices = (battle: BattleView, rules: BattleRules, target: Pla
   }));
 
 /** What a shot would be like, or why it is not possible. */
-export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [], cover = coverOf(battle, rules, target, unit.at, at) }: Aim): Shot | Refusal {
+export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [], cover = coverOf(battle, rules, target, unit.at, at), isFull }: Aim): Shot | Refusal {
   const { values } = rules;
   const problem = firingProblem(battle, unit, isWatch);
   if (problem) return problem;
@@ -181,10 +184,14 @@ export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, {
   if (!carried || !weapon || !profile || profile.characteristics?.includes('anti-aircraft')) return { reason: 'profile' };
   if (!isWatch && unit.fired.includes(index)) return { reason: 'fired' };
   if ((unit.jammed[index] ?? 0) >= battle.playerTurn) return { reason: 'jammed' };
+  const crew = isWatch ? undefined : crewProblem(unit, rules, index, isFull);
+  if (crew) return crew;
   const shots = shotsOf(unit, rules, index, profile);
   if (shots === 0) return { reason: 'ammunition' };
   if (!profile.penetration && profileOf(target, rules).armor) return { reason: 'harmless' };
   if (isFixed(unit, rules, carried) && turnBetween(bearing(unit.at, at), unit.angle) > values.frontArc / 2) return { reason: 'arc' };
+  const turret = isWatch ? undefined : turretProblem(unit, rules, index, bearing(unit.at, at));
+  if (turret) return turret;
   const blocker = sightBlocker(battle, rules, unit.at, at);
   if (blocker) return { reason: 'sight', by: blocker };
 
@@ -200,6 +207,7 @@ export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, {
       ['raised', isRaised(battle, unit.at) && !isRaised(battle, at) ? values.raised : 0],
       ['aim', aims ? values.aim : 0],
       ['watch', isWatch ? values.watch : 0],
+      ['fullFire', !isWatch && isFullFire(unit, rules, index, isFull) ? values.fullFire : 0],
     ] as Array<[Modifier['key'], number]>
   ).flatMap(([key, value]) => (value === 0 && key !== 'ballistic' ? [] : [{ key, value }]));
   for (const extra of extrasFor(modifiers, target, rules).filter((option) => extras.includes(option))) {
@@ -208,6 +216,7 @@ export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, {
     if (!modifiers.some(({ key }) => key === added.key)) modifiers.push(added);
   }
   const need = profileOf(target, rules).toHit - sum(modifiers.map(({ value }) => value));
+  if (need > MAX_ROLL) return { reason: 'outOfReach' };
   return { distance, modifiers, need, shots, chance: chanceOf(need) };
 }
 
@@ -377,13 +386,14 @@ export function resolveShot(battle: BattleView, rules: BattleRules, unit: Placed
   const profile = weapon.profiles.find(({ id }) => id === aim.profile)!;
 
   const again = sustainedBy(profile);
-  const die = { unit: unit.id, isOpen: true, goal: profileOf(target, rules).toHit };
-  const rolls = dice.ask({ kind: 'shot', dice: Array.from({ length: shot.shots }, () => ({ ...die, need: shot.need, failsOnOne: true, parts: shot.modifiers })) }).map((roll) => [roll]);
+  const die = { unit: unit.id, goal: profileOf(target, rules).toHit };
+  const rolls = dice.ask({ kind: 'shot', dice: Array.from({ length: shot.shots }, () => ({ ...die, isOpen: true, need: shot.need, failsOnOne: true, parts: shot.modifiers })) }).map((roll) => [roll]);
   // The shot that sustained fire adds is rolled with the sixes.
   if (again !== undefined && rolls[0]![0]! >= again) rolls.push([]);
-  const isUnfinished = (roll: number[]) => roll.length === 0 || roll[roll.length - 1] === 6;
+  // A 6 is rolled again once. The extra shot has its own first die in this step, so its 6 needs one more.
+  const isUnfinished = (roll: number[]) => roll.length === 0 || (roll.length === 1 && roll[0] === 6);
   for (let open = rolls.filter(isUnfinished); open.length > 0; open = open.filter(isUnfinished)) {
-    const values = dice.ask({ kind: 'again', dice: open.map((roll) => ({ ...die, need: shot.need - sum(roll),
+    const values = dice.ask({ kind: 'again', dice: open.map((roll) => ({ ...die, ...(roll.length === 0 && { isOpen: true }), need: shot.need - sum(roll),
       // A six that already hits is only rolled again to know by how much.
       failsOnOne: roll.length === 0 || sum(roll) < shot.need,
       parts: [...shot.modifiers, ...partsOf({ rolled: sum(roll) })],
@@ -391,9 +401,9 @@ export function resolveShot(battle: BattleView, rules: BattleRules, unit: Placed
     open.forEach((roll, index) => roll.push(values[index]!));
   }
   /** A 1 never completes a hit: with a 7, the die after the 6 needs a 2. */
-  const isHit = (roll: number[]) => roll[0] !== 1 && sum(roll[roll.length - 1] === 1 ? roll.slice(0, -1) : roll) >= shot.need;
-  const totals = rolls.filter(isHit).map(sum);
+  const totals = rolls.filter((roll) => roll[0] !== 1 && openTotal(roll) >= shot.need).map(openTotal);
   const key = `${index}:${profile.id}`;
+  if (!aim.isWatch) noteFire(unit, rules, index, bearing(unit.at, at), aim.isFull);
   unit.fired = [...unit.fired, index];
   if (ammunitionOf(profile) !== Infinity) unit.used = { ...unit.used, [key]: (unit.used[key] ?? 0) + shot.shots };
 

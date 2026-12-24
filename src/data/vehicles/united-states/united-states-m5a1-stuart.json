@@ -59,12 +59,18 @@
       {
         "id": "united-states-browning-m1919",
         "count": 1,
-        "type": "hull"
+        "type": "hull",
+        "keywords": [
+          "own-gunner"
+        ]
       },
       {
         "id": "united-states-browning-m1919",
         "count": 1,
-        "type": "turret"
+        "type": "turret",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

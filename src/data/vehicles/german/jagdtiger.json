@@ -55,7 +55,10 @@
       {
         "id": "german-mg-34-42",
         "count": 2,
-        "type": "hull"
+        "type": "hull",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

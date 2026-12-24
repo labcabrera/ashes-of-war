@@ -61,8 +61,19 @@
       },
       {
         "id": "german-mg-34-42",
-        "count": 2,
-        "type": "turret"
+        "count": 1,
+        "type": "turret",
+        "keywords": [
+          "own-gunner"
+        ]
+      },
+      {
+        "id": "german-mg-34-42",
+        "count": 1,
+        "type": "hull",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

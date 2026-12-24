@@ -5,6 +5,7 @@ import type { WeaponProfile } from '../../types.ts';
 import { coverOf, distanceBetween, isPlaced, profileOf, type Placed } from '../field.ts';
 import { firingProblem, groundProfiles, isScarce, weaponsOf, type Aim } from '../fire.ts';
 import { MAX_DISORDER, type BattleView, type Cover, type Side } from '../types.ts';
+import { partOf } from '../crew.ts';
 import { averageShot } from './average.ts';
 import { removalPoints } from './objectives.ts';
 import type { Mind } from './types.ts';
@@ -24,7 +25,7 @@ export function asCombat(view: BattleView, ...changed: Placed[]): BattleView {
 }
 
 /** A unit as it will be in its next turn, if it stays. */
-export const rested = (unit: Placed): Placed => ({ ...unit, pace: undefined, action: undefined, fired: [], watching: false });
+export const rested = (unit: Placed): Placed => ({ ...unit, pace: undefined, action: undefined, fired: [], fire: undefined, turret: undefined, watching: false });
 
 /** Points of cost that a shot takes, or 0 when it cannot be made. */
 export function worthOf({ rules, weights, memory, dangers }: Mind, view: BattleView, unit: Placed, aim: Aim): number {
@@ -42,10 +43,24 @@ export interface Choice {
   profile: string;
   target: Placed;
   worth: number;
+  /** It is one of the shots of a vehicle that fires everything. */
+  isFull?: true;
 }
 
-/** The best way of shooting of each weapon that can still shoot. */
+/** The best way of shooting of each weapon that can still shoot, without what its crew cannot fire in the same turn. */
 export function choicesOf(mind: Mind, view: BattleView, unit: Placed, targets: readonly Placed[], aim: Partial<Aim> = {}): Choice[] {
+  const all = separateChoices(mind, view, unit, targets, aim);
+  if (aim.isWatch) return all;
+  const of = (...parts: Array<ReturnType<typeof partOf>>) => all.filter(({ weapon }) => parts.includes(partOf(unit, mind.rules, weapon)));
+  if (of('main').length === 0 || of('crew').length === 0) return all;
+  const total = (choices: Choice[]) => choices.reduce((sum, { worth }) => sum + worth, 0);
+  const ways = [of('main', 'free'), of('crew', 'free')];
+  if (unit.fired.length === 0) ways.push(separateChoices(mind, view, unit, targets, { ...aim, isFull: true }).map((choice) => ({ ...choice, isFull: true as const })));
+  return ways.reduce((best, way) => (total(way) > total(best) ? way : best));
+}
+
+/** The best way of shooting of each weapon, as if it were the only one. */
+function separateChoices(mind: Mind, view: BattleView, unit: Placed, targets: readonly Placed[], aim: Partial<Aim>): Choice[] {
   if (targets.length === 0 || firingProblem(view, unit, aim.isWatch)) return [];
   const { rules, weights } = mind;
   // The cover is the same for every weapon, and finding it takes the longest.

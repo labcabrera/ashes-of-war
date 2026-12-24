@@ -32,6 +32,7 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   naturalOneDisorder: z.int().min(1),
   casualtyDisorder: count.max(MAX_DISORDER),
   save: z.strictObject({ light: d6, heavy: d6, fortified: d6, explosive: count, closeRange: z.number().min(0) }),
+  fullFire: penalty,
   raised: count,
   aim: count,
   smoke: z.strictObject({ light: penalty, heavy: penalty }),
@@ -86,6 +87,8 @@ const unit = z.object({
   watching: z.boolean(),
   dugIn: z.boolean(),
   fired: z.array(count),
+  fire: z.enum(['main', 'crew', 'full']).optional(),
+  turret: z.object({ end: z.enum(['front', 'rear']), angle: z.number() }).optional(),
   used: z.record(z.string(), count),
   jammed: z.record(z.string(), count),
 });

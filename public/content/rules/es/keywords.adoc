@@ -63,6 +63,13 @@ _Algunas armas pueden presentar problemas de sobrecalentamiento si se disparan a
 
 Al disparar la unidad, si el número de unos en la tirada de impacto es igual o superior a X el arma se considerará sobrecalentada y quedará inoperativa durante el siguiente turno (o hasta que se realice con éxito una maniobra de reparación).
 
+[#own-gunner]
+== Own Gunner
+
+_Armas que atiende un miembro de la tripulación que no participa en el disparo del cañón principal, como la ametralladora del casco._
+
+El vehículo puede disparar esta arma en el mismo turno que su cañón principal sin ningún penalizador. Las armas sin esta palabra clave, como las coaxiales, las dispara el artillero del cañón: usar ambos en el mismo turno da un -2 al impactar a todas las armas del vehículo. Véase link:/rules/shooting[Disparo].
+
 [#radio]
 == Radio
 
@@ -74,6 +81,13 @@ Alguna características del juego como por ejemplo <<artillery-observer,solicita
 == Rare
 
 Estas unidades son extremadamente raras y difíciles de encontrar en el campo de batalla. Representan modelos de vehículos de los que se produjeron pocas unidades como el _Sturmtiger_ o unidades de élite que se emplearon en cantidades limitadas durante la guerra.
+
+[#rear-turret]
+== Rear Turret
+
+_Algunos carros llevan una ametralladora en la parte trasera de la torreta, que apunta hacia el lado contrario que el cañón._
+
+Si en el mismo turno disparan esta arma y otra de la parte delantera de la torreta, sus objetivos tienen que estar en lados opuestos del vehículo, con un ángulo de 135º o más entre ellos. Si dispara sola, la torreta gira y puede apuntar a cualquier lado.
 
 [#reconnaissance]
 == Recon X

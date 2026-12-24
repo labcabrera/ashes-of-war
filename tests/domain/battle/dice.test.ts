@@ -15,10 +15,10 @@ const queue = (...groups: number[][]) => () => groups.shift()!;
 
 describe('dice given by the players', () => {
   it('are asked for group by group, with what each one needs', () => {
-    const { battle, requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [3], [1], [1], [4]));
-    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'again', 'again', 'penetration', 'damage', 'lost']);
+    const { battle, requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [1], [1], [4]));
+    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'again', 'penetration', 'damage', 'lost']);
     expect(requests[1]!.dice[0]!.need).toBe(requests[0]!.dice[0]!.need! - 6);
-    expect(battle.log.find(({ type }) => type === 'shot')).toMatchObject({ rolls: [[6, 6, 3]], hits: 1 });
+    expect(battle.log.find(({ type }) => type === 'shot')).toMatchObject({ rolls: [[6, 6]], hits: 1 });
     expect(battle.log.find(({ type }) => type === 'armour')).toMatchObject({ die: { roll: 1 }, damage: { roll: 1 } });
   });
 
@@ -50,7 +50,7 @@ describe('dice given by the players', () => {
 
   it('explain what is added to them, which always gives what they need', () => {
     const total = (parts: Array<{ value: number }> = []) => sum(parts.map(({ value }) => value));
-    const { requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [3], [1], [1], [4]));
+    const { requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [1], [1], [4]));
     for (const { kind, dice } of requests) {
       for (const { goal, need, parts, bonus, impact } of dice) {
         if (goal !== undefined) expect(goal - total(parts), kind).toBe(need);
@@ -58,7 +58,9 @@ describe('dice given by the players', () => {
         if (impact) expect(parts).toContainEqual({ key: 'excess', value: total(impact) });
       }
     }
-    expect(requests[2]!.dice[0]!.parts).toContainEqual({ key: 'rolled', value: 12 });
+    expect(requests[1]!.dice[0]!.parts).toContainEqual({ key: 'rolled', value: 6 });
+    // The second die is the last one, even with a 6.
+    expect(requests[1]!.dice[0]!.isOpen).toBeUndefined();
 
     // The front of a Tiger stops a machine gun of a T-34 or its gun from far away: the impact says by how much.
     const far = scene('combat', [{ unitId: T34, side: 0, at: { x: 2, y: 24 } }, { unitId: TIGER, side: 1, at: { x: 70, y: 24 } }]);

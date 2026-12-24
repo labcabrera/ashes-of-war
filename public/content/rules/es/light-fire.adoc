@@ -12,7 +12,7 @@ Estas armas indicarán tendrán los siguientes perfiles:
 
 Número de ataques en cada tipo de estancia (por ejemplo una ametralladora podrá disparar ráfagas cortas apuntando o vaciar el cargador en un corto periodo de tiempo con la posibilidad de sobrecalentar el cañon y que tenga que ser cambiado).
 
-_Balistic_: bonificación que se suma a la tirada para impactar. El fuego de apoyo con mucha cadencia tiene valores de 0 o negativos, de modo que contra infantería a cubierto (_to-hit_ 8) solo se acierta con tiradas abiertas: cada 6 se vuelve a tirar y se suma al resultado anterior.
+_Balistic_: bonificación que se suma a la tirada para impactar. El fuego de apoyo con mucha cadencia tiene valores de 0 o negativos, de modo que contra infantería a cubierto (_to-hit_ 8) solo se acierta con tiradas abiertas: un 6 se vuelve a tirar una vez y se suma al resultado.
 
 Modificador por distancia. Este valor estará expresado de la misma forma que en las armas pesadas como 20/30/-1.
 

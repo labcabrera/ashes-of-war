@@ -56,7 +56,10 @@
       {
         "id": "united-states-browning-m2hb",
         "count": 1,
-        "type": "turret"
+        "type": "turret",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

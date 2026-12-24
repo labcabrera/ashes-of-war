@@ -41,6 +41,8 @@ export interface BattleValues {
   casualtyDisorder: number;
   /** Result that avoids a casualty in each cover, how much harder explosives make it, and distance up to which there is none. */
   save: Record<Exclude<Cover, 'none'> | 'explosive' | 'closeRange', number>;
+  /** To hit with every weapon of a vehicle that fires its main gun and those that share its crew. */
+  fullFire: number;
   raised: number;
   aim: number;
   /** Chosen by the players, since the maps have no smoke or dust. */
@@ -118,6 +120,10 @@ export interface BattleUnit {
   dugIn: boolean;
   /** Positions, in the list of weapons of the unit, of those that shot this turn. */
   fired: number[];
+  /** What the crew of a vehicle with a main gun fires this turn, once it is decided. */
+  fire?: 'main' | 'crew' | 'full';
+  /** Where the first weapon of the turret that shot this turn pointed, and the end of the turret where it is. */
+  turret?: { end: 'front' | 'rear'; angle: number };
   /** Shots made with scarce ammunition, by weapon and profile. */
   used: Record<string, number>;
   /** Last player turn in which each weapon cannot shoot, by its position. */
@@ -203,7 +209,7 @@ export type Order =
   | { type: 'move'; unit: string; pace: Pace; path: Point[]; angle?: number }
   | { type: 'turn'; unit: string; angle: number }
   | { type: 'act'; unit: string; action: Action }
-  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string; extras?: Extra[]; cover?: Cover }
+  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string; extras?: Extra[]; cover?: Cover; /** The vehicle fires everything this turn. */ isFull?: boolean }
   | { type: 'react'; unit: string; weapon: number; profile: string; extras?: Extra[]; cover?: Cover }
   | { type: 'pass' }
   | { type: 'next' }
@@ -211,7 +217,7 @@ export type Order =
   | { type: 'concede'; side?: Side };
 
 export interface Modifier {
-  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'open' | 'raised' | 'aim' | 'watch' | 'smoke';
+  key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'open' | 'raised' | 'aim' | 'watch' | 'smoke' | 'fullFire';
   value: number;
   /** Added by the players, and not by the application. */
   isAdded?: boolean;
@@ -282,7 +288,7 @@ export type BattleEvent =
 /** Why something cannot be done. The interface has a text for each one. */
 export const REASONS = [
   'phase', 'side', 'reaction', 'unit', 'moved', 'acted', 'fired', 'shaken', 'disordered', 'immobile', 'dashStart', 'path', 'closer', 'occupied', 'impassable', 'zone',
-  'unplaced', 'deployed', 'mustStay', 'infantryOnly', 'nothingToRecover', 'dashed', 'jammed', 'ammunition', 'arc', 'sight', 'profile', 'harmless', 'notWatching',
+  'unplaced', 'deployed', 'mustStay', 'infantryOnly', 'nothingToRecover', 'dashed', 'jammed', 'ammunition', 'arc', 'sight', 'profile', 'harmless', 'notWatching', 'outOfReach', 'crew', 'turret',
 ] as const;
 export type ReasonKey = (typeof REASONS)[number];
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { presetMaps } from '../../../src/data/maps';
-import { chanceOf, diceFrom, sum } from '../../../src/domain/battle/dice';
+import { chanceOf, diceFrom, openTotal } from '../../../src/domain/battle/dice';
 import { groundAt, type Placed } from '../../../src/domain/battle/field';
 import { countersOf, extrasFor, isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
 import { createBattle } from '../../../src/domain/battle/force';
@@ -37,12 +37,12 @@ describe('dice', () => {
     const dice = diceFrom(3);
     const rolls = Array.from({ length: 60000 }, () => {
       const roll = [dice.roll()];
-      while (roll[roll.length - 1] === 6) roll.push(dice.roll());
+      if (roll[0] === 6) roll.push(dice.roll());
       return roll;
     });
-    expect([6, 7, 8, 13].map((need) => Math.round(chanceOf(need) * 216))).toEqual([36, 30, 30, 5]);
-    for (const need of [-1, 2, 5, 6, 7, 9, 13]) {
-      const share = rolls.filter((roll) => roll[0] !== 1 && sum(roll) - (roll[roll.length - 1] === 1 ? 1 : 0) >= need).length / rolls.length;
+    expect([6, 7, 8, 13].map((need) => Math.round(chanceOf(need) * 216))).toEqual([36, 30, 30, 0]);
+    for (const need of [-1, 2, 5, 6, 7, 9, 12, 13]) {
+      const share = rolls.filter((roll) => roll[0] !== 1 && openTotal(roll) >= need).length / rolls.length;
       expect(Math.abs(share - chanceOf(need)), String(need)).toBeLessThan(0.01);
     }
   });
@@ -281,7 +281,7 @@ describe('infantry in the open and in cover', () => {
   });
 
   it.each([
-    ['light', WOODS, [8, 8, 9], [6, 6, 7]], ['heavy', RUINS, [10, 8, 11], [8, 6, 9]], ['fortified', TRENCH, [12, 10, 13], [10, 8, 11]],
+    ['light', WOODS, [8, 8, 9], [6, 6, 7]], ['heavy', RUINS, [10, 8, 11], [8, 6, 9]], ['fortified', TRENCH, [12, 10, undefined], [10, 8, 11]],
   ])('makes a gun easier to hit than a squad in %s cover', (_, element, squad, gun) => {
     const needs = (unitId: string) => ([[RIFLE, 'support'], [GUN, 'support'], [GUN, 'precision']] as const)
       .map(([weapon, profile]) => need(facing({ unitId }, element), weapon, profile));
@@ -619,7 +619,9 @@ describe('averages of the approved rules', () => {
       for (let game = 0; game < GAMES; game += 1) {
         let battle = scene('combat', [{ unitId: shooter, side: 0, at: at(10) }, { unitId: target, side: 1, at: at(34) }], elements, game * 7919);
         for (const [weapon, profile] of profiles.entries()) {
-          if (battle.phase !== 'finished') battle = play(battle, { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' });
+          const order: Order = { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' };
+          // A rifle cannot hit through the heaviest cover.
+          if (battle.phase !== 'finished' && reasonFor(battle, order) !== 'outOfReach') battle = play(battle, order);
         }
         const squad = unit(battle, '1-1');
         lost[0]! += (6 - squad.hitPoints) / GAMES;

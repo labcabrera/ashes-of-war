@@ -19,11 +19,13 @@ export interface CoverPickerProps {
   chosen?: Cover;
   /** Infantry and crews can avoid casualties. */
   hasSaves: boolean;
+  /** Those with which the shot could not hit. */
+  impossible?: readonly Cover[];
   /** Without it, it is already decided. */
   onChange?: (cover?: Cover) => void;
 }
 
-export default function CoverPicker({ choices, onTable, chosen, hasSaves, onChange }: CoverPickerProps) {
+export default function CoverPicker({ choices, onTable, chosen, hasSaves, impossible = [], onChange }: CoverPickerProps) {
   const { t } = useTranslation();
   const { colours } = useTheme();
   const current = chosen ?? onTable;
@@ -44,8 +46,9 @@ export default function CoverPicker({ choices, onTable, chosen, hasSaves, onChan
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
-    const index = choices.findIndex(({ cover }) => cover === current);
-    const { cover } = choices[(index + step + choices.length) % choices.length]!;
+    const usable = choices.filter(({ cover }) => !impossible.includes(cover));
+    const index = usable.findIndex(({ cover }) => cover === current);
+    const { cover } = usable[(index + step + usable.length) % usable.length]!;
     choose(cover);
     event.currentTarget.querySelector<HTMLElement>(`[data-cover="${cover}"]`)?.focus();
   }
@@ -59,6 +62,7 @@ export default function CoverPicker({ choices, onTable, chosen, hasSaves, onChan
       <Box role="radiogroup" aria-labelledby="cover-title" onKeyDown={handleKey} sx={{ display: 'grid', gap: 0.75, gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))' }}>
         {choices.map(({ cover, modifier, save }) => {
           const isChosen = cover === current;
+          const isImpossible = impossible.includes(cover);
           return (
             <Box
               key={cover}
@@ -66,18 +70,19 @@ export default function CoverPicker({ choices, onTable, chosen, hasSaves, onChan
               type="button"
               role="radio"
               aria-checked={isChosen}
+              disabled={isImpossible}
               tabIndex={isChosen ? 0 : -1}
               data-cover={cover}
               onClick={() => choose(cover)}
               sx={{
-                position: 'relative', display: 'flex', alignItems: 'center', gap: 1, px: 1, py: 0.75, font: 'inherit', textAlign: 'left', cursor: 'pointer', color: 'text.primary',
+                position: 'relative', display: 'flex', alignItems: 'center', gap: 1, px: 1, py: 0.75, font: 'inherit', textAlign: 'left', cursor: isImpossible ? 'default' : 'pointer', color: isImpossible ? 'text.secondary' : 'text.primary',
                 bgcolor: isChosen ? colours.raised : colours.ground, border: `2px solid ${isChosen ? colours.sand : colours.line}`,
               }}
             >
               <GameIcon icon={ICONS[cover]} sx={{ fontSize: 30, color: isChosen ? 'secondary.main' : 'text.secondary' }} />
               <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
                 <Box component="span" sx={{ display: 'block', fontWeight: 700, lineHeight: 1.2 }}>{t(`maps.cover.${cover}`)}</Box>
-                <Typography component="span" variant="body2" sx={{ display: 'block', lineHeight: 1.3 }}>{t('battle.roll.cover.toHit', { value: formatModifier(modifier) })}</Typography>
+                <Typography component="span" variant="body2" sx={{ display: 'block', lineHeight: 1.3 }}>{isImpossible ? t('battle.reason.outOfReach') : t('battle.roll.cover.toHit', { value: formatModifier(modifier) })}</Typography>
                 {hasSaves && (
                   <Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'block', lineHeight: 1.3 }}>
                     {save === undefined ? t('battle.roll.cover.noSave') : t('battle.roll.cover.save', { need: save })}

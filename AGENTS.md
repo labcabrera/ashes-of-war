@@ -76,6 +76,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   Review that diff before accepting it with `pnpm run test:run -u`.
 - After changing the ruleset, or data that changes the cost of published units, raise the ruleset `version`: lists made
   before show a notice.
+- `keywords` of a weapon of a unit are those of its mount (`MOUNT_KEYWORDS`): `own-gunner` for every machine gun of a vehicle with a main gun
+  except the coaxial ones, and `rear-turret`. They have their entry in the rules, as those of the units.
 - `roles` say what a unit can do in a company and never change how it plays; rules go in `keywords`. The list of roles
   is `UNIT_ROLES`. Infantry must have at least one.
 - Infantry needs its real composition in `historical` (`members` may differ from the game) and, except medics, weapons
@@ -163,6 +165,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   `PendingIcon` marks the units that can still do something, with an icon for each phase. `history.ts` takes back the last unit that has moved.
 - `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
   the usual orders.
+- `crew.ts` has what a vehicle with a main gun fires in a turn: the gun with its free weapons (`own-gunner`), the machine guns, or everything with
+  `fullFire`, which `isFull` of the order declares with the first shot. `isFullWith` (`aims.ts`) says if the targets need it. Watch does not use it.
+- Open rolls have two dice at most (`openTotal`, `dice.ts`), and a shot that needs more than `MAX_ROLL` is refused.
 - `reach.ts` finds where a unit can go and the way there, for the zone and for dragging: out of it, `towards` gives the last valid place in that direction. It only looks for paths: `walk` and `planMove`
   decide the movement. If one of them changes what stops or slows a unit, change the search too.
 - On a large screen the battle fills the window (`data-fills-window`, read by `AppLayout`). `BattleGame` keeps the state and sends the orders, `BattleTable` draws,

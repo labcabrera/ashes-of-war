@@ -5,11 +5,11 @@ import type { Unit } from '../types.ts';
 import { battleSchema } from './schema.ts';
 import type { Battle } from './types.ts';
 
-export const BATTLES_SCHEMA_VERSION = 9;
+export const BATTLES_SCHEMA_VERSION = 10;
 /** Version 2 only added the names of the players, version 3 the saves of some checks, version 4 the die of penetration and the hits that destroy,
  * version 5 who helps a unit to recover, version 6 the cover chosen by the players, version 7 the sides of the computer, version 8 the objectives, the points and the turns,
- * and version 9 the organisation that each penetration takes. */
-const READ_VERSIONS: readonly unknown[] = [1, 2, 3, 4, 5, 6, 7, 8, BATTLES_SCHEMA_VERSION];
+ * version 9 the organisation that each penetration takes, and version 10 what a vehicle fires in its turn. */
+const READ_VERSIONS: readonly unknown[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, BATTLES_SCHEMA_VERSION];
 
 export interface BattlesStore {
   _version: typeof BATTLES_SCHEMA_VERSION;

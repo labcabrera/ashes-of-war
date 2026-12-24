@@ -54,7 +54,10 @@
       {
         "id": "united-states-browning-m2hb",
         "count": 1,
-        "type": "hull"
+        "type": "hull",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

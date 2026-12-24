@@ -96,8 +96,8 @@ values in play, so an exception is also paid for.
 
 ### 1. To hit
 
-Each shot is a D6 that needs `to hit − modifiers`. A 1 fails. A 6 is rolled again and added, so a hard shot is unlikely but
-possible: a 7 has a chance of 5/36. What is left over is the **margin**, up to 3.
+Each shot is a D6 that needs `to hit − modifiers`. A 1 fails. A 6 is rolled again once and added, so a hard shot is unlikely but
+possible: a 7 has a chance of 5/36. A 1 after the 6 adds nothing. The most is 12, and a shot that needs 13 is not allowed. What is left over is the **margin**, up to 3.
 
 | Modifier | Value |
 | --- | --- |
@@ -108,6 +108,7 @@ possible: a 7 has a chance of 5/36. What is left over is the **margin**, up to 3
 | Infantry that has dashed | +4. It does not add to the previous one: the higher counts |
 | Organisation lost by who shoots, from 0 to 6 | 0, −1, −1, −2, −2, −3, −3 |
 | Aiming, from higher ground, on watch | +2, +1, −2 |
+| A vehicle that fires its main gun and weapons that share its crew in the same turn | −2 to all of them |
 
 Automatic fire ignores up to 4 points of the cover of infantry and crews.
 
@@ -172,6 +173,22 @@ Hit points and organisation that an intact squad loses in one turn of fire at 24
 | MG 42 team | Rifle squad | 0.76 / 5.18 | 0.02 / 1.76 | 0.01 / 1.64 |
 | Grenadier squad | Rifle squad | 1.15 / 5.56 | 0.04 / 2.24 | 0.01 / 1.97 |
 | Rifle squad | Grenadier squad | 0.50 / 4.24 | 0.01 / 1.27 | 0.00 / 0.94 |
+
+What a tank does in one turn at 24", by what its crew fires (`src/domain/battle/crew.ts`), measured with 4,000 games. No test checks
+them. Before this rule, all the weapons fired without a penalty:
+
+| Shooter and target | Fire | In the open | Light cover | Heavy cover |
+| --- | --- | --- | --- | --- |
+| Tiger I, rifle squad | Main gun and free weapons | 1.77 / 5.95 | 0.06 / 3.12 | 0.03 / 3.06 |
+| | Machine guns | 2.42 / 5.99 | 0.09 / 3.91 | 0.04 / 3.91 |
+| | Everything, −2 | 0.87 / 5.41 | 0.02 / 1.77 | 0.01 / 1.65 |
+| | Everything, with −1 | 1.20 / 5.74 | 0.06 / 3.10 | 0.03 / 2.99 |
+| | Before | 2.73 / 6.00 | 0.12 / 4.08 | 0.06 / 4.03 |
+| M4 Sherman, grenadier squad | Main gun and free weapons | 0.68 / 5.20 | 0.01 / 1.55 | 0.01 / 1.45 |
+| | Machine guns | 0.99 / 5.60 | 0.02 / 1.81 | 0.01 / 1.81 |
+| | Everything, −2 | 0.33 / 4.06 | 0.01 / 1.25 | 0.00 / 1.15 |
+| | Everything, with −1 | 0.73 / 5.20 | 0.02 / 1.66 | 0.01 / 1.56 |
+| | Before | 1.20 / 5.76 | 0.02 / 2.10 | 0.01 / 2.00 |
 
 Mean turns that a PaK 40 lasts under fire at 24", in the open and with its recovery. They are measured, not approved, and no
 test checks them:

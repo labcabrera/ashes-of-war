@@ -24,6 +24,12 @@ Una unidad dispara en la fase de combate. No puede hacerlo si:
 
 Cada arma dispara una vez por turno, con uno solo de sus perfiles. Las armas de una unidad pueden tener objetivos distintos.
 
+Un vehículo con cañón principal elige qué dispara en el turno:
+
+* el cañón y las armas con link:/rules/keywords#own-gunner[Artillero propio], sin penalizador;
+* todas sus ametralladoras sin el cañón, sin penalizador;
+* todas sus armas, con un -2 al impactar en cada una.
+
 El terreno que tapa la visión impide el disparo, salvo el elemento en el que está una de las dos unidades. Los cañones remolcados y las armas del casco solo disparan dentro de su arco frontal de 90º.
 
 == Impactar
@@ -33,7 +39,7 @@ El terreno que tapa la visión impide el disparo, salvo el elemento en el que es
 ====
 
 * Un *1* siempre falla.
-* Un *6* se vuelve a tirar y se suma. Si el dado siguiente es un 1, no sirve para llegar al total.
+* Un *6* se vuelve a tirar una sola vez y se suma. Si el segundo dado es un 1, el total se queda en 6.
 
 === To-hit del objetivo
 
@@ -59,13 +65,14 @@ El terreno que tapa la visión impide el disparo, salvo el elemento en el que es
 |Infantería que se ha movido en _Dash_ |+4
 |Disparo desde una colina a un objetivo que no está en ella |+1
 |Ha apuntado en su turno anterior |+2
+|Un vehículo dispara todas sus armas en el turno |-2
 |===
 
 De los tres que se aplican a la infantería expuesta (+2, +4 y +5), solo cuenta el más alto. Las ráfagas de armas ligeras ignoran hasta 4 puntos de cobertura contra infantería y dotaciones.
 
 === Probabilidad de cada disparo
 
-Resta los modificadores y el _balistic_ al _to-hit_: es lo que tiene que dar el dado.
+Resta los modificadores y el _balistic_ al _to-hit_: es lo que tiene que dar el dado. Un 6 se repite una sola vez y se suma.
 
 [cols="1,1", options="header"]
 |===
@@ -80,6 +87,7 @@ Resta los modificadores y el _balistic_ al _to-hit_: es lo que tiene que dar el 
 |10 |8 %
 |11 |6 %
 |12 |3 %
+|13 o más |Imposible
 |===
 
 == Impactos en infantería y dotaciones

@@ -62,6 +62,10 @@ export const WEAPON_TYPES = ['soft', 'hard', 'artillery', 'anti-aircraft'] as co
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
 export const WEAPON_MOUNTS = ['normal', 'turret', 'coaxial', 'hull'] as const;
+/** Rules of a weapon because of where its vehicle has it. */
+export const MOUNT_KEYWORDS = ['own-gunner', 'rear-turret'] as const;
+export type MountKeyword = (typeof MOUNT_KEYWORDS)[number];
+
 export type UnitWeaponMountType = (typeof WEAPON_MOUNTS)[number];
 
 /** Functions a unit can play in a company. Slots accept units by role; it never changes how a unit plays. */

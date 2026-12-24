@@ -26,6 +26,7 @@ it('has the modifiers to hit', () => {
     'Posición elevada': values.raised,
     Apuntado: values.aim,
     Vigilancia: values.watch,
+    'Fuego de toda la tripulación': values.fullFire,
     'Humo o polvo ligero': values.smoke.light,
     'Humo o polvo intenso': values.smoke.heavy,
   };
@@ -53,6 +54,7 @@ it('has the to-hit of each type and weight', () => {
 
 it('says that a 1 never completes a hit', () => {
   expect(chapter('shooting')).toContain('para llegar a un 7 hace falta un 6 seguido de 2+');
+  expect(chapter('shooting')).toContain('Un impacto que necesita un 13 o más es imposible');
 });
 
 it('has the saves and the automatic fire', () => {

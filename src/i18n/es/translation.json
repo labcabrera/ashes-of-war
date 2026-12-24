@@ -437,7 +437,9 @@
       "modeLater": "El modo de disparo se elige al disparar.",
       "chooseMode": "Elige el modo de disparo",
       "mode": "Perfil del disparo",
-      "modeChance": "{{chance}} % de impactar"
+      "modeChance": "{{chance}} % de impactar",
+      "free": "Gratis con el cañón principal",
+      "full": "Dispara todo: {{modifier}} al impactar con todas sus armas. Sin el cañón principal, o sin las armas que no son gratis, no hay penalizador."
     },
     "facing": {
       "front": "frontal",
@@ -462,7 +464,8 @@
       "raised": "posición elevada",
       "aim": "apuntado",
       "watch": "vigilancia",
-      "smoke": "humo o polvo"
+      "smoke": "humo o polvo",
+      "fullFire": "todo a la vez"
     },
     "reason": {
       "phase": "Eso no se puede hacer en esta fase.",
@@ -493,7 +496,10 @@
       "profile": "Esta arma no puede disparar a objetivos en tierra.",
       "harmless": "No hace nada contra un blindaje.",
       "notWatching": "No está vigilando.",
-      "deployed": "Ya está desplegada."
+      "deployed": "Ya está desplegada.",
+      "outOfReach": "No puede impactar: necesita 13 o más.",
+      "crew": "La tripulación no puede disparar esta arma con lo que ya ha disparado este turno.",
+      "turret": "La torreta apunta a otro lado."
     },
     "log": {
       "title": "Registro",
@@ -585,8 +591,8 @@
         "initiative": "Cada bando tira un dado. El más alto tiene la iniciativa, y un empate se repite.",
         "morale": "Las unidades que han sufrido comprueban su moral.",
         "recover": "Un dado por cada dos puntos de organización perdidos, redondeando hacia arriba.",
-        "shot": "Un dado por disparo. Un 1 siempre falla y un 6 se repite y se suma.",
-        "again": "Los seises se repiten y se suman, con el disparo extra del fuego sostenido. Un 1 falla, salvo que el 6 ya bastara para impactar.",
+        "shot": "Un dado por disparo. Un 1 siempre falla y un 6 se repite una vez y se suma.",
+        "again": "Cada 6 se repite una sola vez y se suma, con el disparo extra del fuego sostenido. Un 1 no suma nada: el total se queda en 6.",
         "reliability": "Un dado por cada 1 del arma. Se encasquilla si fallan demasiados.",
         "suppression": "Un dado por impacto, para mantener la organización.",
         "save": "Un dado por cada baja. Si se consigue, la cobertura la evita, pero no la organización perdida.",
@@ -623,7 +629,7 @@
       "through": "Penetra por {{excess}}",
       "stopped": "No penetra ({{excess}})",
       "part": {
-        "rolled": "seises anteriores",
+        "rolled": "seis anterior",
         "suppression": "supresión",
         "explosive": "alto explosivo",
         "damage": "daño del arma",
@@ -649,7 +655,7 @@
       "close": "Cerrar",
       "nextWeapon": "Siguiente arma",
       "partHelp": {
-        "rolled": "Suma de los seises ya tirados.",
+        "rolled": "El 6 ya tirado.",
         "suppression": "Efecto del arma sobre el objetivo.",
         "explosive": "La metralla llega a quien está a cubierto.",
         "damage": "Depende del calibre del arma.",
@@ -736,7 +742,8 @@
       "raised": "Disparo desde una colina a un objetivo más bajo.",
       "aim": "Quien dispara apuntó en su último turno.",
       "watch": "Disparo apresurado en el turno enemigo.",
-      "smoke": "El humo o el polvo dificultan la visión."
+      "smoke": "El humo o el polvo dificultan la visión.",
+      "fullFire": "El vehículo dispara en este turno el cañón principal y armas que comparten su tripulación."
     },
     "help": "Teclas",
     "lastEvent": "Último suceso",
@@ -1010,7 +1017,9 @@
       "indirect-fire": "Fuego indirecto",
       "reconnaissance": "Reconocimiento",
       "sniper": "Francotirador",
-      "transport": "Transporte"
+      "transport": "Transporte",
+      "own-gunner": "Artillero propio",
+      "rear-turret": "Trasera de torreta"
     },
     "weaponMounts": {
       "normal": "Normal",

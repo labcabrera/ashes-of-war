@@ -7,7 +7,7 @@
 import { z } from 'zod';
 import { calculatedFields } from '../ruleset/calculated.ts';
 import { countInt, d6Target, meta, nonNegative, override, positiveInt, source, text, year } from './common.ts';
-import { ARMOURED_TYPES, RESOURCE_KEYS, TOWED_TYPES, UNIT_ROLES, VEHICLE_TYPES, WEAPON_MOUNTS } from './values.ts';
+import { ARMOURED_TYPES, MOUNT_KEYWORDS, RESOURCE_KEYS, TOWED_TYPES, UNIT_ROLES, VEHICLE_TYPES, WEAPON_MOUNTS } from './values.ts';
 
 /** Longest name that fits over a unit on the table of a battle. */
 export const SHORT_NAME_LENGTH = 14;
@@ -38,6 +38,7 @@ export const unitWeaponSchema = z.strictObject({
   id: text,
   count: positiveInt,
   type: z.enum(WEAPON_MOUNTS),
+  keywords: z.array(z.enum(MOUNT_KEYWORDS)).min(1).optional(),
 });
 
 const game = {

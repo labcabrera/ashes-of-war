@@ -6,7 +6,7 @@ import { Alert, Box, Button, Paper, Stack, Typography, useMediaQuery, useTheme }
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { battleRules as rules } from '../../data/battle';
-import { aimAt, aimsOf, nextShot, type Aims } from '../../domain/battle/aims';
+import { aimAt, aimsOf, isFullWith, nextShot, type Aims } from '../../domain/battle/aims';
 import { coverChoices, effectRolls, extrasFor, isPeople, saveFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
 import { RollNeeded, type DieRequest, type RollRequest } from '../../domain/battle/dice';
 import { lastMove } from '../../domain/battle/history';
@@ -16,7 +16,7 @@ import { simplestOrder, viewOf } from '../../domain/battle/opponent/decide';
 import { enemyOf, followsWith } from '../../domain/battle/orders';
 import { computerOf, computerSideOf, handOver, rollerOf } from '../../domain/battle/players';
 import { isRefusal, type Battle, type BattleUnit, type Cover, type Extra, type Order, type Refusal, type Side } from '../../domain/battle/types';
-import type { Point } from '../../domain/map/types';
+import { COVERS, type Point } from '../../domain/map/types';
 import { useComputer } from '../../hooks/useComputer';
 import { useDisplaySettings } from '../../hooks/useDisplaySettings';
 import { useReach } from '../../hooks/useReach';
@@ -43,6 +43,12 @@ import WeaponList from './WeaponList';
 /** The cover chosen for a target is the same for the rest of the weapons that shoot at it. */
 const withCoverOf = (order: Order, following: Order): Order =>
   (order.type === 'shoot' && following.type === 'shoot' && order.target === following.target ? { ...following, cover: order.cover } : following);
+
+/** The cover chosen for a shot goes on with the next weapon, unless it would leave it without any chance. */
+function followingOrder(battle: Battle, order: Order, following: Order): Order {
+  const covered = withCoverOf(order, following);
+  return isRefusal(followsWith(battle, covered, rules, [])) ? following : covered;
+}
 
 interface Rolling {
   /** The battle before the order. */
@@ -233,7 +239,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
         shooter: shooterId,
         isByComputer,
         results: attackTexts(next.log.slice(from.log.length), next, t),
-        following: following ? { from: next, order: withCoverOf(order, following) } : undefined,
+        following: following ? { from: next, order: followingOrder(next, order, following) } : undefined,
       });
     }
     return true;
@@ -384,27 +390,35 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     if (!firing || !isPlaced(firing) || !target || !isPlaced(target) || !weapon || !profile) return undefined;
     const isFirst = roll !== undefined && done.length === 0 && !isByComputer;
     const at = order.type === 'react' ? from.reaction?.watchers.find(({ unit }) => unit === order.unit)?.at : undefined;
+    const isFull = order.type === 'shoot' && order.isFull;
+    /** The change of an order that leaves the shot without any chance is not made. */
+    const isPossible = (changed: Partial<typeof order>) => !isRefusal(followsWith(from, { ...order, ...changed } as Order, rules, []));
+    const change = (changed: Partial<typeof order>) => {
+      if (isPossible(changed)) carryOut({ from, order: { ...order, ...changed } as Order, done, shooter: shooterId });
+    };
     const shotText = t('battle.roll.shot', { weapon: weapon.name, target: unitName(target), distance: formatDistance(distanceBetween(firing.at, at ?? target.at)) });
     return {
       detail: isByComputer ? t('battle.computer.shoots', { shot: shotText }) : shotText,
       modes: {
         weapon, target, at, from: firing.at, chosen: order.profile,
-        modes: fireModes(from, rules, firing, { weapon: order.weapon, target, at, isWatch: order.type === 'react', extras: order.extras, cover: order.cover }),
-        onChange: isFirst ? (id: string) => void carryOut({ from, order: { ...order, profile: id }, done, shooter: shooterId }) : undefined,
+        modes: fireModes(from, rules, firing, { weapon: order.weapon, target, at, isWatch: order.type === 'react', extras: order.extras, cover: order.cover, isFull }),
+        onChange: isFirst ? (profile: string) => change({ profile }) : undefined,
       },
       cover: {
         choices: coverChoices(from, rules, target, firing.at, weapon, profile, at),
         onTable: coverOf(from, rules, target, firing.at, at),
         chosen: order.cover,
         hasSaves: isPeople(target, rules),
-        onChange: isFirst ? (cover?: Cover) => void carryOut({ from, order: { ...order, cover }, done, shooter: shooterId }) : undefined,
+        impossible: isFirst ? COVERS.filter((cover) => !isPossible({ cover })) : [],
+        onChange: isFirst ? (cover?: Cover) => change({ cover }) : undefined,
       },
       effects: effectRolls(target, profile, rules, saveFor(from, rules, target, firing.at, profile, at, order.cover) !== undefined),
       // The first roll of the attack is the only one that they change.
       extras: isFirst ? {
-        options: extrasFor(roll.request.dice[0]?.parts ?? [], target, rules),
+        options: extrasFor(roll.request.dice[0]?.parts ?? [], target, rules)
+          .filter((extra) => order.extras?.includes(extra) || isPossible({ extras: [...(order.extras ?? []), extra] })),
         chosen: order.extras ?? [],
-        onChange: (extras: Extra[]) => void carryOut({ from, order: { ...order, extras }, done, shooter: shooterId }),
+        onChange: (extras: Extra[]) => change({ extras }),
       } : undefined,
     };
   }
@@ -690,6 +704,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
         <WeaponList
           weapons={weapons}
           chosen={chosen?.index}
+          fullFire={isFullWith(battle, rules, shooter, aims[shooter.id] ?? {}) ? rules.values.fullFire : undefined}
           onChoose={(index) => {
             setProblem(undefined);
             setWeapon(index);
@@ -697,7 +712,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
           onRelease={(index) => setAims({ ...aims, [shooter.id]: { ...aims[shooter.id], [index]: {} } })}
         />
       )}
-      {shooter && chosen && <TargetList battle={battle} unit={shooter} weapon={chosen.index} targetId={chosen.target?.id} onTarget={aim} />}
+      {shooter && chosen && <TargetList battle={battle} unit={shooter} weapon={chosen.index} targetId={chosen.target?.id} isFull={isFullWith(battle, rules, shooter, aims[shooter.id] ?? {}, chosen.index)} onTarget={aim} />}
     </>
   );
   const ready = weapons.filter(({ target: aimed, shot }) => aimed && shot && !isRefusal(shot)).length;

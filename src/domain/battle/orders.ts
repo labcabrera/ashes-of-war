@@ -121,6 +121,8 @@ function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
     unit.action = undefined;
     unit.watching = false;
     unit.fired = [];
+    unit.fire = undefined;
+    unit.turret = undefined;
     unit.failedRecovery = 0;
   }
   checkMorale(battle, own, rules, dice);
@@ -373,7 +375,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     case 'shoot': {
       const target = unitIn(battle, order.target);
       if (!target || !isPlaced(target) || target.side === unit.side) return refuse('unit');
-      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, extras: order.extras, cover: order.cover }, dice);
+      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, extras: order.extras, cover: order.cover, isFull: order.isFull }, dice);
       if (problem) return problem;
       if (!battle.result) alert(battle, rules, unit, [unit.at]);
       return undefined;

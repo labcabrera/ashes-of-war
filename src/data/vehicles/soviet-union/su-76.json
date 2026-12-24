@@ -56,7 +56,10 @@
       {
         "id": "soviet-union-dt",
         "count": 1,
-        "type": "hull"
+        "type": "hull",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "keywords": [

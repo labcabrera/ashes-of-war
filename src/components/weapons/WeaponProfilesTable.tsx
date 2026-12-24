@@ -14,8 +14,9 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import type { UnitWeaponMountType, Weapon } from '../../domain/types';
+import type { UnitWeapon, Weapon } from '../../domain/types';
 import { formatModifier, formatPenetration } from '../../utils/profileFormat';
+import KeywordChips from '../keywords/KeywordChips';
 import { IconLabel } from '../symbols/GameIcon';
 
 interface Props {
@@ -24,14 +25,14 @@ interface Props {
 
 interface AssignedProps {
   /** Weapons of a unit: adds columns with the weapon and how it is mounted. */
-  assignments: Array<{ id: string; count: number; type: UnitWeaponMountType; weapon?: Weapon }>;
+  assignments: Array<UnitWeapon & { weapon?: Weapon }>;
   label: string;
 }
 
 export default function WeaponProfilesTable(props: Props | AssignedProps) {
   const { t } = useTranslation();
   const assigned = 'assignments' in props;
-  const rows = assigned ? props.assignments : [{ id: props.weapon.id, count: 1, type: undefined, weapon: props.weapon }];
+  const rows = assigned ? props.assignments : [{ id: props.weapon.id, count: 1, type: undefined, keywords: undefined, weapon: props.weapon }];
   const profiles = rows.flatMap(({ weapon }) => weapon?.profiles ?? []);
   const show = {
     penetration: profiles.some(({ penetration }) => penetration),
@@ -64,7 +65,7 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.flatMap(({ id, count, type, weapon }) =>
+            {rows.flatMap(({ id, count, type, keywords, weapon }) =>
               weapon ? (
                 weapon.profiles.map((profile, index) => (
                   <TableRow key={`${type}-${id}-${profile.id}`}>
@@ -75,7 +76,8 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
                     )}
                     {assigned && (
                       <TableCell sx={{ minWidth: 120 }}>
-                        {index === 0 && <Chip label={t(`units.weaponMounts.${type}`)} size="small" variant="outlined" />}
+                        {index === 0 && <Chip label={t(`units.weaponMounts.${type}`)} size="small" variant="outlined" sx={{ mb: keywords ? 0.5 : 0 }} />}
+                        {index === 0 && keywords && <KeywordChips keywords={keywords} />}
                       </TableCell>
                     )}
                     <TableCell>{profile.name}</TableCell>

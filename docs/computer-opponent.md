@@ -29,8 +29,10 @@ Every decision is measured in **points of cost taken from the enemy, on average*
 
 **1. Average of the dice** (`average.ts`). It goes through every result of the dice instead of rolling them, and gives the chance
 of destroying the target, the share of its strength that it loses, and the organisation that it loses. It follows the hits one by
-one, since each one finds the target as the previous one left it. The only simplification is that it stops after four sixes in a
-row. A test compares it with 6,000 rolls of the real engine for each kind of target.
+one, since each one finds the target as the previous one left it. A test compares it with 6,000 rolls of the real engine for each kind of target.
+
+For a vehicle with a main gun it compares three ways of firing (`choicesOf`): the main gun with the free weapons, only the machine
+guns, and everything with its penalty.
 
 **2. Value** (`worth.ts`):
 

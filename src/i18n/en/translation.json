@@ -437,7 +437,9 @@
       "modeLater": "Its way of shooting is chosen when it is fired.",
       "chooseMode": "Choose how it shoots",
       "mode": "Profile of the shot",
-      "modeChance": "{{chance}}% to hit"
+      "modeChance": "{{chance}}% to hit",
+      "free": "Free with the main gun",
+      "full": "It fires everything: {{modifier}} to hit with all its weapons. Without the main gun, or without the weapons that are not free, there is no penalty."
     },
     "facing": {
       "front": "front",
@@ -462,7 +464,8 @@
       "raised": "raised position",
       "aim": "aimed",
       "watch": "on watch",
-      "smoke": "smoke or dust"
+      "smoke": "smoke or dust",
+      "fullFire": "everything at once"
     },
     "reason": {
       "phase": "That cannot be done in this phase.",
@@ -493,7 +496,10 @@
       "profile": "This weapon cannot shoot at ground targets.",
       "harmless": "It does nothing against armour.",
       "notWatching": "It is not on watch.",
-      "deployed": "It is already deployed."
+      "deployed": "It is already deployed.",
+      "outOfReach": "It cannot hit: it needs 13 or more.",
+      "crew": "The crew cannot fire this weapon with what it has already fired this turn.",
+      "turret": "The turret points to another side."
     },
     "log": {
       "title": "Log",
@@ -585,8 +591,8 @@
         "initiative": "Each side rolls a die. The highest has the initiative, and a tie is rolled again.",
         "morale": "The units that have suffered check their morale.",
         "recover": "One die for every two points of organisation lost, rounding up.",
-        "shot": "One die for each shot. A 1 always fails and a 6 is rolled again and added.",
-        "again": "The sixes are rolled again and added, with the extra shot of sustained fire. A 1 fails, unless the 6 was already enough to hit.",
+        "shot": "One die for each shot. A 1 always fails and a 6 is rolled again once and added.",
+        "again": "Each 6 is rolled again only once and added, with the extra shot of sustained fire. A 1 adds nothing: the total stays at 6.",
         "reliability": "One die for each 1 of the weapon. It jams if too many fail.",
         "suppression": "One die for each hit, to keep the organisation.",
         "save": "One die for each casualty. If it passes, cover avoids it, but not the organisation lost.",
@@ -623,7 +629,7 @@
       "through": "It penetrates by {{excess}}",
       "stopped": "It does not penetrate ({{excess}})",
       "part": {
-        "rolled": "previous sixes",
+        "rolled": "previous six",
         "suppression": "suppression",
         "explosive": "high explosive",
         "damage": "damage of the weapon",
@@ -649,7 +655,7 @@
       "close": "Close",
       "nextWeapon": "Next weapon",
       "partHelp": {
-        "rolled": "Sum of the sixes already rolled.",
+        "rolled": "The 6 already rolled.",
         "suppression": "Effect of the weapon on the target.",
         "explosive": "Fragments reach those in cover.",
         "damage": "It depends on the calibre of the weapon.",
@@ -736,7 +742,8 @@
       "raised": "Shot from a hill at a lower target.",
       "aim": "The shooter aimed in its last turn.",
       "watch": "Hurried shot in the turn of the enemy.",
-      "smoke": "Smoke or dust makes it hard to see."
+      "smoke": "Smoke or dust makes it hard to see.",
+      "fullFire": "This turn the vehicle fires its main gun and weapons that share its crew."
     },
     "help": "Keys",
     "lastEvent": "Last event",
@@ -1010,7 +1017,9 @@
       "indirect-fire": "Indirect Fire",
       "reconnaissance": "Reconnaissance",
       "sniper": "Sniper",
-      "transport": "Transport"
+      "transport": "Transport",
+      "own-gunner": "Own gunner",
+      "rear-turret": "Rear of the turret"
     },
     "weaponMounts": {
       "normal": "Normal",

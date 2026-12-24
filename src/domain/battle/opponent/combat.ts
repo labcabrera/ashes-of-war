@@ -38,7 +38,7 @@ export function combatOrder(known: Mind): Order {
     .filter(({ gain }) => gain > LEAST)
     .sort((a, b) => b.gain - a.gain);
   const [best] = withLuck(mind, options, `shot-${view.log.length}`);
-  return best ? { type: 'shoot', unit: best.unit.id, weapon: best.weapon, profile: best.profile, target: best.target.id } : { type: 'next' };
+  return best ? { type: 'shoot', unit: best.unit.id, weapon: best.weapon, profile: best.profile, target: best.target.id, ...(best.isFull && { isFull: true }) } : { type: 'next' };
 }
 
 /** What a unit on watch expects from an enemy that comes closer. */

@@ -60,7 +60,11 @@
       {
         "id": "soviet-union-dt",
         "count": 1,
-        "type": "hull"
+        "type": "turret",
+        "keywords": [
+          "own-gunner",
+          "rear-turret"
+        ]
       }
     ],
     "resilience": 3,

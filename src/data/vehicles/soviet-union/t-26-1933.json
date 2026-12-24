@@ -61,7 +61,10 @@
       {
         "id": "soviet-union-dt",
         "count": 1,
-        "type": "turret"
+        "type": "turret",
+        "keywords": [
+          "own-gunner"
+        ]
       }
     ],
     "resilience": 3,

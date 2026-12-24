@@ -10,21 +10,25 @@ import { useTranslation } from 'react-i18next';
 import type { WeaponAim } from '../../domain/battle/aims';
 import { isRefusal } from '../../domain/battle/types';
 import { reasonText, unitName } from '../../utils/battleText';
+import { formatModifier } from '../../utils/profileFormat';
+import GameIcon from '../symbols/GameIcon';
 
 interface Props {
   weapons: WeaponAim[];
   /** The weapon that is waiting for a target. */
   chosen?: number;
+  /** The targets make the vehicle fire everything, with this modifier. */
+  fullFire?: number;
   onChoose: (weapon: number) => void;
   onRelease: (weapon: number) => void;
 }
 
-export default function WeaponList({ weapons, chosen, onChoose, onRelease }: Props) {
+export default function WeaponList({ weapons, chosen, fullFire, onChoose, onRelease }: Props) {
   const { t } = useTranslation();
   const { colours } = useTheme();
   return (
     <Box role="group" aria-label={t('battle.fire.weapons')} sx={{ display: 'grid', gap: 0.75 }}>
-      {weapons.map(({ index, name: weaponName, count, target, shot, chance = 0, problem }) => {
+      {weapons.map(({ index, name: weaponName, count, target, shot, chance = 0, isFree, problem }) => {
         const isChosen = index === chosen;
         const isAimed = target !== undefined && shot !== undefined && !isRefusal(shot);
         const Icon = isAimed ? GpsFixedIcon : GpsNotFixedIcon;
@@ -51,6 +55,12 @@ export default function WeaponList({ weapons, chosen, onChoose, onRelease }: Pro
                 <Icon fontSize="small" sx={{ mt: 0.25, color: isAimed ? 'primary.main' : 'inherit' }} />
                 <Box component="span" sx={{ minWidth: 0 }}>
                   <Box component="span" sx={{ display: 'block', fontWeight: 600, lineHeight: 1.3 }}>{`${count} x ${weaponName}`}</Box>
+                  {isFree && (
+                    <Typography component="span" variant="body2" sx={{ display: 'flex', alignItems: 'center', gap: 0.5, color: 'success.main', fontWeight: 600 }}>
+                      <GameIcon icon="ownGunner" sx={{ fontSize: 18 }} />
+                      {t('battle.fire.free')}
+                    </Typography>
+                  )}
                   <Typography component="span" variant="body2" sx={{ display: 'block' }}>
                     {problem
                       ? reasonText(problem, t)
@@ -71,6 +81,14 @@ export default function WeaponList({ weapons, chosen, onChoose, onRelease }: Pro
           </Box>
         );
       })}
+      <Box role="status">
+        {fullFire !== undefined && (
+          <Box data-full-fire sx={{ display: 'flex', alignItems: 'center', gap: 1, p: 1, border: `1px solid ${colours.sand}`, bgcolor: colours.raised }}>
+            <GameIcon icon="fullFire" sx={{ fontSize: 26, flex: 'none' }} />
+            <Typography variant="body2" sx={{ lineHeight: 1.3 }}>{t('battle.fire.full', { modifier: formatModifier(fullFire) })}</Typography>
+          </Box>
+        )}
+      </Box>
       {weapons.length === 0 && <Typography color="text.secondary">{t('battle.fire.noWeapons')}</Typography>}
     </Box>
   );

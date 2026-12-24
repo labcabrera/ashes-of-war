@@ -3,6 +3,7 @@
  * the weapons are fired.
  */
 import type { Weapon, WeaponProfile } from '../types.ts';
+import { crewProblem, partOf } from './crew.ts';
 import { isPlaced, type Placed } from './field.ts';
 import { bestMode, fireModes, firingProblem, groundProfiles, shotsOf, weaponsOf, type Shot } from './fire.ts';
 import { follows } from './orders.ts';
@@ -27,12 +28,35 @@ export interface WeaponAim {
   shot?: Shot | Refusal;
   /** Chance to hit with the best way of shooting. */
   chance?: number;
+  /** It fires with the main gun without a penalty. */
+  isFree: boolean;
   /** Why the weapon cannot shoot at anything. */
   problem?: Refusal;
 }
 
+/**
+ * Whether the targets make a vehicle fire everything, with its penalty: its main gun and a weapon that shares its crew have one.
+ * @param added a weapon that is about to get a target
+ */
+export function isFullWith(battle: Battle, rules: BattleRules, unit: Placed, aims: Aims, added?: number): boolean {
+  return unit.fire === 'full' || (unit.fired.length === 0 && needsFull(battle, rules, unit, aims, added));
+}
+
+/** Whether both the main gun and a weapon that shares its crew have a target. */
+function needsFull(battle: Battle, rules: BattleRules, unit: Placed, aims: Aims, added?: number): boolean {
+  const parts = weaponsOf(unit, rules).flatMap((_, index) => {
+    const target = battle.units.filter(isPlaced).find(({ id, side }) => id === aims[index]?.target && side !== unit.side);
+    const isAimed = index === added || (target && fireModes(battle, rules, unit, { weapon: index, target }).some(({ shot }) => !isRefusal(shot)));
+    return isAimed ? [partOf(unit, rules, index)] : [];
+  });
+  return parts.includes('main') && parts.includes('crew');
+}
+
 /** Weapons of a unit that shoot at the ground, with their targets. Those that have been destroyed are left out. */
 export function aimsOf(battle: Battle, rules: BattleRules, unit: Placed, aims: Aims): WeaponAim[] {
+  const isFull = isFullWith(battle, rules, unit, aims);
+  // Another weapon has already fired, so the main gun goes alone.
+  const isTooLate = !isFull && needsFull(battle, rules, unit, aims);
   return weaponsOf(unit, rules).flatMap(({ id, count }, index) => {
     const weapon: Weapon | undefined = rules.weapons.get(id);
     const profiles = groundProfiles(weapon);
@@ -43,13 +67,14 @@ export function aimsOf(battle: Battle, rules: BattleRules, unit: Placed, aims: A
     const problem = firingProblem(battle, unit)
       ?? (unit.fired.includes(index) ? { reason: 'fired' as const }
         : (unit.jammed[index] ?? 0) >= battle.playerTurn ? { reason: 'jammed' as const }
-          : profiles.every((option) => shotsOf(unit, rules, index, option) === 0) ? { reason: 'ammunition' as const } : undefined);
-    const modes = target && !problem ? fireModes(battle, rules, unit, { weapon: index, target }) : [];
+          : crewProblem(unit, rules, index) ?? (profiles.every((option) => shotsOf(unit, rules, index, option) === 0) ? { reason: 'ammunition' as const } : undefined));
+    const modes = target && !problem ? fireModes(battle, rules, unit, { weapon: index, target, isFull }) : [];
+    if (target && !problem && isTooLate && partOf(unit, rules, index) === 'crew') modes.splice(0, modes.length, ...modes.map((mode) => ({ ...mode, shot: { reason: 'crew' as const } })));
     const mode = modes.find(({ shot }) => !isRefusal(shot)) ?? modes[0];
     const best = bestMode(modes)?.shot;
     return [{
       index, name: weapon.name, count, profiles, profile: mode?.profile ?? first, target: problem ? undefined : target, shot: mode?.shot,
-      chance: best && !isRefusal(best) ? best.chance : undefined, problem,
+      chance: best && !isRefusal(best) ? best.chance : undefined, isFree: partOf(unit, rules, index) === 'free', problem,
     }];
   });
 }
@@ -67,7 +92,10 @@ export function nextShot(battle: Battle, rules: BattleRules, unitId: string, aim
   const unit = battle.units.find(({ id }) => id === unitId);
   if (!unit || !isPlaced(unit) || battle.reaction || battle.phase !== 'combat') return undefined;
   const ready = aimsOf(battle, rules, unit, aims).find(({ shot }) => shot && !isRefusal(shot));
-  return ready && { type: 'shoot', unit: unitId, weapon: ready.index, profile: ready.profile.id, target: ready.target!.id };
+  return ready && {
+    type: 'shoot', unit: unitId, weapon: ready.index, profile: ready.profile.id, target: ready.target!.id,
+    ...(isFullWith(battle, rules, unit, aims) && { isFull: true }),
+  };
 }
 
 /** Fires, in order, the weapons with a target. It stops when the enemy on watch has to decide or the battle ends. */

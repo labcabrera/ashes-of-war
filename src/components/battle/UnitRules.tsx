@@ -87,12 +87,13 @@ export default function UnitRules({ unit }: { unit: Unit }) {
           <Typography variant="h6" component="h3"><IconLabel icon="weapons">{t('units.detail.weapons')}</IconLabel></Typography>
           {!unit.weapons?.length && <Typography variant="body2" color="text.secondary">{t('units.detail.unarmed')}</Typography>}
           <Stack spacing={1}>
-            {unit.weapons?.map(({ id, count, type }) => {
+            {unit.weapons?.map(({ id, count, type, keywords }) => {
               const weapon = weaponsById.get(id);
               return (
                 <Box key={`${type}-${id}`} sx={{ borderTop: 1, borderColor: 'divider', pt: 0.75 }}>
                   <Typography sx={{ fontWeight: 700, lineHeight: 1.3 }}>{`${count} x ${weapon?.name ?? id}`}</Typography>
                   <Typography variant="body2" color="text.secondary">{t(`units.weaponMounts.${type}`)}</Typography>
+                  {keywords && <Box sx={{ my: 0.5 }}><KeywordChips keywords={keywords} /></Box>}
                   {weapon?.profiles.map((profile) => (
                     <Box key={profile.id} sx={{ mt: 0.5 }}>
                       <Typography variant="body2" sx={{ fontWeight: 600 }}>{profile.name}</Typography>

@@ -34,7 +34,7 @@ export interface DieRequest {
   impact?: RollPart[];
   /** A 1 fails, even when it would be enough. */
   failsOnOne?: boolean;
-  /** A 6 is rolled again. */
+  /** A 6 is rolled again, only once. */
   isOpen?: boolean;
 }
 
@@ -124,8 +124,14 @@ export function outcomeOf({ need, failsOnOne, isOpen }: DieRequest, value: numbe
 
 export const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
 
+/** The most that an open roll can give: two sixes. */
+export const MAX_ROLL = 12;
+
+/** What an open roll gives. A 1 after the 6 adds nothing. */
+export const openTotal = ([first = 0, second = 0]: readonly number[]): number => first + (second === 1 ? 0 : second);
+
 /** Chance that an open roll reaches a total, which a 1 never completes. */
-export const chanceOf = (total: number): number => (total <= 6 ? (7 - Math.max(2, total)) / 6 : chanceOf(total - 6) / 6);
+export const chanceOf = (total: number): number => (total > MAX_ROLL ? 0 : total <= 6 ? (7 - Math.max(2, total)) / 6 : chanceOf(total - 6) / 6);
 
 /** Dice in a row that are rolled for the same thing. */
 export function groupsOf(dice: readonly DieRequest[]): Array<{ die: DieRequest; indexes: number[] }> {

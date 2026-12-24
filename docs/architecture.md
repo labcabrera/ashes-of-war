@@ -97,6 +97,7 @@ interface only sends orders and draws the result. This gives undo, saving after 
 | `field.ts` | Movement, sight, cover, sides and command |
 | `reach.ts` | Where a unit can go, and the way there |
 | `fire.ts` | Shots: whether they are possible, their modifiers and their effects |
+| `crew.ts` | What a vehicle can fire in the same turn |
 | `aims.ts` | Targets given to each weapon before shooting |
 | `dice.ts` | Dice, one group at a time |
 | `players.ts` | Who plays each side, and whose each die is |

@@ -40,11 +40,25 @@ El disparo involucra dos valores definidos en el perfil de las unidades:
 
 Al realizar una acción de disparo tiraremos un D6 sumando a este valor el valor de _balistic_ del atacante y los modificadores adicionales y si el resultado es igual o superior al valor de _to-hit_ del objetivo, el disparo impacta con éxito.
 
-La tirada es abierta: cada 6 se vuelve a tirar y se suma al resultado anterior. Un 1 siempre es un fallo, también al repetir un 6: para llegar a un 7 hace falta un 6 seguido de 2+. Si el 6 ya bastaba para impactar, el impacto se mantiene aunque después salga un 1.
+La tirada es abierta: un 6 se vuelve a tirar una sola vez y se suma el segundo dado, aunque sea otro 6. Un 1 en el primer dado siempre es un fallo, y en el segundo no suma nada: un 6 seguido de un 1 es un 6, y para llegar a un 7 hace falta un 6 seguido de 2+.
+
+Lo máximo que se puede sacar es un 12, con dos seises. Un impacto que necesita un 13 o más es imposible, y no se puede disparar.
 
 El valor de _balistic_ puede ser negativo. En ese caso solo se impactará a la infantería a cubierto sacando algún 6.
 
 Cada arma dispara una vez por turno, con uno solo de sus perfiles. Los cañones remolcados y las armas instaladas en el casco solo disparan a objetivos dentro de su arco frontal de 90º.
+
+=== Vehículos con varias armas
+
+La tripulación de un vehículo no puede atender todas sus armas a la vez. Un vehículo con un cañón principal elige cada turno una de estas formas de disparar:
+
+- *Cañón principal:* dispara el cañón y las armas con link:/rules/keywords#own-gunner[Artillero propio], sin penalizador.
+- *Ametralladoras:* dispara todas sus ametralladoras y no el cañón, sin penalizador.
+- *Toda la tripulación:* dispara todas sus armas, y todas ellas tienen un -2 al impactar. Hay que decirlo antes del primer disparo del turno.
+
+El cañón principal es cualquier arma del vehículo que no sea una ametralladora. Los vehículos que solo tienen ametralladoras disparan todas sin penalizador, igual que la infantería y las armas remolcadas. El disparo de vigilancia no tiene este penalizador.
+
+Las armas de la link:/rules/keywords#rear-turret[trasera de la torreta] apuntan hacia el lado contrario que el cañón.
 
 === Distancia al objetivo
 
@@ -90,6 +104,7 @@ Ejemplo: Al disparar con arma con un perfil de 24/6/-1 la penalización de dispa
 |Posición elevada |+1 |Disparo desde una colina a un objetivo que no está en ella.
 |Apuntado |+2 |Véase link:/rules/actions[Acciones].
 |Vigilancia |-2 |Véase link:/rules/actions[Acciones].
+|Fuego de toda la tripulación |-2 |Un vehículo que dispara en el mismo turno su cañón principal y armas sin artillero propio.
 |Humo o polvo ligero |-2 |Condiciones que dificultan la visibilidad.
 |Humo o polvo intenso |-4 |Condiciones que dificultan la visibilidad.
 |===

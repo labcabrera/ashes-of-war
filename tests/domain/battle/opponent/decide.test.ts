@@ -96,7 +96,7 @@ describe('shots of the computer', () => {
   });
 
   it('use high explosive against infantry', () => {
-    const battle = scene('combat', [{ unitId: 'german-panther-g', side: 0, at: { x: 10, y: 24 } }, { unitId: RIFLES, side: 1, at: { x: 34, y: 24 } }]);
+    const battle = scene('combat', [{ unitId: 'german-stug-iii-g', side: 0, at: { x: 10, y: 24 } }, { unitId: RIFLES, side: 1, at: { x: 34, y: 24 } }]);
     const { orders } = playPhase({ ...battle });
     expect(orders).toContainEqual(expect.objectContaining({ type: 'shoot', weapon: 0, profile: 'he' }));
   });

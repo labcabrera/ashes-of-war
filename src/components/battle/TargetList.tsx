@@ -14,16 +14,18 @@ interface Props {
   unit: Placed;
   weapon: number;
   targetId?: string;
+  /** With this weapon the vehicle fires everything. */
+  isFull: boolean;
   onTarget: (id: string) => void;
 }
 
-export default function TargetList({ battle, unit, weapon: index, targetId, onTarget }: Props) {
+export default function TargetList({ battle, unit, weapon: index, targetId, isFull, onTarget }: Props) {
   const { t } = useTranslation();
   const weapon = battleRules.weapons.get(weaponsOf(unit, battleRules)[index]?.id ?? '');
   if (!weapon) return null;
 
   const plans = battle.units.filter(isPlaced).filter(({ side }) => side !== unit.side).flatMap((target) => {
-    const modes = fireModes(battle, battleRules, unit, { weapon: index, target });
+    const modes = fireModes(battle, battleRules, unit, { weapon: index, target, isFull });
     const shot = bestMode(modes)?.shot;
     return shot ? [{ target, shot }] : [];
   });

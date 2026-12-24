@@ -3,7 +3,7 @@
  * `resolveShot`: a test compares both.
  */
 import type { WeaponProfile } from '../../types.ts';
-import { sum, worthOf } from '../dice.ts';
+import { openTotal, sum, worthOf } from '../dice.ts';
 import { isInfantry, profileOf, type Placed } from '../field.ts';
 import { checksOf, damageFor, effectOf, impactFor, planShot, saveFor, sustainedBy, weaponsOf, type Aim } from '../fire.ts';
 import { isRefusal, MAX_DISORDER, type BattleRules, type BattleUnit, type BattleView } from '../types.ts';
@@ -20,31 +20,23 @@ export interface Average {
 export const NOTHING: Average = { destroyed: 0, lost: 0, disorder: 0 };
 
 const FACES = [1, 2, 3, 4, 5, 6] as const;
-/** Sixes in a row that are followed. More of them change nothing that can be seen. */
-const MOST_SIXES = 4;
 
 interface Hits {
   /** Chance of each margin of a hit, from 0 to the highest one that counts. */
   margins: number[];
 }
 
-/** An open roll: each 6 is rolled again, and a 1 never completes a hit. The first die can be known to be one of some faces. */
+/** An open roll: a 6 is rolled again once, and a 1 never completes a hit. The first die can be known to be one of some faces. */
 function hitsOf(need: number, maxMargin: number, first: readonly number[] = FACES): Hits {
   const margins = Array<number>(maxMargin + 1).fill(0);
   const add = (total: number, chance: number) => {
-    margins[Math.min(maxMargin, Math.max(0, total - need))]! += chance;
+    if (total >= need) margins[Math.min(maxMargin, total - need)]! += chance;
   };
-  const follow = (before: number, chance: number, sixes: number, faces: readonly number[]) => {
-    for (const face of faces) {
-      const share = chance / faces.length;
-      if (face === 1) {
-        // The 1 only counts for the margin of what the sixes had already hit.
-        if (sixes > 0 && before >= need) add(before + 1, share);
-      } else if (face === 6 && sixes < MOST_SIXES) follow(before + 6, share, sixes + 1, FACES);
-      else if (before + face >= need) add(before + face, share);
-    }
-  };
-  follow(0, 1, 0, first);
+  for (const face of first) {
+    const share = 1 / first.length;
+    if (face === 6) for (const second of FACES) add(openTotal([6, second]), share / 6);
+    else if (face !== 1) add(face, share);
+  }
   return { margins };
 }
 

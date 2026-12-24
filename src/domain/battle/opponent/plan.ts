@@ -42,8 +42,8 @@ function volleyAt(mind: Mind, view: BattleView, unit: Placed, targets: readonly 
     if (!seen.has(target.id)) return;
     const state = turns ? { ...unit, angle: bearing(unit.at, target.at) } : unit;
     const combat = asCombat(view, state, target);
-    for (const { weapon, profile, worth } of choicesOf(mind, combat, state, [target])) {
-      const { destroyed } = averageShot(combat, mind.rules, state, { weapon, profile, target }, mind.memory)!;
+    for (const { weapon, profile, worth, isFull } of choicesOf(mind, combat, state, [target])) {
+      const { destroyed } = averageShot(combat, mind.rules, state, { weapon, profile, target, isFull }, mind.memory)!;
       const hits = weapons.get(weapon) ?? [];
       hits.push({ target: index, worth, destroyed });
       weapons.set(weapon, hits);

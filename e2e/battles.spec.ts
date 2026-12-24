@@ -575,6 +575,12 @@ test.describe('on a large screen', () => {
     await expect(machineGun).toContainText('Red Army Rifle Squad');
     await expect(weapons.locator('[data-aimed="true"]')).toHaveCount(2);
 
+    // The gunner fires both, so everything has a penalty. The other machine guns are free.
+    const warning = weapons.getByText(/^It fires everything: -2 to hit/);
+    await expect(warning).toBeVisible();
+    await expect(gun).toContainText(/T-34.*33%/);
+    await expect(weapons.getByText('Free with the main gun')).toHaveCount(2);
+
     // The targets are kept while looking at another unit, and can be taken away.
     await press(page, [50, 10]);
     await expect(panel(page, /^Wehrmacht/)).toBeVisible();
@@ -582,6 +588,8 @@ test.describe('on a large screen', () => {
     await expect(shoot).toHaveText('Shoot with 2 weapons');
     await weapons.getByRole('button', { name: /^Remove the target of MG/ }).click();
     await expect(shoot).toHaveText('Shoot with 1 weapon');
+    await expect(warning).toBeHidden();
+    await expect(gun).toContainText(/T-34.*67%/);
     await machineGun.click();
     await press(page, [26, 30]);
 
@@ -599,7 +607,7 @@ test.describe('on a large screen', () => {
     await expect(log(page).getByText(/^Tiger I \(A\) shoots/)).toHaveCount(2);
     await expect(gun).toBeDisabled();
     await expect(gun).toContainText('This weapon has already been fired.');
-    expect((await storedUnit(page, '0-1')).fired).toHaveLength(2);
+    expect(await storedUnit(page, '0-1')).toMatchObject({ fired: [0, 1], fire: 'full' });
   });
 
   test('the chosen unit stands out, and units can be shown with photographs', async ({ page }) => {
