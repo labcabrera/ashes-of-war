@@ -13,7 +13,7 @@
       "towed"
     ],
     "muzzleVelocityMps": {
-      "apcbc": 810,
+      "apcbc": 773,
       "he": 820
     },
     "rateOfFirePerMinute": {
@@ -31,7 +31,38 @@
       "HE Sprgranate L/4.5",
       "AA time-fused HE"
     ],
-    "sourceUrl": "https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37",
+    "ammunition": {
+      "apcbc": {
+        "name": "PzGr. 39",
+        "projectileWeightKg": 10.2,
+        "explosiveChargeKg": 0.059,
+        "penetrationAngleDeg": 30,
+        "penetrationTable": [
+          {
+            "rangeM": 100,
+            "penetrationMM": 120
+          },
+          {
+            "rangeM": 500,
+            "penetrationMM": 110
+          },
+          {
+            "rangeM": 1000,
+            "penetrationMM": 99
+          },
+          {
+            "rangeM": 1500,
+            "penetrationMM": 91
+          },
+          {
+            "rangeM": 2000,
+            "penetrationMM": 83
+          }
+        ]
+      }
+    },
+    "sourceUrl": "https://wikitanks.com/index.php?title=8,8_cm_FlaK_18",
+    "sourceNotes": "The page covers the FlaK 18, 36 and 37. The table is that of the PzGr. 39: the earlier PzGr., of 9.5 kg and 810 m/s, went through 97, 93, 87, 80 and 72 mm. Explosive charge: https://panzerworld.com/8-8-cm-flak-18-36-37. Muzzle velocity of the high explosive: https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41. No source found for the rate of fire in combat.",
     "notes": "Famous dual-purpose anti-aircraft and anti-tank gun, the improved version of the FlaK 18 with a three-piece barrel for easier maintenance. Used extensively against high-altitude bombers and, in the direct-fire role, against Allied tanks."
   },
   "game": {
@@ -41,8 +72,7 @@
         "name": "APCBC",
         "shots": 1,
         "ballistic": 2,
-        "rangeModifier": "45/15/-1",
-        "armourPenetration": 15
+        "rangeModifier": "45/15/-1"
       },
       {
         "id": "he",

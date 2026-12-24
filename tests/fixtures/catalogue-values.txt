@@ -3724,8 +3724,11 @@ german-8,8-cm-kwk-43/he shots 1
 german-8,8-cm-kwk-43/he suppressionModifier -3
 german-88mm-flak-36/apcbc ballistic 2
 german-88mm-flak-36/apcbc damage 3
-german-88mm-flak-36/apcbc penetration.base 15
-german-88mm-flak-36/apcbc penetration.calculated false
+german-88mm-flak-36/apcbc penetration.base 11
+german-88mm-flak-36/apcbc penetration.baseDistance 24
+german-88mm-flak-36/apcbc penetration.calculated true
+german-88mm-flak-36/apcbc penetration.modifier -1
+german-88mm-flak-36/apcbc penetration.step 20
 german-88mm-flak-36/apcbc rangeModifier "45/15/-1"
 german-88mm-flak-36/apcbc shots 1
 german-88mm-flak-36/he ballistic 3
