@@ -19,7 +19,7 @@
     "sourceNotes": "Values that WikiTanks does not give: https://en.wikipedia.org/wiki/8.8_cm_Flak_18/36/37/41."
   },
   "game": {
-    "cost": 35,
+    "cost": 30,
     "movement": {
       "tactical": {
         "road": 0,

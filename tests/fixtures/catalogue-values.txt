@@ -142,7 +142,7 @@ german-8.8-cm-pak-43 resilience 3
 german-8.8-cm-pak-43 to 1945
 german-8.8-cm-pak-43 toHit 5
 german-8.8-cm-pak-43 weapons [{"id":"german-pak-43-l71","count":1,"type":"normal"}]
-german-88mm-flak-36 cost 35
+german-88mm-flak-36 cost 30
 german-88mm-flak-36 from 1939
 german-88mm-flak-36 hitPoints 8
 german-88mm-flak-36 morale 4
