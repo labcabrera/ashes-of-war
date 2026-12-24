@@ -1,0 +1,158 @@
+# Computer opponent
+
+The computer can play one side of a battle. Its code is in `src/domain/battle/opponent`: plain functions, without machine
+learning, language models or services. They use the same rules as a person, so a change in the balance also changes how it plays.
+
+## Principles
+
+- **It never cheats.** It gives the same orders as a person, and `follows` refuses those that are not allowed. It receives a
+  `BattleView`, the battle *without the state of its dice*, so it cannot know a roll to come. The type makes that mistake
+  impossible.
+- **The same battle gives the same decision.** It can be tested, and a battle goes on equally after reloading.
+- **It never stops a battle.** Whatever fails is replaced with a simple valid order.
+
+## One order at a time
+
+```ts
+decide(view, mind): Order
+```
+
+After each order it is asked again with the new battle, so it already knows how the last shot ended. Nothing of its thinking is
+saved. The `mind` has the rules, the weights of the level and two caches, which save time and never change a decision.
+
+It does not search a tree of moves. A side has 8 to 15 units with free positions and dice after almost every order: there are too
+many possibilities. Instead, it gives a score to the options of each unit and takes the best one.
+
+## Value of a shot
+
+Every decision is measured in **points of cost taken from the enemy, on average**. It has two steps.
+
+**1. Average of the dice** (`average.ts`). It goes through every result of the dice instead of rolling them, and gives the chance
+of destroying the target, the share of its strength that it loses, and the organisation that it loses. It follows the hits one by
+one, since each one finds the target as the previous one left it. The only simplification is that it stops after four sixes in a
+row. A test compares it with 6,000 rolls of the real engine for each kind of target.
+
+**2. Value** (`worth.ts`):
+
+```text
+worth = target cost × ((1 − finish) × share lost + finish × chance of destroying + organisation × points lost / 6)
+```
+
+`finish` rewards removing a unit, since a damaged tank shoots like a new one. Scarce ammunition counts a little less (`scarce`), so
+it is only used when it wins something.
+
+## Score of a place
+
+`placeOf` (`places.ts`) values a position for a unit:
+
+```text
+score = shots now + nextShot × shots of the next turn
+        − risk × threat
+        − closer × distance to the nearest enemy
+        + cover (if nothing threatens it) + command
+        − crowding − organisation lost by dashing
+```
+
+The **threat** is what matters most. It is what the three worst enemies that see the place could take from the unit, from where
+they are and turned towards it. In an early prototype, advancing without counting it was worse than not moving at all.
+
+The place also decides the facing: guns and tanks without a turret look at their best target, and the rest at their worst threat.
+
+### Risk
+
+`riskOf` (`posture.ts`) changes the weight of the threat with the result so far:
+
+```text
+risk = threat weight × (1 + posture × lead × share of the battle already played)
+```
+
+`lead` goes from −1 to 1. Near the end, the computer takes risks if it is losing and protects what it has if it is winning.
+
+## Each phase
+
+| Phase | Decision |
+| --- | --- |
+| Zone | The one with better cover, hills and lines of sight |
+| Deployment | One unit at a time on a grid of 3": infantry, command, guns, and vehicles last, when more enemies are on the table. Each role looks for sight, cover or closeness |
+| Movement | See below |
+| Actions | Acting means not shooting, so an action is chosen only if it is worth more than the shots that are lost |
+| Combat | Always the best shot of the whole side, and then it thinks again. That concentrates fire without planning it |
+| On watch | It shoots, unless an enemy that has not moved yet is likely to be a better target |
+
+It never concedes, adds modifiers or changes the cover of the table: those are for people with real miniatures.
+
+### Movement
+
+1. Units go in a fixed order: assault, command and support, by their `roles`. Who is left can be known from the log.
+2. `reachOf` gives where the unit can go at each pace. Places every 3" are scored, and those around the best three every 1.5".
+3. Staying is one more option. A place has to improve on it by more than `move`.
+4. The movement is checked with `planMove`. If it is not allowed, the next option is tried.
+5. At the end, vehicles and guns that have stayed turn if they need to.
+
+## Levels
+
+`src/data/opponent.json` has the weights of each level. They have the same dice, values and information, and only differ in how they decide.
+
+| Weight | Easy | Normal | Effect |
+| --- | --- | --- | --- |
+| `threat` | 0.1 | 0.7 | How much it avoids enemy fire |
+| `nextShot` | 0.2 | 0.6 | How much it prepares the next turn |
+| `finish` | 0 | 0.4 | Preference for finishing targets |
+| `posture` | 0 | 0.5 | How much the result changes its risk |
+| `precision` | 0.25 | 1 | 1 takes the best option. Less takes any that reaches that share of the best one |
+
+The luck of the easy level comes from a hash of the battle, the turn and the unit, never from the dice of the battle: it neither
+reads the next rolls nor changes them.
+
+A **hard** level is designed but not written. It would compare several plans for its whole side, playing each one on with dice of its
+own. See `openspec/changes/add-computer-opponent`.
+
+## In the application
+
+- It thinks in a Web Worker, so the table keeps answering.
+- An order that fails or takes more than 5 seconds is replaced by `simplestOrder`: pass, end the phase or place a unit. So are those
+  after 200 orders in the same turn.
+- If the worker cannot start, the application says so and a person can play that side.
+- Each side rolls its own dice (`rollerOf` in `players.ts`): who shoots rolls the hits, the penetration and the damage, and the
+  target its checks and saves.
+
+[Architecture](architecture.md#the-turn-of-the-computer) shows how the parts talk to each other.
+
+## Measuring it
+
+```bash
+pnpm run report:opponent normal easy 64        # two levels
+pnpm run report:opponent normal still 32       # against one that shoots but never moves
+pnpm run report:opponent weights.json normal   # weights of a file, over those of the normal level
+```
+
+It plays equal lists on the ready-made maps, changing sides. Results of 24 December 2026, with ruleset 0.9.0:
+
+| Player | Against | Battles | Won / drawn / lost | Won, without draws |
+| --- | --- | --- | --- | --- |
+| Normal | Still | 32 | 23 / 6 / 3 | 88 % |
+| Normal | Easy | 96 | 55 / 12 / 29 | 65 % |
+| Easy | Still | 48 | 24 / 5 / 19 | 56 % |
+
+The last row is too close, for so few battles, to say that the easy level plays better than one that never moves. An order took 14 ms on
+average on a desktop computer, and the slowest one half a second.
+
+The tests also check that whole battles on every map only have valid orders and end, and some situations with a clear answer: finishing a
+damaged tank, looking for the side of a Tiger I, or not shooting at what cannot be harmed.
+
+## Known limits
+
+- It does not coordinate units: a flanking movement only appears if it is good for each unit by itself.
+- It looks no further than its own next shots, and assumes that enemies do not move.
+- Battles have no objectives, so it can be passive when it is winning.
+- The weights are a draft, chosen by playing it against itself and not yet against people.
+
+## Where to change things
+
+| To change | Look at |
+| --- | --- |
+| How it plays, without code | `src/data/opponent.json` |
+| What makes a place good | `places.ts` |
+| Which places it looks at | `movement.ts` |
+| When it acts, shoots or waits | `combat.ts` |
+| A step of a shot in the rules | `resolveShot` in `fire.ts` **and** `average.ts`: a test compares both |

@@ -172,6 +172,8 @@ A company type (`src/data/companies/<faction>/`) is made of groups and slots, ma
 
 ## Architecture Notes
 
+[`docs/`](docs/README.md) explains the architecture, the design of the balance and the computer opponent.
+
 Ashes of War is intentionally frontend-only.
 Static game data lives in JSON files under `src/data`, game logic and domain types live under `src/domain`, and route-level views live under `src/pages`.
 

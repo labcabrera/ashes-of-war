@@ -52,6 +52,7 @@ Only run these when explicitly asked:
 | `public/content/{rules,wiki}` | AsciiDoc content and its `index.json`, fetched at runtime |
 | `tests/` | Vitest tests |
 | `e2e/` | Playwright browser tests, on desktop and phone sizes |
+| `docs/` | Technical documentation in English: architecture, balance and computer opponent. Update it when they change |
 
 ## Game data
 
@@ -143,6 +144,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 
 ## Battles
 
+- The interface calls this section "Simulator" ("Simulador"). In the code, the addresses and the saved data it is still `battle`.
 - `src/domain/battle` resolves a battle without React or data: `follows` (`orders.ts`) takes a battle and an order, and gives the next
   battle or the reason why it is not allowed. It never changes the battle it receives. The screen (`src/components/battle`) only sends
   orders and draws: never put a rule there.
@@ -166,7 +168,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - During the deployment each side has its units beside the table, A on the left and B on the right. `PhaseSteps` shows the phases.
 - `opponent` decides for the computer: `decide` takes what is seen of a battle and gives one order. What only asks about a battle takes a `BattleView`, which has no dice: never give them to it.
   `average.ts` follows the steps of `resolveShot` without rolling, and a test compares both: change them together. Its decisions depend only on the battle; what a `Mind` remembers only saves time.
-  `src/data/opponent.json` has the weights of each level, a draft of the owner. After changing them or the rules of fire, check them with `report:opponent`. It is not on the screen yet.
+  `src/data/opponent.json` has the weights of each level, a draft of the owner. After changing them or the rules of fire, check them with `report:opponent`.
+- `players.ts` says who plays each side (`computer` of a force) and whose each die is (`rollerOf`): each side rolls its own. A new kind of roll has to be decided there.
+  `useComputer` asks for the orders and follows them one by one, and `opponentClient` runs the worker (`src/workers`), which only imports the domain. What fails or takes too long gives `simplestOrder`.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
   The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
   Each die says what is added to it (`parts`), which must give its `need` or its `bonus`: the dialog only shows it.
