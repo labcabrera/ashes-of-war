@@ -17,7 +17,7 @@ are still drafts.
   criterion to every nation.
 - **Nothing calculated is stored.** Changing a coefficient changes every unit at once, and no old value is left behind.
 - **Exceptions are explained.** An override needs a reason and is shown in the unit. There is none at the moment.
-- **Infantry dies in the open and is suppressed in cover.** Cover saves lives, but not organisation.
+- **Pinning comes first and casualties later.** Units lose organisation before hit points. Cover saves lives, but not organisation.
 - **Position beats numbers.** The side of a heavy tank is a real target, and its front almost is not.
 
 ## What is calculated
@@ -114,8 +114,9 @@ Automatic fire ignores up to 4 points of the cover of infantry and crews.
 ### 2. Effect on infantry and crews
 
 - One D6 for each hit, plus the suppression of the weapon, against the resilience of the target. Failing loses 1 point of
-  organisation, and a natural 1 loses 2.
-- A failed check is a casualty if it was a 1, or if the target had already lost its 6 points of organisation.
+  organisation, and a natural 1 loses 3.
+- A natural 1 is also a casualty if the target had already lost 3 points of organisation or more. The points of the previous
+  checks of the same shot count, so a heavy burst can still cause casualties to an intact squad. Nothing else is a casualty.
 - In cover, each casualty can be saved with 3+ (light) or 2+ (heavy and fortified), one worse against explosives. There is no
   save at 8" or less.
 
@@ -131,20 +132,23 @@ excess = penetration + angle + margin + (D6 − 3) − armour
 The angle takes 0 up to 15° from the perpendicular, 1 up to 30°, 2 up to 45° and 3 beyond.
 
 - **Excess of 0 or less:** it does not go through. The target checks its resilience, or loses 1 point of organisation.
-- **Excess over 0:** it goes through. `D6 + damage bonus + excess` gives the result, and 1 point of organisation is lost:
+- **Excess over 0:** it goes through. `D6 + damage bonus + excess` gives the result:
 
-| Total | Result |
-| --- | --- |
-| Up to 6 | D3 hit points |
-| 7 to 10 | D6 + 3 hit points |
-| 11 or more | Destroyed |
+| Total | Hit points | Organisation |
+| --- | --- | --- |
+| Up to 6, superficial | 1 | 1 |
+| 7 to 10, normal | D3 + 1 | 2 |
+| 11 or more, critical | D6 + 3 | 3 |
+
+No result destroys a vehicle that still has hit points.
 
 A target without armour, such as a gun, skips the penetration die. The die avoids duels that are either impossible or
 automatic, and the excess rewards a good angle or a more powerful gun.
 
 ### 4. Afterwards
 
-Organisation is recovered in the command phase, more easily near a command unit. Units that lose half of their strength, all
+Organisation is recovered in the command phase with one die for every two points lost, rounded up, more easily near a command
+unit. With one die for each point, most of it was recovered before it mattered. Units that lose half of their strength, all
 their organisation or a friend nearby check their morale, and can end up fleeing.
 
 ## Reference duels
@@ -154,20 +158,30 @@ one moves more than 10 %:
 
 | Shooter | Target | Distance | Side | Turns |
 | --- | --- | --- | --- | --- |
-| Panzer IV | T-34/76 | 24" | Front | 3.3 |
-| T-34/76 | Panzer IV | 24" | Front | 8.6 |
-| Tiger I | T-34/76 | 24" | Front | 2.0 |
-| T-34/85 | Tiger I | 24" | Front | 2.9 |
-| T-34/76 | Tiger I | 24" | Side | 9.8 |
-| Panther G | T-34/85 | 48" | Front | 4.9 |
+| Panzer IV | T-34/76 | 24" | Front | 4.9 |
+| T-34/76 | Panzer IV | 24" | Front | 14.4 |
+| Tiger I | T-34/76 | 24" | Front | 3.1 |
+| T-34/85 | Tiger I | 24" | Front | 5.4 |
+| T-34/76 | Tiger I | 24" | Side | 17.3 |
+| Panther G | T-34/85 | 48" | Front | 8.5 |
 
 Hit points and organisation that an intact squad loses in one turn of fire at 24":
 
 | Shooter | Target | In the open | Light cover | Heavy cover |
 | --- | --- | --- | --- | --- |
-| MG 42 team | Rifle squad | 1.80 / 4.95 | 0.10 / 1.59 | 0.04 / 1.45 |
-| Grenadier squad | Rifle squad | 2.39 / 5.40 | 0.13 / 1.83 | 0.05 / 1.61 |
-| Rifle squad | Grenadier squad | 1.25 / 3.77 | 0.11 / 1.00 | 0.04 / 0.78 |
+| MG 42 team | Rifle squad | 0.76 / 5.18 | 0.02 / 1.76 | 0.01 / 1.64 |
+| Grenadier squad | Rifle squad | 1.15 / 5.56 | 0.04 / 2.24 | 0.01 / 1.97 |
+| Rifle squad | Grenadier squad | 0.50 / 4.24 | 0.01 / 1.27 | 0.00 / 0.94 |
+
+Mean turns that a PaK 40 lasts under fire at 24", in the open and with its recovery. They are measured, not approved, and no
+test checks them:
+
+| Shooter | Turns |
+| --- | --- |
+| T-34/76, armour-piercing | 3.7 |
+| Rifle squad | 5.5 |
+| MG 42 team | 7.6 |
+| T-34/76, high explosive | Over 40 |
 
 ## Changing the balance
 
@@ -186,5 +200,6 @@ rulebook: change all of them together.
 
 - The cost does not count machine guns, turret, optics, rate of fire or crew. Tanks with heavy armour may be too cheap.
 - Infantry and towed weapons depend on the judgement of the owner, without a formula that compares them with vehicles.
+- High explosive almost never puts a gun out of action: few checks in each shot, and its crew recovers between them.
 - The reference duels do not include movement, cover or the answer of the target.
 - Aircraft, medics, mortars and artillery do not take part in battles yet.

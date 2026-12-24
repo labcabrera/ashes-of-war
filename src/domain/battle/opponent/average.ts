@@ -3,9 +3,9 @@
  * `resolveShot`: a test compares both.
  */
 import type { WeaponProfile } from '../../types.ts';
-import { sum } from '../dice.ts';
+import { sum, worthOf } from '../dice.ts';
 import { isInfantry, profileOf, type Placed } from '../field.ts';
-import { checksOf, effectOf, impactFor, planShot, saveFor, sustainedBy, weaponsOf, type Aim } from '../fire.ts';
+import { checksOf, damageFor, effectOf, impactFor, planShot, saveFor, sustainedBy, weaponsOf, type Aim } from '../fire.ts';
 import { isRefusal, MAX_DISORDER, type BattleRules, type BattleUnit, type BattleView } from '../types.ts';
 
 export interface Average {
@@ -123,8 +123,8 @@ function checked({ rules, target, profile, shots }: Strike, saveNeed: number | u
         put(states, keyOf({ left, disorder }), { left, disorder }, chance * share * part);
       }
     };
-    fail(rules.values.naturalOneDisorder, unsaved, one);
-    fail(1, worn.disorder >= MAX_DISORDER ? unsaved : 0, rest);
+    fail(rules.values.naturalOneDisorder, worn.disorder >= rules.values.casualtyDisorder ? unsaved : 0, one);
+    fail(1, 0, rest);
     put(states, keyOf(worn), worn, chance * (1 - one - rest));
   };
   // The checks of a hit are the same whatever its margin.
@@ -142,45 +142,49 @@ function checked({ rules, target, profile, shots }: Strike, saveNeed: number | u
 
 /** Vehicles against armour-piercing ammunition, and guns, which have no armour. */
 function pierced({ rules, target, profile, shots }: Strike, from: Placed['at'], at: Placed['at']): Average {
-  const { penetrationDie, damage: { superficialMax, normalMax, normalBonus } } = rules.values;
+  const { penetrationDie } = rules.values;
   const { penetration, angle, armour } = impactFor(target, from, profile, rules, at);
   const stopped = (profileOf(target, rules).resilience - 1) / 6;
-  /** Chance of losing each number of hit points, by margin. Infinity is a critical hit, and undefined is not going through. */
-  const byMargin = new Map<number, Map<number | undefined, number>>();
+  interface Result { lost: number; disorder: number; chance: number }
+  /** By margin, the chance of not going through and that of each number of hit points and points of organisation. */
+  const byMargin = new Map<number, { outside: number; results: Result[] }>();
   const resultsOf = (margin: number) => {
     const known = byMargin.get(margin);
     if (known) return known;
-    const results = new Map<number | undefined, number>();
-    const add = (lost: number | undefined, chance: number) => results.set(lost, (results.get(lost) ?? 0) + chance);
+    let outside = 0;
+    const results: Result[] = [];
+    const add = (lost: number, disorder: number, chance: number) => {
+      const same = results.find((result) => result.lost === lost && result.disorder === disorder);
+      if (same) same.chance += chance;
+      else results.push({ lost, disorder, chance });
+    };
     for (const die of armour === 0 ? [undefined] : FACES) {
       const excess = penetration + angle + margin + (die === undefined ? 0 : die + penetrationDie) - armour;
       const share = die === undefined ? 1 : 1 / 6;
       if (armour > 0 && excess <= 0) {
-        add(undefined, share);
+        outside += share;
         continue;
       }
       for (const face of FACES) {
-        const total = face + (profile.damage ?? 0) + excess;
-        if (total > normalMax) add(Infinity, share / 6);
-        else if (total > superficialMax) for (const lost of FACES) add(lost + normalBonus, share / 36);
-        else for (const lost of [1, 2, 3]) add(lost, share / 18);
+        const { hitPoints, disorder } = damageFor(face + (profile.damage ?? 0) + excess, rules.values);
+        if (typeof hitPoints === 'number') add(hitPoints, disorder, share / 6);
+        else for (const value of FACES) add(worthOf(hitPoints, value), disorder, share / 36);
       }
     }
-    byMargin.set(margin, results);
-    return results;
+    const all = { outside, results };
+    byMargin.set(margin, all);
+    return all;
   };
   const start = { left: target.hitPoints, disorder: target.disorder };
   return averageOf(start, wear(start, shots, (states, worn, chance, margin) => {
-    const disorder = Math.min(MAX_DISORDER, worn.disorder + 1);
-    for (const [lost, share] of resultsOf(margin)) {
-      if (lost === undefined) {
-        const shaken = { left: worn.left, disorder };
-        put(states, keyOf(shaken), shaken, chance * share * stopped);
-        put(states, keyOf(worn), worn, chance * share * (1 - stopped));
-      } else {
-        const after = { left: Math.max(0, worn.left - lost), disorder };
-        put(states, keyOf(after), after, chance * share);
-      }
+    const loseDisorder = (points: number) => Math.min(MAX_DISORDER, worn.disorder + points);
+    const { outside, results } = resultsOf(margin);
+    const shaken = { left: worn.left, disorder: loseDisorder(1) };
+    put(states, keyOf(shaken), shaken, chance * outside * stopped);
+    put(states, keyOf(worn), worn, chance * outside * (1 - stopped));
+    for (const { lost, disorder, chance: share } of results) {
+      const after = { left: Math.max(0, worn.left - lost), disorder: loseDisorder(disorder) };
+      put(states, keyOf(after), after, chance * share);
     }
   }));
 }

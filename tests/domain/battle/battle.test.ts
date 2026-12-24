@@ -120,7 +120,7 @@ describe('armour', () => {
     expect(stopped.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'resilience']);
     expect(stopped.requests[1]!.dice).toEqual([expect.objectContaining({ goal: 11, need: 6 })]);
     expect(last(stopped.battle, 'armour')).toMatchObject({ facing: 'front', penetration: 6, margin: 2, armour: 10, die: { roll: 5, modifier: -3 }, check: { roll: 3 } });
-    const through = strike({ unitId: TIGER }, 5, [6], [1], [5]);
+    const through = strike({ unitId: TIGER }, 5, [6], [6], [5]);
     expect(through.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage', 'lost']);
     expect(last(through.battle, 'armour').damage).toBeDefined();
   });
@@ -143,24 +143,44 @@ describe('armour', () => {
   });
 
   it.each([
-    ['superficial', 0, 6, (lost: number) => lost >= 1 && lost <= 3],
-    ['normal', 7, 10, (lost: number) => lost >= 4 && lost <= 9],
-  ])('gives %s damage', (_, from, to, isRight) => {
+    ['superficial', 0, 6, 1, [1]],
+    ['normal', 7, 10, 2, [2, 3, 4]],
+    ['critical', 11, Infinity, 3, [4, 5, 6, 7, 8, 9]],
+  ])('gives %s damage', (_, from, to, disorder, losses) => {
     const battles = Array.from({ length: 1500 }, (__, dice) => shot(at(12), TIGER, 'soviet-union-t-34-85')(dice));
     const damages = battles.map((battle) => battle.log.find((event) => event.type === 'armour')?.damage).filter((damage) => damage && damage.total >= from && damage.total <= to);
-    expect(damages.length).toBeGreaterThan(0);
-    expect(damages.every((damage) => isRight(damage!.lost) && !damage!.destroys)).toBe(true);
+    expect([...new Set(damages.map((damage) => damage!.lost))].sort()).toEqual(losses);
+    expect(damages.every((damage) => damage!.disorder === disorder && !damage!.destroys && Boolean(damage!.isCritical) === (from > 10))).toBe(true);
   });
 
-  it('that is gone through by far is destroyed, whatever hit points it has left, without rolling them', () => {
-    const { requests, battle } = rollWith(
-      scene('combat', [{ unitId: TIGER, side: 0, at: at(12) }, { unitId: T34, side: 1, at: at(36), angle: 90 }]),
-      { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' },
-      ({ request: { kind } }) => [kind === 'shot' ? 4 : 6],
-    );
+  /** A Tiger I goes through the side of a target by far: the hit is critical, and its hit points are rolled. */
+  const critical = (target: Partial<Piece> & { unitId: string }, lost: number) => rollWith(
+    scene('combat', [{ unitId: TIGER, side: 0, at: at(12) }, { side: 1, at: at(36), angle: 90, ...target }]),
+    { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' },
+    ({ request: { kind } }) => [kind === 'shot' ? 4 : kind === 'lost' ? lost : 6],
+  );
+
+  it('that is gone through by far rolls the hit points of a critical hit', () => {
+    const { requests, battle } = critical({ unitId: TIGER }, 6);
+    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage', 'lost']);
+    expect(requests.at(-1)!.dice).toEqual([{ unit: '1-1', bonus: 3, parts: [{ key: 'critical', value: 3 }] }]);
+    expect(last(battle, 'armour').damage).toMatchObject({ lost: 9, disorder: 3, isCritical: true });
+    expect(unit(battle, '1-1')).toMatchObject({ status: 'ready', hitPoints: 2, disorder: 3 });
+  });
+
+  it('is only destroyed without hit points left', () => {
+    expect(unit(critical({ unitId: T34 }, 3).battle, '1-1')).toMatchObject({ status: 'ready', hitPoints: 1 });
+    expect(unit(critical({ unitId: T34 }, 4).battle, '1-1').status).toBe('destroyed');
+  });
+
+  it('does not lose more than 6 points of organisation', () => {
+    expect(unit(critical({ unitId: TIGER, disorder: 5 }, 1).battle, '1-1').disorder).toBe(6);
+  });
+
+  it('that is barely gone through loses a fixed hit point, without rolling it', () => {
+    const { requests, battle } = strike({ unitId: TIGER }, 5, [6], [1]);
     expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage']);
-    expect(last(battle, 'armour').damage).toMatchObject({ lost: 7, destroys: true });
-    expect(unit(battle, '1-1').status).toBe('destroyed');
+    expect(unit(battle, '1-1')).toMatchObject({ hitPoints: 10, disorder: 1 });
   });
 
   it('leaves a wreck that is rough ground with cover', () => {
@@ -190,14 +210,18 @@ describe('infantry and crews', () => {
   const rifles = fire(RIFLES, 2, 'support', GRENADIERS);
   const checked = (rolls: number[]) => (battle: Battle) => JSON.stringify(last(battle, 'check')?.rolls) === JSON.stringify(rolls);
 
-  it('lose organisation, and hit points only with a 1', () => {
+  it('lose organisation, and hit points only with a 1 when they are already disorganised', () => {
     expect(unit(until(rifles, checked([2])), '1-1')).toMatchObject({ disorder: 1, hitPoints: 6 });
-    expect(unit(until(rifles, checked([1])), '1-1')).toMatchObject({ disorder: 2, hitPoints: 5, bloodied: true });
+    expect(unit(until(rifles, checked([1])), '1-1')).toMatchObject({ disorder: 3, hitPoints: 6, bloodied: false });
     expect(unit(until(rifles, checked([3])), '1-1')).toMatchObject({ disorder: 0, hitPoints: 6 });
-    const broken = fire(RIFLES, 2, 'support', GRENADIERS, { disorder: 6 });
-    expect(unit(until(broken, checked([2])), '1-1')).toMatchObject({ disorder: 6, hitPoints: 5 });
-    const almost = fire(RIFLES, 2, 'support', GRENADIERS, { disorder: 5 });
-    expect(unit(until(almost, checked([1])), '1-1')).toMatchObject({ disorder: 6, hitPoints: 5 });
+    const after = (disorder: number, rolls: number[]) => unit(until(fire(RIFLES, 2, 'support', GRENADIERS, { disorder }), checked(rolls)), '1-1');
+    expect(after(6, [2])).toMatchObject({ disorder: 6, hitPoints: 6 });
+    expect(after(5, [1])).toMatchObject({ disorder: 6, hitPoints: 5, bloodied: true });
+    expect(after(3, [1])).toMatchObject({ disorder: 6, hitPoints: 5 });
+    expect(after(2, [1])).toMatchObject({ disorder: 5, hitPoints: 6 });
+    // The points of the first check count for the second one.
+    expect(after(0, [1, 1])).toMatchObject({ disorder: 6, hitPoints: 5 });
+    expect(after(2, [2, 1])).toMatchObject({ disorder: 6, hitPoints: 5 });
   });
 
   it('make several checks against high explosive', () => {
@@ -220,7 +244,7 @@ describe('infantry and crews', () => {
   });
 
   it('abandon a gun with their third casualty, and armour-piercing shells break it', () => {
-    const crew = until(fire(PAK, 2, 'support', GRENADIERS, { casualties: 2 }), ({ log }) => log.some(({ type }) => type === 'lost'));
+    const crew = until(fire(PAK, 2, 'support', GRENADIERS, { casualties: 2, disorder: 3 }), ({ log }) => log.some(({ type }) => type === 'lost'));
     expect(unit(crew, '1-1')).toMatchObject({ status: 'destroyed', casualties: 3, hitPoints: 8 });
     const shell = until(fire(PAK, MAIN, 'apcbc', PANZER), ({ log }) => log.some(({ type }) => type === 'armour'));
     expect(unit(shell, '1-1').hitPoints).toBeLessThan(8);
@@ -309,11 +333,12 @@ describe('infantry in the open and in cover', () => {
 
   it('saves casualties, but not organisation, in one step', () => {
     const saved = attack(facing({ unitId: RIFLES }, WOODS), GUN, 'precision', 1, 3);
-    expect(savesOf(saved)).toEqual([[3, 3]]);
+    // The first of the three checks finds the squad intact.
+    expect(savesOf(saved)).toEqual([[2, 3]]);
     expect(unit(saved.battle, '1-1')).toMatchObject({ hitPoints: 6, disorder: 6, casualties: 0, bloodied: false });
-    expect(last(saved.battle, 'check')).toMatchObject({ disorder: 6, casualties: 0, saves: { rolls: [3, 3, 3], need: 3 } });
+    expect(last(saved.battle, 'check')).toMatchObject({ disorder: 6, casualties: 0, saves: { rolls: [3, 3], need: 3 } });
     const lost = attack(facing({ unitId: RIFLES }, WOODS), GUN, 'precision', 1, 2);
-    expect(unit(lost.battle, '1-1')).toMatchObject({ hitPoints: 3, disorder: 6 });
+    expect(unit(lost.battle, '1-1')).toMatchObject({ hitPoints: 4, disorder: 6 });
   });
 
   it.each([
@@ -378,6 +403,11 @@ describe('command phase', () => {
   it('recovers organisation, but not below the casualties', () => {
     const recovered = until(start({ disorder: 5, hitPoints: 3 }), ({ log }) => log.some((event) => event.type === 'recover' && event.rolls.every((roll) => roll >= 4)));
     expect(unit(recovered, '0-1').disorder).toBe(3);
+  });
+
+  it.each([[1, 1], [2, 1], [3, 2], [4, 2], [5, 3], [6, 3]])('rolls for %i points lost %i recovery dice', (disorder, count) => {
+    const battle = until(start({ disorder }), ({ log }) => log.some(({ type }) => type === 'recover'));
+    expect(last(battle, 'recover').rolls).toHaveLength(count);
   });
 });
 
@@ -565,22 +595,22 @@ describe('averages of the approved rules', () => {
   }
 
   it.each([
-    [PANZER, T34, 24, 3.3, 180],
-    [T34, PANZER, 24, 8.6, 180],
-    [TIGER, T34, 24, 2, 180],
-    ['soviet-union-t-34-85', TIGER, 24, 2.9, 180],
+    [PANZER, T34, 24, 4.9, 180],
+    [T34, PANZER, 24, 14.4, 180],
+    [TIGER, T34, 24, 3.1, 180],
+    ['soviet-union-t-34-85', TIGER, 24, 5.4, 180],
     // From the side: the front of a Tiger I is almost out of reach.
-    [T34, TIGER, 24, 9.8, 90],
-    ['german-panther-g', 'soviet-union-t-34-85', 48, 4.9, 180],
+    [T34, TIGER, 24, 17.3, 90],
+    ['german-panther-g', 'soviet-union-t-34-85', 48, 8.5, 180],
   ])('%s destroys %s at %i inches in %f turns, turned %i degrees', (shooter, target, distance, expected, angle) => {
     expect(Math.abs(turnsToDestroy(shooter, target, distance, angle) / expected - 1)).toBeLessThan(0.1);
   });
 
   /** Hit points and organisation that an intact squad loses in one turn of fire at 24 inches. */
   it.each([
-    ['an MG team', 'german-mg42-team', ['support-high', 'support'], RIFLES, [[1.8, 4.95], [0.1, 1.59], [0.04, 1.45]]],
-    ['a grenadier squad', GRENADIERS, ['support', 'support-high', 'support'], RIFLES, [[2.39, 5.4], [0.13, 1.83], [0.05, 1.61]]],
-    ['a rifle squad', RIFLES, ['support', 'support'], GRENADIERS, [[1.25, 3.77], [0.11, 1], [0.04, 0.78]]],
+    ['an MG team', 'german-mg42-team', ['support-high', 'support'], RIFLES, [[0.76, 5.18], [0.02, 1.76], [0.01, 1.64]]],
+    ['a grenadier squad', GRENADIERS, ['support', 'support-high', 'support'], RIFLES, [[1.15, 5.56], [0.04, 2.24], [0.01, 1.97]]],
+    ['a rifle squad', RIFLES, ['support', 'support'], GRENADIERS, [[0.5, 4.24], [0.01, 1.27], [0, 0.94]]],
   ])('%s wears down infantry in the open and suppresses it in cover', (_, shooter, profiles, target, expected) => {
     const GAMES = 3000;
     for (const [index, kind] of ([undefined, 'woods', 'ruins'] as const).entries()) {
@@ -615,9 +645,10 @@ describe('recovering in command', () => {
 
   it('adds 1 to each die up to the distance of the command, and says who helps', () => {
     const near = recovering([squad(), command()], 2);
-    expect(first(near).disorder).toBe(0);
+    // One die for its two points.
+    expect(first(near).disorder).toBe(1);
     expect(near.requests.at(-1)!.dice[0]).toMatchObject({ goal: 3, need: 2, parts: [{ key: 'command', value: 1 }] });
-    expect(eventOf(near)).toMatchObject({ need: 2, recovered: 2, command: first(near, HQ).id });
+    expect(eventOf(near)).toMatchObject({ need: 2, recovered: 1, command: first(near, HQ).id });
     const far = recovering([squad(), command({ at: { x: 26.1, y: 10 } })], 2);
     expect(first(far).disorder).toBe(2);
     expect(eventOf(far)).not.toHaveProperty('command');
@@ -628,7 +659,7 @@ describe('recovering in command', () => {
     ['united-states-company-headquarters', 'united-states-rifle-squad', 16],
   ])('%s helps its infantry up to its distance', (hq, unitId, range) => {
     const at = (x: number) => command({ unitId: hq, at: { x: 10 + x, y: 10 } });
-    expect(first(recovering([squad({ unitId }), at(range)], 3), unitId).disorder).toBe(0);
+    expect(first(recovering([squad({ unitId }), at(range)], 3), unitId).disorder).toBe(1);
     expect(first(recovering([squad({ unitId }), at(range + 0.1)], 3), unitId).disorder).toBe(2);
   });
 
@@ -640,11 +671,11 @@ describe('recovering in command', () => {
   });
 
   it('never recovers casualties', () => {
-    expect(first(recovering([squad({ hitPoints: 4, disorder: 5 }), command()], 6)).disorder).toBe(2);
+    expect(first(recovering([squad({ hitPoints: 3, disorder: 5 }), command()], 6)).disorder).toBe(3);
   });
 
   it('helps guns, but neither vehicles, the enemy nor the command itself', () => {
-    expect(first(recovering([squad({ unitId: PAK }), command()], 2), PAK).disorder).toBe(0);
+    expect(first(recovering([squad({ unitId: PAK }), command()], 2), PAK).disorder).toBe(1);
     expect(first(recovering([squad({ unitId: PANZER }), command()], 2), PANZER).disorder).toBe(2);
     expect(first(recovering([squad(), command({ side: 1 })], 2)).disorder).toBe(2);
     expect(first(recovering([command({ disorder: 2 })], 2), HQ).disorder).toBe(2);

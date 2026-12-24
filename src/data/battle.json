@@ -11,7 +11,8 @@
   "exposed": 4,
   "open": { "infantry": 2, "machineGun": 5 },
   "automaticIgnoresCover": 4,
-  "naturalOneDisorder": 2,
+  "naturalOneDisorder": 3,
+  "casualtyDisorder": 3,
   "save": { "light": 3, "heavy": 2, "fortified": 2, "explosive": 1, "closeRange": 8 },
   "raised": 1,
   "aim": 2,
@@ -28,8 +29,13 @@
     { "upTo": 90, "modifier": -3 }
   ],
   "penetrationDie": -3,
-  "damage": { "superficialMax": 6, "normalMax": 10, "normalBonus": 3 },
+  "damage": {
+    "superficial": { "upTo": 6, "hitPoints": 1, "disorder": 1 },
+    "normal": { "upTo": 10, "bonus": 1, "disorder": 2 },
+    "critical": { "bonus": 3, "disorder": 3 }
+  },
   "moraleDistance": 8,
+  "recoveryPoints": 2,
   "commandRecovery": 1,
   "jamFailures": 2,
   "machineGun": { "shots": 4, "range": 25 },

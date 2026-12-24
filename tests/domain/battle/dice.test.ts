@@ -39,8 +39,8 @@ describe('dice given by the players', () => {
       { unitId: T34, side: 1, at: { x: 60, y: 40 }, disorder: 2 },
     ]);
     const { requests, battle } = rollWith(start, { type: 'next' }, ({ request }) => request.dice.map(() => 6));
-    expect(requests.map(({ kind, dice }) => [kind, dice.length])).toEqual([['morale', 1], ['recover', 8]]);
-    expect(battle.units.filter(({ side }) => side === 1).map(({ disorder }) => disorder)).toEqual([0, 0]);
+    expect(requests.map(({ kind, dice }) => [kind, dice.length])).toEqual([['morale', 1], ['recover', 4]]);
+    expect(battle.units.filter(({ side }) => side === 1).map(({ disorder }) => disorder)).toEqual([3, 1]);
   });
 
   it('are not asked for when nothing is rolled', () => {
@@ -102,6 +102,7 @@ describe('dice given by the players', () => {
 it('a D3 is half of the die, rounding up', () => {
   expect([1, 2, 3, 4, 5, 6].map((value) => worthOf({ isD3: true }, value))).toEqual([1, 1, 2, 2, 3, 3]);
   expect(worthOf({ bonus: 3 }, 4)).toBe(7);
+  expect(worthOf({ bonus: 1, isD3: true }, 5)).toBe(4);
 });
 
 it('a result passes, fails or is rolled again', () => {

@@ -257,7 +257,8 @@ function suppress(target: BattleUnit, hits: number, suppression: number, save: R
   let { disorder } = target;
   const checks = all.map((roll) => {
     const isFailed = roll + suppression < need;
-    const isCasualty = isFailed && (roll === 1 || disorder >= MAX_DISORDER);
+    // The points of the previous checks of the shot count too.
+    const isCasualty = isFailed && roll === 1 && disorder >= rules.values.casualtyDisorder;
     if (isFailed) disorder = Math.min(MAX_DISORDER, disorder + (roll === 1 ? rules.values.naturalOneDisorder : 1));
     return { roll, disorder, isCasualty };
   });
@@ -301,12 +302,19 @@ export function impactFor(target: Placed, from: Point, profile: WeaponProfile, r
   return { facing, penetration: base, angle: reduction, armour };
 }
 
+/** What a penetration takes by its total: some points of organisation, and hit points that are fixed or need a die. */
+export function damageFor(total: number, { damage: { superficial, normal, critical } }: BattleValues): { disorder: number; hitPoints: number | Pick<DieRequest, 'bonus' | 'isD3' | 'parts'>; isCritical: boolean } {
+  if (total <= superficial.upTo) return { disorder: superficial.disorder, hitPoints: superficial.hitPoints, isCritical: false };
+  if (total <= normal.upTo) return { disorder: normal.disorder, hitPoints: { bonus: normal.bonus, isD3: true, parts: partsOf({ normal: normal.bonus }) }, isCritical: false };
+  return { disorder: critical.disorder, hitPoints: { bonus: critical.bonus, parts: partsOf({ critical: critical.bonus }) }, isCritical: true };
+}
+
 /**
  * Every hit on a vehicle, given by its margin. Those after the one that destroys it do nothing. Each one rolls to go through the
  * armour, if there is any; then those that are stopped check the resilience, and the rest roll their damage and what it takes.
  */
 function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponProfile, margins: number[], rules: BattleRules, dice: Dice): BattleEvent[] {
-  const { penetrationDie: modifier, damage: { superficialMax, normalMax, normalBonus } } = rules.values;
+  const { penetrationDie: modifier } = rules.values;
   const { resilience } = profileOf(target, rules);
   const impact = impactFor(target, from, profile, rules, at);
   const { penetration, angle, armour } = impact;
@@ -335,10 +343,11 @@ function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponPro
   const bonusOf = (excess: number) => (profile.damage ?? 0) + excess;
   const damages = dice.ask({
     kind: 'damage', dice: through.map(({ excess, parts }) => ({ unit, bonus: bonusOf(excess), parts: partsOf({ damage: profile.damage ?? 0, excess }), impact: parts })),
-  }).map((roll, index) => ({ roll, total: roll + bonusOf(through[index]!.excess) }));
-  const lossOf = (total: number): DieRequest =>
-    (total <= superficialMax ? { unit, bonus: 0, isD3: true } : { unit, bonus: normalBonus, parts: partsOf({ normal: normalBonus }) });
-  const losses = dice.ask({ kind: 'lost', dice: damages.filter(({ total }) => total <= normalMax).map(({ total }) => lossOf(total)) });
+  }).map((roll, index) => {
+    const total = roll + bonusOf(through[index]!.excess);
+    return { roll, total, ...damageFor(total, rules.values) };
+  });
+  const losses = dice.ask({ kind: 'lost', dice: damages.flatMap(({ hitPoints }) => (typeof hitPoints === 'number' ? [] : [{ unit, ...hitPoints }])) });
 
   const events: BattleEvent[] = [];
   for (const { margin, die, isThrough } of hits) {
@@ -350,13 +359,12 @@ function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponPro
       events.push({ ...event, check: { roll, need: resilience } });
       continue;
     }
-    const { roll, total } = damages.shift()!;
-    const destroys = total > normalMax;
-    const lost = destroys ? target.hitPoints : worthOf(lossOf(total), losses.shift()!);
+    const { roll, total, disorder, hitPoints, isCritical } = damages.shift()!;
+    const lost = typeof hitPoints === 'number' ? hitPoints : worthOf(hitPoints, losses.shift()!);
     target.hitPoints = Math.max(0, target.hitPoints - lost);
-    target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
+    target.disorder = Math.min(MAX_DISORDER, target.disorder + disorder);
     target.bloodied = true;
-    events.push({ ...event, damage: { roll, total, lost, ...(destroys && { destroys }) } });
+    events.push({ ...event, damage: { roll, total, lost, disorder, ...(isCritical && { isCritical }) } });
   }
   return events;
 }

@@ -26,8 +26,10 @@ Por cada impacto, la unidad objetivo hace un chequeo: un D6 más la supresión d
 
 * Si lo supera, no ocurre nada.
 * Si lo falla, pierde un punto de organización.
-* Si el dado es un 1, pierde 2 puntos de organización en vez de uno.
-* Si el dado es un 1, o la unidad ya había perdido 6 puntos de organización, sufre también una baja: pierde un punto de vida, salvo que la evite con su link:/rules/shooting[salvación por cobertura].
+* Si el dado es un 1, pierde 3 puntos de organización en vez de uno.
+* Si el dado es un 1 y la unidad ya había perdido 3 puntos de organización o más, sufre también una baja: pierde un punto de vida, salvo que la evite con su link:/rules/shooting[salvación por cobertura].
+
+Los chequeos de un disparo se resuelven de uno en uno, en el orden de los dados, y los puntos perdidos en los anteriores ya cuentan. Una unidad con 6 puntos perdidos no pierde más organización, y solo un 1 le causa bajas.
 
 Los puntos de vida de una unidad de infantería son los de su perfil por cada peana. Con la mitad o menos, solo dispara la mitad de sus armas individuales, redondeando hacia arriba. Las ametralladoras siguen disparando.
 
@@ -45,15 +47,17 @@ Un pelotón alemán dispara a 30" una MG-34 y seis fusiles Kar 98k contra una un
 
 La MG-34 usa su perfil de máxima cadencia: 18 disparos, _balistic_ -2, distancia 30/20/-1 y una supresión de -2. Contra infantería a descubierto tiene un +5, de modo que impacta con 5+ (5 - 2 + 5 = 8). Tira 18 dados y consigue seis impactos.
 
-El jugador soviético realiza un chequeo de resistencia por impacto. Con el -2 necesita un 5 en el dado. Saca 1, 2, 3, 4, 5 y 6: falla los cuatro primeros. El 1 le cuesta dos puntos de organización y uno de vida, y los demás un punto de organización cada uno. En total pierde cinco puntos de organización y uno de vida.
+El jugador soviético realiza un chequeo de resistencia por impacto. Con el -2 necesita un 5 en el dado. Saca 1, 2, 3, 4, 5 y 6: falla los cuatro primeros. El 1 le cuesta tres puntos de organización, sin baja porque estaba intacta, y los demás un punto cada uno. En total pierde los seis puntos de organización y ninguno de vida.
 
-Después disparan los seis fusiles. Cada uno tiene 1 disparo, _balistic_ +2 y distancia 50/10/-1. Con el +2 por disparar a descubierto, impacta con 4+. Saca 1, 2, 2, 3, 4 y 5: consigue dos impactos.
+Después disparan los seis fusiles. Cada uno tiene 1 disparo, _balistic_ +2 y distancia 50/10/-1. Con el +2 por disparar a descubierto, impacta con 4+. Saca 1, 2, 2, 3, 4 y 5: consigue dos impactos. El jugador soviético saca un 1 y un 2. Como la unidad ya ha perdido más de 3 puntos, el 1 es una baja: pierde un punto de vida. El 2 no hace nada más.
 
 *La misma unidad en un bosque*
 
 La cobertura ligera no afecta a la ráfaga de la MG-34, pero ya no tiene el +5: necesita un 10, es decir, un 6 seguido de 4+. De los 18 dados consigue dos impactos.
 
-El jugador soviético saca un 1 y un 4, y falla los dos chequeos: pierde tres puntos de organización. Para evitar la baja del 1 tira un dado y saca un 3. En cobertura ligera basta, así que no pierde ningún punto de vida.
+El jugador soviético saca un 4 y un 1, y falla los dos chequeos: pierde cuatro puntos de organización. No hay baja, porque antes del 1 solo había perdido uno.
+
+Si ya hubiera perdido 3 puntos en otro disparo, el 1 sería una baja. Para evitarla tiraría un dado, y en cobertura ligera le bastaría un 3.
 ====
 
 === Fiabilidad

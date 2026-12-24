@@ -186,9 +186,10 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
   So does the summary of the wiki, `how-shooting-works.adoc`.
 - Infantry without cover is easy to hit, and most of all for the automatic fire of machine guns (`open`). Cover saves casualties (`save`, one roll for each, after every
-  check) but not organisation, and automatic fire ignores part of it. `shelterModifiers` and `saveFor` in `fire.ts` have these rules.
-- A hit on armour rolls `penetrationDie` more than a D6, never again with a 6, and what exceeds the armour also goes to the damage. A target without armour has no such roll. A critical hit destroys
-  whatever is left. The mean turns of the duels in `battle.test.ts` are the balance that the owner approved.
+  check) but not organisation. Only a natural 1 on a unit that had already lost `casualtyDisorder` points is a casualty: pinning comes first.
+  Automatic fire ignores part of the cover. `shelterModifiers` and `saveFor` in `fire.ts` have these rules.
+- A hit on armour rolls `penetrationDie` more than a D6, never again with a 6, and what exceeds the armour also goes to the damage. A target without armour has no such roll. `damageFor` (`fire.ts`)
+  gives the hit points and the organisation of each kind of damage: none destroys a target that still has hit points. The mean turns of the duels in `battle.test.ts` are the balance that the owner approved.
 - The log is made of events. A new kind of event, reason or state needs its text in both languages, under `battle`, and its case in
   `src/utils/battleText.ts`.
 - Key `aow:battles`, read and written by `src/hooks/useBattles.ts`. A battle keeps its own map and the ids of its units, so changing a

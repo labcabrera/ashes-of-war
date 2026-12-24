@@ -512,7 +512,8 @@
       "noModifiers": "none",
       "jam": "{{weapon}} of {{unit}} jams.",
       "armour": "Hit on {{target}} ({{facing}}): penetration {{total}} ({{parts}}) against armour {{armour}}.",
-      "penetrated": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. It loses {{lost}} hit points and 1 of organisation.",
+      "penetrated": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. Hit points lost: {{lost}}. Organisation lost: {{disorder}}.",
+      "critical": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. Critical hit. Hit points lost: {{lost}}. Organisation lost: {{disorder}}.",
       "destroyed": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. Critical hit: it is destroyed.",
       "penetrationDie": "{{roll}} on the die {{modifier}}",
       "stopped": {
@@ -583,7 +584,7 @@
       "help": {
         "initiative": "Each side rolls a die. The highest has the initiative, and a tie is rolled again.",
         "morale": "The units that have suffered check their morale.",
-        "recover": "One die for each point of organisation lost.",
+        "recover": "One die for every two points of organisation lost, rounding up.",
         "shot": "One die for each shot. A 1 always fails and a 6 is rolled again and added.",
         "again": "The sixes are rolled again and added, with the extra shot of sustained fire. A 1 fails, unless the 6 was already enough to hit.",
         "reliability": "One die for each 1 of the weapon. It jams if too many fail.",
@@ -592,7 +593,7 @@
         "penetration": "One die for each hit on the armour. It goes through when the total exceeds it. A 6 is not rolled again.",
         "resilience": "The armour has stopped the hit. The crew loses organisation if it fails.",
         "damage": "One die for each hit that penetrates, plus the damage of the weapon.",
-        "lost": "What each hit takes: a D3 if it is superficial, a D6 and a bonus if it is normal. A critical hit destroys the vehicle without rolling."
+        "lost": "The hit points that each hit takes: a D3 with a bonus if it is normal, and a D6 with another if it is critical. A superficial one always takes the same, without rolling."
       },
       "outcome": {
         "pass": "passes",
@@ -628,6 +629,7 @@
         "damage": "damage of the weapon",
         "excess": "excess of penetration",
         "normal": "normal damage",
+        "critical": "critical damage",
         "penetration": "penetration",
         "angle": "angle",
         "margin": "margin of the hit",
@@ -652,7 +654,8 @@
         "explosive": "Fragments reach those in cover.",
         "damage": "It depends on the calibre of the weapon.",
         "excess": "How much the penetration exceeds the armour.",
-        "normal": "The damage is 7 or more.",
+        "normal": "The damage is 7 to 10.",
+        "critical": "The damage is more than 10.",
         "penetration": "That of the weapon at this distance.",
         "angle": "The shot arrives at a slant.",
         "margin": "How much the shot exceeds what it needed, up to 3.",

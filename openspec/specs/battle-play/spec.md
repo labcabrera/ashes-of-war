@@ -287,7 +287,7 @@ When cover can avoid casualties, the dialog of the dice SHALL ask for all the sa
 MUST say how many casualties have been avoided. Without casualties to avoid, the step MUST NOT appear.
 
 #### Scenario: Two casualties in a wood
-- **WHEN** a squad in light cover rolls two natural 1 in its checks
+- **WHEN** a squad in light cover with 3 points of organisation lost rolls two natural 1 in its checks
 - **THEN** the dialog asks for two dice that need 3 or more, and the log says how many casualties were avoided
 
 #### Scenario: Close fire
@@ -386,7 +386,7 @@ shown with the hit points that are left. A unit that has lost nothing MUST NOT h
 - **THEN** it has nothing under it on the table
 
 #### Scenario: Counters are recovered
-- **WHEN** a squad with one casualty and three more points lost recovers with the best rolls
+- **WHEN** a squad with one casualty and one more point lost recovers with the best rolls
 - **THEN** only the counter of its casualty is left
 
 #### Scenario: Battle saved before
@@ -394,7 +394,7 @@ shown with the hit points that are left. A unit that has lost nothing MUST NOT h
 - **THEN** its units show the counters of what they had lost
 
 ### Requirement: Penetration is rolled in its own step
-When a shot hits armour, the dialog SHALL ask for one die for each hit before the damage, with what is added to it, the armour and what it needs. The log MUST say what each die gave. It MUST NOT ask for them when the target has no armour.
+When a shot hits armour, the dialog SHALL ask for one die for each hit before the damage, with what is added to it, the armour and what it needs. The log MUST say what each die gave, and the hit points and the organisation that each hit takes. It MUST NOT ask for them when the target has no armour.
 
 #### Scenario: Two hits on a tank
 - **WHEN** an attack hits a tank twice
@@ -402,11 +402,19 @@ When a shot hits armour, the dialog SHALL ask for one die for each hit before th
 
 #### Scenario: Critical hit
 - **WHEN** the damage of a hit is more than 10
-- **THEN** no hit points are rolled for it, and the log says that the target is destroyed
+- **THEN** its hit points are rolled with a D6 plus 3, and the log says that it was critical and what it took
+
+#### Scenario: Superficial hit
+- **WHEN** the damage of a hit is 6 or less
+- **THEN** no hit points are rolled for it, and the log says that it took one
 
 #### Scenario: Battle saved before
 - **WHEN** a battle whose log has hits without a die of penetration is opened
 - **THEN** it is read with its log as it was, and the next hits roll the die
+
+#### Scenario: Critical hit saved before
+- **WHEN** a battle whose log has a critical hit that destroyed its target is opened
+- **THEN** the log still says so
 
 ### Requirement: The bonus of command is explained
 The dialog of the dice SHALL show the bonus of command of each unit that has it, and the log SHALL say which unit gave it. Battles saved before this rule MUST be readable, with their log as it was.

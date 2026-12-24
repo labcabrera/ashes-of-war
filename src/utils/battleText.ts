@@ -123,7 +123,7 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
         target: name(event.target), facing: t(`battle.facing.${event.facing}`), total: penetration + angle + margin + (die ? die.roll + die.modifier : 0), parts, armour: event.armour,
       });
       const effect = damage
-        ? t(damage.destroys ? 'battle.log.destroyed' : 'battle.log.penetrated', { ...damage })
+        ? t(`battle.log.${damage.destroys ? 'destroyed' : damage.isCritical ? 'critical' : 'penetrated'}`, { disorder: 1, ...damage })
         : t(`battle.log.stopped.${check !== undefined && check.roll >= check.need}`, { ...check });
       return `${hit} ${effect}`;
     }
@@ -166,8 +166,8 @@ export function rollSummary(dice: DieRequest[], values: number[], t: Translate):
   if (dice[0]?.need === undefined) {
     const results = values.map((value, index) => {
       const die = dice[index]!;
-      if (die.isD3) return t('battle.roll.halved', { value, half: worthOf(die, value) });
-      return die.bonus ? `${value} ${die.bonus < 0 ? '-' : '+'} ${Math.abs(die.bonus)} = ${worthOf(die, value)}` : value;
+      const rolled = die.isD3 ? t('battle.roll.halved', { value, half: worthOf({ isD3: true }, value) }) : value;
+      return die.bonus ? `${rolled} ${die.bonus < 0 ? '-' : '+'} ${Math.abs(die.bonus)} = ${worthOf(die, value)}` : rolled;
     });
     return t('battle.roll.results', { results: results.join(', ') });
   }

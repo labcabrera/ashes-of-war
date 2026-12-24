@@ -56,7 +56,7 @@ Una unidad está en mando si tiene una unidad amiga con *HQ* o *Section Command*
 ====
 *Ejemplo*
 
-Una escuadra con recuperación 3+ ha perdido 3 puntos de organización, sin bajas, y está a 12 pulgadas de una unidad con *HQ 3 16'*. Tira tres dados y saca 1, 2 y 5. Con el bono le basta un 2: recupera 2 puntos. Fuera de mando habría recuperado 1.
+Una escuadra con recuperación 3+ ha perdido 5 puntos de organización, sin bajas, y está a 12 pulgadas de una unidad con *HQ 3 16'*. Tira tres dados y saca 1, 2 y 5. Con el bono le basta un 2: recupera 2 puntos. Fuera de mando habría recuperado 1.
 ====
 
 === Independent

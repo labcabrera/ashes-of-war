@@ -116,17 +116,17 @@ Como el valor es superior al blindaje del objetivo, penetra la armadura.
 
 Cuando un impacto penetra se tira un D6 y se suman el daño del arma y los puntos en los que la penetración ha superado el blindaje:
 
-[cols="1,2,2", options="header"]
+[cols="1,2,2,2", options="header"]
 |===
-|Total |Resultado |Puntos de vida perdidos
-|0-6 |Daño superficial |D3
-|7-10 |Daño normal |D6+3
-|>10 |Daño crítico |Todos: queda destruido
+|Total |Resultado |Puntos de vida perdidos |Organización perdida
+|0-6 |Daño superficial |1 |1
+|7-10 |Daño normal |D3+1 |2
+|>10 |Daño crítico |D6+3 |3
 |===
 
 Un D3 es la mitad de un D6, redondeando hacia arriba.
 
-El vehículo pierde también un punto de organización. Sin puntos de vida queda destruido, y sus restos se quedan en la mesa como terreno accidentado con cobertura ligera.
+Ningún resultado destruye un vehículo al que le queden puntos de vida. Sin ellos queda destruido, y sus restos se quedan en la mesa como terreno accidentado con cobertura ligera.
 
 [NOTE]
 ====
@@ -139,7 +139,7 @@ El Panzer IV del ejemplo anterior saca un 5:
 * Penetración (16 contra 14): +2
 * Total: 9
 
-El daño es normal: el IS-1 pierde D6+3 puntos de vida y un punto de organización.
+El daño es normal: el IS-1 pierde D3+1 puntos de vida y dos puntos de organización.
 ====
 
 === Daño de las armas

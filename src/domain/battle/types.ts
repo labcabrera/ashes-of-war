@@ -37,6 +37,8 @@ export interface BattleValues {
   automaticIgnoresCover: number;
   /** Points of organisation that a natural 1 costs in a check. */
   naturalOneDisorder: number;
+  /** Points that a unit has to have lost before a check for a natural 1 to be a casualty too. */
+  casualtyDisorder: number;
   /** Result that avoids a casualty in each cover, how much harder explosives make it, and distance up to which there is none. */
   save: Record<Exclude<Cover, 'none'> | 'explosive' | 'closeRange', number>;
   raised: number;
@@ -51,12 +53,18 @@ export interface BattleValues {
   maxMargin: number;
   /** Reduction of the penetration by the angle of the impact, in degrees. */
   angles: Array<{ upTo: number; modifier: number }>;
+  /** Points of organisation lost for each recovery die, rounding up. */
+  recoveryPoints: number;
   /** Added to the recovery dice of a unit in command. */
   commandRecovery: number;
   /** Added to the die of penetration. */
   penetrationDie: number;
-  /** Totals up to which damage is superficial (a D3) and normal (a D6 and a bonus). Over them it destroys the target. */
-  damage: { superficialMax: number; normalMax: number; normalBonus: number };
+  /** Totals up to which damage is superficial and normal, and what each kind takes. Normal damage rolls a D3 with a bonus, and critical damage a D6 with another. */
+  damage: {
+    superficial: { upTo: number; hitPoints: number; disorder: number };
+    normal: { upTo: number; bonus: number; disorder: number };
+    critical: { bonus: number; disorder: number };
+  };
   moraleDistance: number;
   jamFailures: number;
   /** A light weapon is a machine gun with a profile that reaches both. */
@@ -248,8 +256,8 @@ export type BattleEvent =
       armour: number;
       /** Die of penetration and what is added to it. Without armour, and in battles saved before version 4, there is none. */
       die?: { roll: number; modifier: number };
-      /** Only when it penetrates. A critical hit destroys the target, except in battles saved before version 4. */
-      damage?: { roll: number; total: number; lost: number; destroys?: true };
+      /** Only when it penetrates. Battles saved before version 9 have no `disorder`, which was always 1, and `destroys` in their critical hits. */
+      damage?: { roll: number; total: number; lost: number; disorder?: number; isCritical?: true; destroys?: true };
       /** Resilience check when it does not. */
       check?: { roll: number; need: number };
     }

@@ -512,7 +512,8 @@
       "noModifiers": "ninguno",
       "jam": "{{weapon}} de {{unit}} se encasquilla.",
       "armour": "Impacto en {{target}} ({{facing}}): penetración {{total}} ({{parts}}) contra blindaje {{armour}}.",
-      "penetrated": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Pierde {{lost}} puntos de vida y 1 de organización.",
+      "penetrated": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Puntos de vida perdidos: {{lost}}. Organización perdida: {{disorder}}.",
+      "critical": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Impacto crítico. Puntos de vida perdidos: {{lost}}. Organización perdida: {{disorder}}.",
       "destroyed": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Impacto crítico: queda destruido.",
       "penetrationDie": "{{roll}} en el dado {{modifier}}",
       "stopped": {
@@ -583,7 +584,7 @@
       "help": {
         "initiative": "Cada bando tira un dado. El más alto tiene la iniciativa, y un empate se repite.",
         "morale": "Las unidades que han sufrido comprueban su moral.",
-        "recover": "Un dado por cada punto de organización perdido.",
+        "recover": "Un dado por cada dos puntos de organización perdidos, redondeando hacia arriba.",
         "shot": "Un dado por disparo. Un 1 siempre falla y un 6 se repite y se suma.",
         "again": "Los seises se repiten y se suman, con el disparo extra del fuego sostenido. Un 1 falla, salvo que el 6 ya bastara para impactar.",
         "reliability": "Un dado por cada 1 del arma. Se encasquilla si fallan demasiados.",
@@ -592,7 +593,7 @@
         "penetration": "Un dado por cada impacto en el blindaje. Penetra si el total lo supera. El 6 no se repite.",
         "resilience": "El blindaje ha parado el impacto. Si falla, se pierde organización.",
         "damage": "Un dado por cada impacto que penetra, más el daño del arma.",
-        "lost": "Lo que quita cada impacto: un D3 si es superficial, un D6 con un bono si es normal. Un impacto crítico destruye el vehículo sin tirar."
+        "lost": "Los puntos de vida que quita cada impacto: un D3 con un bono si es normal y un D6 con otro si es crítico. Uno superficial quita siempre los mismos, sin tirar."
       },
       "outcome": {
         "pass": "acierta",
@@ -628,6 +629,7 @@
         "damage": "daño del arma",
         "excess": "exceso de penetración",
         "normal": "daño normal",
+        "critical": "daño crítico",
         "penetration": "penetración",
         "angle": "ángulo",
         "margin": "margen del impacto",
@@ -652,7 +654,8 @@
         "explosive": "La metralla llega a quien está a cubierto.",
         "damage": "Depende del calibre del arma.",
         "excess": "Lo que la penetración supera al blindaje.",
-        "normal": "El daño es de 7 o más.",
+        "normal": "El daño es de 7 a 10.",
+        "critical": "El daño es de más de 10.",
         "penetration": "La del arma a esta distancia.",
         "angle": "El disparo llega inclinado.",
         "margin": "Lo que el disparo supera a lo necesario, hasta 3.",

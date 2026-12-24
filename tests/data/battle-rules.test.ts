@@ -65,6 +65,7 @@ it('has the saves and the automatic fire', () => {
   expect(chapter('shooting')).toContain(`atrincherado tiene un ${values.cover.fortified + values.automaticIgnoresCover}.`);
   expect(chapter('heavy-fire')).toContain(`empeora en ${explosive} la`);
   expect(chapter('light-fire')).toContain(`pierde ${values.naturalOneDisorder} puntos de organización en vez de uno`);
+  expect(chapter('light-fire')).toContain(`Si el dado es un 1 y la unidad ya había perdido ${values.casualtyDisorder} puntos de organización o más, sufre también una baja`);
   expect(chapter('organization')).toContain(`o ${values.naturalOneDisorder} si el dado es un 1`);
 });
 
@@ -77,22 +78,23 @@ it('has the effects of the organisation', () => {
 
 it('counts the organisation by what is lost, never by what is left', () => {
   const text = chapter('organization');
-  expect(text).toContain('tira un D6 por cada punto perdido, incluidos los de las bajas');
+  expect(values.recoveryPoints).toBe(2);
+  expect(text).toContain('tira un D6 por cada dos puntos perdidos, redondeando hacia arriba e incluidos los de las bajas');
   expect(text).toContain('Contador azul');
   expect(text).toContain('Contador rojo');
   expect(text).not.toMatch(/valor de energía|organización perfecta|organización sean mínimos/);
-  expect(chapter('unit-profile')).toContain('un dado por cada punto perdido, incluidos los de las bajas');
+  expect(chapter('unit-profile')).toContain('un dado por cada dos puntos perdidos, redondeando hacia arriba e incluidos los de las bajas');
   expect(chapter('unit-profile')).not.toContain('dificulta llegar a 0');
 });
 
 it('has the penetration and the damage', () => {
   const heavy = chapter('heavy-fire');
-  const { superficialMax, normalMax, normalBonus } = values.damage;
+  const { superficial, normal, critical } = values.damage;
   expect(heavy).toContain(`hasta un máximo de +${values.maxMargin}`);
   expect(heavy).toContain(`se tira un *D6 - ${-values.penetrationDie}*`);
-  expect(heavy).toContain(`|0-${superficialMax} |Daño superficial |D3`);
-  expect(heavy).toContain(`|${superficialMax + 1}-${normalMax} |Daño normal |D6+${normalBonus}`);
-  expect(heavy).toContain(`|>${normalMax} |Daño crítico |Todos: queda destruido`);
+  expect(heavy).toContain(`|0-${superficial.upTo} |Daño superficial |${superficial.hitPoints} |${superficial.disorder}\n`);
+  expect(heavy).toContain(`|${superficial.upTo + 1}-${normal.upTo} |Daño normal |D3+${normal.bonus} |${normal.disorder}\n`);
+  expect(heavy).toContain(`|>${normal.upTo} |Daño crítico |D6+${critical.bonus} |${critical.disorder}\n`);
   const [straight, ...angles] = values.angles;
   expect(straight).toEqual({ upTo: 15, modifier: 0 });
   expect(angles.map(({ upTo }) => upTo)).toEqual([30, 45, 90]);
@@ -146,9 +148,9 @@ it('has the same values in the summary of the wiki', () => {
     'Infantería que se ha movido en _Dash_': signed(exposed),
     'Disparo desde una colina a un objetivo que no está en ella': signed(raised),
     'Ha apuntado en su turno anterior': signed(aim),
-    [`0-${damage.superficialMax}`]: 'Superficial',
-    [`${damage.superficialMax + 1}-${damage.normalMax}`]: 'Normal',
-    [`>${damage.normalMax}`]: 'Crítico',
+    [`0-${damage.superficial.upTo}`]: 'Superficial',
+    [`${damage.superficial.upTo + 1}-${damage.normal.upTo}`]: 'Normal',
+    [`>${damage.normal.upTo}`]: 'Crítico',
   };
   for (const [title, text] of Object.entries(rows)) expect(row(title), title).toBe(text);
   const chances = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map((need) => `|${need === 2 ? '2 o menos' : need === 8 ? '7 u 8' : need} |${Math.round(chanceOf(need) * 100)} %`).join('\n');
@@ -159,11 +161,12 @@ it('has the same values in the summary of the wiki', () => {
     `salva con ${save.light}+ en cobertura ligera y con ${save.heavy}+ en pesada o atrincherado`,
     `a ${save.closeRange}" o menos`,
     `arco frontal de ${values.frontArc}º`,
-    `El dado es un 1 y falla |${values.naturalOneDisorder} puntos`,
+    `El dado es un 1 y falla |${values.naturalOneDisorder} puntos |Solo si ya había perdido ${values.casualtyDisorder} o más`,
     `hasta un máximo de +${values.maxMargin}`,
     `${angles[1]!.modifier} de 15º a 30º, ${angles[2]!.modifier} de 30º a 45º y ${angles[3]!.modifier} a partir`,
-    `|Normal |D6+${damage.normalBonus}`,
-    '|Crítico |Todos: queda destruido',
+    `|Superficial |${damage.superficial.hitPoints} |${damage.superficial.disorder}\n`,
+    `|Normal |D3+${damage.normal.bonus} |${damage.normal.disorder}\n`,
+    `|Crítico |D6+${damage.critical.bonus} |${damage.critical.disorder}\n`,
     `*D6 - ${-values.penetrationDie} + penetración`,
   ]) expect(summary).toContain(text);
 });

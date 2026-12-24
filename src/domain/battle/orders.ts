@@ -125,7 +125,7 @@ function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
   }
   checkMorale(battle, own, rules, dice);
   const recovering = own.filter((unit) => unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules));
-  recover(battle, recovering.map((unit) => ({ unit, count: unit.disorder, command: commandOf(battle, unit, rules) })), rules, dice);
+  recover(battle, recovering.map((unit) => ({ unit, count: Math.ceil(unit.disorder / rules.values.recoveryPoints), command: commandOf(battle, unit, rules) })), rules, dice);
   if (isDecided(battle)) finish(battle, rules);
   else if (!hasUnits(battle, side)) endTurn(battle, rules, dice);
 }

@@ -38,8 +38,8 @@ Hay muchos valores que determinarán el nivel de organización de una unidad, co
 
 Cada perfil de unidad tendrá dos atributos expresados como X+.
 
-- *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse. Cada chequeo fallado cuesta un punto de organización, o 2 si el dado es un 1.
-- *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada punto perdido, incluidos los de las bajas, y quita un contador azul por cada dado que llegue a este valor.
+- *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse. Cada chequeo fallado cuesta un punto de organización, o 3 si el dado es un 1.
+- *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada dos puntos perdidos, redondeando hacia arriba e incluidos los de las bajas, y quita un contador azul por cada dado que llegue a este valor.
 
 TIP: Mientras que una unidad bien entrenada de la Wehrmacht en 1941 podría recuperar por ejemplo 3 puntos de organización por turno, una unidad de infantería inexperta podría recuperar solo 1 punto de organización por turno.
 
@@ -75,7 +75,7 @@ A diferencia de la organización, las bajas de una unidad representan el número
 
 Cada baja de una unidad de infantería es un contador rojo, que cuenta como un punto de organización perdido y no se puede quitar:
 
-- Si el chequeo cuesta dos puntos y una baja, la unidad recibe un contador azul y uno rojo.
+- Si el chequeo cuesta tres puntos y una baja, la unidad recibe dos contadores azules y uno rojo.
 - Si no caben todos sin pasar de seis, se pone primero el rojo.
 - Si ya tiene seis contadores, se cambia uno azul por el rojo.
 
@@ -85,9 +85,9 @@ La unidad es destruida cuando sus contadores rojos llegan a sus puntos de vida.
 ====
 *Ejemplo*
 
-Una escuadra intacta de 6 puntos de vida falla cuatro chequeos, uno de ellos con un 1, y no tiene cobertura. El 1 pone un contador azul y uno rojo, y los otros tres un azul cada uno: tiene 5 puntos de organización perdidos y dispara con un -3.
+Una escuadra de 6 puntos de vida ha perdido 3 puntos de organización, sin bajas, y no tiene cobertura. Falla un chequeo con un 1: como ya había perdido 3 puntos, sufre una baja. Recibe dos contadores azules y uno rojo. Tiene 6 puntos de organización perdidos y no puede disparar.
 
-En su fase de mando tira 5 dados. Aunque todos tengan éxito solo quita los 4 azules: el rojo se queda, con su -1.
+En su fase de mando tira 3 dados, uno por cada dos contadores. Aunque todos tengan éxito solo quita 3 azules: le quedan dos azules y el rojo, y dispara con un -2.
 ====
 
 ## Pericia (Proficiency)

@@ -20,7 +20,7 @@ function useTotals({ parts, impact, failsOnOne, bonus, need, isD3 }: DieRequest)
   const excess = impact && sum(impact.map(({ value }) => value));
   return {
     d3Text: isD3 && t('battle.roll.d3'),
-    total: isD3 ? undefined : parts ? sum(parts.map(({ value }) => value)) : bonus,
+    total: parts ? sum(parts.map(({ value }) => value)) : bonus,
     need: need === undefined ? undefined : Math.max(failsOnOne ? 2 : 1, need),
     impactText: excess !== undefined && t(excess > 0 ? 'battle.roll.through' : 'battle.roll.stopped', { excess: formatModifier(excess) }),
   };

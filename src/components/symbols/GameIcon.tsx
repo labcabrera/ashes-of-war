@@ -59,6 +59,7 @@ const partIcons: Record<RollPart['key'], ReactNode> = {
   damage: solid('M12 1.5 13.8 6.5 18.2 3.5 16.7 8.6 22 8.8 17.8 12 22 15.2 16.7 15.4 18.2 20.5 13.8 17.5 12 22.5 10.2 17.5 5.8 20.5 7.3 15.4 2 15.2 6.2 12 2 8.8 7.3 8.6 5.8 3.5 10.2 6.5z'),
   excess: <><path d="M2 14H8.5M15.5 14H22M12 22V9" />{solid('M6.5 10L12 1.5L17.5 10z')}</>,
   normal: <path d="M3.5 8.5H20.5M3.5 15.5H20.5" />,
+  critical: <path d="M3.5 6H20.5M3.5 12H20.5M3.5 18H20.5" />,
   penetration: <>{solid('M9 1.5H14V8.5H9zM9 15.5H14V22.5H9z')}<path d="M1 12H17" />{solid('M16 7L23 12L16 17z')}</>,
   angle: <path d="M22 20H3.5L16.5 4M13.5 20A10 10 0 0 0 9.8 12.3" />,
   margin: solid('M2 15H7V22H2zM9.5 9H14.5V22H9.5zM17 2H22V22H17z'),

@@ -645,7 +645,8 @@ test.describe('on a large screen', () => {
     for (let count = await dice.count(); count > 0; count -= 1) await page.keyboard.press('2');
     await expect(dialog.getByRole('button', { name: 'Die 1: 2, passes' })).toBeVisible();
     await dialog.getByRole('button', { name: 'Continue' }).click();
-    await expect.poll(async () => (await storedUnit(page, '1-1')).disorder).toBe(0);
+    // One die for its two points.
+    await expect.poll(async () => (await storedUnit(page, '1-1')).disorder).toBe(1);
     await openDrawer(page, 'Log');
     await expect(log(page).getByText(/in command of Kompanietrupp/)).toBeVisible();
   });
@@ -804,6 +805,37 @@ test.describe('on a large screen', () => {
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
   });
 
+  for (const { kind, damage, sum, lost, left } of [
+    { kind: 'normal', damage: '1', sum: /D3: half of the die/, lost: '5', left: { hitPoints: 3, disorder: 2 } },
+    { kind: 'critical', damage: '6', sum: /critical damage/i, lost: '1', left: { hitPoints: 3, disorder: 3 } },
+  ]) {
+    test(`${kind} damage rolls its hit points, and the log says what it takes`, async ({ page }) => {
+      await keepBattle(page, 'combat', [piece('0-1', TIGER!, [20, 10]), piece('1-1', T34!, [20, 34])]);
+      await page.goto('/battles/b1');
+      await press(page, [20, 10]);
+      await page.getByRole('dialog').getByRole('button', { name: /^1 x .*KwK/ }).click();
+      await press(page, [20, 34]);
+      await page.getByRole('button', { name: 'Shoot with 1 weapon' }).click();
+      const dialog = page.getByRole('dialog').filter({ has: page.getByRole('list', { name: 'Steps of the roll' }) });
+      const enter = async (step: string, value: string) => {
+        await expect(dialog.getByRole('heading', { name: step, exact: true })).toBeVisible();
+        await dialog.getByRole('button', { name: 'Enter the results' }).press('Enter');
+        await page.keyboard.press(value);
+        await page.keyboard.press('Enter');
+      };
+      await enter('Shots', '4');
+      await enter('Penetration', '6');
+      await enter('Damage', damage);
+      await expect(dialog.getByText(sum).first()).toBeVisible();
+      await enter('Hit points lost', lost);
+      await expect.poll(async () => storedUnit(page, '1-1')).toMatchObject(left);
+      await dialog.getByRole('button', { name: 'Close' }).click();
+      await openDrawer(page, 'Log');
+      await expect(log(page).getByText(`Hit points lost: 4. Organisation lost: ${left.disorder}.`)).toBeVisible();
+      await expect(log(page).getByText(/Critical hit/)).toHaveCount(kind === 'critical' ? 1 : 0);
+    });
+  }
+
   test('cover saves casualties in its own step, without a pointer', async ({ page }) => {
     const woods = { id: 'w', kind: 'woods', x: 34, y: 24, width: 6, height: 6, angle: 0 };
     await keepBattle(page, 'combat', [piece('0-1', GRENADIERS!, [10, 24]), piece('1-1', RIFLES!, [34, 24]), piece('1-2', RIFLES!, [34, 4])], {
@@ -856,7 +888,8 @@ test.describe('on a large screen', () => {
     await expect(step('Suppression')).toBeVisible();
     await expect(stage).toContainText('Organisation');
     await expect(dialog.getByRole('radio')).toHaveCount(0);
-    const casualties = await enterAll('1');
+    // The first check finds the squad intact, so it is not a casualty.
+    const casualties = (await enterAll('1')) - 1;
     await expect(step('Cover save')).toBeVisible();
     await expect(stage).toContainText('Casualties');
     await expect(dialog.getByText('The die needs 3 or more: 3 of the cover, with 0.')).toBeVisible();

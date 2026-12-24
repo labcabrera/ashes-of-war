@@ -39,6 +39,7 @@ describe('average of a shot', () => {
     ['infantry in the open, with a machine gun', [GRENADIERS, 1, 'support', { unitId: RIFLES }]],
     ['infantry in cover, with saves', [GRENADIERS, 1, 'support', { unitId: RIFLES }, 20, [woods]]],
     ['disordered infantry', [GRENADIERS, 2, 'support', { unitId: RIFLES, disorder: 5, hitPoints: 3 }, 12]],
+    ['a disorganised crew, with high explosive', [PANZER, 0, 'he', { unitId: PAK, disorder: 3, casualties: 1 }]],
     ['a truck, with light weapons', [GRENADIERS, 1, 'support', { unitId: 'soviet-union-zis-5' }]],
   ])('at %s is that of many rolls', (_, shot) => {
     const { rolled, expected } = compare(...shot);

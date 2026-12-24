@@ -154,7 +154,7 @@ An attack is saved when it ends, as now. After reloading in the middle, the comp
 ### 11. What is saved
 
 `Force` gets `computer?: { level, isAway? }`. The version goes to 7, and versions 1 to 6 are read without changes. `isAway` says that a person has taken over the side, so that it can be given back with its level. The `plan` of the hard
-level comes with it, in version 9: it only exists during its turn, and taking over the side drops it.
+level comes with it, in version 10: it only exists during its turn, and taking over the side drops it.
 
 `concede` ends the battle for the side that has to decide. During the turn of the computer that would make it concede, so the order gets the side.
 

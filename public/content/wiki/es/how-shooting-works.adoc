@@ -90,9 +90,11 @@ Por cada impacto, el objetivo tira un *D6 más la supresión del arma* contra su
 |===
 |Chequeo |Organización perdida |Baja
 |Superado |0 |No
-|Fallado |1 punto |Solo si ya había perdido 6
-|El dado es un 1 y falla |2 puntos |Sí
+|Fallado |1 punto |No
+|El dado es un 1 y falla |3 puntos |Solo si ya había perdido 3 o más
 |===
+
+Los chequeos se resuelven de uno en uno, y los puntos perdidos en los anteriores ya cuentan.
 
 *La cobertura puede evitar la baja*, pero no la organización perdida. Por cada baja se tira un D6: salva con 3+ en cobertura ligera y con 2+ en pesada o atrincherado. Contra alto explosivo hace falta uno más, y a 8" o menos de quien dispara no hay salvación.
 
@@ -117,15 +119,15 @@ Si no penetra, el vehículo hace un chequeo de resistencia y, si lo falla, pierd
 
 Tira un *D6 + daño del arma + lo que la penetración ha superado el blindaje*:
 
-[cols="1,2,2", options="header"]
+[cols="1,2,2,2", options="header"]
 |===
-|Total |Resultado |Puntos de vida perdidos
-|0-6 |Superficial |D3: la mitad de un D6, redondeando hacia arriba
-|7-10 |Normal |D6+3
-|>10 |Crítico |Todos: queda destruido
+|Total |Resultado |Puntos de vida perdidos |Organización perdida
+|0-6 |Superficial |1 |1
+|7-10 |Normal |D3+1 |2
+|>10 |Crítico |D6+3 |3
 |===
 
-El vehículo pierde también un punto de organización.
+Un D3 es la mitad de un D6, redondeando hacia arriba. Solo queda destruido un vehículo sin puntos de vida.
 
 === Fuego ligero contra vehículos
 
@@ -139,9 +141,9 @@ La MG-34 dispara a 30" con su máxima cadencia: 18 disparos, _balistic_ -2 y sup
 
 . *Impactar:* 8 + 2 del _balistic_ - 5 por estar a descubierto. Necesita 5+ en cada dado. Consigue 6 impactos.
 . *Chequeos:* con la supresión, la escuadra necesita 5+. Saca 1, 2, 3, 4, 5 y 6: falla cuatro.
-. *Resultado:* pierde 5 puntos de organización (2 por el 1 y 1 por cada uno de los otros tres) y sufre una baja. Sin cobertura no puede evitarla.
+. *Resultado:* pierde 6 puntos de organización (3 por el 1 y 1 por cada uno de los otros tres). El 1 no es una baja, porque la escuadra estaba intacta.
 
-Antes de disparar podrá recuperar organización en su fase de mando. Si no recupera nada, disparará con un -3.
+En su fase de mando tirará tres dados para recuperar organización. Si no recupera nada, no podrá disparar, y cada nuevo 1 será una baja.
 
 === Un Panzer IV Ausf. G contra un T-34
 
@@ -150,4 +152,4 @@ Dispara de frente a un T-34-76 de 1942 a 40", sin moverse. Su cañón tiene _bal
 . *Impactar:* saca un 5, y 5 + 2 = 7. Impacta con un margen de +1.
 . *Penetrar:* saca un 5, y 5 - 3 + 10 - 2 por la distancia + 1 de margen = 11. Supera el blindaje por 2.
 . *Daño:* saca un 4, y 4 + 2 + 2 = 8. Es un daño normal.
-. *Resultado:* tira D6+3 y saca un 2: pierde 5. El T-34 se queda con 2 de sus 7 puntos de vida y pierde un punto de organización.
+. *Resultado:* tira D3+1. Saca un 3 en el dado, que es un 2, y pierde 3. El T-34 se queda con 4 de sus 7 puntos de vida y pierde dos puntos de organización.
