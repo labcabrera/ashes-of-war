@@ -1188,8 +1188,9 @@
         }
       },
       "soviet-union-rifle-company": {
-        "description": "Compañía de fusileros soviética con dos o tres secciones y armas de apoyo. Todavía no tiene mando, porque el catálogo no incluye esa unidad.",
+        "description": "Compañía de fusileros soviética con un mando opcional, dos o tres secciones y armas de apoyo.",
         "slots": {
+          "company-hq": "Mando de compañía",
           "rifle-platoons": "Sección de fusileros",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora",

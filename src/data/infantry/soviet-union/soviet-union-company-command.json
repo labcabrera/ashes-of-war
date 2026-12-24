@@ -1,0 +1,62 @@
+{
+  "id": "soviet-union-company-command",
+  "name": "Red Army Company Command",
+  "shortName": "HQ",
+  "type": "infantry",
+  "roles": [
+    "command"
+  ],
+  "faction": "soviet-union",
+  "from": 1941,
+  "to": 1945,
+  "reviewedAt": "2026-12-24",
+  "historical": {
+    "members": 6,
+    "sourceUrl": "https://bayonetstrength.uk/RedArmy/RedArmyRifleBn/Org%20of%20the%20Red%20Army%20Rifle%20Bn%201941-45.pdf",
+    "sourceNotes": "Headquarters of a rifle company from July 1942: 3 officers and 3 men. It had 8 people in December 1941, with 2 snipers, and 3 from May 1943. The source only gives the submachine gun of the commander, from the summer of 1943: the weapons of the game are a simplification."
+  },
+  "game": {
+    "cost": 7,
+    "movement": {
+      "tactical": {
+        "road": 10,
+        "crossCountry": 8,
+        "rough": 4
+      },
+      "cruise": {
+        "road": 20,
+        "crossCountry": 15,
+        "rough": 8
+      },
+      "dash": {
+        "road": 30,
+        "crossCountry": 23,
+        "rough": 11
+      }
+    },
+    "resourceCosts": {
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "soviet-union-ppsh-41",
+        "count": 2,
+        "type": "normal"
+      },
+      {
+        "id": "soviet-union-mosin-nagant-m1891-30",
+        "count": 4,
+        "type": "normal"
+      }
+    ],
+    "keywords": [
+      "hq-3-12"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "members": 6,
+    "hitPoints": 3,
+    "baseCount": 1
+  }
+}

@@ -6,6 +6,16 @@
   "draft": true,
   "rules": [
     {
+      "id": "company-hq",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "command"
+        ]
+      }
+    },
+    {
       "id": "rifle-platoons",
       "min": 2,
       "max": 3,

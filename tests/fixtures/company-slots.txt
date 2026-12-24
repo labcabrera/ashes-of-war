@@ -87,6 +87,7 @@ soviet-union-rifle-company anti-tank-support soviet-union-45mm-m1942
 soviet-union-rifle-company anti-tank-support soviet-union-57mm-zis-2
 soviet-union-rifle-company anti-tank-support soviet-union-76mm-zis-3
 soviet-union-rifle-company assault-support soviet-union-assault-squad
+soviet-union-rifle-company company-hq soviet-union-company-command
 soviet-union-rifle-company company-medic soviet-union-field-medic
 soviet-union-rifle-company machine-gun-support soviet-union-heavy-mg-team
 soviet-union-rifle-company rifle-squads soviet-union-guards-rifle-squad

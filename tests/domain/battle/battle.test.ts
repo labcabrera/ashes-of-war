@@ -622,6 +622,15 @@ describe('recovering in command', () => {
     expect(eventOf(far)).not.toHaveProperty('command');
   });
 
+  it.each([
+    ['soviet-union-company-command', RIFLES, 12],
+    ['united-states-company-headquarters', 'united-states-rifle-squad', 16],
+  ])('%s helps its infantry up to its distance', (hq, unitId, range) => {
+    const at = (x: number) => command({ unitId: hq, at: { x: 10 + x, y: 10 } });
+    expect(first(recovering([squad({ unitId }), at(range)], 3), unitId).disorder).toBe(0);
+    expect(first(recovering([squad({ unitId }), at(range + 0.1)], 3), unitId).disorder).toBe(2);
+  });
+
   it('always fails with a 1, and does not add up', () => {
     expect(first(recovering([squad(), command()], 1)).disorder).toBe(2);
     const two = recovering([squad(), command(), command({ at: { x: 10, y: 20 } })], 1);

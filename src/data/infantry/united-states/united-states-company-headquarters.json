@@ -1,0 +1,58 @@
+{
+  "id": "united-states-company-headquarters",
+  "name": "Company Headquarters",
+  "shortName": "HQ",
+  "type": "infantry",
+  "roles": [
+    "command"
+  ],
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-24",
+  "historical": {
+    "members": 8,
+    "sourceUrl": "https://www.battleorder.org/post/usa-rifleco-1944",
+    "sourceNotes": "Command group of a rifle company from February 1944, of the 35 people of its headquarters. It had 7 M1 carbines and 1 M1 rifle: the game gives all of them the M1 rifle, since the carbine is not in the catalogue."
+  },
+  "game": {
+    "cost": 10,
+    "movement": {
+      "tactical": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "cruise": {
+        "road": 16,
+        "crossCountry": 12,
+        "rough": 6
+      },
+      "dash": {
+        "road": 25,
+        "crossCountry": 19,
+        "rough": 9
+      }
+    },
+    "resourceCosts": {
+      "logistics": 4
+    },
+    "weapons": [
+      {
+        "id": "united-states-m1-garand",
+        "count": 8,
+        "type": "normal"
+      }
+    ],
+    "keywords": [
+      "radio",
+      "hq-3-16"
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "members": 8,
+    "hitPoints": 3,
+    "baseCount": 2
+  }
+}

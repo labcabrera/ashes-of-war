@@ -1188,8 +1188,9 @@
         }
       },
       "soviet-union-rifle-company": {
-        "description": "Soviet rifle company with two or three platoons and support weapons. It has no headquarters yet, because the catalogue does not include that unit.",
+        "description": "Soviet rifle company with an optional headquarters, two or three platoons and support weapons.",
         "slots": {
+          "company-hq": "Company headquarters",
           "rifle-platoons": "Rifle platoon",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Machine gun",
