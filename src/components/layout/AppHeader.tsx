@@ -17,6 +17,7 @@ import {
   Drawer,
   List,
   ListItemButton,
+  ListItemIcon,
   ListItemText,
   Stack,
 } from '@mui/material';
@@ -26,20 +27,23 @@ import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from '../../theme';
 import { LOCALE_KEY } from '../../i18n';
+import GameIcon, { type SectionId } from '../symbols/GameIcon';
 import ThemeMenu from './ThemeMenu';
 
 /** From this width the links fit in both languages. Below, they are in a menu. */
 const WIDE = '@media (min-width: 1000px)';
+/** From this one there is also room for their icons. */
+const WITH_ICONS = '@media (min-width: 1200px)';
 
-const NAV_LINKS = [
-  { to: '/rules', label: 'nav.rules', end: false },
-  { to: '/units', label: 'nav.units', end: false },
-  { to: '/companies', label: 'nav.companies', end: false },
-  { to: '/army-builder', label: 'nav.armyBuilder', end: false },
-  { to: '/maps', label: 'nav.maps', end: false },
-  { to: '/battles', label: 'nav.battles', end: false },
-  { to: '/campaign', label: 'nav.campaign', end: false },
-  { to: '/wiki', label: 'nav.wiki', end: false },
+const NAV_LINKS: Array<{ to: string; label: string; icon: SectionId; end: boolean }> = [
+  { to: '/rules', label: 'nav.rules', icon: 'rules', end: false },
+  { to: '/units', label: 'nav.units', icon: 'units', end: false },
+  { to: '/companies', label: 'nav.companies', icon: 'companies', end: false },
+  { to: '/army-builder', label: 'nav.armyBuilder', icon: 'armyBuilder', end: false },
+  { to: '/maps', label: 'nav.maps', icon: 'maps', end: false },
+  { to: '/battles', label: 'nav.battles', icon: 'battles', end: false },
+  { to: '/campaign', label: 'nav.campaign', icon: 'campaign', end: false },
+  { to: '/wiki', label: 'nav.wiki', icon: 'wiki', end: false },
 ];
 
 export default function AppHeader() {
@@ -105,7 +109,7 @@ export default function AppHeader() {
         </Typography>
 
         <Stack direction="row" spacing={0.5} sx={{ display: 'none', [WIDE]: { display: 'flex' } }}>
-          {NAV_LINKS.map(({ to, label, end }) => (
+          {NAV_LINKS.map(({ to, label, icon, end }) => (
             <Button
               key={to}
               component={NavLink}
@@ -116,6 +120,7 @@ export default function AppHeader() {
               size="small"
               sx={navButtonSx}
             >
+              <GameIcon icon={icon} sx={{ display: 'none', [WITH_ICONS]: { display: 'block' }, mr: 0.6, fontSize: 20 }} />
               {t(label)}
             </Button>
           ))}
@@ -158,7 +163,7 @@ export default function AppHeader() {
             Ashes of War
           </Typography>
           <List>
-            {NAV_LINKS.map(({ to, label, end }) => (
+            {NAV_LINKS.map(({ to, label, icon, end }) => (
               <ListItemButton
                 key={to}
                 component={NavLink}
@@ -173,6 +178,7 @@ export default function AppHeader() {
                   },
                 }}
               >
+                <ListItemIcon sx={{ minWidth: 40, color: 'inherit' }}><GameIcon icon={icon} /></ListItemIcon>
                 <ListItemText primary={t(label)} />
               </ListItemButton>
             ))}

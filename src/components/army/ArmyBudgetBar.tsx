@@ -6,6 +6,7 @@ import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import { useTranslation } from 'react-i18next';
 import type { ArmyBudget } from '../../domain/army/types';
 import { useCount } from '../../hooks/useCount';
+import { IconLabel } from '../symbols/GameIcon';
 
 interface Props {
   budget: ArmyBudget;
@@ -45,8 +46,8 @@ export default function ArmyBudgetBar({ budget }: Props) {
       </Box>
       <Stack spacing={1} sx={{ justifyContent: 'center' }}>
         {resources.map((pool) => (
-          <Box key={pool.key} sx={{ display: 'grid', gridTemplateColumns: '90px minmax(40px, 1fr) auto', gap: 1, alignItems: 'center' }}>
-            <Typography variant="body2" color="text.secondary">{t(`army.resources.${pool.key}`)}</Typography>
+          <Box key={pool.key} sx={{ display: 'grid', gridTemplateColumns: '120px minmax(40px, 1fr) auto', gap: 1, alignItems: 'center' }}>
+            <Typography variant="body2" color="text.secondary"><IconLabel icon={pool.key}>{t(`army.resources.${pool.key}`)}</IconLabel></Typography>
             <LinearProgress
               aria-hidden
               variant="determinate"

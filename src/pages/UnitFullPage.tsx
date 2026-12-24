@@ -25,11 +25,8 @@ import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import DataObjectIcon from '@mui/icons-material/DataObject';
 import DescriptionIcon from '@mui/icons-material/Description';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import ShieldIcon from '@mui/icons-material/Shield';
-import SpeedIcon from '@mui/icons-material/Speed';
 import { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Figures from '../components/common/Figures';
@@ -38,6 +35,7 @@ import Section from '../components/common/Section';
 import PageLink from '../components/common/PageLink';
 import { useTranslation } from 'react-i18next';
 import KeywordChips from '../components/keywords/KeywordChips';
+import GameIcon, { IconLabel } from '../components/symbols/GameIcon';
 import UnitCompareDialog from '../components/units/UnitCompareDialog';
 import UnitImage from '../components/units/UnitImage';
 import { travellingPhotoSx } from '../components/common/photoCard';
@@ -367,16 +365,16 @@ export default function UnitFullPage() {
         >
           <Figures
             figures={[
-              { label: t('common.cost'), value: unit.cost },
-              { label: t('units.detail.hitPoints'), value: unit.hitPoints },
-              { label: t('units.detail.toHit'), value: unit.toHit },
-              { label: t('units.detail.resilience'), value: checkValue(unit.resilience) },
-              { label: t('units.detail.recover'), value: checkValue(unit.recover) },
-              { label: t('units.detail.morale'), value: checkValue(unit.morale) },
+              { icon: 'cost', label: t('common.cost'), value: unit.cost },
+              { icon: 'hitPoints', label: t('units.detail.hitPoints'), value: unit.hitPoints },
+              { icon: 'toHit', label: t('units.detail.toHit'), value: unit.toHit },
+              { icon: 'resilience', label: t('units.detail.resilience'), value: checkValue(unit.resilience) },
+              { icon: 'recover', label: t('units.detail.recover'), value: checkValue(unit.recover) },
+              { icon: 'morale', label: t('units.detail.morale'), value: checkValue(unit.morale) },
               ...(unit.type === 'infantry'
                 ? [
-                    { label: t('units.detail.members'), value: unit.members },
-                    { label: t('units.detail.baseCount'), value: unit.baseCount },
+                    { icon: 'members' as const, label: t('units.detail.members'), value: unit.members },
+                    { icon: 'baseCount' as const, label: t('units.detail.baseCount'), value: unit.baseCount },
                   ]
                 : []),
             ]}
@@ -385,7 +383,7 @@ export default function UnitFullPage() {
             <Stack direction="row" useFlexGap sx={{ mt: 2.5, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
               <Typography color="text.secondary">{t('units.detail.resources')}</Typography>
               {Object.entries(unit.resourceCosts).map(([resource, cost]) => (
-                <Chip key={resource} label={`${t(`army.resources.${resource}`)}: ${cost}`} size="small" />
+                <Chip key={resource} icon={<GameIcon icon={resource as keyof NonNullable<Unit['resourceCosts']>} />} label={`${t(`army.resources.${resource}`)}: ${cost}`} size="small" />
               ))}
             </Stack>
           )}
@@ -394,7 +392,7 @@ export default function UnitFullPage() {
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 0.85fr) minmax(0, 1.15fr)' }, gap: 3, alignItems: 'start' }}>
           <Stack spacing={3}>
-            <Section title={t('units.detail.movement.title')} icon={SpeedIcon}>
+            <Section title={t('units.detail.movement.title')} icon="movement">
               <TableContainer>
                 <Table size="small">
                   <TableHead>
@@ -408,7 +406,7 @@ export default function UnitFullPage() {
                   <TableBody>
                     {SPEEDS.map((speed) => (
                       <TableRow key={speed}>
-                        <TableCell>{t(`units.detail.movement.${speed}`)}</TableCell>
+                        <TableCell><IconLabel icon={speed}>{t(`units.detail.movement.${speed}`)}</IconLabel></TableCell>
                         {TERRAINS.map((terrain) => (
                           <Distance key={terrain} inches={unit.movement[speed][terrain]} longest={Math.max(...movementOf(unit))} />
                         ))}
@@ -420,7 +418,7 @@ export default function UnitFullPage() {
             </Section>
 
             {unit.armor && (
-              <Section title={t('units.detail.armour')} icon={ShieldIcon}>
+              <Section title={t('units.detail.armour')} icon="armour">
                 <TableContainer>
                   <Table size="small">
                     <TableHead>
@@ -444,7 +442,7 @@ export default function UnitFullPage() {
           </Stack>
 
           <Stack spacing={3}>
-            <Section title={t('units.detail.weapons')} icon={GpsFixedIcon}>
+            <Section title={t('units.detail.weapons')} icon="weapons">
               <WeaponAssignments assignments={assignedWeapons} />
             </Section>
 

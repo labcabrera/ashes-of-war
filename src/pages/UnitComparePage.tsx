@@ -18,10 +18,7 @@ import {
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
-import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
-import ShieldIcon from '@mui/icons-material/Shield';
-import SpeedIcon from '@mui/icons-material/Speed';
 import { useParams, useLocation } from 'react-router-dom';
 import Section from '../components/common/Section';
 import PageLink from '../components/common/PageLink';
@@ -30,6 +27,7 @@ import { usePageTitle } from '../hooks/usePageTitle';
 import { unitsById, weaponsById } from '../data/catalogue';
 import type { ArmorFacing, Unit, UnitWeapon } from '../domain/types';
 import KeywordChips from '../components/keywords/KeywordChips';
+import { IconLabel } from '../components/symbols/GameIcon';
 import UnitImage from '../components/units/UnitImage';
 import WeaponProfilesTable from '../components/weapons/WeaponProfilesTable';
 import { areComparableUnits, unitComparisonCategory } from '../utils/unitComparison';
@@ -74,6 +72,9 @@ function comparisonRows(unit: Unit, t: ReturnType<typeof useTranslation>['t']): 
   return rows;
 }
 
+/** Values with an icon of their own. The rest have only their name. */
+const ICONS = ['hitPoints', 'toHit', 'resilience', 'members', 'baseCount'] as const;
+
 function UnitHeader({ unit }: { unit: Unit }) {
   const { t } = useTranslation();
   return (
@@ -100,6 +101,7 @@ function SummaryTable({ left, right }: { left: Unit; right: Unit }) {
   const { t } = useTranslation();
   const leftRows = comparisonRows(left, t);
   const rightRows = comparisonRows(right, t);
+  const iconOf = (label: string) => (label === t('common.cost') ? 'cost' : ICONS.find((icon) => label === t(`units.detail.${icon}`)));
   const labels = [...new Set([...leftRows, ...rightRows].map(([label]) => label))];
 
   return (
@@ -118,9 +120,10 @@ function SummaryTable({ left, right }: { left: Unit; right: Unit }) {
               const values = [leftRows, rightRows].map((rows) => rows.find(([rowLabel]) => rowLabel === label)?.[1] ?? '-');
               // What differs stands out.
               const isEqual = values[0] === values[1];
+              const icon = iconOf(label);
               return (
                 <TableRow key={label}>
-                  <TableCell>{label}</TableCell>
+                  <TableCell>{icon ? <IconLabel icon={icon}>{label}</IconLabel> : label}</TableCell>
                   {values.map((value, index) => (
                     <TableCell key={index} sx={isEqual ? { color: 'text.secondary' } : { fontWeight: 700 }}>
                       {label === t('units.detail.keywords')
@@ -144,7 +147,7 @@ function MovementTable({ left, right }: { left: Unit; right: Unit }) {
   const terrains = ['road', 'crossCountry', 'rough'] as const;
 
   return (
-    <Section title={t('units.detail.movement.title')} icon={SpeedIcon}>
+    <Section title={t('units.detail.movement.title')} icon="movement">
       <TableContainer>
         <Table size="small">
           <TableHead>
@@ -179,7 +182,7 @@ function ArmourTable({ left, right }: { left: Unit; right: Unit }) {
   const rightRows = armourRows(right);
 
   return (
-    <Section title={t('units.detail.armour')} icon={ShieldIcon}>
+    <Section title={t('units.detail.armour')} icon="armour">
       <TableContainer>
         <Table size="small">
           <TableHead>
@@ -260,7 +263,7 @@ function UnitWeapons({ unit }: { unit: Unit }) {
 function WeaponsComparison({ left, right }: { left: Unit; right: Unit }) {
   const { t } = useTranslation();
   return (
-    <Section title={t('units.detail.weapons')} icon={GpsFixedIcon}>
+    <Section title={t('units.detail.weapons')} icon="weapons">
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
         <UnitWeapons unit={left} />
         <UnitWeapons unit={right} />

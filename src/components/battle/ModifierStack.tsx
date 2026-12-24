@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { sum, type RollPart } from '../../domain/battle/dice';
 import { partHelp, partName } from '../../utils/battleText';
 import { formatModifier } from '../../utils/profileFormat';
+import GameIcon from '../symbols/GameIcon';
 
 interface Props {
   title: string;
@@ -43,8 +44,9 @@ export default function ModifierStack({ title, parts, totalLabel }: Props) {
             <Box
               key={index}
               component="li"
-              sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 64px', bgcolor: colours.ground, border: '1px solid', borderColor: colourOf(part.value) }}
+              sx={{ display: 'grid', gridTemplateColumns: '44px minmax(0, 1fr) 64px', bgcolor: colours.ground, border: '1px solid', borderColor: colourOf(part.value) }}
             >
+              <GameIcon icon={part.key} sx={{ fontSize: 26, placeSelf: 'center', ml: 0.75, color: 'secondary.main' }} />
               <Box sx={{ px: 1.25, py: 0.75, alignSelf: 'center' }}>
                 <Typography sx={{ fontWeight: 700, lineHeight: 1.25, '&::first-letter': { textTransform: 'uppercase' } }}>{partName(part, t)}</Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.3 }}>{partHelp(part, t)}</Typography>

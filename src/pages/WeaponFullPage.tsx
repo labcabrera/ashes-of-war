@@ -22,7 +22,6 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import DataObjectIcon from '@mui/icons-material/DataObject';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import GpsFixedIcon from '@mui/icons-material/GpsFixed';
 import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ScienceIcon from '@mui/icons-material/Science';
@@ -105,7 +104,7 @@ function WeaponProfilesSection({ weapon }: { weapon: Weapon }) {
   const { t } = useTranslation();
 
   return (
-    <Section title={t('weapons.gameDetails')} icon={GpsFixedIcon}>
+    <Section title={t('weapons.gameDetails')} icon="weapons">
       <WeaponProfilesTable weapon={weapon} />
     </Section>
   );
@@ -264,7 +263,7 @@ function CarriedBySection({ weapon }: { weapon: Weapon }) {
     .filter(({ count }) => count > 0);
 
   return (
-    <Section title={t('weapons.carriedBy')} icon={MilitaryTechIcon}>
+    <Section title={t('weapons.carriedBy')} icon="units">
       {weaponUnits.length > 0 ? (
         <Stack spacing={0.75}>
           {weaponUnits.map(({ unit, count }) => (

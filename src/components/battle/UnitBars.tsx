@@ -8,14 +8,15 @@ import { battleRules } from '../../data/battle';
 import { isInfantry } from '../../domain/battle/field';
 import { countersOf, fullHitPoints } from '../../domain/battle/fire';
 import { MAX_DISORDER, type BattleUnit } from '../../domain/battle/types';
+import { IconLabel, type GameIconId } from '../symbols/GameIcon';
 
-function Value({ name, value, total, detail, children }: { name: string; value: number; total: number; detail?: string; children: ReactNode }) {
+function Value({ icon, name, value, total, detail, children }: { icon: GameIconId; name: string; value: number; total: number; detail?: string; children: ReactNode }) {
   const { t } = useTranslation();
   const text = [t('battle.bar.value', { current: value, total }), detail].filter(Boolean).join(', ');
   return (
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
-        <Typography variant="body2" color="text.secondary">{name}</Typography>
+        <Typography variant="body2" color="text.secondary"><IconLabel icon={icon}>{name}</IconLabel></Typography>
         <Typography variant="body2" sx={{ fontWeight: 700 }}>{text}</Typography>
       </Box>
       <Box role="meter" aria-label={name} aria-valuemin={0} aria-valuemax={total} aria-valuenow={value} aria-valuetext={text} sx={{ display: 'flex', alignItems: 'center', gap: '4px', height: 16 }}>
@@ -40,7 +41,7 @@ export default function UnitBars({ unit }: { unit: BattleUnit }) {
   const listOf = (count: number, draw: (index: number) => ReactNode) => Array.from({ length: count }, (_, index) => draw(index));
   return (
     <Box sx={{ display: 'grid', gap: 0.75 }}>
-      <Value name={t('battle.bar.hitPoints')} value={hitPoints} total={total}>
+      <Value icon="hitPoints" name={t('battle.bar.hitPoints')} value={hitPoints} total={total}>
         {isInfantry(unit, battleRules)
           ? listOf(total, (index) => <Counter key={index} colour={index < total - hitPoints ? colours.red : undefined} />)
           : listOf(total, (index) => (
@@ -48,6 +49,7 @@ export default function UnitBars({ unit }: { unit: BattleUnit }) {
           ))}
       </Value>
       <Value
+        icon="disorder"
         name={t('battle.bar.disorder')}
         value={unit.disorder}
         total={MAX_DISORDER}

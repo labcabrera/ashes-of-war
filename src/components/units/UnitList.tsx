@@ -19,15 +19,8 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import CommuteIcon from '@mui/icons-material/Commute';
-import DirectionsRunIcon from '@mui/icons-material/DirectionsRun';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import LocalGasStationIcon from '@mui/icons-material/LocalGasStation';
-import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
-import PsychologyAltIcon from '@mui/icons-material/PsychologyAlt';
-import SpeedIcon from '@mui/icons-material/Speed';
-import WarehouseIcon from '@mui/icons-material/Warehouse';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Fragment, useMemo, useState } from 'react';
 import PageLink from '../common/PageLink';
@@ -37,6 +30,7 @@ import { weaponsById } from '../../data/catalogue';
 import { factionFlagUrl } from '../../utils/images';
 import { formatUnitKeyword } from '../../utils/unitKeywords';
 import WeaponProfilesTable from '../weapons/WeaponProfilesTable';
+import GameIcon, { IconLabel } from '../symbols/GameIcon';
 import TravellingPhoto from '../common/TravellingPhoto';
 import UnitCard from './UnitCard';
 
@@ -48,20 +42,8 @@ interface Props {
   onSelect: (unit: Unit) => void;
 }
 
-const resourceIcons = {
-  fuel: LocalGasStationIcon,
-  logistics: WarehouseIcon,
-  intelligence: PsychologyAltIcon,
-} as const;
-
 const movementSpeeds = ['tactical', 'cruise', 'dash'] as const;
 const movementTerrains = ['road', 'crossCountry', 'rough'] as const;
-const movementSpeedIcons = {
-  tactical: DirectionsRunIcon,
-  cruise: CommuteIcon,
-  dash: SpeedIcon,
-} as const;
-
 function armourSummary(unit: Unit) {
   if (!unit.armor) return '-';
   const { front, side, rear, exposed } = unit.armor;
@@ -78,13 +60,13 @@ function weaponHref(weaponId: string) {
 
 function CostResourcesCell({ unit }: { unit: Unit }) {
   const { t } = useTranslation();
-  const resources = Object.entries(unit.resourceCosts ?? {});
+  const resources = Object.entries(unit.resourceCosts ?? {}) as Array<[keyof NonNullable<Unit['resourceCosts']>, number]>;
 
   return (
     <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', minWidth: 150 }}>
       <Tooltip title={t('common.cost')}>
         <Chip
-          icon={<MilitaryTechIcon />}
+          icon={<GameIcon icon="cost" />}
           label={unit.cost}
           size="small"
           color="secondary"
@@ -93,13 +75,12 @@ function CostResourcesCell({ unit }: { unit: Unit }) {
         />
       </Tooltip>
       {resources.map(([resource, value]) => {
-        const Icon = resourceIcons[resource as keyof typeof resourceIcons] ?? WarehouseIcon;
         const label = t(`army.resources.${resource}`, { defaultValue: resource });
 
         return (
           <Tooltip key={resource} title={label}>
             <Chip
-              icon={<Icon />}
+              icon={<GameIcon icon={resource} />}
               label={value}
               size="small"
               variant="outlined"
@@ -137,15 +118,12 @@ function MovementCell({ unit }: { unit: Unit }) {
   return (
     <Stack spacing={0.25} aria-label={t('units.detail.movement.title')}>
       {rows.map(({ speed, values }) => {
-        const Icon = movementSpeedIcons[speed];
-
         return (
           <Stack key={speed} direction="row" spacing={0.75} sx={{ alignItems: 'center', minHeight: 20 }}>
             <Tooltip title={t(`units.detail.movement.${speed}`)}>
-              <Icon
-                fontSize="inherit"
+              <GameIcon
+                icon={speed}
                 color="secondary"
-                aria-hidden="true"
                 sx={{ fontSize: 16, flexShrink: 0 }}
               />
             </Tooltip>
@@ -296,13 +274,13 @@ export default function UnitList({ units, viewMode, groupByType = false, onSelec
               <TableCell>{t('units.table.actions')}</TableCell>
               <TableCell>{t('common.name')}</TableCell>
               <TableCell>{t('common.faction')}</TableCell>
-              <TableCell align="right">{t('units.detail.resilience')}</TableCell>
-              <TableCell align="right">{t('units.detail.recover')}</TableCell>
-              <TableCell align="right">{t('units.detail.morale')}</TableCell>
-              <TableCell>{t('units.detail.movement.title')}</TableCell>
-              <TableCell>{t('units.detail.armour')}</TableCell>
+              <TableCell align="right"><IconLabel icon="resilience">{t('units.detail.resilience')}</IconLabel></TableCell>
+              <TableCell align="right"><IconLabel icon="recover">{t('units.detail.recover')}</IconLabel></TableCell>
+              <TableCell align="right"><IconLabel icon="morale">{t('units.detail.morale')}</IconLabel></TableCell>
+              <TableCell><IconLabel icon="movement">{t('units.detail.movement.title')}</IconLabel></TableCell>
+              <TableCell><IconLabel icon="armour">{t('units.detail.armour')}</IconLabel></TableCell>
               <TableCell>{t('units.detail.keywords')}</TableCell>
-              <TableCell>{t('units.detail.weapons')}</TableCell>
+              <TableCell><IconLabel icon="weapons">{t('units.detail.weapons')}</IconLabel></TableCell>
               <TableCell>{t('units.table.costs')}</TableCell>
             </TableRow>
           </TableHead>

@@ -2,11 +2,13 @@
  * UnitRules - game values of the chosen unit, in the width of a panel: the same ones as in its page.
  */
 import { Box, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { weaponsById } from '../../data/catalogue';
 import { PACES, type Unit, type WeaponProfile } from '../../domain/types';
 import { formatInches, formatModifier, formatPenetration } from '../../utils/profileFormat';
 import KeywordChips from '../keywords/KeywordChips';
+import GameIcon, { IconLabel, type GameIconId } from '../symbols/GameIcon';
 
 const GROUNDS = ['road', 'crossCountry', 'rough'] as const;
 const FACINGS = ['front', 'side', 'rear', 'exposed'] as const;
@@ -15,15 +17,15 @@ const tableSx = { '& th, & td': { px: 0.5, py: 0.5 }, '& th:first-of-type, & td:
 export default function UnitRules({ unit }: { unit: Unit }) {
   const { t } = useTranslation();
   const check = (value?: number) => (value === undefined ? '-' : `${value}+`);
-  const figures = [
-    [t('units.detail.toHit'), unit.toHit],
-    [t('units.detail.hitPoints'), unit.hitPoints],
-    [t('units.detail.resilience'), check(unit.resilience)],
-    [t('units.detail.recover'), check(unit.recover)],
-    [t('units.detail.morale'), check(unit.morale)],
-    [t('common.cost'), unit.cost],
+  const figures: Array<{ icon: GameIconId; label: string; value: ReactNode }> = [
+    { icon: 'toHit', label: t('units.detail.toHit'), value: unit.toHit },
+    { icon: 'hitPoints', label: t('units.detail.hitPoints'), value: unit.hitPoints },
+    { icon: 'resilience', label: t('units.detail.resilience'), value: check(unit.resilience) },
+    { icon: 'recover', label: t('units.detail.recover'), value: check(unit.recover) },
+    { icon: 'morale', label: t('units.detail.morale'), value: check(unit.morale) },
+    { icon: 'cost', label: t('common.cost'), value: unit.cost },
     // The hit points are those of each base.
-    ...(unit.type === 'infantry' ? [[t('units.detail.members'), unit.members], [t('units.detail.baseCount'), unit.baseCount]] : []),
+    ...(unit.type === 'infantry' ? [{ icon: 'members' as const, label: t('units.detail.members'), value: unit.members }, { icon: 'baseCount' as const, label: t('units.detail.baseCount'), value: unit.baseCount }] : []),
   ];
   const valuesOf = ({ shots, ballistic, rangeModifier, penetration, damage, suppressionModifier }: WeaponProfile) =>
     [
@@ -39,10 +41,13 @@ export default function UnitRules({ unit }: { unit: Unit }) {
     <Box component="section" aria-label={t('units.detail.gameProfile')} sx={{ py: 1 }}>
       <Stack spacing={2}>
         <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
-          {figures.map(([label, value]) => (
+          {figures.map(({ icon, label, value }) => (
             <Box key={label} sx={{ borderTop: 2, borderColor: 'secondary.main', pt: 0.5, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <Typography component="dt" variant="body2" color="text.secondary" sx={{ lineHeight: 1.2 }}>{label}</Typography>
-              <Typography component="dd" variant="h5" sx={{ m: 0 }}>{value}</Typography>
+              <Typography component="dd" variant="h5" sx={{ m: 0, display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                <GameIcon icon={icon} sx={{ fontSize: 20, color: 'secondary.main' }} />
+                {value}
+              </Typography>
             </Box>
           ))}
         </Box>
@@ -57,7 +62,7 @@ export default function UnitRules({ unit }: { unit: Unit }) {
           <TableBody>
             {PACES.map((pace) => (
               <TableRow key={pace}>
-                <TableCell>{t(`units.detail.movement.${pace}`)}</TableCell>
+                <TableCell><IconLabel icon={pace}>{t(`units.detail.movement.${pace}`)}</IconLabel></TableCell>
                 {GROUNDS.map((ground) => <TableCell key={ground} align="right">{formatInches(unit.movement[pace][ground])}</TableCell>)}
               </TableRow>
             ))}
@@ -66,7 +71,7 @@ export default function UnitRules({ unit }: { unit: Unit }) {
 
         {unit.armor && (
           <Box>
-            <Typography variant="h6" component="h3">{t('units.detail.armour')}</Typography>
+            <Typography variant="h6" component="h3"><IconLabel icon="armour">{t('units.detail.armour')}</IconLabel></Typography>
             <Table size="small" sx={tableSx}>
               <TableHead>
                 <TableRow>{FACINGS.map((facing) => <TableCell key={facing}>{t(`units.detail.${facing}`)}</TableCell>)}</TableRow>
@@ -79,7 +84,7 @@ export default function UnitRules({ unit }: { unit: Unit }) {
         )}
 
         <Box>
-          <Typography variant="h6" component="h3">{t('units.detail.weapons')}</Typography>
+          <Typography variant="h6" component="h3"><IconLabel icon="weapons">{t('units.detail.weapons')}</IconLabel></Typography>
           {!unit.weapons?.length && <Typography variant="body2" color="text.secondary">{t('units.detail.unarmed')}</Typography>}
           <Stack spacing={1}>
             {unit.weapons?.map(({ id, count, type }) => {

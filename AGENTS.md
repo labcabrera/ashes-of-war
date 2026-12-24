@@ -215,6 +215,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   blue for links, focus and what is mandatory. A colour is never the only sign of a state.
 - `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units in battles (`aow:display-settings`), and applies the theme. Tests of
   components that read those colours need its `DisplaySettingsProvider`.
+- `GameIcon` (`src/components/symbols`) has the icons of values, resources, sections and modifiers, always beside their name (`IconLabel`). Do not use one of MUI for
+  something that it already has. A new part of a roll needs its icon there.
 - Unit types are always shown with `NatoSymbol`. Only the table of a battle can show photographs instead, if the player asks for them.
 - Every page has one `h1`, from `PageHeading` or with the `h1` variant. Panels of a profile use `Section`.
 - Nothing is drawn over the photographs of units. Germany is shown with the cross of its vehicles

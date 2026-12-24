@@ -15,6 +15,7 @@ import type { Point } from '../../domain/map/types';
 import type { Weapon, WeaponProfile } from '../../domain/types';
 import { partName, reasonText } from '../../utils/battleText';
 import { formatModifier, formatPenetration } from '../../utils/profileFormat';
+import { IconLabel, type GameIconId } from '../symbols/GameIcon';
 
 export interface FireModesProps {
   weapon: Weapon;
@@ -49,13 +50,13 @@ export default function FireModes({ weapon, modes, chosen, target, from, at, onC
     event.currentTarget.querySelector<HTMLElement>(`[data-mode="${next.profile.id}"]`)?.focus();
   }
 
-  const valuesOf = (profile: WeaponProfile): Array<[string, string | number]> => [
-    [t('weapons.shots'), profile.shots],
-    [t('weapons.ballistic'), formatModifier(profile.ballistic)],
-    [t('weapons.range'), profile.rangeModifier],
-    ...(profile.penetration ? [[t('weapons.penetration'), formatPenetration(profile.penetration)] as [string, string]] : []),
-    ...(profile.damage === undefined ? [] : [[t('weapons.damage'), formatModifier(profile.damage)] as [string, string]]),
-    ...(profile.suppressionModifier === undefined ? [] : [[t('weapons.suppression'), formatModifier(profile.suppressionModifier)] as [string, string]]),
+  const valuesOf = (profile: WeaponProfile): Array<[GameIconId, string | number]> => [
+    ['shots', profile.shots],
+    ['ballistic', formatModifier(profile.ballistic)],
+    ['range', profile.rangeModifier],
+    ...(profile.penetration ? [['penetration', formatPenetration(profile.penetration)] as [GameIconId, string]] : []),
+    ...(profile.damage === undefined ? [] : [['damage', formatModifier(profile.damage)] as [GameIconId, string]]),
+    ...(profile.suppressionModifier === undefined ? [] : [['suppression', formatModifier(profile.suppressionModifier)] as [GameIconId, string]]),
   ];
 
   return (
@@ -95,9 +96,9 @@ export default function FireModes({ weapon, modes, chosen, target, from, at, onC
               </Box>
               {!isOut && isLarge && <Box component="span" sx={{ mb: 1.25, fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.2 }}>{t('battle.fire.modeChance', { chance: Math.round(shot.chance * 100) })}</Box>}
               <Box component="span" sx={{ display: 'flex', flexWrap: 'wrap', columnGap: 2.5, rowGap: isLarge ? 1 : 0.5 }}>
-                {valuesOf(profile).map(([label, value]) => (
-                  <Box key={label} component="span">
-                    <Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'block' }}>{label}</Typography>
+                {valuesOf(profile).map(([icon, value]) => (
+                  <Box key={icon} component="span">
+                    <Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'block' }}><IconLabel icon={icon}>{t(`weapons.${icon}`)}</IconLabel></Typography>
                     <Box component="span" sx={{ fontSize: isLarge ? '1.3rem' : undefined, fontWeight: 700, lineHeight: isLarge ? 1.2 : undefined }}>{value}</Box>
                   </Box>
                 ))}

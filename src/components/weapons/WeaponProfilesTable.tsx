@@ -16,6 +16,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { UnitWeaponMountType, Weapon } from '../../domain/types';
 import { formatModifier, formatPenetration } from '../../utils/profileFormat';
+import { IconLabel } from '../symbols/GameIcon';
 
 interface Props {
   weapon: Weapon;
@@ -48,17 +49,17 @@ export default function WeaponProfilesTable(props: Props | AssignedProps) {
     <>
       <TableContainer>
         <Table size="small" aria-label={assigned ? props.label : undefined} sx={{ minWidth: assigned ? 980 : undefined }}>
-          <TableHead>
+          <TableHead sx={{ '& th': { verticalAlign: 'bottom' } }}>
             <TableRow>
               {assigned && <TableCell>{t('units.table.weapon')}</TableCell>}
               {assigned && <TableCell>{t('units.table.mount')}</TableCell>}
               <TableCell>{t('weapons.fireType')}</TableCell>
-              <TableCell align="right">{t('weapons.shots')}</TableCell>
-              <TableCell align="right">{t('weapons.ballistic')}</TableCell>
-              <TableCell>{t('weapons.range')}</TableCell>
-              {show.penetration && <TableCell align="right">{t('weapons.penetration')}</TableCell>}
-              {show.damage && <TableCell align="right">{t('weapons.damage')}</TableCell>}
-              {show.suppression && <TableCell align="right">{t('weapons.suppression')}</TableCell>}
+              <TableCell align="right"><IconLabel isStacked icon="shots">{t('weapons.shots')}</IconLabel></TableCell>
+              <TableCell align="right"><IconLabel isStacked icon="ballistic">{t('weapons.ballistic')}</IconLabel></TableCell>
+              <TableCell><IconLabel isStacked icon="range">{t('weapons.range')}</IconLabel></TableCell>
+              {show.penetration && <TableCell align="right"><IconLabel isStacked icon="penetration">{t('weapons.penetration')}</IconLabel></TableCell>}
+              {show.damage && <TableCell align="right"><IconLabel isStacked icon="damage">{t('weapons.damage')}</IconLabel></TableCell>}
+              {show.suppression && <TableCell align="right"><IconLabel isStacked icon="suppression">{t('weapons.suppression')}</IconLabel></TableCell>}
               {show.characteristics && <TableCell>{t('weapons.characteristics')}</TableCell>}
             </TableRow>
           </TableHead>

@@ -2,22 +2,17 @@
  * HomePage - cover of the application: what the game is and where to start.
  */
 import { Box, Button, Card, CardActionArea, Container, Paper, Stack, Typography } from '@mui/material';
-import AutoStoriesIcon from '@mui/icons-material/AutoStories';
-import GroupsIcon from '@mui/icons-material/Groups';
-import MilitaryTechIcon from '@mui/icons-material/MilitaryTech';
-import ShieldIcon from '@mui/icons-material/Shield';
-import TableRowsIcon from '@mui/icons-material/TableRows';
-import type { SvgIconComponent } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
 import MapArrows from '../components/common/MapArrows';
 import PageLink from '../components/common/PageLink';
 import { photoCardSx } from '../components/common/photoCard';
 import TravellingPhoto from '../components/common/TravellingPhoto';
+import GameIcon, { type GameIconId } from '../components/symbols/GameIcon';
 import UnitImage from '../components/units/UnitImage';
 import { unitsById } from '../data/catalogue';
 import { unitImageUrl } from '../utils/images';
 
-const FEATURE_ICONS: SvgIconComponent[] = [ShieldIcon, TableRowsIcon, GroupsIcon];
+const FEATURE_ICONS: GameIconId[] = ['units', 'armyBuilder', 'battles'];
 const SHOWN_UNITS = ['german-panther-g', 'soviet-union-t-34-85', 'german-tiger-i', 'soviet-union-is-2']
   .map((id) => unitsById.get(id))
   .filter((unit) => unit !== undefined);
@@ -70,10 +65,10 @@ function Cover() {
         </Typography>
         <Typography sx={{ fontSize: '1.25rem', maxWidth: '36ch', my: 2.5 }}>{t('home.hero.lead')}</Typography>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-          <Button component={PageLink} to="/rules/introduction" variant="contained" size="large" startIcon={<AutoStoriesIcon />}>
+          <Button component={PageLink} to="/rules/introduction" variant="contained" size="large" startIcon={<GameIcon icon="rules" />}>
             {t('home.hero.primaryAction')}
           </Button>
-          <Button component={PageLink} to="/units" variant="outlined" size="large" startIcon={<MilitaryTechIcon />}>
+          <Button component={PageLink} to="/units" variant="outlined" size="large" startIcon={<GameIcon icon="units" />}>
             {t('home.hero.secondaryAction')}
           </Button>
         </Stack>
@@ -115,10 +110,10 @@ export default function HomePage() {
         </Box>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(3, minmax(0, 1fr))' }, gap: { xs: 3, md: 5 } }}>
-          {FEATURE_ICONS.map((Icon, index) => (
+          {FEATURE_ICONS.map((icon, index) => (
             <Box key={index} sx={{ borderTop: 3, borderColor: 'secondary.main', pt: 2 }}>
               <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 1 }}>
-                <Icon sx={{ color: 'secondary.main', fontSize: 30 }} />
+                <GameIcon icon={icon} sx={{ color: 'secondary.main', fontSize: 30 }} />
                 <Typography variant="h2">{t(`home.features.${index}.title`)}</Typography>
               </Stack>
               <Typography color="text.secondary">{t(`home.features.${index}.text`)}</Typography>
@@ -131,8 +126,8 @@ export default function HomePage() {
             <Typography variant="h2" sx={{ mb: 1.5 }}>{t('home.next.title')}</Typography>
             <Typography color="text.secondary" sx={{ mb: 2.5 }}>{t('home.next.text')}</Typography>
             <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1.5 }}>
-              <Button component={PageLink} to="/army-builder" variant="contained">{t('home.next.armyBuilder')}</Button>
-              <Button component={PageLink} to="/wiki" variant="outlined">{t('home.next.wiki')}</Button>
+              <Button component={PageLink} to="/army-builder" variant="contained" startIcon={<GameIcon icon="armyBuilder" />}>{t('home.next.armyBuilder')}</Button>
+              <Button component={PageLink} to="/wiki" variant="outlined" startIcon={<GameIcon icon="wiki" />}>{t('home.next.wiki')}</Button>
             </Stack>
           </Box>
           <Box>

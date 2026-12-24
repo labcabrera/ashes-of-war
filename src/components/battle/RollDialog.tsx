@@ -15,6 +15,7 @@ import type { Battle, Extra } from '../../domain/battle/types';
 import { dieName, rollSummary } from '../../utils/battleText';
 import { formatModifier } from '../../utils/profileFormat';
 import DieFace from '../symbols/DieFace';
+import GameIcon from '../symbols/GameIcon';
 import FireModes, { type FireModesProps } from './FireModes';
 import RollFlow, { FlowStep, type RolledStep } from './RollFlow';
 import { MARKS } from './rollMarks';
@@ -121,10 +122,11 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
       <Typography variant="body2" component="div" color="text.secondary" sx={{ mb: 0.75, lineHeight: 1.3 }}>{t('battle.roll.extrasHelp')}</Typography>
       <Box sx={{ display: 'grid', gap: 0.5 }}>
         {extras.options.map((extra) => {
-          const { value } = extraModifier(battleValues, extra);
+          const { key, value } = extraModifier(battleValues, extra);
           return (
             <ToggleButton key={extra} value={extra} selected={extras.chosen.includes(extra)} onChange={() => changeExtra(extra)} sx={{ justifyContent: 'space-between', gap: 1, px: 1.25, py: 0.75, fontSize: '1rem', textTransform: 'none' }}>
-              <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                <GameIcon icon={key} sx={{ fontSize: 22 }} />
                 {extras.chosen.includes(extra) && <CheckIcon aria-hidden sx={{ fontSize: 20 }} />}
                 {t(`battle.roll.extra.${extra}`)}
               </Box>
