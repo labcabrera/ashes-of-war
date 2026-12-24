@@ -10,7 +10,7 @@ export type Phase = (typeof PHASES)[number];
 export const ACTIONS = ['aim', 'watch', 'digIn', 'reorganise'] as const;
 export type Action = (typeof ACTIONS)[number];
 
-type Cover = TerrainEffects['cover'];
+export type Cover = TerrainEffects['cover'];
 interface Size { width: number; height: number }
 
 /** Values of src/data/battle.json. */
@@ -159,8 +159,8 @@ export type Order =
   | { type: 'move'; unit: string; pace: Pace; path: Point[]; angle?: number }
   | { type: 'turn'; unit: string; angle: number }
   | { type: 'act'; unit: string; action: Action }
-  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string; extras?: Extra[] }
-  | { type: 'react'; unit: string; weapon: number; profile: string; extras?: Extra[] }
+  | { type: 'shoot'; unit: string; weapon: number; profile: string; target: string; extras?: Extra[]; cover?: Cover }
+  | { type: 'react'; unit: string; weapon: number; profile: string; extras?: Extra[]; cover?: Cover }
   | { type: 'pass' }
   | { type: 'next' }
   | { type: 'concede' };
@@ -193,6 +193,8 @@ export type BattleEvent =
       profile: string;
       distance: number;
       modifiers: Modifier[];
+      /** Only when the players have chosen another one than that of the table. */
+      cover?: Cover;
       toHit: number;
       /** Each shot with its dice: sixes are rolled again. */
       rolls: number[][];

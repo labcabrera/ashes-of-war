@@ -7,13 +7,13 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { useTranslation } from 'react-i18next';
 import { battleRules as rules } from '../../data/battle';
 import { aimAt, aimsOf, nextShot, type Aims } from '../../domain/battle/aims';
-import { effectRolls, extrasFor, saveFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
+import { coverChoices, effectRolls, extrasFor, isPeople, saveFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
 import { RollNeeded } from '../../domain/battle/dice';
 import { lastMove } from '../../domain/battle/history';
-import { bearing, distanceBetween, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
+import { bearing, coverOf, distanceBetween, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
 import { freeSpot, isWaiting } from '../../domain/battle/force';
 import { enemyOf, followsWith } from '../../domain/battle/orders';
-import { isRefusal, type Battle, type BattleUnit, type Extra, type Order, type Refusal, type Side } from '../../domain/battle/types';
+import { isRefusal, type Battle, type BattleUnit, type Cover, type Extra, type Order, type Refusal, type Side } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
 import { useReach } from '../../hooks/useReach';
 import { PACES, type Pace } from '../../domain/types';
@@ -34,6 +34,10 @@ import UnitPanel, { UnitState, type Corner } from './UnitPanel';
 import UnitRoster from './UnitRoster';
 import UnitRules from './UnitRules';
 import WeaponList from './WeaponList';
+
+/** The cover chosen for a target is the same for the rest of the weapons that shoot at it. */
+const withCoverOf = (order: Order, following: Order): Order =>
+  (order.type === 'shoot' && following.type === 'shoot' && order.target === following.target ? { ...following, cover: order.cover } : following);
 
 interface Rolling {
   /** The battle before the order. */
@@ -181,7 +185,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
         done,
         shooter: shooterId,
         results: attackTexts(next.log.slice(from.log.length), next, t),
-        following: following ? { from: next, order: following } : undefined,
+        following: following ? { from: next, order: withCoverOf(order, following) } : undefined,
       });
     }
     return true;
@@ -305,10 +309,17 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
       detail: t('battle.roll.shot', { weapon: weapon.name, target: unitName(target), distance: shotDistance }),
       modes: {
         weapon, target, at, from: firing.at, chosen: order.profile,
-        modes: fireModes(from, rules, firing, { weapon: order.weapon, target, at, isWatch: order.type === 'react', extras: order.extras }),
+        modes: fireModes(from, rules, firing, { weapon: order.weapon, target, at, isWatch: order.type === 'react', extras: order.extras, cover: order.cover }),
         onChange: isFirst ? (id: string) => void carryOut({ from, order: { ...order, profile: id }, done, shooter: shooterId }) : undefined,
       },
-      effects: effectRolls(target, profile, rules, saveFor(from, rules, target, firing.at, profile, at) !== undefined),
+      cover: {
+        choices: coverChoices(from, rules, target, firing.at, weapon, profile, at),
+        onTable: coverOf(from, rules, target, firing.at, at),
+        chosen: order.cover,
+        hasSaves: isPeople(target, rules),
+        onChange: isFirst ? (cover?: Cover) => void carryOut({ from, order: { ...order, cover }, done, shooter: shooterId }) : undefined,
+      },
+      effects: effectRolls(target, profile, rules, saveFor(from, rules, target, firing.at, profile, at, order.cover) !== undefined),
       // The first roll of the attack is the only one that they change.
       extras: isFirst ? {
         options: extrasFor(roll.request.dice[0]?.parts ?? [], target, rules),

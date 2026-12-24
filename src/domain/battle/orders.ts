@@ -277,7 +277,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     const watcher = reaction.watchers.find(({ unit }) => unit === order.unit);
     const [unit, target] = [unitIn(battle, order.unit), unitIn(battle, reaction.target)];
     if (!watcher || !unit || !target || !isPlaced(unit) || !isPlaced(target)) return refuse('unit');
-    const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, at: watcher.at, isWatch: true, extras: order.extras }, dice);
+    const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, at: watcher.at, isWatch: true, extras: order.extras, cover: order.cover }, dice);
     if (problem) return problem;
     unit.watching = false;
     const watchers = reaction.watchers.filter((other) => other !== watcher);
@@ -343,7 +343,7 @@ function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): R
     case 'shoot': {
       const target = unitIn(battle, order.target);
       if (!target || !isPlaced(target) || target.side === unit.side) return refuse('unit');
-      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, extras: order.extras }, dice);
+      const problem = shoot(battle, rules, unit, { weapon: order.weapon, profile: order.profile, target, extras: order.extras, cover: order.cover }, dice);
       if (problem) return problem;
       if (!battle.result) alert(battle, rules, unit, [unit.at]);
       return undefined;

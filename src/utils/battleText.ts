@@ -100,7 +100,10 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
         weapon: weaponText(event.weapon, event.profile, t),
         distance: formatDistance(event.distance),
         rolls: event.rolls.map((dice) => dice.join('+')).join(', '),
-        modifiers: event.modifiers.map((modifier) => `${partName(modifier, t)} ${formatModifier(modifier.value)}`).join(', ') || t('battle.log.noModifiers'),
+        modifiers: [
+          ...event.modifiers.map((modifier) => `${partName(modifier, t)} ${formatModifier(modifier.value)}`),
+          ...(event.cover ? [t('battle.log.coverChosen', { cover: t(`maps.cover.${event.cover}`).toLowerCase() })] : []),
+        ].join(', ') || t('battle.log.noModifiers'),
         toHit: event.toHit,
         hits: event.hits,
       });

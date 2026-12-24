@@ -2,13 +2,13 @@
  * Direct fire: what a unit can shoot, its chance to hit and what a hit does.
  */
 import { penetrationAt } from '../ruleset/penetration.ts';
-import type { Point } from '../map/types.ts';
+import { COVERS, type Point } from '../map/types.ts';
 import type { UnitWeapon, Weapon, WeaponProfile } from '../types.ts';
 import { chanceOf, sum, worthOf, type DieRequest, type Dice, type RollKind, type RollPart } from './dice.ts';
 import {
   bearing, coverOf, distanceBetween, impactOn, isGun, isInfantry, isPlaced, isRaised, profileOf, sightBlocker, turnBetween, type Placed,
 } from './field.ts';
-import { EXTRAS, MAX_DISORDER, type Battle, type BattleEvent, type BattleRules, type BattleUnit, type BattleValues, type Extra, type Modifier, type Refusal } from './types.ts';
+import { EXTRAS, MAX_DISORDER, type Battle, type BattleEvent, type BattleRules, type BattleUnit, type BattleValues, type Cover, type Extra, type Modifier, type Refusal } from './types.ts';
 
 const numberIn = (profile: WeaponProfile, prefix: string): number | undefined => {
   const found = profile.characteristics?.find((name) => name.startsWith(prefix));
@@ -36,7 +36,7 @@ const isExplosive = ({ penetration, suppressionModifier }: WeaponProfile) => pen
 const isAutomatic = ({ penetration, suppressionModifier }: WeaponProfile) => penetration === undefined && (suppressionModifier ?? 0) < 0;
 
 /** Infantry and crews of guns: they are worn down with checks, and cover can save them. */
-const isPeople = (unit: BattleUnit, rules: BattleRules) => isInfantry(unit, rules) || isGun(unit, rules);
+export const isPeople = (unit: BattleUnit, rules: BattleRules) => isInfantry(unit, rules) || isGun(unit, rules);
 
 export const fullHitPoints = (unit: BattleUnit, rules: BattleRules): number => {
   const profile = profileOf(unit, rules);
@@ -105,6 +105,8 @@ export interface Aim {
   isWatch?: boolean;
   /** Modifiers that the players add. Those that the application already applies are ignored. */
   extras?: readonly Extra[];
+  /** Cover of the target that the players choose, instead of that of the table. */
+  cover?: Cover;
 }
 
 export function extraModifier({ aim, raised, exposed, smoke }: BattleValues, extra: Extra): Modifier {
@@ -126,9 +128,8 @@ export const extrasFor = (modifiers: readonly RollPart[], target: BattleUnit, ru
   });
 
 /** Modifiers that depend on where the target is and how it has moved. */
-function shelterModifiers(battle: Battle, rules: BattleRules, target: Placed, from: Point, at: Point, weapon: Weapon, profile: WeaponProfile): Array<[Modifier['key'], number]> {
+function shelterModifiers(rules: BattleRules, target: Placed, cover: Cover, weapon: Weapon, profile: WeaponProfile): Array<[Modifier['key'], number]> {
   const { cover: covers, open, exposed, automaticIgnoresCover } = rules.values;
-  const cover = coverOf(battle, rules, target, from, at);
   const reaches = isAutomatic(profile) && isPeople(target, rules) ? automaticIgnoresCover : 0;
   const inOpen = !isInfantry(target, rules) || cover !== 'none' ? 0 : isAutomatic(profile) && isMachineGun(weapon, rules) ? open.machineGun : open.infantry;
   const dashed = isInfantry(target, rules) && target.pace === 'dash' ? exposed : 0;
@@ -136,16 +137,32 @@ function shelterModifiers(battle: Battle, rules: BattleRules, target: Placed, fr
 }
 
 /** What a target in cover needs to avoid a casualty, if it can. */
-export function saveFor(battle: Battle, rules: BattleRules, target: Placed, from: Point, profile: WeaponProfile, at: Point = target.at): Pick<DieRequest, 'need' | 'goal' | 'parts'> & { need: number } | undefined {
+export function saveFor(battle: Battle, rules: BattleRules, target: Placed, from: Point, profile: WeaponProfile, at: Point = target.at, cover: Cover = coverOf(battle, rules, target, from, at)): Pick<DieRequest, 'need' | 'goal' | 'parts'> & { need: number } | undefined {
   const { save } = rules.values;
-  const cover = coverOf(battle, rules, target, from, at);
   if (cover === 'none' || !isPeople(target, rules) || distanceBetween(from, at) <= save.closeRange) return undefined;
   const explosive = isExplosive(profile) ? save.explosive : 0;
   return { goal: save[cover], need: save[cover] + explosive, parts: partsOf({ explosive: -explosive }) };
 }
 
+export interface CoverChoice {
+  cover: Cover;
+  /** What it adds to hit the target, with the bonus against infantry in the open. */
+  modifier: number;
+  /** What a casualty needs to be avoided, if it can. */
+  save?: number;
+}
+
+/** What each cover would give to a target against a way of shooting. */
+export const coverChoices = (battle: Battle, rules: BattleRules, target: Placed, from: Point, weapon: Weapon, profile: WeaponProfile, at: Point = target.at): CoverChoice[] =>
+  COVERS.map((cover) => ({
+    cover,
+    // Who has dashed is exposed in any cover.
+    modifier: sum(shelterModifiers(rules, target, cover, weapon, profile).filter(([key]) => key !== 'exposed').map(([, value]) => value)),
+    save: saveFor(battle, rules, target, from, profile, at, cover)?.need,
+  }));
+
 /** What a shot would be like, or why it is not possible. */
-export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [] }: Aim): Shot | Refusal {
+export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [], cover = coverOf(battle, rules, target, unit.at, at) }: Aim): Shot | Refusal {
   const { values } = rules;
   const problem = firingProblem(battle, unit, isWatch);
   if (problem) return problem;
@@ -168,7 +185,7 @@ export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { wea
     [
       ['ballistic', profile.ballistic],
       ['distance', distanceModifier(profile, distance)],
-      ...shelterModifiers(battle, rules, target, unit.at, at, weapon, profile),
+      ...shelterModifiers(rules, target, cover, weapon, profile),
       ['pace', !isWatch && unit.pace && unit.pace !== 'dash' ? values.pace[unit.pace] : 0],
       ['disorder', values.disorder[unit.disorder] ?? 0],
       ['raised', isRaised(battle, unit.at) && !isRaised(battle, at) ? values.raised : 0],
@@ -365,7 +382,8 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
 
   const events: BattleEvent[] = [{
     type: 'shot', unit: unit.id, target: target.id, weapon: weapon.id, profile: profile.id,
-    distance: shot.distance, modifiers: shot.modifiers, toHit: profileOf(target, rules).toHit, rolls, hits: totals.length,
+    distance: shot.distance, modifiers: shot.modifiers,
+    ...(aim.cover && aim.cover !== coverOf(battle, rules, target, unit.at, at) && { cover: aim.cover }), toHit: profileOf(target, rules).toHit, rolls, hits: totals.length,
   }];
 
   const reliability = isMachineGun(weapon, rules) ? numberIn(profile, 'reliability-') : undefined;
@@ -383,7 +401,7 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
   const effect = effectOf(target, profile, rules);
   if (effect === 'checks') {
     const perHit = isExplosive(profile) ? Math.max(1, Math.ceil((numberIn(profile, 'area-') ?? 0) / 2)) : 1;
-    events.push(suppress(target, totals.length * perHit, profile.suppressionModifier ?? 0, saveFor(battle, rules, target, unit.at, profile, at), rules, dice));
+    events.push(suppress(target, totals.length * perHit, profile.suppressionModifier ?? 0, saveFor(battle, rules, target, unit.at, profile, at, aim.cover), rules, dice));
   } else if (effect === 'light') {
     const lost = Math.min(target.hitPoints, totals.length);
     target.hitPoints -= lost;

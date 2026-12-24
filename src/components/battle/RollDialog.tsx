@@ -6,7 +6,7 @@ import CasinoIcon from '@mui/icons-material/Casino';
 import CheckIcon from '@mui/icons-material/Check';
 import ReplayIcon from '@mui/icons-material/Replay';
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, ToggleButton, Typography } from '@mui/material';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { groupsOf, outcomeOf, rollAgain, worthOf, type RollKind, type RollNeeded } from '../../domain/battle/dice';
 import { battleValues } from '../../data/battle';
@@ -16,8 +16,10 @@ import { dieName, rollSummary } from '../../utils/battleText';
 import { formatModifier } from '../../utils/profileFormat';
 import DieFace from '../symbols/DieFace';
 import GameIcon from '../symbols/GameIcon';
+import AttackStages from './AttackStages';
+import CoverPicker, { type CoverPickerProps } from './CoverPicker';
 import FireModes, { type FireModesProps } from './FireModes';
-import RollFlow, { FlowStep, type RolledStep } from './RollFlow';
+import RollFlow, { FlowStep, openedStage, type RolledStep } from './RollFlow';
 import { MARKS } from './rollMarks';
 import { RollFigures, RollModifiers } from './RollSum';
 
@@ -37,7 +39,9 @@ interface Props {
   detail?: string;
   /** Profiles of the weapon that shoots. */
   modes?: FireModesProps;
-  /** Rolls that can come after those of the shots. */
+  /** Cover of the target. */
+  cover?: CoverPickerProps;
+  /** Rolls that can come after those of the shots. Without them, it is not an attack. */
   effects?: readonly RollKind[];
   /** Modifiers that the players can add before the first roll of an attack, and those that they have added. */
   extras?: { options: Extra[]; chosen: Extra[]; onChange: (extras: Extra[]) => void };
@@ -47,7 +51,17 @@ interface Props {
   onCancel?: () => void;
 }
 
-export default function RollDialog({ battle, roll, done, results, hasNext, detail, modes, effects = [], extras, onDone, onEnd, onCancel }: Props) {
+/** With many steps, the last one is what matters. It is a component because the content of a dialog appears after its effects. */
+function KeptInView({ when, children }: { /** Without it, it is left where it is. */ when?: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Without returning its value: some browsers give a promise, which is not a cleanup function.
+    if (when) box.current?.scrollIntoView({ block: 'nearest' });
+  }, [when]);
+  return <div ref={box}>{children}</div>;
+}
+
+export default function RollDialog({ battle, roll, done, results, hasNext, detail, modes, cover, effects, extras, onDone, onEnd, onCancel }: Props) {
   const { t } = useTranslation();
   const dice = roll?.request.dice ?? [];
   const [mode, setMode] = useState<'random' | 'manual'>();
@@ -61,7 +75,6 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
   const [times, setTimes] = useState(0);
   const facesRef = useRef<HTMLDivElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
-  const currentRef = useRef<HTMLDivElement>(null);
   const isComplete = values.every((value) => value !== undefined);
   const canCancel = roll && onCancel && mode !== 'random';
 
@@ -70,13 +83,6 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
     if (mode && isComplete) continueRef.current?.focus();
     else if (mode === 'manual') facesRef.current?.querySelector('button')?.focus();
   }, [mode, isComplete]);
-  // With many steps, the last one is what matters.
-  useEffect(() => {
-    // Without returning its value: some browsers give a promise, which is not a cleanup function.
-    currentRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [mode]);
-
-  const later = roll ? effects.slice(effects.indexOf(roll.request.kind) + 1) : [];
 
   /** Gives a result to the current die, and goes on to the next one without it. */
   function enter(value: number) {
@@ -175,15 +181,21 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
   return (
     <Dialog open fullWidth transitionDuration={0} maxWidth={explained.length > 0 || modes ? 'lg' : 'sm'} aria-labelledby="roll-title" onClose={() => (roll ? canCancel && onCancel() : onEnd())} onKeyDown={handleKey}>
       <DialogTitle id="roll-title">{detail ?? (roll && t(`battle.roll.title.${roll.request.kind}`))}</DialogTitle>
-      <DialogContent>
+      {effects && (
+        <Box sx={{ px: 3, pb: 1.5 }}>
+          <AttackStages effects={effects} rolled={done.map(({ request }) => request.kind)} current={roll?.request.kind} />
+        </Box>
+      )}
+      <DialogContent sx={effects && { pt: '4px !important' }}>
         <Box sx={{ display: 'grid', columnGap: 3, rowGap: 2, alignItems: 'start', gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: explained.length > 0 ? 'minmax(0, 1fr) 320px' : 'minmax(0, 1fr)' } }}>
           <Box>
             {modes && <FireModes {...modes} onChange={mode ? undefined : modes.onChange} />}
+            {cover && <CoverPicker {...cover} onChange={mode ? undefined : cover.onChange} />}
             <Box component="ol" aria-label={t('battle.roll.flow')} sx={{ m: 0, p: 0, listStyle: 'none' }}>
               <RollFlow battle={battle} steps={done} />
               {roll && (
-                <FlowStep number={done.length + 1} title={t(`battle.roll.title.${roll.request.kind}`)} isCurrent>
-                  <Box ref={currentRef}>
+                <FlowStep number={done.length + 1} title={t(`battle.roll.title.${roll.request.kind}`)} stage={openedStage(done, done.length, roll.request.kind)} isCurrent>
+                  <KeptInView when={mode ?? (done.length > 0 ? 'later' : undefined)}>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>{t(`battle.roll.help.${roll.request.kind}`)}</Typography>
                     <Box sx={{ display: 'grid', gap: 1.5, p: 0.5 }}>
                       {groupsOf(dice).map(({ die, indexes }) => (
@@ -210,22 +222,17 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
                     <Typography role="status" sx={{ mt: 1, minHeight: '1.5em', fontWeight: 600 }}>
                       {isComplete && rollSummary(dice, values as number[], t)}
                     </Typography>
-                  </Box>
+                  </KeptInView>
                 </FlowStep>
               )}
               {!roll && results && (
                 <FlowStep number={done.length + 1} title={t('battle.roll.result')} isCurrent>
-                  <Box ref={currentRef}>
+                  <KeptInView when="end">
                     {results.map((text, index) => <Typography key={index} sx={{ mt: 0.5 }}>{text}</Typography>)}
-                  </Box>
+                  </KeptInView>
                 </FlowStep>
               )}
             </Box>
-            {later.length > 0 && (
-              <Typography variant="body2" color="text.secondary">
-                {t('battle.roll.later', { steps: later.map((kind) => t(`battle.roll.title.${kind}`)).join(' · ') })}
-              </Typography>
-            )}
           </Box>
           {explained.length > 0 && (
             // In its own column, so that it is seen from the start however long the attack is.

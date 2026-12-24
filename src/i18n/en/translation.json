@@ -519,7 +519,8 @@
       "lost": "{{unit}} is destroyed.",
       "end": "End of the battle.",
       "initiative": "Initiative: {{rolls}}. It goes to {{side}}.",
-      "zone": "{{side}} chooses its zone."
+      "zone": "{{side}} chooses its zone.",
+      "coverChosen": "{{cover}} (chosen)"
     },
     "result": {
       "winner": "{{side}} wins",
@@ -623,7 +624,6 @@
       "reroll_one": "Reroll {{count}} die",
       "reroll_other": "Reroll {{count}} dice",
       "rerollAll": "Reroll all",
-      "later": "Then, depending on the result: {{steps}}",
       "hits_zero": "No hits.",
       "hits_one": "{{count}} hit.",
       "hits_other": "{{count}} hits.",
@@ -670,7 +670,39 @@
         "lightSmoke": "Light smoke or dust",
         "heavySmoke": "Heavy smoke or dust"
       },
-      "noModifiers": "Nothing is added."
+      "noModifiers": "Nothing is added.",
+      "stage": {
+        "hit": "To hit",
+        "armour": "Armour",
+        "hitPoints": "Hit points",
+        "organisation": "Organisation",
+        "casualties": "Casualties",
+        "result": "Result"
+      },
+      "stageHelp": {
+        "hit": "How many shots hit?",
+        "armour": "Do the hits go through the armour?",
+        "hitPoints": "How much harm do those that penetrate do?",
+        "organisation": "Does the unit hold under fire?",
+        "casualties": "Does cover avoid the casualties?"
+      },
+      "stageState": {
+        "done": "done",
+        "current": "now",
+        "pending": "pending",
+        "skipped": "not needed"
+      },
+      "stages": "Phases of the attack",
+      "cover": {
+        "title": "Cover of the target",
+        "help": "It comes from the table. Change it before rolling if you do not agree.",
+        "onTable": "table",
+        "toHit": "{{value}} to hit",
+        "save": "saves with {{need}}+",
+        "noSave": "no save",
+        "chosen": "{{cover}}, chosen by the players",
+        "fromTable": "{{cover}}, from the table"
+      }
     },
     "phases": "Phases",
     "modifierHelp": {

@@ -833,14 +833,32 @@ test.describe('on a large screen', () => {
     await shootAt(/^\d x .*98k/, [34, 24]);
     await expect(modifiers).toContainText(/cover/);
     await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toBeVisible();
+    // The cover comes from the table, and the players can choose another one, also with the arrows.
+    const covers = dialog.getByRole('radiogroup', { name: 'Cover of the target' }).getByRole('radio');
+    const stage = dialog.getByRole('list', { name: 'Phases of the attack' }).locator('[aria-current="step"]');
+    const light = covers.filter({ hasText: 'Light cover' });
+    await expect(light).toBeChecked();
+    await expect(light).toContainText('table');
+    await covers.filter({ hasText: 'Heavy cover' }).click();
+    await expect(modifiers).toContainText('-4');
+    await page.keyboard.press('ArrowRight');
+    await expect(covers.last()).toBeChecked();
+    await expect(covers.last()).toBeFocused();
+    await expect(modifiers).toContainText('-6');
+    await light.click();
+    await expect(modifiers).toContainText('-2');
+    await expect(stage).toContainText('To hit');
     await enterAll('6');
     await expect(step('Extra dice of the sixes')).toBeVisible();
     // A 1 is not enough after the 6.
     await expect(dialog.getByText('The die needs 2 or more: 8 of the target, with +6 for the shooter.')).toBeVisible();
     await enterAll('5');
     await expect(step('Suppression')).toBeVisible();
+    await expect(stage).toContainText('Organisation');
+    await expect(dialog.getByRole('radio')).toHaveCount(0);
     const casualties = await enterAll('1');
     await expect(step('Cover save')).toBeVisible();
+    await expect(stage).toContainText('Casualties');
     await expect(dialog.getByText('The die needs 3 or more: 3 of the cover, with 0.')).toBeVisible();
     expect(await enterAll('3')).toBe(casualties);
     await expect(dialog.getByText(new RegExp(`Saves of 3\\+: .* Cover avoids ${casualties} casualties`))).toBeVisible();
@@ -854,7 +872,7 @@ test.describe('on a large screen', () => {
     await shootAt(/^\d x MG/, [34, 4]);
     await expect(modifiers).toContainText(/target in the open/i);
     await expect(modifiers).toContainText('Infantry without cover.');
-    const modes = dialog.getByRole('radio');
+    const modes = dialog.getByRole('radiogroup', { name: /how it shoots/ }).getByRole('radio');
     await expect(modes.filter({ hasText: 'Support' }).first()).toContainText(/target in the open \+5/i);
     await expect(modes.filter({ hasText: 'Precision' })).toContainText(/target in the open \+2/i);
     await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toHaveCount(0);

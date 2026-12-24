@@ -519,7 +519,8 @@
       "lost": "{{unit}} queda destruida.",
       "end": "Fin de la batalla.",
       "initiative": "Iniciativa: {{rolls}}. La tiene el {{side}}.",
-      "zone": "El {{side}} elige su zona."
+      "zone": "El {{side}} elige su zona.",
+      "coverChosen": "{{cover}} (elegida)"
     },
     "result": {
       "winner": "Gana el {{side}}",
@@ -623,7 +624,6 @@
       "reroll_one": "Volver a tirar {{count}} dado",
       "reroll_other": "Volver a tirar {{count}} dados",
       "rerollAll": "Volver a tirar todo",
-      "later": "Después, según el resultado: {{steps}}",
       "hits_zero": "Ningún impacto.",
       "hits_one": "{{count}} impacto.",
       "hits_other": "{{count}} impactos.",
@@ -670,7 +670,39 @@
         "lightSmoke": "Humo o polvo ligero",
         "heavySmoke": "Humo o polvo intenso"
       },
-      "noModifiers": "No se suma nada."
+      "noModifiers": "No se suma nada.",
+      "stage": {
+        "hit": "Impacto",
+        "armour": "Blindaje",
+        "hitPoints": "Puntos de vida",
+        "organisation": "Organización",
+        "casualties": "Bajas",
+        "result": "Resultado"
+      },
+      "stageHelp": {
+        "hit": "¿Cuántos disparos aciertan?",
+        "armour": "¿Atraviesan los impactos el blindaje?",
+        "hitPoints": "¿Cuánto daño hacen los que penetran?",
+        "organisation": "¿Aguanta la unidad bajo el fuego?",
+        "casualties": "¿Evita la cobertura las bajas?"
+      },
+      "stageState": {
+        "done": "hecha",
+        "current": "ahora",
+        "pending": "pendiente",
+        "skipped": "no ha hecho falta"
+      },
+      "stages": "Fases del ataque",
+      "cover": {
+        "title": "Cobertura del objetivo",
+        "help": "Viene de la mesa. Cámbiala si no estáis de acuerdo, antes de tirar.",
+        "onTable": "mesa",
+        "toHit": "{{value}} al impacto",
+        "save": "salva con {{need}}+",
+        "noSave": "sin salvación",
+        "chosen": "{{cover}}, elegida por los jugadores",
+        "fromTable": "{{cover}}, según la mesa"
+      }
     },
     "phases": "Fases",
     "modifierHelp": {

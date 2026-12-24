@@ -33,6 +33,7 @@ const examples: { [Type in BattleEvent['type']]: Array<Extract<BattleEvent, { ty
   shot: [
     { type: 'shot', unit: '0-1', target: '1-1', weapon: 'german-kwk-36-l56', profile: 'apcbc', distance: 24, modifiers: [{ key: 'ballistic', value: 2 }, { key: 'cover', value: -4 }], toHit: 5, rolls: [[6, 3], [2]], hits: 1 },
     { type: 'shot', unit: '0-1', target: '1-1', weapon: 'gone', profile: 'gone', distance: 24, modifiers: [], toHit: 5, rolls: [[1]], hits: 0 },
+    { type: 'shot', unit: '0-1', target: '1-1', weapon: 'gone', profile: 'gone', distance: 24, modifiers: [], cover: 'heavy', toHit: 5, rolls: [[1]], hits: 0 },
   ],
   jam: [{ type: 'jam', unit: '0-2', weapon: 'german-mg-34-42' }],
   armour: [

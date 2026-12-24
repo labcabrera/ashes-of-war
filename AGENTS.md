@@ -167,7 +167,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
   Each die says what is added to it (`parts`), which must give its `need` or its `bonus`: the dialog only shows it.
   `EXTRAS` are the modifiers of the rulebook that players can add to a shot; the event marks them with `isAdded`.
-  A new kind of roll goes in `ROLL_KINDS`, with its texts under `battle.roll`.
+  The cover of the target comes from the table (`coverOf`), and players can choose another one (`cover` of the order): the event keeps it only if it is different.
+  A new kind of roll goes in `ROLL_KINDS`, with its texts under `battle.roll`, and in `rollStages.ts` if it is part of an attack.
 - `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
   So does the summary of the wiki, `how-shooting-works.adoc`.

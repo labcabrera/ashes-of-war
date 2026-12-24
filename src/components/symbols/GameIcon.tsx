@@ -34,6 +34,9 @@ const statIcons = {
   range: <path d="M2 7.5H22V16.5H2zM6 8V11.5M10 8V13M14 8V11.5M18 8V13" />,
   fuel: <path d="M5 7H15L19 11V21.5H5zM7 7V3H13V7M8.5 11.5L15.5 18M15.5 11.5L8.5 18" />,
   logistics: <path d="M3 4H21V20H3zM3 8.5H21M3 15.5H21M6 15.5L18 8.5" />,
+  coverLight: <>{solid('M12 1.5L20 15H4z')}<path d="M12 14V22M5 21H19" /></>,
+  coverHeavy: <path d="M2 11.5L12 3L22 11.5M5 10V21H19V10M10 21V14.5H14V21" />,
+  coverFortified: <><path d="M2 20V14L6 7H18L22 14V20z" />{solid('M7 11.5H17V15H7z')}</>,
   intelligence: <><path d="M1.5 12Q12 1.5 22.5 12Q12 22.5 1.5 12z" />{dot(12, 12, 3.2)}</>,
 } satisfies Record<string, ReactNode>;
 
