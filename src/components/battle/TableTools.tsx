@@ -10,6 +10,7 @@ import LabelIcon from '@mui/icons-material/LabelOutlined';
 import KeyboardIcon from '@mui/icons-material/KeyboardOutlined';
 import PhotoIcon from '@mui/icons-material/PhotoOutlined';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
+import SmartToyIcon from '@mui/icons-material/SmartToyOutlined';
 import UndoIcon from '@mui/icons-material/Undo';
 import WifiTetheringIcon from '@mui/icons-material/WifiTethering';
 import { Box, Divider, IconButton, Paper } from '@mui/material';
@@ -30,10 +31,13 @@ interface Props {
   drawer?: Drawer;
   onDrawer: (drawer?: Drawer) => void;
   /** Without them, the battle is only looked at. */
-  play?: { canUndo: boolean; onUndo: () => void; hasPending: boolean; onNextUnit: () => void; onConcede?: () => void };
+  play?: { canUndo: boolean; onUndo: () => void; hasPending: boolean; onNextUnit: () => void };
+  onConcede?: () => void;
+  /** Takes over the side of the computer, or gives it back. */
+  handOver?: { isTaken: boolean; onChange: () => void };
 }
 
-export default function TableTools({ zoom, camera, drawer, onDrawer, play }: Props) {
+export default function TableTools({ zoom, camera, drawer, onDrawer, play, onConcede, handOver }: Props) {
   const { t } = useTranslation();
   const { battleView, setBattleView, hasUnitNames, setHasUnitNames, hasCommandAuras, setHasCommandAuras } = useDisplaySettings();
   const button = (label: string, icon: ReactNode, act: () => void, isDisabled = false) => (
@@ -71,9 +75,10 @@ export default function TableTools({ zoom, camera, drawer, onDrawer, play }: Pro
       <Divider sx={{ my: 0.25 }} />
       {opener('units', t('battle.units.title'), <FormatListBulletedIcon />)}
       {opener('log', t('battle.log.title'), <HistoryIcon />)}
-      {play && opener('keys', t('battle.help'), <KeyboardIcon />)}
-      {play?.onConcede && <Divider sx={{ my: 0.25 }} />}
-      {play?.onConcede && button(t('battle.concede'), <FlagIcon />, play.onConcede)}
+      {onConcede && opener('keys', t('battle.help'), <KeyboardIcon />)}
+      {(onConcede || handOver) && <Divider sx={{ my: 0.25 }} />}
+      {handOver && toggle(t('battle.computer.takeOver'), <SmartToyIcon />, handOver.isTaken, handOver.onChange)}
+      {onConcede && button(t('battle.concede'), <FlagIcon />, onConcede)}
     </Paper>
   );
 }

@@ -11,6 +11,7 @@ import ConfirmDialog from '../components/common/ConfirmDialog';
 import PageHeading from '../components/common/PageHeading';
 import PageLink from '../components/common/PageLink';
 import { battleValues } from '../data/battle';
+import { computerOf, computerSideOf } from '../domain/battle/players';
 import { roundOf } from '../domain/battle/orders';
 import type { Battle } from '../domain/battle/types';
 import { useArmyList } from '../hooks/useArmyList';
@@ -32,6 +33,11 @@ export default function BattlesPage() {
     const isPlaying = battle.playerTurn > 0 && battle.phase !== 'finished';
     return isPlaying ? `${t('battle.turnOf', { turn: roundOf(battle), total: battleValues.turns })}, ${phase.toLowerCase()}` : phase;
   };
+  const opponentOf = (battle: Battle) => {
+    const side = computerSideOf(battle);
+    const computer = side !== undefined && computerOf(battle, side);
+    return computer ? t('battle.computer.against', { level: t(`battle.computer.levels.${computer.level}`) }) : undefined;
+  };
   const sorted = [...battles.battles].sort((a, b) => b.savedAt.localeCompare(a.savedAt));
 
   return (
@@ -47,7 +53,7 @@ export default function BattlesPage() {
             <Box sx={{ flex: '1 1 260px', minWidth: 0 }}>
               <Typography variant="h5" component="h3" sx={{ overflowWrap: 'anywhere' }}>{nameOf(battle)}</Typography>
               <Typography variant="body2" color="text.secondary">
-                {[battle.map.name, stateOf(battle), new Date(battle.savedAt).toLocaleDateString(i18n.resolvedLanguage)].join(' · ')}
+                {[battle.map.name, opponentOf(battle), stateOf(battle), new Date(battle.savedAt).toLocaleDateString(i18n.resolvedLanguage)].filter(Boolean).join(' · ')}
               </Typography>
             </Box>
             <Button variant="outlined" component={PageLink} to={`/battles/${battle.id}`}>

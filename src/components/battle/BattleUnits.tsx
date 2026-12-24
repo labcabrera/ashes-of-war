@@ -2,7 +2,7 @@
  * BattleUnits - the units of a battle over its map. Each side has its outline, and each state its mark, so that they
  * can be told apart without colours.
  */
-import { useTheme } from '@mui/material';
+import { useMediaQuery, useTheme } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { battleRules, battleValues } from '../../data/battle';
@@ -49,6 +49,8 @@ interface Props {
   inRange?: ReadonlySet<string>;
   /** Units that can still do something in this phase. */
   pending?: ReadonlySet<string>;
+  /** Units go to their new place instead of appearing there. */
+  isMoving?: boolean;
 }
 
 function Wreck({ unit }: { unit: BattleUnit }) {
@@ -241,11 +243,12 @@ function UnitName({ name, y }: { name: string; y: number }) {
   );
 }
 
-export default function BattleUnits({ battle, view = 'symbols', hasNames = false, selectedId, targetIds, inRange, pending }: Props) {
+export default function BattleUnits({ battle, view = 'symbols', hasNames = false, selectedId, targetIds, inRange, pending, isMoving = false }: Props) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
   const sideColours = [palette.info.main, palette.warning.main];
   const frontSpan = battleValues.frontArc / 2;
+  const isStill = useMediaQuery('(prefers-reduced-motion: reduce)');
   const hasChosen = battle.units.some((unit) => unit.id === selectedId && isPlaced(unit));
   /** The chosen unit stands out because the others are dimmed, except its targets. */
   const opacityOf = ({ id }: BattleUnit) => (!hasChosen || id === selectedId || targetIds?.has(id) || inRange?.has(id) ? undefined : DIMMED);
@@ -259,7 +262,7 @@ export default function BattleUnits({ battle, view = 'symbols', hasNames = false
         const high = reachOf(unit, view).high + (unit.watching ? WATCH : 0);
         const label = [t(`battle.side.${unit.side}`), unitName(unit), ...stateTexts(unit, battle, t)].join('. ');
         return (
-          <g key={unit.id} data-part={`unit:${unit.id}`} data-dimmed={opacityOf(unit) !== undefined || undefined} role="img" aria-label={label} transform={`translate(${unit.at.x} ${unit.at.y})`} style={{ cursor: 'pointer' }}>
+          <g key={unit.id} data-part={`unit:${unit.id}`} data-dimmed={opacityOf(unit) !== undefined || undefined} role="img" aria-label={label} transform={`translate(${unit.at.x} ${unit.at.y})`} style={{ cursor: 'pointer', transition: isMoving && !isStill ? 'transform 450ms ease-in-out' : undefined }}>
             {/* Easier to press than the unit. */}
             <circle r={1.7} fill="transparent" />
             {isSelected && !isInfantry(unit, battleRules) && (

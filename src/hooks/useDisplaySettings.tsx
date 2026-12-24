@@ -4,6 +4,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
+import { COMPUTER_SPEEDS, type ComputerSpeed } from '../utils/computerSpeed';
 import { DEFAULT_THEME, THEME_IDS, themes, type ThemeId } from '../theme';
 
 /** How units are drawn on the table of a battle. */
@@ -16,6 +17,7 @@ interface Settings {
   hasUnitNames: boolean;
   /** Whether the distance of the units in command is drawn. */
   hasCommandAuras: boolean;
+  computerSpeed: ComputerSpeed;
 }
 
 interface DisplaySettings extends Settings {
@@ -23,6 +25,7 @@ interface DisplaySettings extends Settings {
   setBattleView: (view: BattleView) => void;
   setHasUnitNames: (hasUnitNames: boolean) => void;
   setHasCommandAuras: (hasCommandAuras: boolean) => void;
+  setComputerSpeed: (computerSpeed: ComputerSpeed) => void;
 }
 
 export const DISPLAY_SETTINGS_KEY = 'aow:display-settings';
@@ -32,16 +35,17 @@ const DisplaySettingsContext = createContext<DisplaySettings | undefined>(undefi
 /** Settings of earlier versions, or that cannot be read, give the default ones. */
 function readSettings(): Settings {
   try {
-    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown; hasUnitNames?: unknown; hasCommandAuras?: unknown } | null;
+    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown; hasUnitNames?: unknown; hasCommandAuras?: unknown; computerSpeed?: unknown } | null;
     return {
       theme: THEME_IDS.find((id) => id === stored?.theme) ?? DEFAULT_THEME,
       battleView: stored?.battleView === 'photos' ? 'photos' : 'symbols',
       hasUnitNames: stored?.hasUnitNames === true,
       hasCommandAuras: stored?.hasCommandAuras === true,
+      computerSpeed: COMPUTER_SPEEDS.find((speed) => speed === stored?.computerSpeed) ?? 'normal',
     };
   } catch (error) {
     console.warn('[display-settings] Failed to read settings:', error);
-    return { theme: DEFAULT_THEME, battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false };
+    return { theme: DEFAULT_THEME, battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false, computerSpeed: 'normal' };
   }
 }
 
@@ -65,6 +69,7 @@ export function DisplaySettingsProvider({ children }: { children: ReactNode }) {
       setBattleView: (battleView) => change({ battleView }),
       setHasUnitNames: (hasUnitNames) => change({ hasUnitNames }),
       setHasCommandAuras: (hasCommandAuras) => change({ hasCommandAuras }),
+      setComputerSpeed: (computerSpeed) => change({ computerSpeed }),
     };
   }, [settings]);
 

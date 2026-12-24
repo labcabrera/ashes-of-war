@@ -1,6 +1,7 @@
 /**
  * The forces of a battle: which units of a list take part, and where they are placed automatically.
  */
+import type { Level } from './opponent/types.ts';
 import type { Army } from '../army/types.ts';
 import type { BattleMap, Point } from '../map/types.ts';
 import type { Unit } from '../types.ts';
@@ -50,12 +51,14 @@ export interface NewBattle {
   id: string;
   map: BattleMap;
   armies: [ArmyOfBattle, ArmyOfBattle];
+  /** Level of the computer, for the side that it plays. */
+  computers?: readonly [Level | undefined, Level | undefined];
   /** State of the dice. */
   dice: number;
   rulesetVersion: string;
 }
 
-export function createBattle({ armies, ...start }: NewBattle, catalogue: ReadonlyMap<string, Unit>): Battle {
+export function createBattle({ armies, computers, ...start }: NewBattle, catalogue: ReadonlyMap<string, Unit>): Battle {
   const musters = armies.map((army) => muster(army, catalogue)) as [Muster, Muster];
   const units = musters.flatMap(({ units: members }, side) =>
     members.map((unit, index): BattleUnit => {
@@ -82,7 +85,10 @@ export function createBattle({ armies, ...start }: NewBattle, catalogue: Readonl
         jammed: {},
       };
     }));
-  const force = (side: Side) => ({ name: armies[side].name, player: armies[side].player, cost: musters[side].cost });
+  const force = (side: Side) => {
+    const level = computers?.[side];
+    return { name: armies[side].name, player: armies[side].player, ...(level && { computer: { level } }), cost: musters[side].cost };
+  };
   const battle: Battle = {
     ...start,
     forces: [force(0), force(1)],

@@ -1,6 +1,7 @@
 /**
  * Names of the units of a battle, and texts of what happens in it.
  */
+import { computerOf } from '../domain/battle/players';
 import { outcomeOf, worthOf, ROLL_PARTS, type DieRequest, type RollPart } from '../domain/battle/dice';
 import { battleRules } from '../data/battle';
 import { fullHitPoints, type Shot } from '../domain/battle/fire';
@@ -24,8 +25,11 @@ const numbered = (name: string, { number }: BattleUnit) => (number ? `${name} ${
 export const unitName = (unit: BattleUnit) => numbered(profileOf(unit, battleRules).name, unit);
 /** For the table, where there is little room. */
 export const shortUnitName = (unit: BattleUnit) => numbered(profileOf(unit, battleRules).shortName, unit);
-export const sideName = ({ forces }: Pick<Battle, 'forces'>, side: Side, t: Translate) =>
-  t('battle.sideNamed', { letter: 'AB'[side], name: forces[side].player ? `${forces[side].player} (${forces[side].name})` : forces[side].name });
+export function sideName(battle: Pick<Battle, 'forces'>, side: Side, t: Translate): string {
+  const { name, player } = battle.forces[side];
+  const who = computerOf(battle, side) ? t('battle.computer.name') : player;
+  return t('battle.sideNamed', { letter: 'AB'[side], name: who ? `${who} (${name})` : name });
+}
 export const formatDistance = (distance: number) => String(Math.round(distance * 10) / 10);
 
 export const reasonText = ({ reason, by }: Refusal, t: Translate) =>

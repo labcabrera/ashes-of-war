@@ -9,7 +9,8 @@ import { ruleset, unitsById } from '../../data/catalogue';
 import { presetMaps } from '../../data/maps';
 import type { Army } from '../../domain/army/types';
 import { createBattle, muster } from '../../domain/battle/force';
-import type { Battle } from '../../domain/battle/types';
+import { LEVELS, type Level } from '../../domain/battle/opponent/types';
+import type { Battle, Side } from '../../domain/battle/types';
 import type { BattleMap } from '../../domain/map/types';
 import PageLink from '../common/PageLink';
 import MapDrawing from '../maps/MapDrawing';
@@ -30,6 +31,8 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
     [maps, t],
   );
   const [mapId, setMapId] = useState(presetMaps[0]!.id);
+  /** The computer plays one side at most. */
+  const [computer, setComputer] = useState<{ side: Side; level: Level }>();
   const [armyIds, setArmyIds] = useState<[string, string]>(['', '']);
 
   if (armies.length === 0) {
@@ -47,12 +50,15 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
   const isReady = musters.every((force) => force && force.units.length > 0);
   const isUneven = isReady && Math.abs(costA - costB) > EVEN_SHARE * Math.max(costA, costB);
 
+  const levelOf = (side: Side) => (computer?.side === side ? computer.level : undefined);
+
   const start = () => {
     const [seed = 1] = crypto.getRandomValues(new Uint32Array(1));
     onStart(createBattle({
       id: uuidv4(),
       map,
       armies: chosen as [Army, Army],
+      computers: [levelOf(0), levelOf(1)],
       dice: seed,
       rulesetVersion: ruleset.version,
     }, unitsById));
@@ -77,6 +83,21 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
                   onChange={(event) => setArmyIds(side === 0 ? [event.target.value, armyIds[1]] : [armyIds[0], event.target.value])}
                 >
                   {armies.map(({ id, name }) => <MenuItem key={id} value={id}>{name}</MenuItem>)}
+                </TextField>
+                <TextField
+                  select
+                  fullWidth
+                  label={t(`battle.setup.player${side}`)}
+                  value={levelOf(side) ?? 'person'}
+                  onChange={({ target: { value } }) => {
+                    const level = LEVELS.find((option) => option === value);
+                    if (level) setComputer({ side, level });
+                    else if (computer?.side === side) setComputer(undefined);
+                  }}
+                  sx={{ mt: 2 }}
+                >
+                  <MenuItem value="person">{t('battle.setup.person')}</MenuItem>
+                  {LEVELS.map((level) => <MenuItem key={level} value={level}>{t('battle.computer.withLevel', { level: t(`battle.computer.levels.${level}`) })}</MenuItem>)}
                 </TextField>
                 {force && (
                   <Box sx={{ mt: 1 }}>

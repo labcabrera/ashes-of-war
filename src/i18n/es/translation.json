@@ -9,7 +9,7 @@
     "maps": "Mapas",
     "campaign": "Campaña",
     "wiki": "Wiki",
-    "battles": "Batallas"
+    "battles": "Simulador"
   },
   "home": {
     "title": "Ashes of War",
@@ -114,7 +114,7 @@
       "wiki": "Wiki histórica",
       "source": "Código fuente",
       "balance": "Laboratorio de balance (diseño)",
-      "battles": "Batallas"
+      "battles": "Simulador"
     },
     "legal": {
       "title": "Información legal",
@@ -263,8 +263,8 @@
     }
   },
   "battle": {
-    "title": "Batallas",
-    "intro": "Juega una batalla entre dos de tus listas en la misma pantalla, por turnos. Las reglas son un borrador y cambiarán tras las primeras partidas.",
+    "title": "Simulador",
+    "intro": "Juega una batalla por turnos entre dos de tus listas, con otra persona en la misma pantalla o contra el ordenador. Las reglas son un borrador y cambiarán tras las primeras partidas.",
     "back": "Todas las batallas",
     "inProgress": "Tus batallas",
     "none": "Aún no tienes batallas.",
@@ -304,7 +304,10 @@
         "indirect": "aún no hay reglas de fuego indirecto",
         "unknown": "ya no está en el catálogo"
       },
-      "start": "Empezar la batalla"
+      "start": "Empezar la batalla",
+      "player0": "Quién juega el bando A",
+      "player1": "Quién juega el bando B",
+      "person": "Una persona"
     },
     "side": {
       "0": "Bando A",
@@ -344,7 +347,7 @@
     "concedeTitle": "¿Rendirse?",
     "concedeText": "{{side}} pierde la batalla. No se puede deshacer.",
     "table": "Mesa",
-    "keys": "La rueda acerca y aleja, y arrastrar la mesa la mueve. +, - y 0 acercan, alejan y muestran la mesa entera, y las flechas la mueven cuando no las usa una unidad. N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace. Un clic en el mapa, fuera de las unidades, quita la selección.",
+    "keys": "La rueda acerca y aleja, y arrastrar la mesa la mueve. +, - y 0 acercan, alejan y muestran la mesa entera, y las flechas la mueven cuando no las usa una unidad. N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace. Un clic en el mapa, fuera de las unidades, quita la selección. En el turno del ordenador, P lo detiene o lo deja seguir y N le deja dar una sola orden.",
     "units": {
       "title": "Unidades",
       "pending": "Aún puede hacer algo",
@@ -378,7 +381,8 @@
       "now": "Despliega ahora",
       "waiting": "Espera",
       "remaining_one": "Queda {{count}} unidad",
-      "remaining_other": "Quedan {{count}} unidades"
+      "remaining_other": "Quedan {{count}} unidades",
+      "allOwn": "Desplegar todas las mías"
     },
     "turnLeft": "Girar a la izquierda",
     "turnRight": "Girar a la derecha",
@@ -726,6 +730,31 @@
       "casualties_one": "{{count}} baja",
       "casualties_other": "{{count}} bajas",
       "value": "{{current}} de {{total}}"
+    },
+    "computer": {
+      "name": "Ordenador",
+      "withLevel": "Ordenador, nivel {{level}}",
+      "against": "contra el ordenador, nivel {{level}}",
+      "levels": {
+        "easy": "fácil",
+        "normal": "normal"
+      },
+      "thinking": "El ordenador está pensando",
+      "playing": "Juega el ordenador",
+      "controls": "Turno del ordenador",
+      "speed": "Velocidad",
+      "speeds": {
+        "slow": "Lenta",
+        "normal": "Normal",
+        "fast": "Rápida"
+      },
+      "pause": "Pausa",
+      "resume": "Seguir",
+      "step": "Siguiente orden",
+      "takeOver": "Jugar el bando del ordenador",
+      "failed": "El ordenador no puede jugar en este navegador.",
+      "retry": "Reintentar",
+      "shoots": "El ordenador dispara: {{shot}}"
     }
   },
   "keywordDialog": {
@@ -782,7 +811,8 @@
       "sovietCompanies": "Compañías soviéticas",
       "armyComposition": "Composición de ejércitos",
       "germanArmy": "Composición de ejércitos: alemán",
-      "sovietArmy": "Composición de ejércitos: soviético"
+      "sovietArmy": "Composición de ejércitos: soviético",
+      "againstTheComputer": "Jugar contra el ordenador"
     }
   },
   "catalogue": {

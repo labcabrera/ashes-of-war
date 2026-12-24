@@ -3,6 +3,7 @@
  */
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Button, IconButton, Paper, Typography } from '@mui/material';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { battleValues } from '../../data/battle';
 import { roundOf } from '../../domain/battle/orders';
@@ -18,12 +19,14 @@ interface Props {
   hasPending: boolean;
   onNext: () => void;
   onZone: (zone: Side) => void;
+  /** How to follow the computer, while it decides. */
+  computer?: { isThinking: boolean; controls: ReactNode };
 }
 
-export default function BattleBar({ battle, isPlayable, hasPending, onNext, onZone }: Props) {
+export default function BattleBar({ battle, isPlayable, hasPending, onNext, onZone, computer }: Props) {
   const { t } = useTranslation();
   const { phase, active, reaction, map } = battle;
-  const hint = t(`battle.hint.${phase}`);
+  const hint = computer ? t(computer.isThinking ? 'battle.computer.thinking' : 'battle.computer.playing') : t(`battle.hint.${phase}`);
   const [a, b] = map.zones.map(({ x, y, width, height }) => ({ x: x + width / 2, y: y + height / 2 }));
   const isUpright = Math.abs(a!.y - b!.y) >= Math.abs(a!.x - b!.x);
   const isFirstBefore = isUpright ? a!.y <= b!.y : a!.x <= b!.x;
@@ -41,12 +44,13 @@ export default function BattleBar({ battle, isPlayable, hasPending, onNext, onZo
         {isPlayable && <Typography variant="body2" color="text.secondary" noWrap title={hint}>{hint}</Typography>}
       </Box>
       <PhaseSteps phase={phase} />
-      {isPlayable && phase === 'zone' && ([0, 1] as const).map((zone) => (
+      {computer?.controls}
+      {isPlayable && !computer && phase === 'zone' && ([0, 1] as const).map((zone) => (
         <Button key={zone} variant="outlined" size="small" onClick={() => onZone(zone)} sx={{ flexShrink: 0 }}>
           {t('battle.zone.choose', { number: zone + 1, place: t(`battle.zone.place.${places[(zone === 0) === isFirstBefore ? 0 : 1]}`) })}
         </Button>
       ))}
-      {isPlayable && phase !== 'zone' && (
+      {isPlayable && !computer && phase !== 'zone' && (
         <Button
           variant={hasPending ? 'outlined' : 'contained'}
           disabled={reaction !== undefined || (phase === 'deployment' && hasPending)}

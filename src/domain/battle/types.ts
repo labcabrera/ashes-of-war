@@ -1,6 +1,7 @@
 /**
  * State of a battle, orders of the players and events that explain what happened. Distances are in inches.
  */
+import type { Level } from './opponent/types.ts';
 import type { BattleMap, Point, TerrainEffects, TerrainKind, TerrainRules } from '../map/types.ts';
 import type { Facing, Pace, Unit, Weapon } from '../types.ts';
 
@@ -109,9 +110,16 @@ export interface BattleUnit {
   jammed: Record<string, number>;
 }
 
+/** The computer as the player of a side. `isAway` while a person has taken it over, so that it can come back. */
+export interface Computer {
+  level: Level;
+  isAway?: boolean;
+}
+
 export interface Force {
   name: string;
   player?: string;
+  computer?: Computer;
   cost: number;
 }
 
@@ -166,7 +174,8 @@ export type Order =
   | { type: 'react'; unit: string; weapon: number; profile: string; extras?: Extra[]; cover?: Cover }
   | { type: 'pass' }
   | { type: 'next' }
-  | { type: 'concede' };
+  /** Without a side, it is the one that has to decide. */
+  | { type: 'concede'; side?: Side };
 
 export interface Modifier {
   key: 'ballistic' | 'distance' | 'cover' | 'pace' | 'disorder' | 'exposed' | 'open' | 'raised' | 'aim' | 'watch' | 'smoke';

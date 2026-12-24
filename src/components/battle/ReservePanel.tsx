@@ -15,6 +15,10 @@ import UnitImage from '../units/UnitImage';
 interface Props {
   battle: Battle;
   side: Side;
+  /** Its units are placed by the computer. */
+  isComputer: boolean;
+  /** The other side is of the computer, which places its own units. */
+  isAgainstComputer: boolean;
   selectedId?: string;
   onSelect: (id: string) => void;
   /** The pointer goes on being followed out of the panel. */
@@ -26,11 +30,12 @@ interface Props {
   onAll: () => void;
 }
 
-export default function ReservePanel({ battle, side, selectedId, onSelect, onDragStart, onDragMove, onDragEnd, onDragCancel, onAuto, onAll }: Props) {
+export default function ReservePanel({ battle, side, isComputer, isAgainstComputer, selectedId, onSelect, onDragStart, onDragMove, onDragEnd, onDragCancel, onAuto, onAll }: Props) {
   const { t } = useTranslation();
   const { colours } = useTheme();
   const units = battle.units.filter((unit) => unit.side === side && isWaiting(unit));
   const isActive = side === battle.active;
+  const canPlace = isActive && !isComputer;
   const name = sideName(battle, side, t);
   return (
     <Paper component="section" aria-label={`${t('battle.deploy.available')}. ${name}`} sx={{ p: 1, display: 'flex', flexDirection: 'column', borderTop: `3px solid ${isActive ? colours.sand : colours.edge}` }}>
@@ -38,10 +43,10 @@ export default function ReservePanel({ battle, side, selectedId, onSelect, onDra
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
         {t(isActive ? 'battle.deploy.now' : 'battle.deploy.waiting')}. {t('battle.deploy.remaining', { count: units.length })}
       </Typography>
-      {isActive && (
+      {canPlace && (
         <Box sx={{ display: 'grid', gap: 0.5, mb: 1 }}>
           <Button variant="outlined" size="small" disabled={units.length === 0} onClick={onAuto}>{t('battle.deploy.auto')}</Button>
-          <Button size="small" onClick={onAll}>{t('battle.deploy.all')}</Button>
+          <Button size="small" onClick={onAll}>{t(isAgainstComputer ? 'battle.deploy.allOwn' : 'battle.deploy.all')}</Button>
         </Box>
       )}
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(98px, 1fr))', gap: 0.75, minHeight: 0, overflowY: 'auto', p: 0.5, m: -0.5 }}>
@@ -50,7 +55,7 @@ export default function ReservePanel({ battle, side, selectedId, onSelect, onDra
             key={unit.id}
             component="button"
             type="button"
-            disabled={!isActive}
+            disabled={!canPlace}
             aria-pressed={unit.id === selectedId}
             onClick={() => onSelect(unit.id)}
             onPointerDown={(event: PointerEvent) => onDragStart(unit.id, event)}
@@ -62,7 +67,7 @@ export default function ReservePanel({ battle, side, selectedId, onSelect, onDra
               bgcolor: unit.id === selectedId ? colours.raised : colours.ground,
               border: `1px solid ${unit.id === selectedId ? colours.sand : colours.edge}`,
               outline: unit.id === selectedId ? `1px solid ${colours.sand}` : undefined,
-              cursor: isActive ? 'grab' : 'default', opacity: isActive ? 1 : 0.55, userSelect: 'none',
+              cursor: canPlace ? 'grab' : 'default', opacity: isActive ? 1 : 0.55, userSelect: 'none',
               // The table is beside the list: a finger scrolls it up and down, and drags sideways.
               touchAction: 'pan-y',
               // The browser would drag the photograph itself.

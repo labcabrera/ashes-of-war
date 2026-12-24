@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { mapSchema } from '../map/schema.ts';
 import { COVERS, MOVEMENT_CLASSES } from '../map/types.ts';
 import { PACES } from '../types.ts';
+import { LEVELS } from './opponent/types.ts';
 import { ACTIONS, MAX_DISORDER, PHASES, UNIT_STATUSES, type Battle, type BattleEvent, type BattleValues } from './types.ts';
 
 const count = z.int().min(0);
@@ -71,7 +72,8 @@ const unit = z.object({
   used: z.record(z.string(), count),
   jammed: z.record(z.string(), count),
 });
-const force = z.object({ name: z.string(), player: z.string().optional(), cost: z.number() });
+const computer = z.object({ level: z.enum(LEVELS), isAway: z.boolean().optional() });
+const force = z.object({ name: z.string(), player: z.string().optional(), computer: computer.optional(), cost: z.number() });
 
 /** Events are only shown, so only what tells them apart is checked. */
 const event = z.looseObject({ type: z.string() }) as unknown as z.ZodType<BattleEvent>;

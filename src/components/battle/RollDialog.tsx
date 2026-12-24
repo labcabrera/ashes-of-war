@@ -45,6 +45,8 @@ interface Props {
   effects?: readonly RollKind[];
   /** Modifiers that the players can add before the first roll of an attack, and those that they have added. */
   extras?: { options: Extra[]; chosen: Extra[]; onChange: (extras: Extra[]) => void };
+  /** Dice of the group that the computer rolls: they are not entered nor rolled again. */
+  computerDice?: ReadonlySet<number>;
   onDone: (step: RolledStep) => void;
   onEnd: () => void;
   /** Without it, the roll cannot be left. */
@@ -61,7 +63,7 @@ function KeptInView({ when, children }: { /** Without it, it is left where it is
   return <div ref={box}>{children}</div>;
 }
 
-export default function RollDialog({ battle, roll, done, results, hasNext, detail, modes, cover, effects, extras, onDone, onEnd, onCancel }: Props) {
+export default function RollDialog({ battle, roll, done, results, hasNext, detail, modes, cover, effects, extras, computerDice, onDone, onEnd, onCancel }: Props) {
   const { t } = useTranslation();
   const dice = roll?.request.dice ?? [];
   const [mode, setMode] = useState<'random' | 'manual'>();
@@ -75,6 +77,7 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
   const [times, setTimes] = useState(0);
   const facesRef = useRef<HTMLDivElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
+  const isOfPlayer = (index: number) => !computerDice?.has(index);
   const isComplete = values.every((value) => value !== undefined);
   const canCancel = roll && onCancel && mode !== 'random';
 
@@ -95,7 +98,7 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
   /** Rolls the chosen dice again, or all of them. */
   function repeat() {
     if (!roll) return;
-    const indexes = chosen.length > 0 ? chosen : [...dice.keys()];
+    const indexes = chosen.length > 0 ? chosen : [...dice.keys()].filter(isOfPlayer);
     const fresh = rollAgain(roll, times + 1, indexes.length);
     // What was rolled before only helps to follow the change of some dice among others.
     const isAll = indexes.length === dice.length;
@@ -156,10 +159,10 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
         const old = before[index]?.length ? t('battle.roll.before', { values: before[index].join(', ') }) : undefined;
         const state = [value ?? t('battle.roll.empty'), outcome && t(`battle.roll.outcome.${outcome}`), old].filter(Boolean).join(', ');
         const isPressed = mode === 'manual' ? index === current : chosen.includes(index);
-        const face = <DieFace value={value} size={dice.length > MANY ? 34 : 48} isFaint={outcome === 'fail'} label={mode ? undefined : state} />;
+        const face = <DieFace value={value} size={dice.length > MANY ? 34 : 48} isFaint={outcome === 'fail'} label={mode && isOfPlayer(index) ? undefined : state} />;
         return (
           <Box key={index} sx={{ display: 'grid', justifyItems: 'center', alignContent: 'start', gap: 0.25 }}>
-            {mode ? (
+            {mode && isOfPlayer(index) ? (
               <ButtonBase
                 aria-label={t('battle.roll.die', { number: index + 1, state })}
                 aria-pressed={isPressed}
@@ -218,7 +221,7 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
                         </Box>
                       </Box>
                     )}
-                    {mode === 'random' && dice.length > 1 && <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{t('battle.roll.chooseAgain')}</Typography>}
+                    {mode === 'random' && dice.length - (computerDice?.size ?? 0) > 1 && <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>{t('battle.roll.chooseAgain')}</Typography>}
                     <Typography role="status" sx={{ mt: 1, minHeight: '1.5em', fontWeight: 600 }}>
                       {isComplete && rollSummary(dice, values as number[], t)}
                     </Typography>
@@ -263,9 +266,10 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
             {t('battle.roll.random')}
           </Button>
         )}
-        {roll && !mode && <Button variant="outlined" 
+        {roll && !mode && <Button variant="outlined"
             onClick={() => {
-              setValues(dice.map(() => undefined));
+              setValues(dice.map((_, index) => (isOfPlayer(index) ? undefined : roll.random[index])));
+              setCurrent([...dice.keys()].find(isOfPlayer) ?? 0);
               setMode('manual');
             }}
           >{t('battle.roll.manual')}</Button>}

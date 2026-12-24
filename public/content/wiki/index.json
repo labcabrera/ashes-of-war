@@ -10,6 +10,14 @@
       "imageUrl": "/images/units/german/german-mg42-team.jpg"
     },
     {
+      "id": "against-the-computer",
+      "titleKey": "wiki.article.againstTheComputer",
+      "files": {
+        "es": "/content/wiki/es/against-the-computer.adoc"
+      },
+      "imageUrl": "/images/units/german/german-tiger-i.jpg"
+    },
+    {
       "id": "german-companies",
       "titleKey": "wiki.article.germanCompanies",
       "files": {

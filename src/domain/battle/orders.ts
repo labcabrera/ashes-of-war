@@ -268,7 +268,7 @@ function act(battle: Battle, rules: BattleRules, unit: Placed, order: Extract<Or
 
 function follow(battle: Battle, order: Order, rules: BattleRules, dice: Dice): Refusal | undefined {
   if (battle.phase === 'finished') return refuse('phase');
-  if (order.type === 'concede') return void finish(battle, rules, battle.reaction ? enemyOf(battle.active) : battle.active);
+  if (order.type === 'concede') return void finish(battle, rules, order.side ?? (battle.reaction ? enemyOf(battle.active) : battle.active));
 
   const { reaction } = battle;
   if (reaction) {

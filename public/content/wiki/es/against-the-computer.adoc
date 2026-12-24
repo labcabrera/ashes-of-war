@@ -1,0 +1,53 @@
+= Jugar contra el ordenador
+
+El ordenador puede jugar uno de los dos bandos de una batalla. Usa las mismas reglas, los mismos valores y los mismos dados que una persona.
+
+== Empezar
+
+Al preparar la batalla, elige quién juega cada bando: una persona o el ordenador, con su nivel. El ordenador solo puede jugar uno de los dos.
+
+* *Fácil:* se arriesga mucho y no siempre elige lo mejor.
+* *Normal:* tiene en cuenta el fuego que recibirá, y arriesga más cuando va perdiendo y menos cuando va ganando.
+
+== Quién tira cada dado
+
+Cada bando tira los suyos, al azar o con dados reales. Los del ordenador se tiran solos.
+
+[cols="1,1"]
+|===
+| Tirada | Quién la hace
+
+| Impactar, seises, penetración y daño
+| Quien dispara
+
+| Organización, bajas y resistencia del blindaje
+| El bando del objetivo
+
+| Moral y recuperación
+| El bando de la unidad
+
+| Iniciativa
+| Un dado cada bando
+|===
+
+Por eso el turno del ordenador se detiene cuando una de tus unidades tiene que tirar. También espera cuando una unidad tuya en vigilancia puede disparar.
+
+== Seguir su turno
+
+* *Velocidad:* lenta, normal o rápida.
+* *Pausa* (tecla `P`): detiene su turno para mirar la mesa con calma.
+* *Siguiente orden* (tecla `N`): da una sola orden y vuelve a detenerse.
+
+Mientras juega puedes mirar la mesa, las unidades y el registro. Si cierras la página, su turno sigue donde estaba al volver.
+
+== Jugar su bando
+
+El botón del robot, junto a la mesa, te deja jugar el bando del ordenador, por ejemplo si llega otra persona. Púlsalo otra vez para devolvérselo.
+
+== Qué sabe y qué no
+
+El ordenador no hace trampas. Ve lo mismo que tú y nunca conoce los dados que aún no se han tirado.
+
+No añade modificadores a sus disparos, no cambia la cobertura que indica la mesa y nunca se rinde.
+
+Cómo decide es todavía un borrador y cambiará con las primeras partidas.

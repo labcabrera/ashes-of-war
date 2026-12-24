@@ -47,6 +47,9 @@ interface Props extends Pick<ComponentProps<typeof BattleUnits>, 'targetIds' | '
   origin?: Point;
   path?: { trace: ReturnType<typeof walk>; isValid: boolean };
   watch?: Point;
+  /** What the computer has just done: the unit, and what it has shot at. */
+  mark?: { unit: Point; target?: Point };
+  isMoving?: boolean;
   shooter?: Placed;
   weapons: WeaponAim[];
   weapon?: number;
@@ -62,7 +65,7 @@ interface Props extends Pick<ComponentProps<typeof BattleUnits>, 'targetIds' | '
 const cross = ({ x, y }: Point, size: number) => `M${x - size} ${y - size}l${2 * size} ${2 * size}m0 ${-2 * size}l${-2 * size} ${2 * size}`;
 
 export default function BattleTable({
-  battle, shown, selected, svgRef, handlers, isPlayable, camera, canMove, onZoom, roomForTools, reach, origin, path, watch, shooter, weapons, weapon, turner, turning, isDragging, undo, wrong,
+  battle, shown, selected, svgRef, handlers, isPlayable, camera, canMove, onZoom, roomForTools, reach, origin, path, watch, mark, isMoving, shooter, weapons, weapon, turner, turning, isDragging, undo, wrong,
   targetIds, inRange, pending,
 }: Props) {
   const { t } = useTranslation();
@@ -117,7 +120,14 @@ export default function BattleTable({
           pointerEvents="none"
         />
       ))}
-      <BattleUnits battle={shown} view={battleView} hasNames={hasUnitNames} selectedId={selected?.id} targetIds={targetIds} inRange={inRange} pending={pending} />
+      <BattleUnits battle={shown} view={battleView} hasNames={hasUnitNames} selectedId={selected?.id} targetIds={targetIds} inRange={inRange} pending={pending} isMoving={isMoving} />
+      {mark && (
+        <g data-part="mark" pointerEvents="none" fill="none">
+          <circle cx={mark.unit.x} cy={mark.unit.y} r={2.4} stroke={colours.sand} strokeWidth={0.35} />
+          {mark.target && <line x1={mark.unit.x} y1={mark.unit.y} x2={mark.target.x} y2={mark.target.y} stroke={palette.primary.main} style={outline(0.3)} strokeDasharray="0.8 0.5" />}
+          {mark.target && <circle cx={mark.target.x} cy={mark.target.y} r={2.1} stroke={palette.primary.main} strokeWidth={0.25} />}
+        </g>
+      )}
       {turner && !isDragging && <TurnHandle at={turner.at} angle={turning?.angle ?? turner.angle} table={map} isBehind={turning && turning.by === 'behind'} />}
       {undo && (
         <UndoMove

@@ -9,7 +9,7 @@
     "maps": "Maps",
     "campaign": "Campaign",
     "wiki": "Wiki",
-    "battles": "Battles"
+    "battles": "Simulator"
   },
   "home": {
     "title": "Ashes of War",
@@ -114,7 +114,7 @@
       "wiki": "Historical wiki",
       "source": "Source code",
       "balance": "Balance lab (design tool)",
-      "battles": "Battles"
+      "battles": "Simulator"
     },
     "legal": {
       "title": "Legal information",
@@ -263,8 +263,8 @@
     }
   },
   "battle": {
-    "title": "Battles",
-    "intro": "Play a battle between two of your lists on the same screen, by turns. The rules are a draft and will change after the first games.",
+    "title": "Simulator",
+    "intro": "Play a battle by turns between two of your lists, with another person on the same screen or against the computer. The rules are a draft and will change after the first games.",
     "back": "All battles",
     "inProgress": "Your battles",
     "none": "You have no battles yet.",
@@ -304,7 +304,10 @@
         "indirect": "no rules for indirect fire yet",
         "unknown": "no longer in the catalogue"
       },
-      "start": "Start the battle"
+      "start": "Start the battle",
+      "player0": "Who plays side A",
+      "player1": "Who plays side B",
+      "person": "A person"
     },
     "side": {
       "0": "Side A",
@@ -344,7 +347,7 @@
     "concedeTitle": "Concede the battle?",
     "concedeText": "{{side}} loses the battle. This cannot be undone.",
     "table": "Table",
-    "keys": "The wheel zooms, and dragging the table moves it. +, - and 0 zoom in, zoom out and show the whole table, and the arrows move it when no unit uses them. N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes. A click on the map, out of the units, deselects.",
+    "keys": "The wheel zooms, and dragging the table moves it. +, - and 0 zoom in, zoom out and show the whole table, and the arrows move it when no unit uses them. N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes. A click on the map, out of the units, deselects. In the turn of the computer, P pauses it or lets it go on, and N lets it give a single order.",
     "units": {
       "title": "Units",
       "pending": "Can still do something",
@@ -378,7 +381,8 @@
       "now": "Deploys now",
       "waiting": "Waits",
       "remaining_one": "{{count}} unit left",
-      "remaining_other": "{{count}} units left"
+      "remaining_other": "{{count}} units left",
+      "allOwn": "Deploy all of mine"
     },
     "turnLeft": "Turn left",
     "turnRight": "Turn right",
@@ -726,6 +730,31 @@
       "casualties_one": "{{count}} casualty",
       "casualties_other": "{{count}} casualties",
       "value": "{{current}} of {{total}}"
+    },
+    "computer": {
+      "name": "Computer",
+      "withLevel": "Computer, {{level}} level",
+      "against": "against the computer, {{level}} level",
+      "levels": {
+        "easy": "easy",
+        "normal": "normal"
+      },
+      "thinking": "The computer is thinking",
+      "playing": "The computer is playing",
+      "controls": "Turn of the computer",
+      "speed": "Speed",
+      "speeds": {
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast"
+      },
+      "pause": "Pause",
+      "resume": "Go on",
+      "step": "Next order",
+      "takeOver": "Play the computer's side",
+      "failed": "The computer cannot play in this browser.",
+      "retry": "Try again",
+      "shoots": "The computer shoots: {{shot}}"
     }
   },
   "keywordDialog": {
@@ -782,7 +811,8 @@
       "sovietCompanies": "Soviet companies",
       "armyComposition": "Army composition",
       "germanArmy": "Army composition: German",
-      "sovietArmy": "Army composition: Soviet"
+      "sovietArmy": "Army composition: Soviet",
+      "againstTheComputer": "Playing against the computer"
     }
   },
   "catalogue": {
