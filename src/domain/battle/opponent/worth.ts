@@ -26,11 +26,13 @@ export function asCombat(view: BattleView, ...changed: Placed[]): BattleView {
 export const rested = (unit: Placed): Placed => ({ ...unit, pace: undefined, action: undefined, fired: [], watching: false });
 
 /** Points of cost that a shot takes, or 0 when it cannot be made. */
-export function worthOf({ rules, weights, memory }: Mind, view: BattleView, unit: Placed, aim: Aim): number {
+export function worthOf({ rules, weights, memory, dangers }: Mind, view: BattleView, unit: Placed, aim: Aim): number {
   const average = averageShot(view, rules, unit, aim, memory);
   if (!average) return 0;
   const { organisation, finish } = weights;
-  return profileOf(aim.target, rules).cost
+  // Without all its organisation it does not shoot either.
+  const stopped = average.destroyed + ((1 - average.destroyed) * average.disorder) / MAX_DISORDER;
+  return (dangers?.get(aim.target.id) ?? 0) * stopped + profileOf(aim.target, rules).cost
     * ((1 - finish) * average.lost + finish * average.destroyed + (organisation * average.disorder) / MAX_DISORDER);
 }
 

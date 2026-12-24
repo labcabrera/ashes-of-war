@@ -104,8 +104,27 @@ It never concedes, adds modifiers or changes the cover of the table: those are f
 The luck of the easy level comes from a hash of the battle, the turn and the unit, never from the dice of the battle: it neither
 reads the next rolls nor changes them.
 
-A **hard** level is designed but not written. It would compare several plans for its whole side, playing each one on with dice of its
-own. See `openspec/changes/add-computer-opponent`.
+### Planner of the hard level (preliminary)
+
+A **hard** level is on trial. It is not in the application: only `report:opponent` uses it, with a file of weights that has a `plan`.
+
+`planOf` (`plan.ts`) compares plans for the movement of the whole side, always with averages and never with dice:
+
+```text
+value = shots now − answer × risk × best answer of each enemy + next × shots of the next turn + position × rest of the place
+```
+
+It takes up to `places` places for each unit and `answers` for each enemy, starts from four plans, and improves each one unit by unit.
+The plan is kept in the `mind` and made again when a unit is lost. Two more weights change other phases: `danger` rewards stopping
+the enemies that could do most harm in their next turn, and `guess` counts the enemies still to be deployed.
+
+```json
+{ "plan": { "places": 10, "answers": 8, "answer": 1, "next": 0.6, "danger": 1, "guess": 1, "position": 1 } }
+```
+
+The trial is **paused without a result**, since the scoring of battles is going to change. It won between 48 % and 59 % of the battles
+that were not drawn, in samples of 96 against the normal level, below the 60 % that was asked for. Those battles were played before
+correcting the deployment (see below) and without `guess`, which has not been measured. Its slowest order took under 4 seconds.
 
 ## In the application
 
@@ -126,6 +145,9 @@ pnpm run report:opponent normal still 32       # against one that shoots but nev
 pnpm run report:opponent weights.json normal   # weights of a file, over those of the normal level
 ```
 
+A fourth argument changes the first dice: weights chosen with some dice have to be confirmed with others. It also gives the difference in
+cost with its error, and the results by list and by map.
+
 It plays equal lists on the ready-made maps, changing sides. Results of 24 December 2026, with ruleset 0.9.0:
 
 | Player | Against | Battles | Won / drawn / lost | Won, without draws |
@@ -133,6 +155,8 @@ It plays equal lists on the ready-made maps, changing sides. Results of 24 Decem
 | Normal | Still | 32 | 23 / 6 / 3 | 88 % |
 | Normal | Easy | 96 | 55 / 12 / 29 | 65 % |
 | Easy | Still | 48 | 24 / 5 / 19 | 56 % |
+
+These battles were played before a correction: during the deployment, the computer did not count any shot. They have to be repeated.
 
 The last row is too close, for so few battles, to say that the easy level plays better than one that never moves. An order took 14 ms on
 average on a desktop computer, and the slowest one half a second.

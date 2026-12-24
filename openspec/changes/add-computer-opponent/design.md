@@ -100,6 +100,9 @@ the dice of the battle: so it neither changes the next rolls nor reads them. Bon
 
 ### 7. The hard level plans ahead
 
+> The trial (`plan.ts`) compares plans with averages instead of rolling dice for each one, which was too slow and noisy. It is paused until
+> the new scoring of battles is decided. This section has to be reviewed then.
+
 It chooses among whole plans for the side, not among orders, at the start of its movement phase:
 
 1. **Plans.** Between 6 and 10: hold, advance together, go round by the left or by the right, concentrate on one of the two most valuable enemies in reach, protect what is most threatened, and what the normal level would do. A plan gives each unit a goal and a target.

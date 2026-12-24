@@ -29,7 +29,7 @@ export function simplestOrder(view: BattleView): Order {
 }
 
 /** A mind can be kept between orders to think faster. It never changes what it decides. */
-export const createMind = (rules: BattleRules, weights: Weights): Omit<Mind, 'view'> => ({ rules, weights, memory: new Map(), places: new Map() });
+export const createMind = (rules: BattleRules, weights: Weights): Omit<Mind, 'view'> => ({ rules, weights, memory: new Map(), places: new Map(), plans: new Map() });
 
 /** More than this is not worth remembering. */
 const MOST_AVERAGES = 50_000;
@@ -37,6 +37,7 @@ const MOST_PLACES = 100;
 
 export function decide(view: BattleView, known: Omit<Mind, 'view'>): Order {
   if (known.memory.size > MOST_AVERAGES) known.memory.clear();
+  if (known.plans.size > MOST_PLACES) known.plans.clear();
   if (known.places.size > MOST_PLACES) known.places.clear();
   const mind: Mind = { ...known, view };
   if (view.reaction) return reactionOrder(mind);

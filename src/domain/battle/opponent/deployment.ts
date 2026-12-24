@@ -2,14 +2,15 @@
  * Where to start: the zone, and the place of each unit in it.
  */
 import { COVERS, type Point } from '../../map/types.ts';
-import { distanceBetween, groundAt, isGun, isInfantry, isPlaced, isRaised, placeProblem, profileOf, sightBlocker, type Placed } from '../field.ts';
+import { bearing, distanceBetween, groundAt, isGun, isInfantry, isPlaced, isRaised, placeProblem, profileOf, sightBlocker, type Placed } from '../field.ts';
 import { frontOf, isWaiting } from '../force.ts';
 import type { BattleUnit, Order, Side } from '../types.ts';
 import { placeOf, roleOf } from './places.ts';
 import { riskOf } from './posture.ts';
 import type { Mind } from './types.ts';
 import { withLuck } from './choose.ts';
-import { enemiesOf } from './worth.ts';
+import { enemyOf } from '../orders.ts';
+import { asCombat, enemiesOf, volleyOf } from './worth.ts';
 
 /** Inches between the places that are tried, and between those that are looked at from them. */
 const GRID = 3;
@@ -51,6 +52,33 @@ function nextUnit({ view, rules }: Mind): BattleUnit | undefined {
     .reduce<BattleUnit | undefined>((best, unit) => (!best || rank(unit) < rank(best) ? unit : best), undefined);
 }
 
+/** What a unit can expect at a place from the enemies that are not on the table yet, which could be anywhere in their zone. */
+function guessAt(mind: Mind, there: Placed, risk: number): number {
+  const { view, rules, weights } = mind;
+  if (!weights.plan?.guess) return 0;
+  const enemy = enemyOf(there.side);
+  const waiting = view.units.filter((unit) => unit.side === enemy && isWaiting(unit));
+  if (waiting.length === 0) return 0;
+  const counts = new Map<string, { unit: BattleUnit; count: number }>();
+  for (const unit of waiting) counts.set(unit.unitId, { unit, count: (counts.get(unit.unitId)?.count ?? 0) + 1 });
+  const spots = gridOf(view.map.zones[enemy], VIEWS).filter((at) => !sightBlocker(view, rules, there.at, at));
+  const all = gridOf(view.map.zones[enemy], VIEWS).length;
+  let [shots, threat] = [0, 0];
+  for (const at of spots) {
+    let best = 0;
+    for (const { unit, count } of counts.values()) {
+      const other: Placed = { ...unit, at, angle: Math.round(bearing(at, there.at)) % 360 };
+      const own = { ...there, angle: Math.round(bearing(there.at, at)) % 360 };
+      best = Math.max(best, volleyOf(mind, asCombat(view, own, other), own, [other]));
+      threat += (count * volleyOf(mind, asCombat(view, there, other), other, [there])) / all;
+    }
+    shots += best / all;
+  }
+  // Only some of them shoot at the same unit. Who plays first shoots before being shot at.
+  const isFirst = view.first === there.side;
+  return weights.plan.guess * ((isFirst ? 1 : 0.7) * shots - (isFirst ? 0.7 : 1) * risk * threat * Math.min(1, 3 / waiting.length));
+}
+
 export function deploymentOrder(mind: Mind): Order {
   const { view, rules } = mind;
   if (view.deploying) return { type: 'next' };
@@ -75,7 +103,7 @@ export function deploymentOrder(mind: Mind): Order {
         // Spread along the zone.
         - friends.filter((friend) => distanceBetween(friend.at, at) < 6).length * 0.3;
       const faced = isSeen ? placeOf(mind, view, there, at, undefined, risk) : undefined;
-      return { at, gain: alone + (faced?.score ?? 0), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
+      return { at, gain: alone + (faced?.score ?? 0) + guessAt(mind, there, risk), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
     })
     .sort((a, b) => b.gain - a.gain);
   const least = Math.min(...options.map(({ gain }) => gain));
