@@ -64,6 +64,11 @@ export interface Place {
   angle: number;
   pace?: Pace;
   score: number;
+  /** Parts of the score: shots of this turn and the next one, shots received, and everything else. */
+  shot: number;
+  next: number;
+  threat: number;
+  position: number;
 }
 
 /** How a unit would do at a place, after moving there with a pace or staying. `risk` is what the threat counts for now. */
@@ -78,15 +83,16 @@ export function placeOf(mind: Mind, view: BattleView, unit: Placed, at: Point, p
   const next = best(later);
   const threat = threatsTo(mind, view, there, seen).slice(0, MOST_SHOOTERS).reduce((total, { worth }) => total + worth, 0);
 
-  let score = (pace ? best(there) : next) + weights.nextShot * next - risk * threat;
+  const shot = pace ? best(there) : next;
+  let position = 0;
   const nearest = nearestTo(at, enemies);
   if (nearest) {
-    score -= weights.closer[roleOf(unit, rules)] * distanceBetween(at, nearest.at);
-    if (threat === 0) score += weights.cover * COVERS.indexOf(coverOf(view, rules, there, nearest.at));
+    position -= weights.closer[roleOf(unit, rules)] * distanceBetween(at, nearest.at);
+    if (threat === 0) position += weights.cover * COVERS.indexOf(coverOf(view, rules, there, nearest.at));
   }
-  if (commandOf(asCombat(view, there), there, rules)) score += weights.command;
-  score -= weights.crowding * friendsOf(view, unit).filter((friend) => distanceBetween(friend.at, at) < CROWD).length;
+  if (commandOf(asCombat(view, there), there, rules)) position += weights.command;
+  position -= weights.crowding * friendsOf(view, unit).filter((friend) => distanceBetween(friend.at, at) < CROWD).length;
   // Infantry pays for running, and everyone will be seen running.
-  if (pace === 'dash' && isInfantry(unit, rules)) score -= (weights.organisation * profileOf(unit, rules).cost * rules.values.dashDisorder) / 6;
-  return { at, angle, pace, score };
+  if (pace === 'dash' && isInfantry(unit, rules)) position -= (weights.organisation * profileOf(unit, rules).cost * rules.values.dashDisorder) / 6;
+  return { at, angle, pace, shot, next, threat, position, score: shot + weights.nextShot * next - risk * threat + position };
 }

@@ -155,6 +155,17 @@ describe('movements of the computer', () => {
   });
 });
 
+describe('deployment of the computer', () => {
+  it('counts the shots of the enemies that are already on the table', () => {
+    const known = mind();
+    const battle = scene('deployment', [{ unitId: PANZER, side: 0, at: { x: 36, y: 42 }, angle: 270 }, { unitId: PAK, side: 1, at: { x: 36, y: 6 }, angle: 90 }]);
+    const view = viewOf({ ...battle, playerTurn: 0 });
+    const place = placeOf({ ...known, view }, view, unit(battle, '0-1') as Placed, { x: 36, y: 42 }, undefined, 1);
+    expect(place.next).toBeGreaterThan(0);
+    expect(place.threat).toBeGreaterThan(0);
+  });
+});
+
 describe('posture', () => {
   it('takes more risks when it is losing near the end than when it is winning', () => {
     const at = { x: 1, y: 1 };

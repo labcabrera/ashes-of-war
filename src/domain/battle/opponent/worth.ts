@@ -16,7 +16,8 @@ export const nearestTo = (at: Placed['at'], units: readonly Placed[]): Placed | 
 /** The battle as if it were time to shoot, with some units in another state. Nothing happens in it: it is only asked. */
 export function asCombat(view: BattleView, ...changed: Placed[]): BattleView {
   return {
-    ...view, phase: 'combat', reaction: undefined,
+    // Before the first turn, a weapon would seem to be jammed.
+    ...view, phase: 'combat', reaction: undefined, playerTurn: Math.max(1, view.playerTurn),
     units: view.units.map((unit) => changed.find(({ id }) => id === unit.id) ?? unit),
   };
 }
