@@ -29,7 +29,7 @@ Cada unidad resuelve esta fase en este orden:
 
 Después se declaran las acciones de comandancia.
 
-Los oficiales que puedan realizar acciones de mando aplicarán las bonificaciones de mando a las unidades bajo su control.
+Las unidades que estén link:/rules/chain-of-command[en mando] suman 1 a sus dados de recuperación.
 
 === Movimiento
 

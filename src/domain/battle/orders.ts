@@ -3,7 +3,7 @@
  */
 import type { Point } from '../map/types.ts';
 import { chanceOf, diceFrom, diceRolled, RollNeeded, type Dice } from './dice.ts';
-import { distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
+import { commandOf, distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
 import { firingProblem, fullHitPoints, isOut, leastDisorder, planShot, resolveShot, type Aim, weaponsOf } from './fire.ts';
 import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
 import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type Order, type Refusal, type Side } from './types.ts';
@@ -72,20 +72,24 @@ function checkMorale(battle: Battle, units: BattleUnit[], rules: BattleRules, di
   });
 }
 
-/** Rolls the recovery dice of some units at once. */
-function recover(battle: Battle, groups: Array<{ unit: BattleUnit; count: number }>, rules: BattleRules, dice: Dice) {
-  const all = dice.ask({
-    kind: 'recover',
-    dice: groups.flatMap(({ unit, count }) => Array.from({ length: count }, () => ({ unit: unit.id, need: profileOf(unit, rules).recover }))),
-  });
-  for (const { unit, count } of groups) {
-    const need = profileOf(unit, rules).recover;
+/** Rolls the recovery dice of some units at once. `command` is the unit that has each one in command, if it helps. */
+function recover(battle: Battle, groups: Array<{ unit: BattleUnit; count: number; command?: BattleUnit }>, rules: BattleRules, dice: Dice) {
+  const dieOf = ({ unit, command }: (typeof groups)[number]) => {
+    const { recover: goal } = profileOf(unit, rules);
+    const value = rules.values.commandRecovery;
+    // A 1 always fails.
+    return command ? { unit: unit.id, goal, need: Math.max(2, goal - value), parts: [{ key: 'command' as const, value }], failsOnOne: true } : { unit: unit.id, need: goal };
+  };
+  const all = dice.ask({ kind: 'recover', dice: groups.flatMap((group) => Array.from({ length: group.count }, () => dieOf(group))) });
+  for (const group of groups) {
+    const { unit, count, command } = group;
+    const { need } = dieOf(group);
     const rolls = all.splice(0, count);
     const passed = rolls.filter((roll) => roll >= need).length;
     const recovered = Math.min(passed, Math.max(0, unit.disorder - leastDisorder(unit, rules)));
     unit.disorder -= recovered;
     unit.failedRecovery = rolls.length - passed;
-    battle.log.push({ type: 'recover', unit: unit.id, rolls, need, recovered });
+    battle.log.push({ type: 'recover', unit: unit.id, rolls, need, recovered, ...(command && { command: command.id }) });
   }
 }
 
@@ -106,7 +110,7 @@ function startTurn(battle: Battle, side: Side, rules: BattleRules, dice: Dice) {
   }
   checkMorale(battle, own, rules, dice);
   const recovering = own.filter((unit) => unit.status === 'ready' && unit.disorder > leastDisorder(unit, rules));
-  recover(battle, recovering.map((unit) => ({ unit, count: unit.disorder })), rules, dice);
+  recover(battle, recovering.map((unit) => ({ unit, count: unit.disorder, command: commandOf(battle, unit, rules) })), rules, dice);
   if (!hasUnits(battle, side)) finish(battle, rules);
 }
 

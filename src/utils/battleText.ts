@@ -84,7 +84,9 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
     case 'morale':
       return t(`battle.log.morale.${event.result}`, { ...event, unit: name(event.unit) });
     case 'recover':
-      return t('battle.log.recover', { ...event, unit: name(event.unit), rolls: event.rolls.join(', ') });
+      return t(event.command ? 'battle.log.recoverInCommand' : 'battle.log.recover', {
+        ...event, unit: name(event.unit), rolls: event.rolls.join(', '), command: event.command && name(event.command),
+      });
     case 'move':
       return t('battle.log.move', {
         unit: name(event.unit), distance: formatDistance(event.distance), pace: t(`units.detail.movement.${event.pace}`).toLowerCase(),

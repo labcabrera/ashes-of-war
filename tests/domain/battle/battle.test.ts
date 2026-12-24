@@ -601,3 +601,58 @@ describe('averages of the approved rules', () => {
     }
   }, 30000);
 });
+
+describe('recovering in command', () => {
+  const HQ = 'german-kompanietrupp';
+  /** The next command phase of side A, whose dice are all alike. */
+  const recovering = (pieces: Piece[], value: number, morale = 6) =>
+    rollWith({ ...scene('combat', [...pieces, { unitId: T34, side: 1, at: { x: 70, y: 46 } }]), active: 1 }, { type: 'next' }, ({ request: { kind, dice } }) => dice.map(() => (kind === 'morale' ? morale : value)));
+  const squad = (extra: Partial<Piece> = {}): Piece => ({ unitId: GRENADIERS, side: 0, at: { x: 10, y: 10 }, disorder: 2, ...extra });
+  const command = (extra: Partial<Piece> = {}): Piece => ({ unitId: HQ, side: 0, at: { x: 26, y: 10 }, ...extra });
+  const first = ({ battle }: ReturnType<typeof recovering>, unitId = GRENADIERS as string) => battle.units.find((unit) => unit.unitId === unitId)!;
+  const eventOf = (result: ReturnType<typeof recovering>, unitId?: string) => result.battle.log.find((event) => event.type === 'recover' && event.unit === first(result, unitId).id);
+
+  it('adds 1 to each die up to the distance of the command, and says who helps', () => {
+    const near = recovering([squad(), command()], 2);
+    expect(first(near).disorder).toBe(0);
+    expect(near.requests.at(-1)!.dice[0]).toMatchObject({ goal: 3, need: 2, parts: [{ key: 'command', value: 1 }] });
+    expect(eventOf(near)).toMatchObject({ need: 2, recovered: 2, command: first(near, HQ).id });
+    const far = recovering([squad(), command({ at: { x: 26.1, y: 10 } })], 2);
+    expect(first(far).disorder).toBe(2);
+    expect(eventOf(far)).not.toHaveProperty('command');
+  });
+
+  it('always fails with a 1, and does not add up', () => {
+    expect(first(recovering([squad(), command()], 1)).disorder).toBe(2);
+    const two = recovering([squad(), command(), command({ at: { x: 10, y: 20 } })], 1);
+    expect(first(two).disorder).toBe(2);
+    expect(two.requests.at(-1)!.dice[0]!.parts).toEqual([{ key: 'command', value: 1 }]);
+  });
+
+  it('never recovers casualties', () => {
+    expect(first(recovering([squad({ hitPoints: 4, disorder: 5 }), command()], 6)).disorder).toBe(2);
+  });
+
+  it('helps guns, but neither vehicles, the enemy nor the command itself', () => {
+    expect(first(recovering([squad({ unitId: PAK }), command()], 2), PAK).disorder).toBe(0);
+    expect(first(recovering([squad({ unitId: PANZER }), command()], 2), PANZER).disorder).toBe(2);
+    expect(first(recovering([squad(), command({ side: 1 })], 2)).disorder).toBe(2);
+    expect(first(recovering([command({ disorder: 2 })], 2), HQ).disorder).toBe(2);
+  });
+
+  it.each([
+    ['disorganised', { disorder: 6 }, 6],
+    ['destroyed', { status: 'destroyed' }, 6],
+    ['fled', { status: 'fled' }, 6],
+    ['shaken in this same phase', { alarmed: true }, 1],
+  ] as Array<[string, Partial<Piece>, number]>)('is not given by a command that is %s', (_, state, morale) => {
+    expect(first(recovering([squad(), command(state)], 2, morale)).disorder).toBe(2);
+  });
+
+  it('is not for the action Reorganise', () => {
+    const start = scene('actions', [squad({ failedRecovery: 2 }), command(), { unitId: T34, side: 1, at: { x: 70, y: 46 } }]);
+    const id = start.units.find(({ unitId }) => unitId === GRENADIERS)!.id;
+    const { requests } = rollWith(start, { type: 'act', unit: id, action: 'reorganise' }, ({ request }) => request.dice.map(() => 2));
+    expect(requests[0]!.dice[0]).toEqual({ unit: id, need: 3 });
+  });
+});

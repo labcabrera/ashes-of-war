@@ -3,6 +3,7 @@
  */
 import { contains, crosses, effectsOf, rotate, terrainAt, toLocal } from '../map/geometry.ts';
 import { COVERS, type AreaElement, type MapElement, type Point, type TerrainEffects, type TerrainKind } from '../map/types.ts';
+import { commandRange } from '../keywords.ts';
 import type { Facing, Pace } from '../types.ts';
 import { MAX_DISORDER, type Battle, type BattleRules, type BattleUnit, type ReasonKey, type Refusal } from './types.ts';
 
@@ -15,6 +16,18 @@ export const profileOf = (unit: BattleUnit, rules: BattleRules) => rules.units.g
 export const isGun = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, rules).type.startsWith('towed-');
 export const isInfantry = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, rules).type === 'infantry';
 export const isVehicle = (unit: BattleUnit, rules: BattleRules) => !isInfantry(unit, rules) && !isGun(unit, rules);
+
+/** The nearest unit that has another one in command, which can only be infantry or a gun. */
+export function commandOf(battle: Pick<Battle, 'units'>, unit: BattleUnit, rules: BattleRules): Placed | undefined {
+  if (!isPlaced(unit) || isVehicle(unit, rules)) return undefined;
+  const distance = (other: Placed) => distanceBetween(other.at, unit.at);
+  return battle.units
+    .filter(isPlaced)
+    .filter((other) => other.id !== unit.id && other.side === unit.side && !other.shaken && other.disorder < MAX_DISORDER
+      && distance(other) <= (commandRange(profileOf(other, rules).keywords) ?? -1))
+    .sort((a, b) => distance(a) - distance(b))[0];
+}
+
 export const sizeOf = (unit: BattleUnit, { values, ...rules }: BattleRules) =>
   values.sizes[isInfantry(unit, { values, ...rules }) ? 'infantry' : 'vehicle'];
 

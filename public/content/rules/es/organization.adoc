@@ -43,7 +43,7 @@ Cada perfil de unidad tendrá dos atributos expresados como X+.
 
 TIP: Mientras que una unidad bien entrenada de la Wehrmacht en 1941 podría recuperar por ejemplo 3 puntos de organización por turno, una unidad de infantería inexperta podría recuperar solo 1 punto de organización por turno.
 
-Las unidades de oficiales y suboficiales podrán contribuir a la recuperación de organización de la unidad representando su capacidad de liderazgo y toma de decisiones.
+Las unidades de mando ayudan a recuperar organización a la infantería y a las armas remolcadas que tienen cerca: suman 1 a cada uno de sus dados. Consulta link:/rules/chain-of-command[Cadena de mando].
 
 [NOTE]
 ====

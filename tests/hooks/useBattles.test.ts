@@ -31,10 +31,10 @@ it('saves a battle whole, so that it goes on with the same rolls', () => {
   const again = { ...shoot, unit: '0-2', weapon: 1, profile: 'support', target: '1-2' };
   expect(play(read, again).log).toEqual(play(play(battle, shoot), again).log);
   act(() => result.current.deleteBattle(battle.id));
-  expect(stored()).toEqual({ _version: 4, battles: [] });
+  expect(stored()).toEqual({ _version: 5, battles: [] });
 });
 
-it.each([1, 2, 3])('reads the battles of version %i as they are', (_version) => {
+it.each([1, 2, 3, 4])('reads the battles of version %i as they are', (_version) => {
   const check = { type: 'check', target: '1-2', rolls: [1, 4], suppression: -2, need: 3, disorder: 2, casualties: 1 };
   const old = JSON.parse(JSON.stringify({ ...battle, log: [check] }));
   localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version, battles: [old] }));
@@ -43,7 +43,7 @@ it.each([1, 2, 3])('reads the battles of version %i as they are', (_version) => 
   expect(result.current.battles).toEqual([old]);
   const saved = { ...old, log: [{ ...check, saves: { rolls: [3], need: 3 } }] };
   act(() => result.current.saveBattle(saved));
-  expect(stored()).toMatchObject({ _version: 4, battles: [{ log: saved.log }] });
+  expect(stored()).toMatchObject({ _version: 5, battles: [{ log: saved.log }] });
   expect(open().current.battles[0]!.log).toEqual(saved.log);
 });
 
@@ -59,6 +59,13 @@ it('keeps the hits on armour as they were before the die of penetration, and tho
   expect(result.current.battles[0]!.log).toEqual(log);
 });
 
+it('keeps who helped to recover', () => {
+  const recover = { type: 'recover', unit: '0-1', rolls: [2, 5], need: 2, recovered: 2 };
+  const log = [recover, { ...recover, command: '0-2' }];
+  localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version: 5, battles: [{ ...battle, log }] }));
+  expect(open().current.battles[0]!.log).toEqual(log);
+});
+
 it('keeps apart the battles that are damaged or have units that no longer exist', () => {
   const gone = { ...battle, id: 'gone', units: [{ ...battle.units[0], unitId: 'german-gone' }] };
   keep({ id: 'x' }, battle, gone);
@@ -69,7 +76,7 @@ it('keeps apart the battles that are damaged or have units that no longer exist'
   result.current.downloadUnreadable();
   expect(downloadJson).toHaveBeenCalledWith(expect.any(String), [{ id: 'x' }, JSON.parse(JSON.stringify(gone))]);
   act(() => result.current.discardUnreadable());
-  expect(stored()).toEqual({ _version: 4, battles: [] });
+  expect(stored()).toEqual({ _version: 5, battles: [] });
 });
 
 it('never writes over data of an unknown version', () => {

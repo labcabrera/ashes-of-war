@@ -44,6 +44,8 @@ export interface BattleValues {
   maxMargin: number;
   /** Reduction of the penetration by the angle of the impact, in degrees. */
   angles: Array<{ upTo: number; modifier: number }>;
+  /** Added to the recovery dice of a unit in command. */
+  commandRecovery: number;
   /** Added to the die of penetration. */
   penetrationDie: number;
   /** Totals up to which damage is superficial (a D3) and normal (a D6 and a bonus). Over them it destroys the target. */
@@ -180,7 +182,7 @@ export type BattleEvent =
   | { type: 'zone'; side: Side }
   | { type: 'turn'; side: Side; turn: number }
   | { type: 'morale'; unit: string; roll: number; need: number; result: 'steady' | 'shaken' | 'fled' }
-  | { type: 'recover'; unit: string; rolls: number[]; need: number; recovered: number }
+  | { type: 'recover'; unit: string; rolls: number[]; need: number; recovered: number; /** Unit that has it in command. */ command?: string }
   | { type: 'move'; unit: string; pace: Pace; distance: number }
   | { type: 'action'; unit: string; action: Action }
   | {

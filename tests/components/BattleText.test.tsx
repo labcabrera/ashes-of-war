@@ -27,7 +27,7 @@ const examples: { [Type in BattleEvent['type']]: Array<Extract<BattleEvent, { ty
   zone: [{ type: 'zone', side: 1 }],
   turn: [{ type: 'turn', side: 1, turn: 2 }],
   morale: (['steady', 'shaken', 'fled'] as const).map((result) => ({ type: 'morale', unit: '0-1', roll: 3, need: 4, result })),
-  recover: [{ type: 'recover', unit: '0-1', rolls: [2, 5], need: 4, recovered: 1 }],
+  recover: [{ type: 'recover', unit: '0-1', rolls: [2, 5], need: 4, recovered: 1 }, { type: 'recover', unit: '0-1', rolls: [2, 5], need: 2, recovered: 2, command: '0-2' }],
   move: (['tactical', 'cruise', 'dash'] as const).map((pace) => ({ type: 'move', unit: '0-2', pace, distance: 7.25 })),
   action: ACTIONS.map((action) => ({ type: 'action', unit: '0-2', action })),
   shot: [

@@ -633,6 +633,23 @@ test.describe('on a large screen', () => {
     await expect(photos).toHaveCount(0);
   });
 
+  test('a unit in command recovers better, and the dice and the log say why', async ({ page }) => {
+    await keepBattle(page, 'combat', [piece('0-1', TIGER!, [60, 10]), piece('1-1', GRENADIERS!, [20, 30], { disorder: 2 }), piece('1-2', 'german-kompanietrupp', [30, 30], { hitPoints: 3, disorder: 0 })]);
+    await page.goto('/battles/b1');
+    await page.getByRole('button', { name: 'End turn' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('heading', { name: 'Recovery' }).first()).toBeVisible();
+    await expect(dialog.getByRole('group', { name: 'Modifiers', exact: true }).first()).toContainText('ommand');
+    await dialog.getByRole('button', { name: 'Enter the results' }).click();
+    const dice = dialog.getByRole('button', { name: /^Die \d+:/ });
+    for (let count = await dice.count(); count > 0; count -= 1) await page.keyboard.press('2');
+    await expect(dialog.getByRole('button', { name: 'Die 1: 2, passes' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Continue' }).click();
+    await expect.poll(async () => (await storedUnit(page, '1-1')).disorder).toBe(0);
+    await openDrawer(page, 'Log');
+    await expect(log(page).getByText(/in command of Kompanietrupp/)).toBeVisible();
+  });
+
   test('the command range is shown when it is asked for, and follows its unit', async ({ page }) => {
     await keepBattle(page, 'movement', [piece('0-1', 'german-kompanietrupp', [20, 10], { hitPoints: 3 }), piece('0-2', TIGER!, [50, 10]), piece('1-1', T34!, [60, 45])]);
     await page.goto('/battles/b1');

@@ -14,7 +14,7 @@ export interface RollPart {
   /** Added by the players. */
   isAdded?: boolean;
 }
-export const ROLL_PARTS = ['rolled', 'suppression', 'explosive', 'damage', 'excess', 'normal', 'penetration', 'angle', 'margin', 'dieModifier', 'penetrationDie', 'armour'] as const;
+export const ROLL_PARTS = ['rolled', 'suppression', 'explosive', 'damage', 'excess', 'normal', 'penetration', 'angle', 'margin', 'dieModifier', 'penetrationDie', 'armour', 'command'] as const;
 
 /** What a die is rolled for. */
 export interface DieRequest {

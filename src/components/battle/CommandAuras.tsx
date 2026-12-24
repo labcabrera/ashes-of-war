@@ -1,5 +1,5 @@
 /**
- * CommandAuras - how far each unit with a command keyword is in command. It is only drawn: no rule uses it yet.
+ * CommandAuras - how far each unit with a command keyword is in command. The units inside recover organisation better.
  */
 import { useTheme } from '@mui/material';
 import { useId } from 'react';

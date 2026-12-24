@@ -36,6 +36,7 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   angles: z.array(z.strictObject({ upTo: positive.max(90), modifier: penalty })).min(1),
   damage: z.strictObject({ superficialMax: count, normalMax: count, normalBonus: count }),
   penetrationDie: z.int(),
+  commandRecovery: count,
   moraleDistance: positive,
   jamFailures: z.int().min(1),
   machineGun: z.strictObject({ shots: z.int().min(1), range: positive }),

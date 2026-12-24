@@ -498,6 +498,7 @@
         "fled": "{{unit}} comprueba su moral: {{roll}} ({{need}}+). Huye."
       },
       "recover": "{{unit}} recupera {{recovered}} de organización: {{rolls}} ({{need}}+).",
+      "recoverInCommand": "{{unit}} recupera {{recovered}} de organización: {{rolls}} ({{need}}+, al mando de {{command}}).",
       "move": "{{unit}} se mueve {{distance}}\" ({{pace}}).",
       "action": "{{unit}}: {{action}}.",
       "shot": "{{unit}} dispara {{weapon}} a {{target}}, a {{distance}}\". Dados: {{rolls}}. Modificadores: {{modifiers}}. Necesita {{toHit}}. Impactos: {{hits}}.",
@@ -614,7 +615,8 @@
         "margin": "margen del impacto",
         "dieModifier": "valor fijo de la tirada",
         "penetrationDie": "dado de penetración",
-        "armour": "blindaje"
+        "armour": "blindaje",
+        "command": "mando"
       },
       "before": "antes: {{values}}",
       "chooseAgain": "Para repetir solo algunos dados, elígelos.",
@@ -639,7 +641,8 @@
         "margin": "Lo que el disparo supera a lo necesario, hasta 3.",
         "dieModifier": "Se suma siempre a este dado.",
         "penetrationDie": "Lo que ha dado el dado, con su valor fijo.",
-        "armour": "Plancha que recibe el impacto."
+        "armour": "Plancha que recibe el impacto.",
+        "command": "Hay una unidad de mando bastante cerca."
       },
       "added": "{{name}} (añadido)",
       "modifiers": "Modificadores",
@@ -648,11 +651,13 @@
         "toHit": "To-hit del objetivo",
         "resilience": "Resistencia del objetivo",
         "save": "Salvación de la cobertura",
-        "penetration": "Total para penetrar"
+        "penetration": "Total para penetrar",
+        "recover": "Recuperación de la unidad"
       },
       "because": "El dado necesita {{need}} o más: {{goal}} del objetivo, con {{total}} para quien dispara.",
       "becauseCheck": "El dado necesita {{need}} o más: {{goal}} de resistencia, con {{total}}.",
       "becauseSave": "El dado necesita {{need}} o más: {{goal}} de la cobertura, con {{total}}.",
+      "becauseRecover": "El dado necesita {{need}} o más: {{goal}} de recuperación, con {{total}}. Un 1 siempre falla.",
       "becausePenetration": "El dado necesita {{need}} o más: {{goal}} para superar el blindaje {{armour}}, con {{total}}.",
       "d3": "D3: la mitad del dado, redondeando hacia arriba",
       "halved": "{{value}} → {{half}}",

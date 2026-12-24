@@ -10,6 +10,7 @@ import ModifierStack from './ModifierStack';
 /** Texts of the rolls whose value to reach is not the to-hit. */
 const GOALS: Partial<Record<RollKind, { name: string; because: string }>> = {
   suppression: { name: 'resilience', because: 'becauseCheck' },
+  recover: { name: 'recover', because: 'becauseRecover' },
   save: { name: 'save', because: 'becauseSave' },
   penetration: { name: 'penetration', because: 'becausePenetration' },
 };

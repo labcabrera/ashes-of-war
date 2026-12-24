@@ -498,6 +498,7 @@
         "fled": "{{unit}} checks its morale: {{roll}} ({{need}}+). It flees."
       },
       "recover": "{{unit}} recovers {{recovered}} of organisation: {{rolls}} ({{need}}+).",
+      "recoverInCommand": "{{unit}} recovers {{recovered}} of organisation: {{rolls}} ({{need}}+, in command of {{command}}).",
       "move": "{{unit}} moves {{distance}}\" ({{pace}}).",
       "action": "{{unit}}: {{action}}.",
       "shot": "{{unit}} shoots {{weapon}} at {{target}}, at {{distance}}\". Dice: {{rolls}}. Modifiers: {{modifiers}}. It needs {{toHit}}. Hits: {{hits}}.",
@@ -614,7 +615,8 @@
         "margin": "margin of the hit",
         "dieModifier": "fixed value of the roll",
         "penetrationDie": "die of penetration",
-        "armour": "armour"
+        "armour": "armour",
+        "command": "command"
       },
       "before": "before: {{values}}",
       "chooseAgain": "To roll only some again, choose them.",
@@ -639,7 +641,8 @@
         "margin": "How much the shot exceeds what it needed, up to 3.",
         "dieModifier": "It is always added to this die.",
         "penetrationDie": "What the die gave, with its fixed value.",
-        "armour": "Plate that receives the hit."
+        "armour": "Plate that receives the hit.",
+        "command": "A command unit is near enough."
       },
       "added": "{{name}} (added)",
       "modifiers": "Modifiers",
@@ -648,11 +651,13 @@
         "toHit": "To-hit of the target",
         "resilience": "Resilience of the target",
         "save": "Save of the cover",
-        "penetration": "Total to penetrate"
+        "penetration": "Total to penetrate",
+        "recover": "Recovery of the unit"
       },
       "because": "The die needs {{need}} or more: {{goal}} of the target, with {{total}} for the shooter.",
       "becauseCheck": "The die needs {{need}} or more: {{goal}} of resilience, with {{total}}.",
       "becauseSave": "The die needs {{need}} or more: {{goal}} of the cover, with {{total}}.",
+      "becauseRecover": "The die needs {{need}} or more: {{goal}} of recovery, with {{total}}. A 1 always fails.",
       "becausePenetration": "The die needs {{need}} or more: {{goal}} to exceed armour {{armour}}, with {{total}}.",
       "d3": "D3: half of the die, rounding up",
       "halved": "{{value}} → {{half}}",

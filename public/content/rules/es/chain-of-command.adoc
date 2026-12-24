@@ -41,6 +41,24 @@ Un jefe de sección deberá mantener la cadena de mando con el lider de la compa
 
 TIP: Durante la partida muchos pelotones pueden haber perdido el contacto con su jefe de sección ya sea porque se han alejado o porque este ha causado baja. En estos casos otras unidades con Section Command pueden asumir el control de estas unidades. De este modo no se requiere establecer a nivel de miniaturas cual es la cadena de mando de cada una de ellas. Esta regla sólo aplica a unidades que sean del mismo tipo que la composición original. Un sargento de infantería no ofrecerá su mando a una sección de carros de combate por ejemplo.
 
+=== Recuperación en mando
+
+En la fase de comandancia, las unidades de infantería y las armas remolcadas que están en mando suman *+1* a cada uno de sus dados de recuperación de link:/rules/organizacion[organización]. Un 1 siempre falla.
+
+Una unidad está en mando si tiene una unidad amiga con *HQ* o *Section Command* a su distancia *Y* o menos, medida entre los centros de las dos.
+
+* El mando no se ayuda a sí mismo.
+* No ayuda si está acobardado o ha perdido sus 6 puntos de organización. La moral se comprueba antes de recuperar.
+* Los bonos de varios mandos no se suman.
+* La acción de reorganización repite los dados fallados sin este bono.
+
+[NOTE]
+====
+*Ejemplo*
+
+Una escuadra con recuperación 3+ ha perdido 3 puntos de organización, sin bajas, y está a 12 pulgadas de una unidad con *HQ 3 16'*. Tira tres dados y saca 1, 2 y 5. Con el bono le basta un 2: recupera 2 puntos. Fuera de mando habría recuperado 1.
+====
+
 === Independent
 
 `Independent`: esta keyword se aplicará a unidades que no se ven penalizadas por operar fuera de la cadena de mando, por ejemplo unidades de reconomiento, francotiradores, unidades de élite que operan de forma independiente, etc.

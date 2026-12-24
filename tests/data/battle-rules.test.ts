@@ -115,6 +115,10 @@ it('has the rules of morale, movement, actions and turns', () => {
   expect(chapter('round')).toContain(`menor del ${values.drawShare * 100} %`);
 });
 
+it('has the bonus of command', () => {
+  expect(chapter('chain-of-command')).toContain(`suman *${signed(values.commandRecovery)}* a cada uno de sus dados de recuperación`);
+});
+
 it('has the same values in the summary of the wiki', () => {
   const summary = readFileSync('public/content/wiki/es/how-shooting-works.adoc', 'utf8');
   const row = (title: string) => summary.split('\n').find((line) => line.startsWith(`|${title} |`))?.split('|')[2]?.trim();

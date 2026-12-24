@@ -403,3 +403,14 @@ When a shot hits armour, the dialog SHALL ask for one die for each hit before th
 #### Scenario: Battle saved before
 - **WHEN** a battle whose log has hits without a die of penetration is opened
 - **THEN** it is read with its log as it was, and the next hits roll the die
+
+### Requirement: The bonus of command is explained
+The dialog of the dice SHALL show the bonus of command of each unit that has it, and the log SHALL say which unit gave it. Battles saved before this rule MUST be readable, with their log as it was.
+
+#### Scenario: Recovery in command
+- **WHEN** a unit in command rolls to recover organisation
+- **THEN** the dialog shows the bonus and what the die needs, and the log names the command unit
+
+#### Scenario: Battle saved before the rule
+- **WHEN** a battle with recoveries in its log, saved by an earlier version, is opened
+- **THEN** its log is shown as it was

@@ -27,6 +27,7 @@
   "penetrationDie": -3,
   "damage": { "superficialMax": 6, "normalMax": 10, "normalBonus": 3 },
   "moraleDistance": 8,
+  "commandRecovery": 1,
   "jamFailures": 2,
   "machineGun": { "shots": 4, "range": 25 },
   "wreck": { "movement": "rough", "cover": "light", "blocksSight": false },

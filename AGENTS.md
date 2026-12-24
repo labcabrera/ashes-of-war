@@ -150,7 +150,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   exchanged so that the first one is always that of side A.
 - The facing of infantry is only drawn: it does not change its fire nor the room it takes. Infantry and guns are drawn looking to the top of their box, which turns whole with its arrow, and
   vehicles along their length. Photographs are always horizontal, and only the point of their frame turns (`noseOf`, `src/utils/unitNose.ts`).
-  `CommandAuras` draws the distance of `hq-X-Y` and `section-command-X-Y` (Y, in inches between centres). No rule of the battle uses it yet.
+  `CommandAuras` draws the distance of `hq-X-Y` and `section-command-X-Y` (Y, in inches between centres). Infantry and guns inside add `commandRecovery` to their recovery
+  in the command phase, and only in it (`commandOf`, `field.ts`).
   `PendingIcon` marks the units that can still do something, with an icon for each phase. `history.ts` takes back the last unit that has moved.
 - `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
   the usual orders.
