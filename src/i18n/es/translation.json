@@ -673,7 +673,9 @@
     "lastEvent": "Último suceso",
     "bar": {
       "hitPoints": "Puntos de vida",
-      "organisation": "Organización",
+      "disorder": "Organización perdida",
+      "casualties_one": "{{count}} baja",
+      "casualties_other": "{{count}} bajas",
       "value": "{{current}} de {{total}}"
     }
   },
@@ -723,9 +725,10 @@
   },
   "wiki": {
     "title": "Wiki histórica",
-    "description": "Estructuras de unidades y formaciones de la Segunda Guerra Mundial.",
+    "description": "Guías del juego, y estructuras de unidades y formaciones de la Segunda Guerra Mundial.",
     "articles": "Entradas",
     "article": {
+      "howShootingWorks": "Cómo funciona el disparo",
       "germanCompanies": "Compañías alemanas",
       "sovietCompanies": "Compañías soviéticas",
       "armyComposition": "Composición de ejércitos",

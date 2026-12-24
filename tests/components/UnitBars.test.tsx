@@ -16,29 +16,45 @@ const valueOf = (name: string) => screen.getByRole('meter', { name }).getAttribu
 
 beforeEach(() => i18n.changeLanguage('en'));
 
-it('shows the hit points and the organisation that a unit has left', () => {
-  const tiger = unit('german-tiger-i', { shaken: true });
-  render(<DisplaySettingsProvider><UnitState battle={battle([tiger])} unit={tiger} /></DisplaySettingsProvider>);
-  expect([valueOf('Hit points'), valueOf('Organisation')]).toEqual(['7 of 11', '4 of 6']);
+const drawState = (value: BattleUnit) =>
+  render(<DisplaySettingsProvider><UnitState battle={battle([value])} unit={value} /></DisplaySettingsProvider>);
+const drawTable = (value: BattleUnit) => {
+  const { container } = render(<DisplaySettingsProvider><svg><BattleUnits battle={battle([value])} /></svg></DisplaySettingsProvider>);
+  const count = (selector: string) => container.querySelectorAll(selector).length;
+  return {
+    bar: count('[data-bar="hitPoints"]'),
+    casualties: [count('rect[data-counter="casualties"][data-lost]'), count('rect[data-counter="casualties"]')],
+    organisation: count('circle[data-counter="organisation"]'),
+  };
+};
+const SQUAD = 'german-wehrmacht-grenadier-squad';
+
+it('shows the hit points left and the organisation lost', () => {
+  drawState(unit('german-tiger-i', { shaken: true }));
+  expect([valueOf('Hit points'), valueOf('Organisation lost')]).toEqual(['7 of 11', '2 of 6']);
   expect(screen.getByText('Shaken')).toBeInTheDocument();
-  expect(screen.queryByText(/Organisation lost/)).toBeNull();
 });
 
-it('writes the crew casualties of a gun, which are not its hit points', () => {
-  const gun = unit('german-7.5-cm-pak-40', { hitPoints: 8, disorder: 0, casualties: 1 });
-  render(<DisplaySettingsProvider><UnitState battle={battle([gun])} unit={gun} /></DisplaySettingsProvider>);
-  expect([valueOf('Hit points'), valueOf('Organisation')]).toEqual(['8 of 8', '6 of 6']);
+it('says how much of the organisation lost are casualties of infantry', () => {
+  drawState(unit(SQUAD, { hitPoints: 5, disorder: 5 }));
+  expect([valueOf('Hit points'), valueOf('Organisation lost')]).toEqual(['5 of 6', '5 of 6, 1 casualty']);
+});
+
+it('writes the crew casualties of a gun, which are not its hit points nor its organisation', () => {
+  drawState(unit('german-7.5-cm-pak-40', { hitPoints: 8, disorder: 0, casualties: 1 }));
+  expect([valueOf('Hit points'), valueOf('Organisation lost')]).toEqual(['8 of 8', '0 of 6']);
   expect(screen.getByText('Crew casualties 1 of 3')).toBeInTheDocument();
 });
 
-it('draws on the table a whole bar and another one with pieces, told apart without colour', () => {
-  const tiger = unit('german-tiger-i', {});
-  const { container } = render(
-    <DisplaySettingsProvider><svg><BattleUnits battle={battle([tiger])} view="symbols" targetIds={new Set()} inRange={new Set()} pending={new Set()} /></svg></DisplaySettingsProvider>,
-  );
-  expect(container.querySelectorAll('[data-bar="hitPoints"]')).toHaveLength(1);
-  expect(container.querySelectorAll('[data-bar="organisation"]')).toHaveLength(6);
-  expect(container.querySelectorAll('[data-bar="organisation"][data-full]')).toHaveLength(4);
+it.each([
+  ['an untouched squad', SQUAD, { hitPoints: 6, disorder: 0 }, { bar: 0, casualties: [0, 0], organisation: 0 }],
+  ['a disorganised squad', SQUAD, { hitPoints: 6, disorder: 3 }, { bar: 0, casualties: [0, 0], organisation: 3 }],
+  ['a squad with a casualty', SQUAD, { hitPoints: 5, disorder: 5 }, { bar: 0, casualties: [1, 6], organisation: 4 }],
+  ['a headquarters with two', 'german-kompanietrupp', { hitPoints: 4, disorder: 2 }, { bar: 0, casualties: [2, 6], organisation: 0 }],
+  ['a tank', 'german-tiger-i', { disorder: 2 }, { bar: 1, casualties: [0, 0], organisation: 2 }],
+  ['a gun with crew casualties', 'german-7.5-cm-pak-40', { hitPoints: 8, casualties: 2, disorder: 1 }, { bar: 1, casualties: [0, 0], organisation: 1 }],
+])('puts under %s the counters of what it has lost', (_, id, extra, expected) => {
+  expect(drawTable(unit(id, extra))).toEqual(expected);
 });
 
 it('keeps the photographs horizontal, and turns only the point of their frame', () => {

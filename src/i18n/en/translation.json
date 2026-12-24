@@ -673,7 +673,9 @@
     "lastEvent": "Last event",
     "bar": {
       "hitPoints": "Hit points",
-      "organisation": "Organisation",
+      "disorder": "Organisation lost",
+      "casualties_one": "{{count}} casualty",
+      "casualties_other": "{{count}} casualties",
       "value": "{{current}} of {{total}}"
     }
   },
@@ -723,9 +725,10 @@
   },
   "wiki": {
     "title": "Historical Wiki",
-    "description": "World War II unit and formation structures.",
+    "description": "Guides to the game, and unit structures and formations of World War II.",
     "articles": "Articles",
     "article": {
+      "howShootingWorks": "How shooting works",
       "germanCompanies": "German companies",
       "sovietCompanies": "Soviet companies",
       "armyComposition": "Army composition",

@@ -33,13 +33,11 @@ Resultado total necesario para impactar a la unidad. Depende de su tipo y de su 
 
 === Resistencia (Resilience)
 
-Resistencia a la pérdida de organización. Este valor estará expresado como X+. Al recibir ataques se deberá tirar un dado por cada efecto del ataque y igualando o superando este número se superará el chequeo. Por cada fallo la unidad acumulará un punto de organización perdida.
+Resistencia a la pérdida de organización. Este valor estará expresado como X+. Al recibir ataques se deberá tirar un dado por cada efecto del ataque y igualando o superando este número se superará el chequeo. Por cada fallo la unidad pierde un punto de organización, o 2 si el dado es un 1.
 
 === Recuperación (Recover)
 
-La capacidad de una unidad para recuperar puntos de organización perdidos. Durante la fase de mando se tirará un dado por cada valor de organización perdido, si el resultado es igual o superior al valor de recuperación se recuperará dicho punto.
-
-TODO: Considerar si tirar por cada punto perdido o expresarlo como 3/4+ tirando 3 dados y recuperando el valor con 4+ independientemente de la organización perdida. A priori y sin hacer testing me gusta más el primero ya que hace que la organización se recupere más cuando está en niveles bajos y dificulta llegar a 0. 
+La capacidad de una unidad para recuperar los puntos de organización perdidos. En su fase de mando tira un dado por cada punto perdido, incluidos los de las bajas, y recupera uno por cada resultado igual o superior a este valor. Los que corresponden a sus bajas no se recuperan.
 
 === Puntos de vida (Hit points)
 

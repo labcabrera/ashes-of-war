@@ -43,6 +43,16 @@ export const fullHitPoints = (unit: BattleUnit, rules: BattleRules): number => {
   return profile.hitPoints * (profile.type === 'infantry' ? profile.baseCount : 1);
 };
 
+/** Infantry cannot be better organised than its losses allow. */
+export const leastDisorder = (unit: BattleUnit, rules: BattleRules): number =>
+  isInfantry(unit, rules) ? Math.min(MAX_DISORDER, fullHitPoints(unit, rules) - unit.hitPoints) : 0;
+
+/** The points of organisation lost, as counters beside a unit: those of its casualties, which stay, and those that it can recover. */
+export function countersOf(unit: BattleUnit, rules: BattleRules): { casualties: number; organisation: number } {
+  const casualties = leastDisorder(unit, rules);
+  return { casualties, organisation: Math.max(0, unit.disorder - casualties) };
+}
+
 export const weaponsOf = (unit: BattleUnit, rules: BattleRules): UnitWeapon[] => profileOf(unit, rules).weapons ?? [];
 
 /** Ammunition and ways of shooting of a weapon against targets on the ground. */

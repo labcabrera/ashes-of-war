@@ -400,7 +400,7 @@ test.describe('on a large screen', () => {
     await expect.poll(() => viewBox(page)).toBe(whole);
   });
 
-  test('the panel of a unit shows two bars and does not hide it', async ({ page }) => {
+  test('the panel of a unit shows what it has lost and does not hide it', async ({ page }) => {
     const corners: Array<[number, number]> = [[4, 4], [68, 4], [4, 44], [68, 44]];
     await keepBattle(page, 'movement', [
       ...corners.map((place, index) => piece(`0-${index}`, TIGER!, place, { hitPoints: 7, disorder: 2, number: index + 1 })),
@@ -414,7 +414,7 @@ test.describe('on a large screen', () => {
       await page.mouse.click(x, y);
       const dialog = panel(page, `Tiger I ${index + 1}`);
       await expect(dialog.getByRole('meter', { name: 'Hit points' })).toHaveAttribute('aria-valuetext', '7 of 11');
-      await expect(dialog.getByRole('meter', { name: 'Organisation' })).toHaveAttribute('aria-valuetext', '4 of 6');
+      await expect(dialog.getByRole('meter', { name: 'Organisation lost' })).toHaveAttribute('aria-valuetext', '2 of 6');
       const box = (await dialog.boundingBox())!;
       expect(x > box.x && x < box.x + box.width && y > box.y && y < box.y + box.height).toBe(false);
     }

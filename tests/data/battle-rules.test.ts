@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { battleValues as values } from '../../src/data/battle';
 import { ruleset } from '../../src/data/catalogue';
+import { chanceOf } from '../../src/domain/battle/dice';
 
 const chapter = (name: string) => readFileSync(`public/content/rules/es/${name}.adoc`, 'utf8');
 const signed = (value: number) => (value < 0 ? String(value) : `+${value}`);
@@ -74,6 +75,16 @@ it('has the effects of the organisation', () => {
   }
 });
 
+it('counts the organisation by what is lost, never by what is left', () => {
+  const text = chapter('organization');
+  expect(text).toContain('tira un D6 por cada punto perdido, incluidos los de las bajas');
+  expect(text).toContain('Contador azul');
+  expect(text).toContain('Contador rojo');
+  expect(text).not.toMatch(/valor de energía|organización perfecta|organización sean mínimos/);
+  expect(chapter('unit-profile')).toContain('un dado por cada punto perdido, incluidos los de las bajas');
+  expect(chapter('unit-profile')).not.toContain('dificulta llegar a 0');
+});
+
 it('has the penetration and the damage', () => {
   const heavy = chapter('heavy-fire');
   const { superficialMax, normalMax, criticalBonus } = values.damage;
@@ -101,4 +112,41 @@ it('has the rules of morale, movement, actions and turns', () => {
   expect(chapter('actions')).toContain(`un ${values.watch} al impactar`);
   expect(chapter('round')).toContain(`después de ${values.turns} turnos`);
   expect(chapter('round')).toContain(`menor del ${values.drawShare * 100} %`);
+});
+
+it('has the same values in the summary of the wiki', () => {
+  const summary = readFileSync('public/content/wiki/es/how-shooting-works.adoc', 'utf8');
+  const row = (title: string) => summary.split('\n').find((line) => line.startsWith(`|${title} |`))?.split('|')[2]?.trim();
+  const { cover, pace, disorder, open, exposed, raised, aim, save, damage, angles } = values;
+  const { infantry, towedBands, heavierTowed, vehicleBands, heavierVehicles } = ruleset.toHit;
+  const rows = {
+    'Infantería': String(infantry),
+    'Armas remolcadas': `${towedBands.map(({ value }) => value).join(', ')} o ${heavierTowed}, de la más ligera a la más pesada`,
+    'Vehículos': `${vehicleBands.map(({ maxTons, value }) => `${value} hasta ${maxTons}`).join(' toneladas, ')} y ${heavierVehicles} los más pesados`,
+    'Cobertura ligera, pesada o atrincherado': `${cover.light}, ${cover.heavy} o ${cover.fortified}`,
+    'Quien dispara se ha movido: _Tactical_ o _Cruise_': `${pace.tactical} o ${pace.cruise}`,
+    'Quien dispara ha perdido organización: 1-2, 3-4 o 5 puntos': `${disorder[1]}, ${disorder[3]} o ${disorder[5]}`,
+    'Infantería a descubierto': signed(open.infantry),
+    'Ráfaga de ametralladora contra infantería a descubierto': signed(open.machineGun),
+    'Infantería que se ha movido en _Dash_': signed(exposed),
+    'Disparo desde una colina a un objetivo que no está en ella': signed(raised),
+    'Ha apuntado en su turno anterior': signed(aim),
+    [`0-${damage.superficialMax}`]: 'Superficial',
+    [`${damage.superficialMax + 1}-${damage.normalMax}`]: 'Normal',
+    [`>${damage.normalMax}`]: 'Crítico',
+  };
+  for (const [title, text] of Object.entries(rows)) expect(row(title), title).toBe(text);
+  const chances = [2, 3, 4, 5, 6, 8, 9, 10, 11, 12].map((need) => `|${need === 2 ? '2 o menos' : need === 8 ? '7 u 8' : need} |${Math.round(chanceOf(need) * 100)} %`).join('\n');
+  expect(chanceOf(7)).toBe(chanceOf(8));
+  for (const text of [
+    chances,
+    `ignoran hasta ${values.automaticIgnoresCover} puntos de cobertura`,
+    `salva con ${save.light}+ en cobertura ligera y con ${save.heavy}+ en pesada o atrincherado`,
+    `a ${save.closeRange}" o menos`,
+    `arco frontal de ${values.frontArc}º`,
+    `El dado es un 1 y falla |${values.naturalOneDisorder} puntos`,
+    `hasta un máximo de +${values.maxMargin}`,
+    `${angles[1]!.modifier} de 15º a 30º, ${angles[2]!.modifier} de 30º a 45º y ${angles[3]!.modifier} a partir`,
+    `|D6+${damage.criticalBonus}`,
+  ]) expect(summary).toContain(text);
 });

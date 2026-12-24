@@ -7,14 +7,6 @@ WARNING: Borrador en desarrollo.
 
 Esta sección recoge discusiones abiertas sobre decisiones de diseño, reglas pendientes de cerrar y alternativas que necesitan pruebas en mesa.
 
-== Organización decreciente o decreciente
-
-Podemos medir la organización por el valor entero o por la pérdida de esta.
-
-Al hacerlo como una pérdida podemos considerar la organización como una pérdida de puntos de vida en otros juegos y por ejemplo llevar la cuenta con un dado de un determinado color o token al lado de la miniatura.
-
-Hacerlo de este modo y usando principalmente D6 para el juego esto provoca que sea menos granular.
-
 == Artillería
 
 Optiones:

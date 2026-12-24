@@ -6,9 +6,9 @@ import { useTheme } from '@mui/material';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { battleRules, battleValues } from '../../data/battle';
-import { fullHitPoints } from '../../domain/battle/fire';
+import { countersOf, fullHitPoints } from '../../domain/battle/fire';
 import { isInfantry, isPlaced, isVehicle, profileOf, sizeOf, type Placed } from '../../domain/battle/field';
-import { MAX_DISORDER, type Battle, type BattleUnit, type Phase } from '../../domain/battle/types';
+import type { Battle, BattleUnit, Phase } from '../../domain/battle/types';
 import type { BattleView } from '../../hooks/useDisplaySettings';
 import { shortUnitName, stateTexts, unitName } from '../../utils/battleText';
 import { unitImageUrl } from '../../utils/images';
@@ -29,8 +29,10 @@ const PENDING = 0.72;
 const NAME = { size: 0.68, opacity: 0.75 };
 /** Room of the mark of a unit on watch, over it. */
 const WATCH = 0.9;
-/** The bars under a unit: the first one is whole, and the second one has a piece for each point of organisation. */
-const BAR = { width: 2.4, height: 0.3, gap: 0.09 };
+/** The bar of hit points under vehicles and guns. */
+const BAR = { width: 2.4, height: 0.3 };
+/** The counters under a unit, in inches. */
+const COUNTER = { size: 0.44, step: 0.52, gap: 0.1 };
 /** Opacity of the units that have nothing to do with the chosen one. */
 const DIMMED = 0.4;
 
@@ -69,31 +71,50 @@ function Badge({ x, y, text, fill, ink }: { x: number; y: number; text: string; 
   );
 }
 
-function StateMarks({ unit, side, high, low }: { unit: Placed; /** Distance to the marks beside the unit. */ side: { x: number; y: number }; high: number; low: number }) {
-  const { colours, palette } = useTheme();
-  const piece = (BAR.width + 0.09) / MAX_DISORDER;
-  const share = unit.hitPoints / fullHitPoints(unit, battleRules);
+/** A row of counters under a unit, with those that are lost first. */
+function Counters({ kind, lost, total = lost, y }: { kind: 'casualties' | 'organisation'; lost: number; total?: number; y: number }) {
+  const { colours } = useTheme();
+  const { size, step } = COUNTER;
+  return Array.from({ length: total }, (_, index) => {
+    const x = (index - (total - 1) / 2) * step;
+    const isLost = index < lost;
+    const look = { 'data-counter': kind, 'data-lost': isLost || undefined };
+    return kind === 'organisation'
+      ? <circle key={index} {...look} cx={x} cy={y + size / 2} r={size / 2} fill={colours.blue} stroke={colours.ground} strokeWidth={0.08} />
+      : <rect key={index} {...look} x={x - size / 2} y={y} width={size} height={size} fill={isLost ? colours.red : colours.ground} stroke={isLost ? colours.ground : colours.sand} strokeWidth={isLost ? 0.08 : 0.05} />;
+  });
+}
+
+/** What a unit has lost, under it. Untouched infantry has nothing. */
+function Losses({ unit, low }: { unit: Placed; low: number }) {
+  const { colours } = useTheme();
+  const total = fullHitPoints(unit, battleRules);
+  const { organisation } = countersOf(unit, battleRules);
+  const isSquad = isInfantry(unit, battleRules);
+  const lost = total - unit.hitPoints;
+  const first = !isSquad ? BAR.height : lost > 0 ? COUNTER.size : 0;
   return (
     <>
-      <rect data-bar="hitPoints" x={-BAR.width / 2} y={low} width={BAR.width} height={BAR.height} fill={colours.ground} stroke={colours.sand} strokeWidth={0.06} />
-      <rect x={-BAR.width / 2} y={low} width={BAR.width * share} height={BAR.height} fill={colours.sand} />
-      {Array.from({ length: MAX_DISORDER }, (_, index) => (
-        <rect
-          key={index}
-          data-bar="organisation"
-          data-full={index < MAX_DISORDER - unit.disorder || undefined}
-          x={-BAR.width / 2 + index * piece}
-          y={low + BAR.height + BAR.gap}
-          width={piece - 0.09}
-          height={BAR.height}
-          fill={index < MAX_DISORDER - unit.disorder ? colours.blue : colours.ground}
-          stroke={colours.blue}
-          strokeWidth={0.06}
-        />
-      ))}
+      {isSquad && lost > 0 && <Counters kind="casualties" lost={lost} total={total} y={low} />}
+      {!isSquad && (
+        <>
+          <rect data-bar="hitPoints" x={-BAR.width / 2} y={low} width={BAR.width} height={BAR.height} fill={colours.ground} stroke={colours.sand} strokeWidth={0.06} />
+          <rect x={-BAR.width / 2} y={low} width={(BAR.width * unit.hitPoints) / total} height={BAR.height} fill={colours.sand} />
+        </>
+      )}
+      <Counters kind="organisation" lost={organisation} y={low + (first > 0 ? first + COUNTER.gap : 0)} />
+    </>
+  );
+}
+
+function StateMarks({ unit, side, high, low }: { unit: Placed; /** Distance to the marks beside the unit. */ side: { x: number; y: number }; high: number; low: number }) {
+  const { colours, palette } = useTheme();
+  return (
+    <>
+      <Losses unit={unit} low={low} />
       {unit.shaken && <Badge x={-side.x} y={-side.y} text="!" fill={palette.primary.main} ink={colours.ground} />}
       {unit.watching && <circle cx={0} cy={-high - WATCH / 2} r={0.35} fill="none" stroke={colours.sand} strokeWidth={0.15} />}
-      {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 0.9}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
+      {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 1.2}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
     </>
   );
 }

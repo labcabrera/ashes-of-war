@@ -1,0 +1,151 @@
+= Cómo funciona el disparo
+:toc:
+:toclevels: 3
+:lang: es
+
+Resumen para tener a mano durante la partida. Las reglas completas están en link:/rules/shooting[Disparo], link:/rules/shooting/light-fire[Fuego ligero] y link:/rules/shooting/heavyFire[Fuego pesado].
+
+== En un vistazo
+
+. *Elige arma y objetivo*, y comprueba que lo ve.
+. *Impacta:* tira un D6 por disparo y suma los modificadores. Tienes que llegar al _to-hit_ del objetivo.
+. *Resuelve cada impacto* según lo que sea el objetivo:
+** *Infantería y dotaciones:* chequeo de resistencia. Pierden puntos de organización y, a veces, sufren bajas.
+** *Vehículos blindados:* tira la penetración contra el blindaje. Si lo supera, tira el daño.
+. *Aplica el resultado al momento.* La siguiente unidad ya dispara contra el objetivo en su nuevo estado.
+
+== Antes de disparar
+
+Una unidad dispara en la fase de combate. No puede hacerlo si:
+
+* ha hecho una link:/rules/actions[acción] este turno;
+* se ha movido a velocidad _Dash_;
+* ha perdido 6 puntos de organización, o está link:/rules/morale[acobardada].
+
+Cada arma dispara una vez por turno, con uno solo de sus perfiles. Las armas de una unidad pueden tener objetivos distintos.
+
+El terreno que tapa la visión impide el disparo, salvo el elemento en el que está una de las dos unidades. Los cañones remolcados y las armas del casco solo disparan dentro de su arco frontal de 90º.
+
+== Impactar
+
+====
+*D6 + _balistic_ del arma + modificadores*, igual o mayor que el *_to-hit_ del objetivo*
+====
+
+* Un *1* siempre falla.
+* Un *6* se vuelve a tirar y se suma. Si el dado siguiente es un 1, no sirve para llegar al total.
+
+=== To-hit del objetivo
+
+[cols="2,3", options="header"]
+|===
+|Objetivo |To-hit
+|Infantería |8
+|Armas remolcadas |6, 5 o 4, de la más ligera a la más pesada
+|Vehículos |6 hasta 10 toneladas, 5 hasta 35 y 3 los más pesados
+|===
+
+=== Modificadores más habituales
+
+[cols="3,2", options="header"]
+|===
+|Situación |Modificador
+|Distancia |El del perfil del arma
+|Cobertura ligera, pesada o atrincherado |-2, -4 o -6
+|Quien dispara se ha movido: _Tactical_ o _Cruise_ |-2 o -4
+|Quien dispara ha perdido organización: 1-2, 3-4 o 5 puntos |-1, -2 o -3
+|Infantería a descubierto |+2
+|Ráfaga de ametralladora contra infantería a descubierto |+5
+|Infantería que se ha movido en _Dash_ |+4
+|Disparo desde una colina a un objetivo que no está en ella |+1
+|Ha apuntado en su turno anterior |+2
+|===
+
+De los tres que se aplican a la infantería expuesta (+2, +4 y +5), solo cuenta el más alto. Las ráfagas de armas ligeras ignoran hasta 4 puntos de cobertura contra infantería y dotaciones.
+
+=== Probabilidad de cada disparo
+
+Resta los modificadores y el _balistic_ al _to-hit_: es lo que tiene que dar el dado.
+
+[cols="1,1", options="header"]
+|===
+|Hace falta |Impacta
+|2 o menos |83 %
+|3 |67 %
+|4 |50 %
+|5 |33 %
+|6 |17 %
+|7 u 8 |14 %
+|9 |11 %
+|10 |8 %
+|11 |6 %
+|12 |3 %
+|===
+
+== Impactos en infantería y dotaciones
+
+Por cada impacto, el objetivo tira un *D6 más la supresión del arma* contra su resistencia. Un proyectil de alto explosivo con área X cuenta como X/2 impactos, redondeando hacia arriba.
+
+[cols="2,2,2", options="header"]
+|===
+|Chequeo |Organización perdida |Baja
+|Superado |0 |No
+|Fallado |1 punto |Solo si ya había perdido 6
+|El dado es un 1 y falla |2 puntos |Sí
+|===
+
+*La cobertura puede evitar la baja*, pero no la organización perdida. Por cada baja se tira un D6: salva con 3+ en cobertura ligera y con 2+ en pesada o atrincherado. Contra alto explosivo hace falta uno más, y a 8" o menos de quien dispara no hay salvación.
+
+Cada baja quita un punto de vida a la infantería, y con la mitad o menos solo dispara la mitad de sus armas individuales. Un arma remolcada queda fuera de combate cuando su dotación llega al límite de bajas de su perfil.
+
+== Impactos en vehículos
+
+=== Penetrar
+
+====
+*D6 - 3 + penetración a esa distancia + margen + ángulo*, mayor que el *blindaje de la cara*
+====
+
+* *Margen:* lo que el impacto ha superado el _to-hit_, hasta un máximo de +3.
+* *Ángulo:* -1 de 15º a 30º, -2 de 30º a 45º y -3 a partir de ahí.
+
+Si no penetra, el vehículo hace un chequeo de resistencia y, si lo falla, pierde un punto de organización.
+
+=== Daño
+
+Tira un *D6 + daño del arma + lo que la penetración ha superado el blindaje*:
+
+[cols="1,2,2", options="header"]
+|===
+|Total |Resultado |Puntos de vida perdidos
+|0-6 |Superficial |1
+|7-10 |Normal |D6
+|>10 |Crítico |D6+6
+|===
+
+El vehículo pierde también un punto de organización.
+
+=== Fuego ligero contra vehículos
+
+No hace nada a un vehículo blindado. A uno sin blindaje le quita un punto de vida por impacto.
+
+== Ejemplos
+
+=== Una MG-34 contra una escuadra a descubierto
+
+La MG-34 dispara a 30" con su máxima cadencia: 18 disparos, _balistic_ -2 y supresión -2. La escuadra tiene un _to-hit_ de 8 y resistencia 3+.
+
+. *Impactar:* 8 + 2 del _balistic_ - 5 por estar a descubierto. Necesita 5+ en cada dado. Consigue 6 impactos.
+. *Chequeos:* con la supresión, la escuadra necesita 5+. Saca 1, 2, 3, 4, 5 y 6: falla cuatro.
+. *Resultado:* pierde 5 puntos de organización (2 por el 1 y 1 por cada uno de los otros tres) y sufre una baja. Sin cobertura no puede evitarla.
+
+Antes de disparar podrá recuperar organización en su fase de mando. Si no recupera nada, disparará con un -3.
+
+=== Un Panzer IV Ausf. G contra un T-34
+
+Dispara de frente a un T-34-76 de 1942 a 40", sin moverse. Su cañón tiene _balistic_ +2, penetración 11 (24/15/-1) y daño +2. El T-34 tiene un _to-hit_ de 5 y blindaje frontal 9.
+
+. *Impactar:* saca un 4, y 4 + 2 = 6. Impacta con un margen de +1.
+. *Penetrar:* saca un 5, y 5 - 3 + 11 - 2 por la distancia + 1 de margen = 12. Supera el blindaje por 3.
+. *Daño:* saca un 3, y 3 + 2 + 3 = 8. Es un daño normal.
+. *Resultado:* tira un D6 y saca un 4. El T-34 se queda con 3 de sus 7 puntos de vida y pierde un punto de organización.

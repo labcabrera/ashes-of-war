@@ -4,7 +4,7 @@
 import type { Point } from '../map/types.ts';
 import { chanceOf, diceFrom, diceRolled, RollNeeded, type Dice } from './dice.ts';
 import { distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
-import { firingProblem, fullHitPoints, isOut, planShot, resolveShot, weaponsOf, type Aim } from './fire.ts';
+import { firingProblem, fullHitPoints, isOut, leastDisorder, planShot, resolveShot, type Aim, weaponsOf } from './fire.ts';
 import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
 import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type Order, type Refusal, type Side } from './types.ts';
 
@@ -71,10 +71,6 @@ function checkMorale(battle: Battle, units: BattleUnit[], rules: BattleRules, di
     if (result === 'fled') remove(battle, unit, 'fled', rules);
   });
 }
-
-/** Infantry cannot be better organised than its losses allow. */
-const leastDisorder = (unit: BattleUnit, rules: BattleRules) =>
-  isInfantry(unit, rules) ? Math.min(MAX_DISORDER, fullHitPoints(unit, rules) - unit.hitPoints) : 0;
 
 /** Rolls the recovery dice of some units at once. */
 function recover(battle: Battle, groups: Array<{ unit: BattleUnit; count: number }>, rules: BattleRules, dice: Dice) {

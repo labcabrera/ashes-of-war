@@ -159,7 +159,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - On a large screen the battle fills the window (`data-fills-window`, read by `AppLayout`). `BattleGame` keeps the state and sends the orders, `BattleTable` draws,
   `UnitPanel` floats over the table with the chosen unit, and `TableTools` opens the units, the log and the keys. Nothing else takes room from the table.
 - The left button drags a unit that can move, or its handle; from anywhere else it moves the table and never deselects.
-- The bar of organisation shows what is left, and has a piece for each point, on the table too: it is not told apart only by its colour.
+- Organisation is always counted by what is **lost**, as in the rulebook: a counter for each point, and none for an untouched unit. `countersOf` (`fire.ts`) divides it in casualties of
+  infantry (red squares, which are never recovered) and the rest (blue circles). Vehicles and guns keep a bar for their hit points.
 - During the deployment each side has its units beside the table, A on the left and B on the right. `PhaseSteps` shows the phases.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
   The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
@@ -168,6 +169,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   A new kind of roll goes in `ROLL_KINDS`, with its texts under `battle.roll`.
 - `src/data/battle.json` has the modifiers, distances and limits. They are a draft of the owner: do not change them without asking.
   The rulebook gives the same values, and `tests/data/battle-rules.test.ts` compares both: change them together.
+  So does the summary of the wiki, `how-shooting-works.adoc`.
 - Infantry without cover is easy to hit, and most of all for the automatic fire of machine guns (`open`). Cover saves casualties (`save`, one roll for each, after every
   check) but not organisation, and automatic fire ignores part of it. `shelterModifiers` and `saveFor` in `fire.ts` have these rules.
 - The log is made of events. A new kind of event, reason or state needs its text in both languages, under `battle`, and its case in

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { presetMaps } from '../../../src/data/maps';
 import { chanceOf, diceFrom, sum } from '../../../src/domain/battle/dice';
 import { groundAt, type Placed } from '../../../src/domain/battle/field';
-import { extrasFor, isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
+import { countersOf, extrasFor, isMachineGun, planShot, shotsOf, type Shot } from '../../../src/domain/battle/fire';
 import { createBattle } from '../../../src/domain/battle/force';
 import { follows } from '../../../src/domain/battle/orders';
 import { battleValuesSchema } from '../../../src/domain/battle/schema';
@@ -500,6 +500,7 @@ it('plays whole battles with random orders inside the limits', () => {
       // Asking the players for the dice, and rolling them at random, changes nothing.
       if (game < 40) expect(rollWith(battle, order, ({ random: values }) => values).battle).toEqual(next);
       if (!isRefusal(next)) battle = next;
+      for (const member of battle.units) if (countersOf(member, rules).casualties > member.disorder) throw new Error(`${member.unitId} has more casualties than organisation lost`);
       if (orders > 5000) throw new Error('The battle does not end');
     }
     battle.log.forEach(({ type }) => seen.add(type));
@@ -508,6 +509,9 @@ it('plays whole battles with random orders inside the limits', () => {
       expect(member.disorder).toBeGreaterThanOrEqual(0);
       expect(member.disorder).toBeLessThanOrEqual(6);
       expect(member.hitPoints).toBeGreaterThanOrEqual(0);
+      // Counted with counters, one for each casualty of infantry and the rest for organisation, it is always the same.
+      const { casualties, organisation } = countersOf(member, rules);
+      expect(casualties + organisation).toBe(member.disorder);
       if (member.status === 'ready') expect(member.at!.x >= 0 && member.at!.x <= 72 && member.at!.y >= 0 && member.at!.y <= 48).toBe(true);
     }
   }

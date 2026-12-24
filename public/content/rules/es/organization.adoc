@@ -5,18 +5,18 @@
 
 La organización refleja el entrenamiento de una unidad y su capacidad para actuar de forma coordinada. Su voluntad de seguir combatiendo es la link:/rules/morale[moral].
 
-A nivel de juego las unidades tendrán dos contadores que determinarán el estado de la unidad:
+En la mesa se cuenta lo que cada unidad ha *perdido*, con contadores a su lado. Una unidad intacta no lleva ninguno.
 
-- *Organización*: Representa la capacidad de la unidad para mantener la cohesión y efectividad en combate.
-- *Bajas*: Representa el número de bajas sufridas o el daño estructural de un vehículo.
+- *Contador azul*: un punto de organización perdido, que se puede recuperar.
+- *Contador rojo*: una baja de una unidad de infantería. Es un punto de vida perdido y también un punto de organización perdido, que no se recupera.
 
-TIP: La recomendación del juego es utilizar dados o tokens de diferentes colores para establecer los valores de cada unidad, por ejemplo un D6 azul para la organización y otro rojo para las bajas.
+Los vehículos y las armas remolcadas solo usan contadores azules. Sus puntos de vida, y las bajas de la dotación de un arma remolcada, se llevan aparte.
+
+TIP: Si prefieres tener menos piezas en la mesa, usa un dado azul que muestre los puntos de organización perdidos y otro rojo para las bajas. Una unidad que no ha perdido nada no lleva dado.
 
 ## Organización
 
-El valor de organización de una unidad representa su capacidad para mantener la *cohesión y efectividad en combate*. Su valor oscilará entre 0 (organización perfecta) y 6 cuando los niveles de organización sean mínimos.
-
-A efectos de juego la organización funciona como un valor de energía que se va recuperando cada turno.
+La organización de una unidad representa su capacidad para mantener la *cohesión y efectividad en combate*. Se mide por los puntos de organización perdidos: de 0, cuando está intacta, a un máximo de 6. En la infantería son la suma de sus contadores azules y rojos.
 
 [cols="1,2", options="header"]
 |===
@@ -30,6 +30,8 @@ A efectos de juego la organización funciona como un valor de energía que se va
 |6 |No puede disparar ni acercarse a un enemigo a la vista
 |===
 
+Se recuerda sin tabla: -1 por cada dos contadores, redondeando hacia arriba; con seis, la unidad no dispara.
+
 El sufrir fuego enemigo o el realizar acciones provocará un chequeo de organización de la unidad.
 
 Hay muchos valores que determinarán el nivel de organización de una unidad, como su experiencia, entrenamiento, liderazgo, cercanía a unidades de mando.
@@ -37,7 +39,7 @@ Hay muchos valores que determinarán el nivel de organización de una unidad, co
 Cada perfil de unidad tendrá dos atributos expresados como X+.
 
 - *Resistencia*: la capacidad de una unidad a recibir daño sin desorganizarse. Cada chequeo fallado cuesta un punto de organización, o 2 si el dado es un 1.
-- *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada punto perdido, y recupera uno por cada dado que llegue a este valor.
+- *Recuperación*: la capacidad de una unidad de recuperar cada turno la organización perdida. En su fase de mando tira un D6 por cada punto perdido, incluidos los de las bajas, y quita un contador azul por cada dado que llegue a este valor.
 
 TIP: Mientras que una unidad bien entrenada de la Wehrmacht en 1941 podría recuperar por ejemplo 3 puntos de organización por turno, una unidad de infantería inexperta podría recuperar solo 1 punto de organización por turno.
 
@@ -45,7 +47,11 @@ Las unidades de oficiales y suboficiales podrán contribuir a la recuperación d
 
 [NOTE]
 ====
-_Ejemplo: una unidad de Panzergrenadiers recibe 2 impactos de fusiles. Si tiene un valor de resistencia de 3+ deberá realizar dos chequeos. Saca un 2 y un 4 de modo que pierde un punto de organización y su contador de organización pasa a 1. Al comienzo de la fase de mando si la unidad tiene un 4+ en su valor de recuperación tira un D6 y por cada 4+ recupera la organización perdida. 
+*Ejemplo*
+
+Una unidad de Panzergrenadiers con resistencia 3+ recibe 2 impactos de fusiles y hace dos chequeos. Saca un 2 y un 4: falla el primero y recibe un contador azul. Tiene un punto de organización perdido, y dispara con un -1.
+
+En su siguiente fase de mando tira un D6. Su recuperación es 4+, de modo que con un 4 o más quita el contador.
 ====
 
 
@@ -61,15 +67,28 @@ Hay varios aspectos que afectan negativamente a la organización de la unidad ta
 - Ser objetivo de fuego de supresión o artillería
 - Rotura de la cadena de mando
 
-Durante la fase de mantenimiento cada unidad recuperará una cantidad de puntos de organización dependiendo del valor indicado en su perfil así como de otros factores externos.
-
 // La organización se podrá ir recuperando en las fases de mantenimiento en función de las capacidades de los oficiales y suboficiales de la unidad, experiencia y otros valores establecidos del perfil de la unidad.
 
 ## Bajas (Casualties)
 
 A diferencia de la organización, las bajas de una unidad representan el número de bajas no recuperables sufridas por una unidad de infantería ya sean muertos, heridos o simplemente en un estado de shock emocional incapacitante.
 
-Una unidad de infantería no puede recuperar los puntos de organización que corresponden a sus bajas. Por ejemplo, si ha perdido 3 puntos de vida, tendrá siempre al menos 3 puntos de organización perdidos.
+Cada baja de una unidad de infantería es un contador rojo, que cuenta como un punto de organización perdido y no se puede quitar:
+
+- Si el chequeo cuesta dos puntos y una baja, la unidad recibe un contador azul y uno rojo.
+- Si no caben todos sin pasar de seis, se pone primero el rojo.
+- Si ya tiene seis contadores, se cambia uno azul por el rojo.
+
+La unidad es destruida cuando sus contadores rojos llegan a sus puntos de vida.
+
+[NOTE]
+====
+*Ejemplo*
+
+Una escuadra intacta de 6 puntos de vida falla cuatro chequeos, uno de ellos con un 1, y no tiene cobertura. El 1 pone un contador azul y uno rojo, y los otros tres un azul cada uno: tiene 5 puntos de organización perdidos y dispara con un -3.
+
+En su fase de mando tira 5 dados. Aunque todos tengan éxito solo quita los 4 azules: el rojo se queda, con su -1.
+====
 
 ## Pericia (Proficiency)
 
@@ -106,8 +125,6 @@ Para mantener una coherencia histórica en la construcción de listas y evitar l
 ## Consideraciones de diseño
 
 * Considerar la organización a nivel de escuadra o sección.
-* Representar la organización de la unidad de 1-6 con un dado azul al lado de cada unidad.
 * Tablas de bonus de organización a diferentes tipos de acciones.
-* Definir modo de recuperación de organización en función de la experiencia y otros factores (por ejemplo +D2, +D3+1, +D6).
 
 WARNING: Borrador en desarrollo.

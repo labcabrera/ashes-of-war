@@ -2,6 +2,14 @@
   "_version": 1,
   "articles": [
     {
+      "id": "how-shooting-works",
+      "titleKey": "wiki.article.howShootingWorks",
+      "files": {
+        "es": "/content/wiki/es/how-shooting-works.adoc"
+      },
+      "imageUrl": "/images/units/german/german-mg42-team.jpg"
+    },
+    {
       "id": "german-companies",
       "titleKey": "wiki.article.germanCompanies",
       "files": {

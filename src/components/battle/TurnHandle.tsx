@@ -5,7 +5,8 @@ import { useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import type { Point } from '../../domain/map/types';
 
-const DISTANCE = 3.8;
+/** Beyond the counters of a unit that looks down, also with its photograph. */
+const DISTANCE = 4.4;
 const RADIUS = 0.75;
 
 interface Props {
