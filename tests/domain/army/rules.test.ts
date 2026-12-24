@@ -85,6 +85,24 @@ describe('companies', () => {
     expect(armyProblems(result, catalogue)).toEqual([]);
   });
 
+  it('accept a whole American rifle company', () => {
+    const type = companiesById.get('united-states-rifle-company')!;
+    const value = addCompany(army('united-states', 1000, 'companies'), type);
+    const companyId = value.nodes[1]!.id;
+    const support = {
+      'company-hq': ['company-headquarters', 1], 'machine-gun-support': ['light-mg-team', 2], 'mortar-support': ['light-mortar-team', 3], 'anti-tank-team': ['bazooka-team', 2],
+      'anti-tank-support': ['57mm-m1', 1], 'artillery-support': ['105mm-m101', 1],
+    } as const;
+    let result = addGroup(value, companyId, 'rifle-platoons', catalogue);
+    const fill = (parentId: string, slotId: string, unit: string, count: number) => {
+      for (let index = 0; index < count; index += 1) result = fillSlot(result, { parentId, slotId }, `united-states-${unit}`, catalogue);
+    };
+    for (const [slotId, [unit, count]] of Object.entries(support)) fill(companyId, slotId, unit, count);
+    for (const { id } of result.nodes.filter(({ slotId }) => slotId === 'rifle-platoons')) fill(id, 'rifle-squads', 'rifle-squad', 3);
+    expect(result.nodes.filter(({ kind }) => kind === 'unit')).toHaveLength(19);
+    expect(armyProblems(result, catalogue)).toEqual([]);
+  });
+
   it('get optional groups up to the maximum, with their mandatory slots empty', () => {
     const { value, companyId, sections } = withCompany();
     const third = addGroup(value, companyId, 'rifle-sections', catalogue);

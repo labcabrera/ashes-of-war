@@ -124,6 +124,16 @@ soviet-union-tank-company self-propelled-support soviet-union-su-122
 soviet-union-tank-company self-propelled-support soviet-union-su-152
 soviet-union-tank-company self-propelled-support soviet-union-su-76
 soviet-union-tank-company self-propelled-support soviet-union-su-85
+united-states-rifle-company anti-tank-support united-states-57mm-m1
+united-states-rifle-company anti-tank-support united-states-m10
+united-states-rifle-company anti-tank-support united-states-m18-hellcat
+united-states-rifle-company anti-tank-support united-states-m36
+united-states-rifle-company anti-tank-team united-states-bazooka-team
+united-states-rifle-company artillery-support united-states-105mm-m101
+united-states-rifle-company company-hq united-states-company-headquarters
+united-states-rifle-company machine-gun-support united-states-light-mg-team
+united-states-rifle-company mortar-support united-states-light-mortar-team
+united-states-rifle-company rifle-squads united-states-rifle-squad
 united-states-tank-company command-tank united-states-m3-stuart
 united-states-tank-company command-tank united-states-m4-sherman
 united-states-tank-company command-tank united-states-m4a1-sherman

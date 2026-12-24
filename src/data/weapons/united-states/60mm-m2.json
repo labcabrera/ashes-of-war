@@ -1,0 +1,41 @@
+{
+  "id": "united-states-60mm-m2",
+  "name": "60 mm M2 Mortar",
+  "type": "artillery",
+  "faction": "united-states",
+  "from": 1940,
+  "to": 1945,
+  "reviewedAt": "2026-12-24",
+  "historical": {
+    "caliberMM": 60,
+    "barrelLength": "726 mm",
+    "mounting": [
+      "infantry"
+    ],
+    "muzzleVelocityMps": {
+      "he": 158
+    },
+    "typicalAmmunition": [
+      "HE"
+    ],
+    "sourceUrl": "https://en.wikipedia.org/wiki/M2_mortar",
+    "notes": "Light mortar of the American rifle companies, with three in each weapons platoon."
+  },
+  "game": {
+    "profiles": [
+      {
+        "id": "he",
+        "name": "HE",
+        "shots": 2,
+        "ballistic": 2,
+        "rangeModifier": "30/15/-2",
+        "armourPenetration": 2,
+        "suppressionModifier": -2,
+        "characteristics": [
+          "area-6",
+          "indirect"
+        ]
+      }
+    ]
+  }
+}

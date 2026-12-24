@@ -1216,6 +1216,19 @@
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro"
         }
+      },
+      "united-states-rifle-company": {
+        "description": "Compañía de fusileros estadounidense con un mando, dos o tres secciones de fusileros y armas de apoyo.",
+        "slots": {
+          "company-hq": "Mando de compañía",
+          "rifle-platoons": "Sección de fusileros",
+          "rifle-squads": "Escuadra de fusileros",
+          "machine-gun-support": "Ametralladora ligera",
+          "mortar-support": "Mortero",
+          "anti-tank-team": "Equipo bazooka",
+          "anti-tank-support": "Cañón anticarro o cazacarros",
+          "artillery-support": "Artillería"
+        }
       }
     },
     "draft": "Borrador",

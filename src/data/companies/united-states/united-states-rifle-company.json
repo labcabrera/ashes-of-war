@@ -1,0 +1,87 @@
+{
+  "id": "united-states-rifle-company",
+  "name": "Rifle Company",
+  "faction": "united-states",
+  "classification": "infantry",
+  "draft": true,
+  "rules": [
+    {
+      "id": "company-hq",
+      "min": 1,
+      "max": 1,
+      "accepts": {
+        "roles": [
+          "command"
+        ]
+      }
+    },
+    {
+      "id": "rifle-platoons",
+      "min": 2,
+      "max": 3,
+      "children": [
+        {
+          "id": "rifle-squads",
+          "min": 2,
+          "max": 3,
+          "accepts": {
+            "roles": [
+              "rifle"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "machine-gun-support",
+      "min": 0,
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "machine-gun"
+        ]
+      }
+    },
+    {
+      "id": "mortar-support",
+      "min": 0,
+      "max": 3,
+      "accepts": {
+        "roles": [
+          "mortar"
+        ]
+      }
+    },
+    {
+      "id": "anti-tank-team",
+      "min": 0,
+      "max": 2,
+      "accepts": {
+        "roles": [
+          "anti-tank"
+        ]
+      }
+    },
+    {
+      "id": "anti-tank-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "types": [
+          "towed-anti-tank",
+          "tank-destroyer"
+        ]
+      }
+    },
+    {
+      "id": "artillery-support",
+      "min": 0,
+      "max": 1,
+      "accepts": {
+        "types": [
+          "towed-artillery"
+        ]
+      }
+    }
+  ]
+}

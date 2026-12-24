@@ -1216,6 +1216,19 @@
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank"
         }
+      },
+      "united-states-rifle-company": {
+        "description": "American rifle company with a headquarters, two or three rifle platoons and support weapons.",
+        "slots": {
+          "company-hq": "Company headquarters",
+          "rifle-platoons": "Rifle platoon",
+          "rifle-squads": "Rifle squad",
+          "machine-gun-support": "Light machine gun",
+          "mortar-support": "Mortar",
+          "anti-tank-team": "Bazooka team",
+          "anti-tank-support": "Anti-tank gun or tank destroyer",
+          "artillery-support": "Artillery"
+        }
       }
     },
     "draft": "Draft",

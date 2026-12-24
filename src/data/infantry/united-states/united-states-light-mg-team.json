@@ -1,0 +1,59 @@
+{
+  "id": "united-states-light-mg-team",
+  "name": "M1919 Light MG Team",
+  "shortName": "M1919",
+  "type": "infantry",
+  "roles": [
+    "machine-gun"
+  ],
+  "faction": "united-states",
+  "from": 1942,
+  "to": 1945,
+  "reviewedAt": "2026-12-24",
+  "historical": {
+    "members": 5,
+    "sourceUrl": "https://www.battleorder.org/post/usa-rifleco-1944",
+    "sourceNotes": "Light machine gun squad of the weapons platoon: a leader, a gunner, an assistant and two ammunition bearers. They had pistols, carbines and a rifle: the game gives them the M1 rifle."
+  },
+  "game": {
+    "cost": 12,
+    "movement": {
+      "tactical": {
+        "road": 8,
+        "crossCountry": 6,
+        "rough": 3
+      },
+      "cruise": {
+        "road": 16,
+        "crossCountry": 12,
+        "rough": 6
+      },
+      "dash": {
+        "road": 25,
+        "crossCountry": 19,
+        "rough": 9
+      }
+    },
+    "resourceCosts": {
+      "logistics": 5
+    },
+    "weapons": [
+      {
+        "id": "united-states-browning-m1919",
+        "count": 1,
+        "type": "normal"
+      },
+      {
+        "id": "united-states-m1-garand",
+        "count": 4,
+        "type": "normal"
+      }
+    ],
+    "resilience": 3,
+    "recover": 4,
+    "morale": 4,
+    "members": 5,
+    "hitPoints": 3,
+    "baseCount": 1
+  }
+}
