@@ -69,8 +69,17 @@ export function diceFrom(state: number): Dice {
 
 /** Thrown to stop an order when it needs a group that nobody has rolled yet. */
 export class RollNeeded {
-  constructor(readonly request: RollRequest, /** What the dice give by themselves. */ readonly random: number[],
-    /** State of the dice after them. */ readonly state: number) {}
+  readonly request: RollRequest;
+  /** What the dice give by themselves. */
+  readonly random: number[];
+  /** State of the dice after them. */
+  readonly state: number;
+
+  constructor(request: RollRequest, random: number[], state: number) {
+    this.request = request;
+    this.random = random;
+    this.state = state;
+  }
 }
 
 /**

@@ -150,6 +150,9 @@ export interface Battle {
   savedAt: string;
 }
 
+/** What can be seen of a battle: everything, except the dice to come. Whatever only answers questions about a battle asks for this. */
+export type BattleView = Omit<Battle, 'dice'>;
+
 export type Order =
   | { type: 'place'; unit: string; at: Point; angle: number }
   /** Finds a place for one unit, or for the rest of both sides. */

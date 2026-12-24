@@ -6,7 +6,7 @@ import { chanceOf, diceFrom, diceRolled, RollNeeded, type Dice } from './dice.ts
 import { commandOf, distanceBetween, isGun, isInfantry, isPlaced, placeProblem, planMove, profileOf, type Placed } from './field.ts';
 import { firingProblem, fullHitPoints, isOut, leastDisorder, planShot, resolveShot, type Aim, weaponsOf } from './fire.ts';
 import { facingEnemy, freeSpot, isWaiting, nextToPlace } from './force.ts';
-import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type Order, type Refusal, type Side } from './types.ts';
+import { isRefusal, MAX_DISORDER, type Battle, type BattleResult, type BattleRules, type BattleUnit, type BattleView, type Order, type Refusal, type Side } from './types.ts';
 
 const refuse = (reason: Refusal['reason']): Refusal => ({ reason });
 export const enemyOf = (side: Side): Side => (side === 0 ? 1 : 0);
@@ -18,7 +18,7 @@ const draftOf = (battle: Battle): Battle => ({ ...battle, units: battle.units.ma
 const unitIn = (battle: Battle, id: string) => battle.units.find((unit) => unit.id === id);
 
 /** Costs destroyed by each side, and who wins with them. */
-export function resultOf(battle: Battle, rules: BattleRules, conceded?: Side): BattleResult {
+export function resultOf(battle: BattleView, rules: BattleRules, conceded?: Side): BattleResult {
   const lostBy = (side: Side) => battle.units
     .filter((unit) => unit.side === side && (unit.status === 'destroyed' || unit.status === 'fled'))
     .reduce((total, unit) => total + profileOf(unit, rules).cost, 0);

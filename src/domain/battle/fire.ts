@@ -8,7 +8,7 @@ import { chanceOf, sum, worthOf, type DieRequest, type Dice, type RollKind, type
 import {
   bearing, coverOf, distanceBetween, impactOn, isGun, isInfantry, isPlaced, isRaised, profileOf, sightBlocker, turnBetween, type Placed,
 } from './field.ts';
-import { EXTRAS, MAX_DISORDER, type Battle, type BattleEvent, type BattleRules, type BattleUnit, type BattleValues, type Cover, type Extra, type Modifier, type Refusal } from './types.ts';
+import { EXTRAS, MAX_DISORDER, type BattleEvent, type BattleRules, type BattleUnit, type BattleView, type BattleValues, type Cover, type Extra, type Modifier, type Refusal } from './types.ts';
 
 const numberIn = (profile: WeaponProfile, prefix: string): number | undefined => {
   const found = profile.characteristics?.find((name) => name.startsWith(prefix));
@@ -18,6 +18,8 @@ const numberIn = (profile: WeaponProfile, prefix: string): number | undefined =>
 /** Shots of each weapon in the battle. */
 const ammunitionOf = (profile: WeaponProfile): number =>
   numberIn(profile, 'limited-ammunition-') ?? (profile.characteristics?.includes('one-shot') ? 1 : Infinity);
+
+export const isScarce = (profile: WeaponProfile): boolean => ammunitionOf(profile) !== Infinity;
 
 /** Range modifier such as "24/6/-1": free distance, step and modifier of each step. */
 function distanceModifier({ rangeModifier }: WeaponProfile, distance: number): number {
@@ -34,6 +36,13 @@ const isExplosive = ({ penetration, suppressionModifier }: WeaponProfile) => pen
 
 /** Bursts of light weapons, which pin down even what they do not see. */
 const isAutomatic = ({ penetration, suppressionModifier }: WeaponProfile) => penetration === undefined && (suppressionModifier ?? 0) < 0;
+
+/** Checks that each hit causes to infantry and crews. */
+export const checksOf = (profile: WeaponProfile): number =>
+  (isExplosive(profile) ? Math.max(1, Math.ceil((numberIn(profile, 'area-') ?? 0) / 2)) : 1);
+
+/** What the first die needs for sustained fire to add another shot. */
+export const sustainedBy = (profile: WeaponProfile): number | undefined => numberIn(profile, 'sustained-fire-');
 
 /** Infantry and crews of guns: they are worn down with checks, and cover can save them. */
 export const isPeople = (unit: BattleUnit, rules: BattleRules) => isInfantry(unit, rules) || isGun(unit, rules);
@@ -76,7 +85,7 @@ function isFixed(unit: BattleUnit, rules: BattleRules, { type }: UnitWeapon): bo
 }
 
 /** Why a unit cannot shoot at all in this phase. */
-export function firingProblem(battle: Battle, unit: BattleUnit, isWatch = false): Refusal | undefined {
+export function firingProblem(battle: BattleView, unit: BattleUnit, isWatch = false): Refusal | undefined {
   if (!isPlaced(unit)) return { reason: 'unit' };
   if (unit.shaken) return { reason: 'shaken' };
   if (unit.disorder >= MAX_DISORDER) return { reason: 'disordered' };
@@ -137,7 +146,7 @@ function shelterModifiers(rules: BattleRules, target: Placed, cover: Cover, weap
 }
 
 /** What a target in cover needs to avoid a casualty, if it can. */
-export function saveFor(battle: Battle, rules: BattleRules, target: Placed, from: Point, profile: WeaponProfile, at: Point = target.at, cover: Cover = coverOf(battle, rules, target, from, at)): Pick<DieRequest, 'need' | 'goal' | 'parts'> & { need: number } | undefined {
+export function saveFor(battle: BattleView, rules: BattleRules, target: Placed, from: Point, profile: WeaponProfile, at: Point = target.at, cover: Cover = coverOf(battle, rules, target, from, at)): Pick<DieRequest, 'need' | 'goal' | 'parts'> & { need: number } | undefined {
   const { save } = rules.values;
   if (cover === 'none' || !isPeople(target, rules) || distanceBetween(from, at) <= save.closeRange) return undefined;
   const explosive = isExplosive(profile) ? save.explosive : 0;
@@ -153,7 +162,7 @@ export interface CoverChoice {
 }
 
 /** What each cover would give to a target against a way of shooting. */
-export const coverChoices = (battle: Battle, rules: BattleRules, target: Placed, from: Point, weapon: Weapon, profile: WeaponProfile, at: Point = target.at): CoverChoice[] =>
+export const coverChoices = (battle: BattleView, rules: BattleRules, target: Placed, from: Point, weapon: Weapon, profile: WeaponProfile, at: Point = target.at): CoverChoice[] =>
   COVERS.map((cover) => ({
     cover,
     // Who has dashed is exposed in any cover.
@@ -162,7 +171,7 @@ export const coverChoices = (battle: Battle, rules: BattleRules, target: Placed,
   }));
 
 /** What a shot would be like, or why it is not possible. */
-export function planShot(battle: Battle, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [], cover = coverOf(battle, rules, target, unit.at, at) }: Aim): Shot | Refusal {
+export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, { weapon: index, profile: profileId, target, at = target.at, isWatch, extras = [], cover = coverOf(battle, rules, target, unit.at, at) }: Aim): Shot | Refusal {
   const { values } = rules;
   const problem = firingProblem(battle, unit, isWatch);
   if (problem) return problem;
@@ -208,7 +217,7 @@ export interface FireMode {
 }
 
 /** Every way of shooting of a weapon at a target. */
-export const fireModes = (battle: Battle, rules: BattleRules, unit: Placed, aim: Omit<Aim, 'profile'>): FireMode[] =>
+export const fireModes = (battle: BattleView, rules: BattleRules, unit: Placed, aim: Omit<Aim, 'profile'>): FireMode[] =>
   groundProfiles(rules.weapons.get(weaponsOf(unit, rules)[aim.weapon]?.id ?? ''))
     .map((profile) => ({ profile, shot: planShot(battle, rules, unit, { ...aim, profile: profile.id }) }));
 
@@ -223,12 +232,12 @@ const partsOf = (values: Partial<Record<RollPart['key'], number>>): RollPart[] =
   (Object.entries(values) as Array<[RollPart['key'], number]>).flatMap(([key, value]) => (value === 0 ? [] : [{ key, value }]));
 
 /** What a hit does: checks of the target, points lost at once, or an impact against the armour. */
-function effectOf(target: BattleUnit, profile: WeaponProfile, rules: BattleRules): 'checks' | 'light' | 'armour' {
+export function effectOf(target: BattleUnit, profile: WeaponProfile, rules: BattleRules): 'checks' | 'light' | 'armour' {
   if (isInfantry(target, rules) || (isGun(target, rules) && (!profile.penetration || isExplosive(profile)))) return 'checks';
   return profile.penetration ? 'armour' : 'light';
 }
 
-const hasArmour = (unit: BattleUnit, rules: BattleRules) => Object.values(profileOf(unit, rules).armor ?? {}).some((side) => side.value > 0);
+export const hasArmour = (unit: BattleUnit, rules: BattleRules) => Object.values(profileOf(unit, rules).armor ?? {}).some((side) => side.value > 0);
 
 const EFFECT_ROLLS = { checks: ['suppression', 'save'], light: [], armour: ['penetration', 'resilience', 'damage', 'lost'] } as const satisfies Record<string, readonly RollKind[]>;
 
@@ -353,13 +362,13 @@ function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponPro
 }
 
 /** Makes a shot already checked with `planShot`. Changes both units, which must be copies. */
-export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, aim: Aim, shot: Shot, dice: Dice): BattleEvent[] {
+export function resolveShot(battle: BattleView, rules: BattleRules, unit: Placed, aim: Aim, shot: Shot, dice: Dice): BattleEvent[] {
   const { target, weapon: index, at = target.at } = aim;
   const carried = weaponsOf(unit, rules)[index]!;
   const weapon = rules.weapons.get(carried.id)!;
   const profile = weapon.profiles.find(({ id }) => id === aim.profile)!;
 
-  const again = numberIn(profile, 'sustained-fire-');
+  const again = sustainedBy(profile);
   const die = { unit: unit.id, isOpen: true, goal: profileOf(target, rules).toHit };
   const rolls = dice.ask({ kind: 'shot', dice: Array.from({ length: shot.shots }, () => ({ ...die, need: shot.need, failsOnOne: true, parts: shot.modifiers })) }).map((roll) => [roll]);
   // The shot that sustained fire adds is rolled with the sixes.
@@ -400,7 +409,7 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
 
   const effect = effectOf(target, profile, rules);
   if (effect === 'checks') {
-    const perHit = isExplosive(profile) ? Math.max(1, Math.ceil((numberIn(profile, 'area-') ?? 0) / 2)) : 1;
+    const perHit = checksOf(profile);
     events.push(suppress(target, totals.length * perHit, profile.suppressionModifier ?? 0, saveFor(battle, rules, target, unit.at, profile, at, aim.cover), rules, dice));
   } else if (effect === 'light') {
     const lost = Math.min(target.hitPoints, totals.length);
@@ -414,7 +423,7 @@ export function resolveShot(battle: Battle, rules: BattleRules, unit: Placed, ai
   return events;
 }
 
-export const canShootSomething = (battle: Battle, rules: BattleRules, unit: BattleUnit): boolean =>
+export const canShootSomething = (battle: BattleView, rules: BattleRules, unit: BattleUnit): boolean =>
   isPlaced(unit) && !firingProblem(battle, unit)
     && battle.units.some((target) => target.side !== unit.side && isPlaced(target)
       && weaponsOf(unit, rules).some(({ id }, weapon) => rules.weapons.get(id)?.profiles.some((profile) =>

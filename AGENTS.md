@@ -24,6 +24,7 @@ pnpm exec vitest run tests/hooks/armies.migration.test.ts   # one file
 pnpm run test:e2e     # browser tests of the production bundle (make install-browsers first)
 pnpm run build        # type check (tsc -b) and production bundle
 pnpm run report:balance HEAD   # list game values that differ from a git revision
+pnpm run report:opponent normal easy 64   # battles between two levels of the computer
 ```
 
 `make help` lists the Makefile targets. The usual ones are `make build`, `make lint`, `make test`, `make check` (the three of
@@ -163,6 +164,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Organisation is always counted by what is **lost**, as in the rulebook: a counter for each point, and none for an untouched unit. `countersOf` (`fire.ts`) divides it in casualties of
   infantry (red squares, which are never recovered) and the rest (blue circles). Vehicles and guns keep a bar for their hit points.
 - During the deployment each side has its units beside the table, A on the left and B on the right. `PhaseSteps` shows the phases.
+- `opponent` decides for the computer: `decide` takes what is seen of a battle and gives one order. What only asks about a battle takes a `BattleView`, which has no dice: never give them to it.
+  `average.ts` follows the steps of `resolveShot` without rolling, and a test compares both: change them together. Its decisions depend only on the battle; what a `Mind` remembers only saves time.
+  `src/data/opponent.json` has the weights of each level, a draft of the owner. After changing them or the rules of fire, check them with `report:opponent`. It is not on the screen yet.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
   The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
   Each die says what is added to it (`parts`), which must give its `need` or its `bonus`: the dialog only shows it.

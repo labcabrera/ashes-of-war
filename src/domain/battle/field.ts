@@ -5,7 +5,7 @@ import { contains, crosses, effectsOf, rotate, terrainAt, toLocal } from '../map
 import { COVERS, type AreaElement, type MapElement, type Point, type TerrainEffects, type TerrainKind } from '../map/types.ts';
 import { commandRange } from '../keywords.ts';
 import type { Facing, Pace } from '../types.ts';
-import { MAX_DISORDER, type Battle, type BattleRules, type BattleUnit, type ReasonKey, type Refusal } from './types.ts';
+import { MAX_DISORDER, type BattleRules, type BattleUnit, type BattleView, type ReasonKey, type Refusal } from './types.ts';
 
 /** A unit on the table. */
 export type Placed = BattleUnit & { at: Point };
@@ -18,7 +18,7 @@ export const isInfantry = (unit: BattleUnit, rules: BattleRules) => profileOf(un
 export const isVehicle = (unit: BattleUnit, rules: BattleRules) => !isInfantry(unit, rules) && !isGun(unit, rules);
 
 /** The nearest unit that has another one in command, which can only be infantry or a gun. */
-export function commandOf(battle: Pick<Battle, 'units'>, unit: BattleUnit, rules: BattleRules): Placed | undefined {
+export function commandOf(battle: Pick<BattleView, 'units'>, unit: BattleUnit, rules: BattleRules): Placed | undefined {
   if (!isPlaced(unit) || isVehicle(unit, rules)) return undefined;
   const distance = (other: Placed) => distanceBetween(other.at, unit.at);
   return battle.units
@@ -37,7 +37,7 @@ export const bearing = (from: Point, to: Point) => ((Math.atan2(to.y - from.y, t
 export const turnBetween = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
 
 /** Terrain of the map plus the vehicles destroyed on it. */
-export function elementsOf(battle: Battle, rules: BattleRules): MapElement[] {
+export function elementsOf(battle: BattleView, rules: BattleRules): MapElement[] {
   const wrecks = battle.units
     .filter((unit) => unit.status === 'destroyed' && unit.at && isVehicle(unit, rules))
     .map((unit): AreaElement => ({
@@ -46,7 +46,7 @@ export function elementsOf(battle: Battle, rules: BattleRules): MapElement[] {
   return [...battle.map.elements, ...wrecks];
 }
 
-export const groundAt = (battle: Battle, rules: BattleRules, point: Point): TerrainEffects =>
+export const groundAt = (battle: BattleView, rules: BattleRules, point: Point): TerrainEffects =>
   terrainAt({ elements: elementsOf(battle, rules) }, point, rules.terrain);
 
 /** Corners of a unit at a place. */
@@ -72,17 +72,17 @@ function rectanglesOverlap(a: Point[], b: Point[]): boolean {
 const facingOf = (unit: BattleUnit, angle: number, rules: BattleRules) => (isInfantry(unit, rules) ? 0 : angle);
 
 /** Units that occupy the place where another one would be. */
-export function unitsUnder(battle: Battle, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): BattleUnit[] {
+export function unitsUnder(battle: BattleView, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): BattleUnit[] {
   const shape = corners(unit, at, facingOf(unit, angle, rules), rules);
   return battle.units.filter((other) =>
     other.id !== unit.id && isPlaced(other) && distanceBetween(other.at, at) < 3
       && rectanglesOverlap(shape, corners(other, other.at, facingOf(other, other.angle, rules), rules)));
 }
 
-const isOnTable = ({ map }: Battle, { x, y }: Point) => x >= 0 && y >= 0 && x <= map.width && y <= map.height;
+const isOnTable = ({ map }: BattleView, { x, y }: Point) => x >= 0 && y >= 0 && x <= map.width && y <= map.height;
 
 /** Why a unit cannot be left at a place of its zone. */
-export function placeProblem(battle: Battle, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): ReasonKey | undefined {
+export function placeProblem(battle: BattleView, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): ReasonKey | undefined {
   const zone = battle.map.zones[unit.side];
   if (at.x < zone.x || at.y < zone.y || at.x > zone.x + zone.width || at.y > zone.y + zone.height) return 'zone';
   if (groundAt(battle, rules, at).movement === 'impassable') return 'impassable';
@@ -103,7 +103,7 @@ export interface Walk {
 const STEP = 0.25;
 
 /** Follows a path until its end, or as far as the unit can go. */
-export function walk(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace, path: Point[]): Walk {
+export function walk(battle: BattleView, rules: BattleRules, unit: Placed, pace: Pace, path: Point[]): Walk {
   const speeds = profileOf(unit, rules).movement[pace];
   const elements = elementsOf(battle, rules);
   const steps = [unit.at];
@@ -144,13 +144,13 @@ export function walk(battle: Battle, rules: BattleRules, unit: Placed, pace: Pac
 }
 
 /** What cuts the line between two units, leaving out the terrain where one of them is. */
-export function sightBlocker(battle: Battle, rules: BattleRules, from: Point, to: Point): TerrainKind | undefined {
+export function sightBlocker(battle: BattleView, rules: BattleRules, from: Point, to: Point): TerrainKind | undefined {
   return elementsOf(battle, rules).find((element) =>
     effectsOf(element, rules.terrain).blocksSight && !contains(element, from) && !contains(element, to) && crosses(element, from, to))?.kind;
 }
 
 /** Cover of a unit against a shot: that of its place, of what the line crosses beside it, and of digging in. */
-export function coverOf(battle: Battle, rules: BattleRules, target: Placed, from: Point, at: Point = target.at): (typeof COVERS)[number] {
+export function coverOf(battle: BattleView, rules: BattleRules, target: Placed, from: Point, at: Point = target.at): (typeof COVERS)[number] {
   const distance = distanceBetween(from, at);
   const share = Math.min(1, rules.values.coverDistance / Math.max(distance, 1e-6));
   const near = { x: at.x + (from.x - at.x) * share, y: at.y + (from.y - at.y) * share };
@@ -161,7 +161,7 @@ export function coverOf(battle: Battle, rules: BattleRules, target: Placed, from
   return COVERS[dug]!;
 }
 
-export const isRaised = (battle: Battle, point: Point) =>
+export const isRaised = (battle: BattleView, point: Point) =>
   battle.map.elements.some((element) => element.kind === 'hill' && contains(element, point));
 
 /** Side of a unit that a shot reaches, given by its diagonals, and the angle with that side: 0 is a straight impact. */
@@ -174,7 +174,7 @@ export function impactOn(target: Placed, from: Point, rules: BattleRules, at: Po
 }
 
 /** Where a unit may end: without the will or the order to attack, it cannot come closer to the enemies it sees. */
-export function closerCheck(battle: Battle, rules: BattleRules, unit: Placed): (to: Point) => boolean {
+export function closerCheck(battle: BattleView, rules: BattleRules, unit: Placed): (to: Point) => boolean {
   if (!unit.shaken && unit.disorder < MAX_DISORDER) return () => true;
   const seen = battle.units.filter(isPlaced).filter((enemy) => enemy.side !== unit.side && !sightBlocker(battle, rules, unit.at, enemy.at));
   return (to) => seen.every((enemy) => distanceBetween(to, enemy.at) >= distanceBetween(unit.at, enemy.at) - 0.01);
@@ -187,7 +187,7 @@ export function paceProblem(rules: BattleRules, unit: BattleUnit, pace: Pace): R
 }
 
 /** Where a movement would end, or why it is not allowed. */
-export function planMove(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace, path: Point[], angle?: number): Walk | Refusal {
+export function planMove(battle: BattleView, rules: BattleRules, unit: Placed, pace: Pace, path: Point[], angle?: number): Walk | Refusal {
   const problem = paceProblem(rules, unit, pace);
   if (problem) return { reason: problem };
   const result = walk(battle, rules, unit, pace, path);

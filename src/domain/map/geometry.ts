@@ -27,13 +27,18 @@ export function rotate({ x, y }: Point, degrees: number): Point {
 /** A point of the table as seen from an area: from its centre and without its angle. */
 export const toLocal = (area: AreaElement, { x, y }: Point): Point => rotate({ x: x - area.x, y: y - area.y }, -area.angle);
 
-function distanceToSegment(point: Point, from: Point, to: Point): number {
+function squaredDistanceToSegment(point: Point, from: Point, to: Point): number {
   const [dx, dy] = [to.x - from.x, to.y - from.y];
   const squared = dx * dx + dy * dy;
   const along = squared === 0 ? 0 : ((point.x - from.x) * dx + (point.y - from.y) * dy) / squared;
   const nearest = Math.min(1, Math.max(0, along));
-  return Math.hypot(point.x - from.x - nearest * dx, point.y - from.y - nearest * dy);
+  return (point.x - from.x - nearest * dx) ** 2 + (point.y - from.y - nearest * dy) ** 2;
 }
+
+const distanceToSegment = (point: Point, from: Point, to: Point): number => Math.sqrt(squaredDistanceToSegment(point, from, to));
+
+/** Out of the circle around an area, there is no need to look closer. This is asked very often. */
+const isFar = ({ width, height }: AreaElement, squaredDistance: number): boolean => 4 * squaredDistance > (width * width + height * height) * 1.0001;
 
 export function contains(element: MapElement, point: Point): boolean {
   if (isLine(element)) {
@@ -42,6 +47,7 @@ export function contains(element: MapElement, point: Point): boolean {
       return from !== undefined && distanceToSegment(point, from, to) <= element.width / 2;
     });
   }
+  if (isFar(element, (point.x - element.x) ** 2 + (point.y - element.y) ** 2)) return false;
   const { x, y } = toLocal(element, point);
   const [across, down] = [(2 * x) / element.width, (2 * y) / element.height];
   return ELLIPSES.includes(element.kind) ? across * across + down * down <= 1 : Math.abs(across) <= 1 && Math.abs(down) <= 1;
@@ -89,6 +95,7 @@ export function crosses(element: MapElement, from: Point, to: Point): boolean {
       return gap <= element.width / 2 || segmentsCross(from, to, start, end);
     });
   }
+  if (isFar(element, squaredDistanceToSegment(element, from, to))) return false;
   // The element becomes a circle or a square of radius 1 around the origin.
   const scaled = (point: Point) => {
     const { x, y } = toLocal(element, point);

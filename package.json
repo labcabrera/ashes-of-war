@@ -18,7 +18,8 @@
     "coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "report:balance": "node scripts/report-balance.ts"
+    "report:balance": "node scripts/report-balance.ts",
+    "report:opponent": "node scripts/report-opponent.ts"
   },
   "dependencies": {
     "@asciidoctor/core": "^3.0.4",

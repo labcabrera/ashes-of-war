@@ -1,0 +1,37 @@
+{
+  "status": "draft",
+  "levels": {
+    "easy": {
+      "organisation": 0.3,
+      "finish": 0,
+      "nextShot": 0.2,
+      "threat": 0.1,
+      "closer": { "assault": 0.05, "support": 0, "command": 0.01 },
+      "cover": 0.1,
+      "command": 0,
+      "crowding": 0.2,
+      "move": 0.5,
+      "watch": 0.3,
+      "aim": 0,
+      "scarce": 0.9,
+      "posture": 0,
+      "precision": 0.25
+    },
+    "normal": {
+      "organisation": 0.3,
+      "finish": 0.4,
+      "nextShot": 0.6,
+      "threat": 0.7,
+      "closer": { "assault": 0.03, "support": 0, "command": 0.01 },
+      "cover": 0.2,
+      "command": 0.3,
+      "crowding": 0.2,
+      "move": 0.3,
+      "watch": 0.5,
+      "aim": 0.4,
+      "scarce": 0.8,
+      "posture": 0.5,
+      "precision": 1
+    }
+  }
+}

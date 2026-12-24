@@ -81,6 +81,12 @@ dev-serve: ## Serve the sources on http://localhost:5173, reloading on every cha
 balance-report: ## List the game values that differ from BALANCE_REF
 	pnpm run report:balance $(BALANCE_REF)
 
+##@ Opponent
+
+.PHONY: opponent-report
+opponent-report: ## Play battles between the normal and the easy level of the computer
+	pnpm run report:opponent normal easy
+
 ##@ Release
 
 .PHONY: release-preview release-deploy

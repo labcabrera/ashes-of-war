@@ -5,7 +5,7 @@ import type { Army } from '../army/types.ts';
 import type { BattleMap, Point } from '../map/types.ts';
 import type { Unit } from '../types.ts';
 import { bearing, placeProblem, profileOf } from './field.ts';
-import type { Battle, BattleRules, BattleUnit, Side } from './types.ts';
+import type { Battle, BattleRules, BattleUnit, BattleView, Side } from './types.ts';
 
 export type LeftOutReason = 'aircraft' | 'medic' | 'indirect' | 'unknown';
 
@@ -97,25 +97,25 @@ export function createBattle({ armies, ...start }: NewBattle, catalogue: Readonl
   return { ...battle, units: facingEnemy(battle) };
 }
 
-const centreOfZone = ({ map }: Battle, side: Side): Point => {
+const centreOfZone = ({ map }: BattleView, side: Side): Point => {
   const zone = map.zones[side];
   return { x: zone.x + zone.width / 2, y: zone.y + zone.height / 2 };
 };
 
 /** Towards the zone of the enemy, straight along the table. */
-export function frontOf(battle: Battle, side: Side): number {
+export function frontOf(battle: BattleView, side: Side): number {
   const [from, to] = [centreOfZone(battle, side), centreOfZone(battle, side === 0 ? 1 : 0)];
   return (Math.round(bearing(from, to) / 90) * 90) % 360;
 }
 
 /** The units, facing the zone of the enemy. */
-export const facingEnemy = (battle: Battle): BattleUnit[] =>
+export const facingEnemy = (battle: BattleView): BattleUnit[] =>
   battle.units.map((unit) => ({ ...unit, angle: frontOf(battle, unit.side) }));
 
 const GAP = 3;
 
 /** Spots of the zone of the side that deploys, from its front to its back, for a number of units. */
-function spotsOf(battle: Battle, count: number): Point[] {
+function spotsOf(battle: BattleView, count: number): Point[] {
   const side = battle.active;
   const zone = battle.map.zones[side];
   const angle = frontOf(battle, side);
@@ -136,14 +136,14 @@ function spotsOf(battle: Battle, count: number): Point[] {
 }
 
 /** A free place for a unit of the side that deploys, leaving room for the rest of its units. */
-export const freeSpot = (battle: Battle, rules: BattleRules, unit: BattleUnit): Point | undefined =>
+export const freeSpot = (battle: BattleView, rules: BattleRules, unit: BattleUnit): Point | undefined =>
   spotsOf(battle, battle.units.filter(({ side }) => side === unit.side).length)
     .find((spot) => !placeProblem(battle, rules, unit, spot, unit.angle));
 
 export const isWaiting = (unit: BattleUnit) => unit.status === 'ready' && !unit.at;
 
 /** Next unit to place automatically. Guns and vehicles first: infantry has less trouble with what is left. */
-export function nextToPlace(battle: Battle, rules: BattleRules): BattleUnit | undefined {
+export function nextToPlace(battle: BattleView, rules: BattleRules): BattleUnit | undefined {
   const waiting = battle.units.filter((unit) => unit.side === battle.active && isWaiting(unit));
   return waiting.find((unit) => profileOf(unit, rules).type !== 'infantry') ?? waiting[0];
 }

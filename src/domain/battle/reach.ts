@@ -6,7 +6,7 @@ import { centreOf, terrainAt } from '../map/geometry.ts';
 import { isLine, type Point } from '../map/types.ts';
 import type { Pace } from '../types.ts';
 import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, planMove, profileOf, unitsUnder, type Placed } from './field.ts';
-import { isRefusal, type Battle, type BattleRules } from './types.ts';
+import { isRefusal, type BattleRules, type BattleView } from './types.ts';
 
 /** Inches between the points that are tried. */
 export const REACH_STEP = 0.5;
@@ -32,7 +32,7 @@ export interface Reach {
   towards: (place: Point) => Point[] | undefined;
 }
 
-export function reachOf(battle: Battle, rules: BattleRules, unit: Placed, pace: Pace): Reach {
+export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pace: Pace): Reach {
   const { width, height } = battle.map;
   const speeds = profileOf(unit, rules).movement[pace];
   const columns = Math.floor(width / REACH_STEP) + 1;
@@ -44,10 +44,10 @@ export function reachOf(battle: Battle, rules: BattleRules, unit: Placed, pace: 
     const radius = isLine(element)
       ? Math.max(...element.points.map((point) => distanceBetween(point, centre))) + element.width / 2
       : Math.hypot(element.width, element.height) / 2;
-    return { element, centre, radius };
+    return { element, centre, squaredRadius: radius * radius * 1.0001 };
   });
   const speedAt = (point: Point) => {
-    const near = elements.filter(({ centre, radius }) => distanceBetween(centre, point) <= radius).map(({ element }) => element);
+    const near = elements.filter(({ centre: { x, y }, squaredRadius }) => (x - point.x) ** 2 + (y - point.y) ** 2 <= squaredRadius).map(({ element }) => element);
     const { movement } = terrainAt({ elements: near }, point, rules.terrain);
     return movement === 'impassable' ? 0 : speeds[movement];
   };

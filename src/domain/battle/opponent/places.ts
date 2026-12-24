@@ -1,0 +1,92 @@
+/**
+ * How good a place is for a unit: what it can shoot from there, and what it receives.
+ */
+import { COVERS, type Point } from '../../map/types.ts';
+import type { Pace } from '../../types.ts';
+import { bearing, commandOf, coverOf, distanceBetween, isGun, isInfantry, profileOf, sightBlocker, type Placed } from '../field.ts';
+import { weaponsOf } from '../fire.ts';
+import type { BattleRules, BattleView } from '../types.ts';
+import type { Mind } from './types.ts';
+import { asCombat, choicesOf, enemiesOf, friendsOf, nearestTo, rested, volleyOf } from './worth.ts';
+
+/** Enemies whose shots are counted at once: the rest will have other targets. */
+const MOST_SHOOTERS = 3;
+/** Inches between friends that are too near. */
+const CROWD = 4;
+
+export type Role = 'assault' | 'support' | 'command';
+
+/** What a unit does best. */
+export function roleOf(unit: Placed, rules: BattleRules): Role {
+  const { roles = [] } = profileOf(unit, rules);
+  if (roles.includes('command')) return 'command';
+  return isGun(unit, rules) || roles.includes('machine-gun') || roles.includes('sniper') ? 'support' : 'assault';
+}
+
+export const seenFrom = ({ rules }: Mind, view: BattleView, at: Point, units: readonly Placed[]): Placed[] =>
+  units.filter((unit) => !sightBlocker(view, rules, at, unit.at));
+
+/** What each enemy that sees a unit could take from it from where they are, from the worst. Any enemy can turn before shooting. */
+export function threatsTo(mind: Mind, view: BattleView, unit: Placed, seen: readonly Placed[]): Array<{ enemy: Placed; worth: number }> {
+  return seen
+    .map((enemy) => {
+      const turned = { ...rested(enemy), angle: bearing(enemy.at, unit.at) };
+      return { enemy, worth: volleyOf(mind, asCombat(view, turned, unit), turned, [unit]) };
+    })
+    .filter(({ worth }) => worth > 0)
+    .sort((a, b) => b.worth - a.worth);
+}
+
+const hasFixedWeapon = (unit: Placed, rules: BattleRules) =>
+  isGun(unit, rules) || (weaponsOf(unit, rules).some(({ type }) => type === 'hull') && !weaponsOf(unit, rules).some(({ type }) => type === 'turret'));
+
+/** Where a unit should look at from a place: at its best target if its weapons are fixed, or at its worst threat. */
+export function facingAt(mind: Mind, view: BattleView, unit: Placed, at: Point, seen = seenFrom(mind, view, at, enemiesOf(view, unit.side))): number {
+  if (isInfantry(unit, mind.rules)) return unit.angle;
+  const towards = (enemy: Placed) => Math.round(bearing(at, enemy.at)) % 360;
+  const nearest = nearestTo(at, seen.length > 0 ? seen : enemiesOf(view, unit.side));
+  if (!nearest) return unit.angle;
+  const there = { ...rested(unit), at, angle: towards(nearest) };
+  if (hasFixedWeapon(unit, mind.rules)) {
+    const targets = seen.map((enemy) => {
+      const facing = { ...there, angle: towards(enemy) };
+      return { enemy, worth: volleyOf(mind, asCombat(view, facing), facing, [enemy]) };
+    });
+    const best = targets.reduce<(typeof targets)[number] | undefined>((a, b) => (b.worth > (a?.worth ?? 0) ? b : a), undefined);
+    if (best) return towards(best.enemy);
+  }
+  const [worst] = threatsTo(mind, view, there, seen);
+  return towards(worst?.enemy ?? nearest);
+}
+
+export interface Place {
+  at: Point;
+  angle: number;
+  pace?: Pace;
+  score: number;
+}
+
+/** How a unit would do at a place, after moving there with a pace or staying. `risk` is what the threat counts for now. */
+export function placeOf(mind: Mind, view: BattleView, unit: Placed, at: Point, pace: Pace | undefined, risk: number): Place {
+  const { rules, weights } = mind;
+  const enemies = enemiesOf(view, unit.side);
+  const seen = seenFrom(mind, view, at, enemies);
+  const angle = facingAt(mind, view, unit, at, seen);
+  const there: Placed = { ...rested(unit), at, angle, pace, dugIn: pace ? false : unit.dugIn };
+  const later: Placed = { ...there, pace: undefined };
+  const best = (state: Placed) => choicesOf(mind, asCombat(view, state), state, seen).reduce((total, { worth }) => total + worth, 0);
+  const next = best(later);
+  const threat = threatsTo(mind, view, there, seen).slice(0, MOST_SHOOTERS).reduce((total, { worth }) => total + worth, 0);
+
+  let score = (pace ? best(there) : next) + weights.nextShot * next - risk * threat;
+  const nearest = nearestTo(at, enemies);
+  if (nearest) {
+    score -= weights.closer[roleOf(unit, rules)] * distanceBetween(at, nearest.at);
+    if (threat === 0) score += weights.cover * COVERS.indexOf(coverOf(view, rules, there, nearest.at));
+  }
+  if (commandOf(asCombat(view, there), there, rules)) score += weights.command;
+  score -= weights.crowding * friendsOf(view, unit).filter((friend) => distanceBetween(friend.at, at) < CROWD).length;
+  // Infantry pays for running, and everyone will be seen running.
+  if (pace === 'dash' && isInfantry(unit, rules)) score -= (weights.organisation * profileOf(unit, rules).cost * rules.values.dashDisorder) / 6;
+  return { at, angle, pace, score };
+}
