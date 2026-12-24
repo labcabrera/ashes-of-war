@@ -1,6 +1,7 @@
 {
   "id": "german-ju-87",
   "name": "Junkers Ju 87 Stuka",
+  "shortName": "Ju 87",
   "type": "aircraft",
   "faction": "german",
   "from": 1939,

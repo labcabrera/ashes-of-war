@@ -1,6 +1,7 @@
 {
   "id": "german-panzerschreck-team",
   "name": "Panzerschreck Team",
+  "shortName": "Panzerschreck",
   "type": "infantry",
   "roles": [
     "anti-tank"

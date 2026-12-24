@@ -1,6 +1,7 @@
 {
   "id": "german-88mm-flak-36",
   "name": "8.8 cm FlaK 36",
+  "shortName": "FlaK 36",
   "type": "towed-anti-aircraft",
   "faction": "german",
   "from": 1939,

@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-heavy-mg-team",
   "name": "Red Army Heavy MG Team",
+  "shortName": "Heavy MG",
   "type": "infantry",
   "roles": [
     "machine-gun"

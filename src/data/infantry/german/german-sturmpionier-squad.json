@@ -1,6 +1,7 @@
 {
   "id": "german-sturmpionier-squad",
   "name": "Sturmpionier Squad",
+  "shortName": "Sturmpioniers",
   "type": "infantry",
   "roles": [
     "engineer"

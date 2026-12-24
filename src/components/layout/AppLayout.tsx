@@ -12,7 +12,19 @@ import LoadingLine from './LoadingLine';
 export default function AppLayout() {
   const { state } = useNavigation();
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+        // A page with something marked like this takes all the window, without the footer and without scroll.
+        '&:has([data-fills-window])': {
+          height: '100vh',
+          '& > main': { p: 0, minHeight: 0, display: 'flex', flexDirection: 'column' },
+          '& > footer': { display: 'none' },
+        },
+      }}
+    >
       {/* The ground is part of the layout, so the printable list stays white. */}
       <Box
         aria-hidden

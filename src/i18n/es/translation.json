@@ -216,7 +216,10 @@
       "redo": "Rehacer",
       "zoomIn": "Acercar",
       "zoomOut": "Alejar",
-      "snap": "Pulgadas enteras",
+      "whole": "Mesa entera",
+      "step": "Paso",
+      "freeStep": "Libre",
+      "turnStep": "Giro",
       "x": "X",
       "y": "Y",
       "elementWidth": "Ancho",
@@ -235,7 +238,7 @@
       "backward": "Retrasar",
       "backOrder": "Enviar al fondo",
       "duplicate": "Duplicar",
-      "keys": "Las flechas mueven lo seleccionado. R lo gira, Supr lo elimina, Ctrl+Z deshace y Ctrl+D duplica.",
+      "keys": "La rueda acerca y aleja, y arrastrar un lugar vacío mueve la mesa. Las flechas mueven lo seleccionado, o la mesa. R lo gira, Supr lo elimina, Ctrl+Z deshace y Ctrl+D duplica. Con Mayús, al arrastrar no se siguen los pasos.",
       "position": "{{name}}: {{x}}, {{y}}",
       "deleted": "{{name}} eliminado",
       "full": "El mapa ya tiene todos los elementos que admite."
@@ -341,12 +344,11 @@
     "concedeTitle": "¿Rendirse?",
     "concedeText": "{{side}} pierde la batalla. No se puede deshacer.",
     "table": "Mesa",
-    "keys": "N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace. Un clic en el mapa, fuera de las unidades, quita la selección.",
+    "keys": "La rueda acerca y aleja, y arrastrar la mesa la mueve. +, - y 0 acercan, alejan y muestran la mesa entera, y las flechas la mueven cuando no las usa una unidad. N elige la siguiente unidad que puede hacer algo. Las flechas colocan una unidad o trazan su camino, P o Mayús+clic añaden un punto en línea recta, M mueve o confirma el despliegue, R la gira, Esc cancela y Ctrl+Z deshace. Un clic en el mapa, fuera de las unidades, quita la selección.",
     "units": {
       "title": "Unidades",
       "pending": "Aún puede hacer algo",
       "next": "Siguiente unidad",
-      "none": "Elige una unidad en la mesa o en la lista.",
       "profile": "Ver su perfil",
       "profileNewTab": "Ver el perfil de {{name}} en otra pestaña"
     },
@@ -417,7 +419,6 @@
       "shoot": "Disparar",
       "chooseTarget": "Elige un objetivo en la mesa o en la lista.",
       "weapons": "Armas",
-      "weaponsOf": "Armas de {{name}}",
       "noTarget": "Sin objetivo",
       "waiting": "Elige su objetivo en la mesa",
       "aimed": "{{target}}, hasta un {{chance}} %",
@@ -536,6 +537,8 @@
     },
     "turnHandle": "Arrastra para encarar la unidad",
     "unitView": {
+      "names": "Nombres de las unidades",
+      "auras": "Alcance de mando",
       "symbols": "Ver iconos",
       "photos": "Ver imágenes"
     },
@@ -665,6 +668,13 @@
       "aim": "Quien dispara apuntó en su último turno.",
       "watch": "Disparo apresurado en el turno enemigo.",
       "smoke": "El humo o el polvo dificultan la visión."
+    },
+    "help": "Teclas",
+    "lastEvent": "Último suceso",
+    "bar": {
+      "hitPoints": "Puntos de vida",
+      "organisation": "Organización",
+      "value": "{{current}} de {{total}}"
     }
   },
   "keywordDialog": {

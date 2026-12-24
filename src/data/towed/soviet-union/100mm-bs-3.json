@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-100mm-bs-3",
   "name": "100 mm BS-3",
+  "shortName": "BS-3",
   "type": "towed-anti-tank",
   "faction": "soviet-union",
   "from": 1944,

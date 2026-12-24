@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-iii-fg",
   "name": "Panzer III Ausf. F/G",
+  "shortName": "Pz. III F/G",
   "type": "tank",
   "faction": "german",
   "from": 1940,

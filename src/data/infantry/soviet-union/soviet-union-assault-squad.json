@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-assault-squad",
   "name": "Red Army Assault Squad",
+  "shortName": "Assault",
   "type": "infantry",
   "roles": [
     "assault"

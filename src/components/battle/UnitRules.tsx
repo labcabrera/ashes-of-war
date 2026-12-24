@@ -1,7 +1,7 @@
 /**
- * UnitRules - game values of the chosen unit, in the width of the side panel: the same ones as in its page.
+ * UnitRules - game values of the chosen unit, in the width of a panel: the same ones as in its page.
  */
-import { Box, Paper, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { weaponsById } from '../../data/catalogue';
 import { PACES, type Unit, type WeaponProfile } from '../../domain/types';
@@ -36,10 +36,8 @@ export default function UnitRules({ unit }: { unit: Unit }) {
     ].filter(Boolean).join(' · ');
 
   return (
-    <Paper component="section" aria-label={t('units.detail.gameProfile')} sx={{ p: 2 }}>
-      <Typography variant="h5" component="h2">{t('units.detail.gameProfile')}</Typography>
-      <Typography variant="body2" color="text.secondary">{unit.name}</Typography>
-      <Stack spacing={2} sx={{ mt: 1.5 }}>
+    <Box component="section" aria-label={t('units.detail.gameProfile')} sx={{ py: 1 }}>
+      <Stack spacing={2}>
         <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
           {figures.map(([label, value]) => (
             <Box key={label} sx={{ borderTop: 2, borderColor: 'secondary.main', pt: 0.5, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -112,6 +110,6 @@ export default function UnitRules({ unit }: { unit: Unit }) {
           </Box>
         )}
       </Stack>
-    </Paper>
+    </Box>
   );
 }

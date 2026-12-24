@@ -3,6 +3,19 @@
  */
 import type { MapElement } from '../domain/map/types';
 
+/** Thickness of an outline, in inches of the whole map. It stays the same on the screen when the map is zoomed. */
+export const outline = (inches: number) => ({ strokeWidth: `calc(${inches}px / var(--map-zoom, 1))` });
+
+/** Short strokes downhill, between the edge of a hill and its next contour. */
+export function hachuresOf(width: number, height: number): string {
+  const count = Math.max(12, Math.round((width + height) * 1.6));
+  return Array.from({ length: count }, (_, index) => {
+    const angle = (index * 2 * Math.PI) / count;
+    const at = (share: number) => `${((width / 2) * share * Math.cos(angle)).toFixed(2)} ${((height / 2) * share * Math.sin(angle)).toFixed(2)}`;
+    return `M${at(index % 2 ? 0.86 : 0.8)}L${at(0.96)}`;
+  }).join('');
+}
+
 /** Irregular edge of a wood. It stays close to its ellipse, which is the one with the effect. */
 export function outlineOf(width: number, height: number): string {
   const STEPS = 48;

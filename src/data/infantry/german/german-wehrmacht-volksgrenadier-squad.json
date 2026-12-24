@@ -1,6 +1,7 @@
 {
   "id": "german-wehrmacht-volksgrenadier-squad",
   "name": "Wehrmacht Volksgrenadier Squad",
+  "shortName": "Volksgren.",
   "type": "infantry",
   "roles": [
     "rifle"

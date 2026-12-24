@@ -84,6 +84,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `damage` of the ruleset gives what each weapon adds to the damage of a penetration, by its calibre.
 - Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
   hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
+- `shortName` is the name over a unit on the table of a battle, of 14 characters at most. It is needed when `name` is longer, and different for
+  each unit of a faction.
 - `reviewedAt` is the date a person last validated the entry's content. Do not bump it for mechanical edits.
 - Ids start with the faction (`german-...`, `soviet-union-...`) and are the lookup key everywhere: weapon
   references, descriptions and images. File names do not always match the id.
@@ -131,6 +133,11 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Any change to the saved format needs a bump of `MAPS_SCHEMA_VERSION`, a migration and a test. Tightening `mapSchema` or
   `LIMITS`, or removing a kind of terrain, can make maps that are valid today unreadable.
 - Kinds of terrain are told apart by shape or pattern, not only by colour, and never look like a NATO symbol.
+- `MapFrame` (`src/components/maps`) zooms and moves a map in the editor and in battles, with the camera of `src/utils/mapCamera.ts`. It writes the
+  `viewBox` itself: get places with `getScreenCTM`, never from the size of the drawing. Small screens and maps that are only read use `ZoomFrame`.
+- Outlines take their thickness from `outline` (`src/utils/mapDrawing.ts`), so that they do not grow with the zoom. The detail drawn from near never changes the limits of an element.
+- Hills use the `relief` colour of the theme, which has to stay behind everything else.
+- The steps of the editor are not saved. Angles are always whole degrees.
 - The editor needs 900 pixels. Everything it does with the pointer is also possible with the keyboard.
 
 ## Battles
@@ -142,11 +149,17 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Units are deployed one by one, by turns. The side with the initiative (`first`) chooses its zone, and the zones of the copy of the map are
   exchanged so that the first one is always that of side A.
 - The facing of infantry is only drawn: it does not change its fire nor the room it takes. Infantry and guns are drawn looking to the top of their box, which turns whole with its arrow, and
-  vehicles along their length. Photographs fill the same box and turn with it. `history.ts` takes back the last unit that has moved.
+  vehicles along their length. Photographs are always horizontal, and only the point of their frame turns (`noseOf`, `src/utils/unitNose.ts`).
+  `CommandAuras` draws the distance of `hq-X-Y` and `section-command-X-Y` (Y, in inches between centres). No rule of the battle uses it yet.
+  `PendingIcon` marks the units that can still do something, with an icon for each phase. `history.ts` takes back the last unit that has moved.
 - `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
   the usual orders.
 - `reach.ts` finds where a unit can go and the way there, for the zone and for dragging: out of it, `towards` gives the last valid place in that direction. It only looks for paths: `walk` and `planMove`
   decide the movement. If one of them changes what stops or slows a unit, change the search too.
+- On a large screen the battle fills the window (`data-fills-window`, read by `AppLayout`). `BattleGame` keeps the state and sends the orders, `BattleTable` draws,
+  `UnitPanel` floats over the table with the chosen unit, and `TableTools` opens the units, the log and the keys. Nothing else takes room from the table.
+- The left button drags a unit that can move, or its handle; from anywhere else it moves the table and never deselects.
+- The bar of organisation shows what is left, and has a piece for each point, on the table too: it is not told apart only by its colour.
 - During the deployment each side has its units beside the table, A on the left and B on the right. `PhaseSteps` shows the phases.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
   The rules ask for them in groups with `dice.ask`, one for each step. `followsWith` takes the groups that the players have rolled, and gives the next one it needs.
@@ -195,7 +208,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   differ in their colours. Use palette names, or `colours`, `slotStyles` and `veil` from `useTheme`, never fixed colours.
   `tests/theme.test.ts` checks that every theme is readable. In all of them red is for actions and what is missing, and
   blue for links, focus and what is mandatory. A colour is never the only sign of a state.
-- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user and the view of the battles (`aow:display-settings`), and applies the theme. Tests of
+- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units in battles (`aow:display-settings`), and applies the theme. Tests of
   components that read those colours need its `DisplaySettingsProvider`.
 - Unit types are always shown with `NatoSymbol`. Only the table of a battle can show photographs instead, if the player asks for them.
 - Every page has one `h1`, from `PageHeading` or with the `h1` variant. Panels of a profile use `Section`.

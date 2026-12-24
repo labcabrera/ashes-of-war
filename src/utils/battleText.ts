@@ -20,7 +20,10 @@ export function partName({ key, isAdded }: RollPart, t: Translate): string {
 
 export const partHelp = ({ key }: RollPart, t: Translate) => t(isRollPart(key) ? `battle.roll.partHelp.${key}` : `battle.modifierHelp.${key}`);
 
-export const unitName = (unit: BattleUnit) => `${profileOf(unit, battleRules).name}${unit.number ? ` ${unit.number}` : ''}`;
+const numbered = (name: string, { number }: BattleUnit) => (number ? `${name} ${number}` : name);
+export const unitName = (unit: BattleUnit) => numbered(profileOf(unit, battleRules).name, unit);
+/** For the table, where there is little room. */
+export const shortUnitName = (unit: BattleUnit) => numbered(profileOf(unit, battleRules).shortName, unit);
 export const sideName = ({ forces }: Pick<Battle, 'forces'>, side: Side, t: Translate) =>
   t('battle.sideNamed', { letter: 'AB'[side], name: forces[side].player ? `${forces[side].player} (${forces[side].name})` : forces[side].name });
 export const formatDistance = (distance: number) => String(Math.round(distance * 10) / 10);
@@ -28,23 +31,37 @@ export const formatDistance = (distance: number) => String(Math.round(distance *
 export const reasonText = ({ reason, by }: Refusal, t: Translate) =>
   t(`battle.reason.${reason}`, { terrain: by && t(`maps.kinds.${by}`) });
 
-/** Everything that tells a unit apart from an untouched one. */
-export function stateTexts(unit: BattleUnit, { playerTurn }: Pick<Battle, 'playerTurn'>, t: Translate): string[] {
-  if (unit.status !== 'ready') return [t(`battle.state.${unit.status}`)];
+const isText = (text: unknown): text is string => typeof text === 'string';
+
+const casualtiesText = (unit: BattleUnit, t: Translate) => {
   const profile = profileOf(unit, battleRules);
   const threshold = isGun(unit, battleRules) && 'casualtiesThreshold' in profile ? profile.casualtiesThreshold : undefined;
+  return threshold !== undefined && t('battle.state.casualties', { current: unit.casualties, total: threshold });
+};
+
+const markTexts = (unit: BattleUnit, { playerTurn }: Pick<Battle, 'playerTurn'>, t: Translate) => [
+  unit.shaken && t('battle.state.shaken'),
+  unit.watching && t('battle.state.watching'),
+  unit.dugIn && t('battle.state.dugIn'),
+  unit.aimTurn !== undefined && unit.aimTurn >= playerTurn && t('battle.state.aiming'),
+  unit.pace && t(`battle.state.paces.${unit.pace}`),
+  !unit.at && t('battle.state.unplaced'),
+];
+
+/** Everything that tells a unit apart from an untouched one. */
+export function stateTexts(unit: BattleUnit, battle: Pick<Battle, 'playerTurn'>, t: Translate): string[] {
+  if (unit.status !== 'ready') return [t(`battle.state.${unit.status}`)];
   return [
     t('battle.state.hitPoints', { current: unit.hitPoints, total: fullHitPoints(unit, battleRules) }),
-    threshold !== undefined && t('battle.state.casualties', { current: unit.casualties, total: threshold }),
+    casualtiesText(unit, t),
     unit.disorder > 0 && t('battle.state.disorder', { count: unit.disorder }),
-    unit.shaken && t('battle.state.shaken'),
-    unit.watching && t('battle.state.watching'),
-    unit.dugIn && t('battle.state.dugIn'),
-    unit.aimTurn !== undefined && unit.aimTurn >= playerTurn && t('battle.state.aiming'),
-    unit.pace && t(`battle.state.paces.${unit.pace}`),
-    !unit.at && t('battle.state.unplaced'),
-  ].filter((text): text is string => typeof text === 'string');
+    ...markTexts(unit, battle, t),
+  ].filter(isText);
 }
+
+/** The same, without what its bars already show. */
+export const conditionTexts = (unit: BattleUnit, battle: Pick<Battle, 'playerTurn'>, t: Translate): string[] =>
+  (unit.status !== 'ready' ? [t(`battle.state.${unit.status}`)] : [casualtiesText(unit, t), ...markTexts(unit, battle, t)]).filter(isText);
 
 export function weaponText(weaponId: string, profileId: string, t: Translate): string {
   const weapon = battleRules.weapons.get(weaponId);

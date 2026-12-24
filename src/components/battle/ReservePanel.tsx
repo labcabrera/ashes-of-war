@@ -33,7 +33,7 @@ export default function ReservePanel({ battle, side, selectedId, onSelect, onDra
   const isActive = side === battle.active;
   const name = sideName(battle, side, t);
   return (
-    <Paper component="section" aria-label={`${t('battle.deploy.available')}. ${name}`} sx={{ p: 1, borderTop: `3px solid ${isActive ? colours.sand : colours.edge}` }}>
+    <Paper component="section" aria-label={`${t('battle.deploy.available')}. ${name}`} sx={{ p: 1, display: 'flex', flexDirection: 'column', borderTop: `3px solid ${isActive ? colours.sand : colours.edge}` }}>
       <Typography variant="h6" component="h2" sx={{ overflowWrap: 'anywhere', lineHeight: 1.2 }}>{name}</Typography>
       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
         {t(isActive ? 'battle.deploy.now' : 'battle.deploy.waiting')}. {t('battle.deploy.remaining', { count: units.length })}
@@ -44,7 +44,7 @@ export default function ReservePanel({ battle, side, selectedId, onSelect, onDra
           <Button size="small" onClick={onAll}>{t('battle.deploy.all')}</Button>
         </Box>
       )}
-      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(98px, 1fr))', gap: 0.75, maxHeight: isActive ? '34vh' : '66vh', overflowY: 'auto', p: 0.5, m: -0.5 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(98px, 1fr))', gap: 0.75, minHeight: 0, overflowY: 'auto', p: 0.5, m: -0.5 }}>
         {units.map((unit) => (
           <Box
             key={unit.id}

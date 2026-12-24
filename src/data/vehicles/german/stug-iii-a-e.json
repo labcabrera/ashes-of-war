@@ -1,6 +1,7 @@
 {
   "id": "german-stug-iii-a-e",
   "name": "StuG III Ausf. A-E",
+  "shortName": "StuG III A-E",
   "type": "assault-gun",
   "faction": "german",
   "from": 1940,

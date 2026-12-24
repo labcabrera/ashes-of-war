@@ -1,6 +1,7 @@
 {
   "id": "german-panther-g",
   "name": "Panther Ausf. G",
+  "shortName": "Panther G",
   "type": "tank",
   "faction": "german",
   "from": 1944,

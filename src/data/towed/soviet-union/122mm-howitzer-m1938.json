@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-122mm-howitzer-m1938",
   "name": "122 mm howitzer M1938 (M-30)",
+  "shortName": "M-30",
   "type": "towed-artillery",
   "faction": "soviet-union",
   "from": 1941,

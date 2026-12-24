@@ -3,8 +3,8 @@
  */
 import RedoIcon from '@mui/icons-material/Redo';
 import UndoIcon from '@mui/icons-material/Undo';
-import { Alert, Box, Button, Divider, FormControlLabel, IconButton, List, ListItemButton, Paper, Stack, Switch, TextField, Typography, useTheme } from '@mui/material';
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { Alert, Box, Button, Divider, IconButton, List, ListItemButton, MenuItem, Paper, Stack, TextField, Typography, useTheme } from '@mui/material';
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import * as edit from '../../domain/map/edit';
@@ -15,9 +15,9 @@ import { namesOf } from '../../utils/mapDrawing';
 import EditorHandles from './EditorHandles';
 import ElementPanel from './ElementPanel';
 import MapDrawing from './MapDrawing';
+import MapFrame, { CameraButtons, type MapCamera } from './MapFrame';
 import { TerrainSample } from './MapLegend';
 import NumberField from './NumberField';
-import ZoomFrame, { ZoomButtons } from './ZoomFrame';
 
 /** An element, by its id, or one of the zones. */
 export type Selection = { id: string } | { zone: 0 | 1 };
@@ -47,7 +47,13 @@ const ARROWS: Record<string, Point> = {
   ArrowUp: { x: 0, y: -1 },
   ArrowDown: { x: 0, y: 1 },
 };
-const TURN = 15;
+/** Steps of positions and sizes, in inches, and of angles. Without a step, anything goes. */
+const STEPS = [1, 0.5, 0.25, 0] as const;
+const TURNS = [15, 5, 1] as const;
+/** How far the arrows move without a step. */
+const FREE_NUDGE = 0.1;
+/** From here, the map is drawn with detail. */
+const NEAR = 2;
 /** Inches around the table, so that the handles at its edges are whole. */
 const MARGIN = 1.5;
 
@@ -59,10 +65,13 @@ export default function MapEditor({ start, onChange }: Props) {
   const [draft, setDraft] = useState<BattleMap>();
   const [selection, setSelection] = useState<Selection>();
   const [zoom, setZoom] = useState(1);
-  const [isSnapping, setIsSnapping] = useState(true);
+  const [step, setStep] = useState<number>(STEPS[0]);
+  const [turn, setTurn] = useState<number>(TURNS[0]);
   const [announcement, setAnnouncement] = useState('');
   const drag = useRef<Drag>(undefined);
-  const frameRef = useRef<HTMLDivElement>(null);
+  /** A drag also ends with a click, which chooses nothing. */
+  const hasDragged = useRef(false);
+  const camera = useRef<MapCamera>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const saved = useRef(start.present);
 
@@ -83,23 +92,10 @@ export default function MapEditor({ start, onChange }: Props) {
   // The panel of an element goes away with it, and the keys have to keep working.
   const isShown = element !== undefined;
   useEffect(() => {
-    if (selectedId !== undefined && document.activeElement === document.body) frameRef.current?.focus({ preventScroll: true });
+    if (selectedId !== undefined && document.activeElement === document.body) camera.current?.focus();
   }, [selectedId, isShown]);
 
-  // A finger moves what is chosen, and scrolls from anywhere else. Browsers ignore `touch-action` inside a drawing, and
-  // the listeners of React cannot stop the scroll.
-  useEffect(() => {
-    const svg = svgRef.current;
-    const holdChosen = (event: TouchEvent) => {
-      if ((event.target as Element).closest('[data-chosen]')) event.preventDefault();
-    };
-    svg?.addEventListener('touchstart', holdChosen, { passive: false });
-    return () => svg?.removeEventListener('touchstart', holdChosen);
-  }, []);
-
   const commit = (next: BattleMap) => setHistory((current) => record(current, next));
-  const snap = (value: number) => (isSnapping ? Math.round(value) : Math.round(value * 10) / 10);
-  const snapped = ({ x, y }: Point): Point => ({ x: snap(x), y: snap(y) });
   const sayPosition = (name: string, { x, y }: Point) => setAnnouncement(t('maps.editor.position', { name, x, y }));
   const sayElement = (next: BattleMap, id: string) => {
     const moved = next.elements.find((candidate) => candidate.id === id);
@@ -108,9 +104,9 @@ export default function MapEditor({ start, onChange }: Props) {
 
   function add(kind: TerrainKind) {
     // A little apart from the previous ones, so that they are not hidden.
-    const step = (present.elements.length % 5) * 2;
+    const apart = (present.elements.length % 5) * 2;
     const id = uuidv4();
-    const next = edit.addElement(present, kind, { x: Math.round(present.width / 2) + step, y: Math.round(present.height / 2) + step }, id);
+    const next = edit.addElement(present, kind, { x: Math.round(present.width / 2) + apart, y: Math.round(present.height / 2) + apart }, id);
     if (next === present) return;
     commit(next);
     setSelection({ id });
@@ -131,10 +127,12 @@ export default function MapEditor({ start, onChange }: Props) {
     commit(edit.deleteElement(present, id));
     setSelection(undefined);
     // What had the focus may be gone.
-    frameRef.current?.focus({ preventScroll: true });
+    camera.current?.focus();
   }
 
-  function moveSelection(delta: Point) {
+  function moveSelection(arrow: Point) {
+    const inches = step || FREE_NUDGE;
+    const delta = { x: arrow.x * inches, y: arrow.y * inches };
     if (element) {
       const next = edit.moveElement(present, element.id, delta);
       commit(next);
@@ -164,8 +162,8 @@ export default function MapEditor({ start, onChange }: Props) {
     else if (event.key === 'Delete' && element) act(() => remove(element.id));
     else if (event.key === 'Escape' && (selection || draft)) act(cancel);
     else if (key === 'r' && element && !isLine(element)) {
-      act(() => commit(edit.updateElement(present, element.id, { angle: element.angle + (event.shiftKey ? -TURN : TURN) })));
-    }
+      act(() => commit(edit.updateElement(present, element.id, { angle: element.angle + (event.shiftKey ? -turn : turn) })));
+    } else if (camera.current?.followKey(event.key)) event.preventDefault();
   }
 
   function cancelDrag() {
@@ -185,8 +183,10 @@ export default function MapEditor({ start, onChange }: Props) {
     return { x, y };
   }
 
-  /** The map with what is dragged under the pointer. */
-  function dragTo({ part, value, from }: Drag, to: Point): BattleMap {
+  /** The map with what is dragged under the pointer. Shift leaves the steps aside. */
+  function dragTo({ part, value, from }: Drag, to: Point, isFree: boolean): BattleMap {
+    const snap = (inches: number) => (isFree || step === 0 ? inches : Math.round(inches / step) * step);
+    const snapped = ({ x, y }: Point): Point => ({ x: snap(x), y: snap(y) });
     if (part === 'zone' || part === 'corner') {
       const index = value.startsWith('0') ? 0 : 1;
       const { x, y, width, height } = present.zones[index];
@@ -219,25 +219,23 @@ export default function MapEditor({ start, onChange }: Props) {
       return edit.updateElement(present, id, { width: snap(2 * Math.abs(local.x)), height: snap(2 * Math.abs(local.y)) });
     }
     const angle = (Math.atan2(to.y - dragged.y, to.x - dragged.x) * 180) / Math.PI + (value === 'down' ? -90 : 90);
-    return edit.updateElement(present, id, { angle: isSnapping ? Math.round(angle / TURN) * TURN : angle });
+    return edit.updateElement(present, id, { angle: isFree ? angle : Math.round(angle / turn) * turn });
   }
 
   function handleDown(event: PointerEvent<SVGSVGElement>) {
+    hasDragged.current = false;
     if (event.button !== 0 || !event.isPrimary) return;
     // Applies the number that was being written, whose field may disappear.
     if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
     const [part, ...rest] = (event.target as Element).closest('[data-part]')?.getAttribute('data-part')?.split(':') ?? [];
     const value = rest.join(':');
-    if (!part) {
-      setSelection(undefined);
-      return;
-    }
+    if (!part) return;
     const wasSelected = part === 'element' ? value === selectedId : part !== 'zone' || Number(value) === zoneIndex;
     if (part === 'element') setSelection({ id: value });
-    if (part === 'zone') setSelection({ zone: value === '0' ? 0 : 1 });
-    // The zones are large and a finger also scrolls: both have to be chosen before moving them.
+    // The zones are large and a finger also moves the map: both have to be chosen before moving them.
     if (!wasSelected && (part === 'zone' || event.pointerType !== 'mouse')) return;
     event.currentTarget.setPointerCapture(event.pointerId);
+    hasDragged.current = true;
     drag.current = { part, value, from: pointOf(event), screen: { x: event.clientX, y: event.clientY }, hasMoved: false };
   }
 
@@ -247,17 +245,31 @@ export default function MapEditor({ start, onChange }: Props) {
     const { x, y } = current.screen;
     if (!current.hasMoved && Math.hypot(event.clientX - x, event.clientY - y) < MIN_DRAG_PIXELS) return;
     current.hasMoved = true;
-    setDraft(dragTo(current, pointOf(event)));
+    setDraft(dragTo(current, pointOf(event), event.shiftKey));
   }
 
   function handleUp(event: PointerEvent) {
     const { current } = drag;
     if (!current) return;
     // Pressing the middle of a stretch adds a point there.
-    if (current.hasMoved || current.part === 'middle') commit(dragTo(current, pointOf(event)));
+    if (current.hasMoved || current.part === 'middle') commit(dragTo(current, pointOf(event), event.shiftKey));
     drag.current = undefined;
     setDraft(undefined);
   }
+
+  /** Without dragging anything: zones are chosen, and an empty place chooses nothing. */
+  function handleClick(event: MouseEvent) {
+    if (hasDragged.current) return;
+    const part = (event.target as Element).closest('[data-part]')?.getAttribute('data-part');
+    if (!part) setSelection(undefined);
+    else if (part.startsWith('zone:')) setSelection({ zone: part === 'zone:0' ? 0 : 1 });
+  }
+
+  const choice = (label: string, value: number, options: readonly number[], nameOf: (value: number) => string, apply: (value: number) => void) => (
+    <TextField select size="small" label={label} value={value} onChange={(event) => apply(Number(event.target.value))} sx={{ width: 110 }}>
+      {options.map((option) => <MenuItem key={option} value={option}>{nameOf(option)}</MenuItem>)}
+    </TextField>
+  );
 
   const isFull = present.elements.length >= LIMITS.elements;
   return (
@@ -278,30 +290,40 @@ export default function MapEditor({ start, onChange }: Props) {
           <IconButton aria-label={t('maps.editor.redo')} title={t('maps.editor.redo')} disabled={history.future.length === 0} onClick={() => setHistory(redo)}>
             <RedoIcon />
           </IconButton>
-          <ZoomButtons zoom={zoom} onChange={setZoom} />
-          <FormControlLabel
-            sx={{ ml: 1 }}
-            control={<Switch checked={isSnapping} onChange={(event) => setIsSnapping(event.target.checked)} />}
-            label={t('maps.editor.snap')}
-          />
+          <CameraButtons zoom={zoom} camera={camera} />
+          <Box sx={{ display: 'flex', gap: 1, ml: 1, my: 0.75 }}>
+            {choice(t('maps.editor.step'), step, STEPS, (value) => (value === 0 ? t('maps.editor.freeStep') : `${value}"`), setStep)}
+            {choice(t('maps.editor.turnStep'), turn, TURNS, (value) => `${value}°`, setTurn)}
+          </Box>
         </Box>
-        <ZoomFrame ref={frameRef} zoom={zoom} ratio={(map.width + 2 * MARGIN) / (map.height + 2 * MARGIN)} label={t('maps.editor.canvas')}>
+        <MapFrame
+          ref={camera}
+          width={map.width}
+          height={map.height}
+          margin={MARGIN}
+          label={t('maps.editor.canvas')}
+          canMove={() => drag.current === undefined}
+          onZoom={setZoom}
+          sx={{ aspectRatio: `${map.width + 2 * MARGIN} / ${map.height + 2 * MARGIN}`, width: '100%', maxHeight: '78vh', '& [data-chosen]': { cursor: 'grab' } }}
+        >
           <MapDrawing
             ref={svgRef}
             map={map}
             label={map.name}
             fineGrid
+            isNear={zoom >= NEAR}
             margin={MARGIN}
             chosenPart={element ? `element:${element.id}` : `zone:${zoneIndex}`}
             onPointerDown={handleDown}
             onPointerMove={handleMove}
             onPointerUp={handleUp}
             onPointerCancel={cancelDrag}
+            onClick={handleClick}
             style={{ userSelect: 'none' }}
           >
             <EditorHandles map={map} element={element} zoneIndex={zoneIndex} size={Math.max(map.width / 85, map.height / 75) / zoom} colour={theme.colours.blue} />
           </MapDrawing>
-        </ZoomFrame>
+        </MapFrame>
         {/* Below the table, which must not move while something is dragged. */}
         {isFull && <Alert severity="info" sx={{ mt: 1 }}>{t('maps.editor.full')}</Alert>}
         {overlap(...map.zones) && <Alert severity="warning" sx={{ mt: 1 }}>{t('maps.zoneOverlap')}</Alert>}

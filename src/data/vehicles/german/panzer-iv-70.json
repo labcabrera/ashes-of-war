@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-iv-70",
   "name": "Panzer IV/70 (V)",
+  "shortName": "Pz. IV/70",
   "type": "tank-destroyer",
   "faction": "german",
   "from": 1944,

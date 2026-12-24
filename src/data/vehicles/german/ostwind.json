@@ -1,6 +1,7 @@
 {
   "id": "german-ostwind",
   "name": "Ostwind (Flakpanzer IV)",
+  "shortName": "Ostwind",
   "type": "sp-anti-aircraft",
   "faction": "german",
   "from": 1944,

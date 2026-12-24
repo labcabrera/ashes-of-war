@@ -1,6 +1,7 @@
 {
   "id": "german-panzergrenadier-squad",
   "name": "Panzergrenadier Squad",
+  "shortName": "Pz.Grenadiers",
   "type": "infantry",
   "roles": [
     "armoured-infantry"

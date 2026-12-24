@@ -1,6 +1,7 @@
 {
   "id": "german-pionier-squad",
   "name": "Wehrmacht Pionier Squad",
+  "shortName": "Pioniers",
   "type": "infantry",
   "roles": [
     "engineer"

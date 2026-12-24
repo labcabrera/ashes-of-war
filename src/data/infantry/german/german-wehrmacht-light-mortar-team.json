@@ -1,6 +1,7 @@
 {
   "id": "german-wehrmacht-light-mortar-team",
   "name": "Wehrmacht Light Mortar Team",
+  "shortName": "Light Mortar",
   "type": "infantry",
   "roles": [
     "mortar"

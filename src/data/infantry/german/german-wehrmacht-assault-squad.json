@@ -1,6 +1,7 @@
 {
   "id": "german-wehrmacht-assault-squad",
   "name": "Wehrmacht Assault Squad",
+  "shortName": "Assault",
   "type": "infantry",
   "roles": [
     "assault"

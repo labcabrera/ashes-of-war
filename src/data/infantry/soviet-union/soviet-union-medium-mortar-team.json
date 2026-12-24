@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-medium-mortar-team",
   "name": "82 mm Mortar Team",
+  "shortName": "82 mm Mortar",
   "type": "infantry",
   "roles": [
     "mortar"

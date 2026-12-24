@@ -36,6 +36,13 @@ describe.each(THEME_IDS)('colours of the %s theme', (id) => {
     }
   });
 
+  it('hills are seen, but stay behind the grid and everything over them', () => {
+    const contrast = getContrastRatio(colours.relief, colours.panel);
+    expect(contrast).toBeGreaterThanOrEqual(1.3);
+    expect(contrast).toBeLessThan(getContrastRatio(colours.line, colours.panel));
+    for (const colour of [colours.sand, colours.blue, palette.warning.main]) expect(getContrastRatio(colour, colours.relief)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('is darker than the look before the themes', () => {
     expect(getLuminance(colours.ground)).toBeLessThan(getLuminance('#1b211a'));
     expect(getLuminance(colours.panel)).toBeLessThan(getLuminance('#283025'));

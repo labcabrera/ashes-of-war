@@ -1,6 +1,7 @@
 {
   "id": "german-fallschirmjager",
   "name": "Fallschirmjäger Squad",
+  "shortName": "Fallschirmjg.",
   "type": "infantry",
   "roles": [
     "airborne"

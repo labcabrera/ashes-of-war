@@ -4,6 +4,7 @@
 import { useTheme } from '@mui/material';
 import { useMemo } from 'react';
 import { REACH_STEP, type Reach as Zone } from '../../domain/battle/reach';
+import { outline } from '../../utils/mapDrawing';
 
 /** Outline of the points that use 1 or less, between those of the grid. */
 function draw({ columns, rows, used, mayEnd }: Zone) {
@@ -55,7 +56,7 @@ export default function Reach({ reach }: { reach: Zone }) {
   return (
     <g pointerEvents="none" data-testid="reach">
       <path d={area} fill={colours.sand} fillOpacity={0.14} />
-      <path d={line} fill="none" stroke={colours.sand} strokeWidth={0.18} strokeLinecap="round" />
+      <path d={line} fill="none" stroke={colours.sand} style={outline(0.18)} strokeLinecap="round" />
     </g>
   );
 }

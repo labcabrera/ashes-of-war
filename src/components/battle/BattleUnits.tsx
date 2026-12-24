@@ -8,16 +8,29 @@ import { useTranslation } from 'react-i18next';
 import { battleRules, battleValues } from '../../data/battle';
 import { fullHitPoints } from '../../domain/battle/fire';
 import { isInfantry, isPlaced, isVehicle, profileOf, sizeOf, type Placed } from '../../domain/battle/field';
-import type { Battle, BattleUnit } from '../../domain/battle/types';
+import { MAX_DISORDER, type Battle, type BattleUnit, type Phase } from '../../domain/battle/types';
 import type { BattleView } from '../../hooks/useDisplaySettings';
-import { stateTexts, unitName } from '../../utils/battleText';
+import { shortUnitName, stateTexts, unitName } from '../../utils/battleText';
 import { unitImageUrl } from '../../utils/images';
+import { outline } from '../../utils/mapDrawing';
+import { noseOf } from '../../utils/unitNose';
 import { natoSymbols } from '../symbols/NatoSymbol';
+import PendingIcon from './PendingIcon';
 
 /** Size of the boxes with photographs, in inches. They are larger than the room that a unit takes, to be recognised. */
 const PHOTO = { width: 3.2, height: 2.2 };
+/** The point that shows the facing. That of a symbol takes the whole front of a vehicle. */
+const NOSE = { symbol: { half: 0.625, length: 1.15 }, photo: { half: 0.75, length: 1.2 } };
+/** Between the two outlines of side B. */
+const DOUBLE = 0.2;
+/** Radius of the mark of a unit that can still do something. */
+const PENDING = 0.72;
+/** Names over the units, in inches. They let the terrain be seen. */
+const NAME = { size: 0.68, opacity: 0.75 };
 /** Room of the mark of a unit on watch, over it. */
 const WATCH = 0.9;
+/** The bars under a unit: the first one is whole, and the second one has a piece for each point of organisation. */
+const BAR = { width: 2.4, height: 0.3, gap: 0.09 };
 /** Opacity of the units that have nothing to do with the chosen one. */
 const DIMMED = 0.4;
 
@@ -25,6 +38,8 @@ interface Props {
   battle: Battle;
   /** Units are shown with their symbol or with their photograph. */
   view?: BattleView;
+  /** Writes the name of each unit over it. */
+  hasNames?: boolean;
   selectedId?: string;
   /** Units that are shot at. */
   targetIds?: ReadonlySet<string>;
@@ -56,15 +71,29 @@ function Badge({ x, y, text, fill, ink }: { x: number; y: number; text: string; 
 
 function StateMarks({ unit, side, high, low }: { unit: Placed; /** Distance to the marks beside the unit. */ side: { x: number; y: number }; high: number; low: number }) {
   const { colours, palette } = useTheme();
+  const piece = (BAR.width + 0.09) / MAX_DISORDER;
   const share = unit.hitPoints / fullHitPoints(unit, battleRules);
   return (
     <>
-      <rect x={-1.2} y={low} width={2.4} height={0.36} fill={colours.ground} stroke={colours.sand} strokeWidth={0.07} />
-      <rect x={-1.2} y={low} width={2.4 * share} height={0.36} fill={colours.sand} />
-      {unit.disorder > 0 && <Badge x={side.x} y={-side.y} text={String(unit.disorder)} fill={colours.ground} ink={colours.sand} />}
+      <rect data-bar="hitPoints" x={-BAR.width / 2} y={low} width={BAR.width} height={BAR.height} fill={colours.ground} stroke={colours.sand} strokeWidth={0.06} />
+      <rect x={-BAR.width / 2} y={low} width={BAR.width * share} height={BAR.height} fill={colours.sand} />
+      {Array.from({ length: MAX_DISORDER }, (_, index) => (
+        <rect
+          key={index}
+          data-bar="organisation"
+          data-full={index < MAX_DISORDER - unit.disorder || undefined}
+          x={-BAR.width / 2 + index * piece}
+          y={low + BAR.height + BAR.gap}
+          width={piece - 0.09}
+          height={BAR.height}
+          fill={index < MAX_DISORDER - unit.disorder ? colours.blue : colours.ground}
+          stroke={colours.blue}
+          strokeWidth={0.06}
+        />
+      ))}
       {unit.shaken && <Badge x={-side.x} y={-side.y} text="!" fill={palette.primary.main} ink={colours.ground} />}
       {unit.watching && <circle cx={0} cy={-high - WATCH / 2} r={0.35} fill="none" stroke={colours.sand} strokeWidth={0.15} />}
-      {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 0.55}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
+      {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 0.9}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
     </>
   );
 }
@@ -83,7 +112,7 @@ function UnitSymbol({ unit }: { unit: Placed }) {
 /** How much the box of a unit is turned: vehicles look along their length, and the others to the top of their box. */
 const turnOf = (unit: Placed) => unit.angle + (isVehicle(unit, battleRules) ? 0 : 90);
 
-/** The photograph fills the box and turns with it, but it is never upside down. The symbol is seen when it cannot be loaded. */
+/** The photograph fills the box, always horizontal. The symbol is seen when it cannot be loaded. */
 function UnitPhoto({ unit }: { unit: Placed }) {
   const [hasFailed, setHasFailed] = useState(false);
   const profile = profileOf(unit, battleRules);
@@ -95,7 +124,6 @@ function UnitPhoto({ unit }: { unit: Placed }) {
       y={-height / 2}
       width={width}
       height={height}
-      transform={Math.cos((turnOf(unit) * Math.PI) / 180) < -0.001 ? 'rotate(180)' : undefined}
       href={profile.imageUrl ?? unitImageUrl(profile.faction, profile.id)}
       preserveAspectRatio="xMidYMid slice"
       onError={() => setHasFailed(true)}
@@ -105,49 +133,94 @@ function UnitPhoto({ unit }: { unit: Placed }) {
 
 const boxOf = (unit: Placed, view: BattleView) => (view === 'photos' ? PHOTO : sizeOf(unit, battleRules));
 
-/** How far a unit and its arrow reach over and under its centre, whatever its facing. */
-function reachOf(unit: Placed, view: BattleView): { high: number; low: number } {
+/** The frame of a unit, before turning it, and the point that shows its facing. Photographs do not turn: their point goes round them. */
+function frameOf(unit: Placed, view: BattleView) {
   const { width, height } = boxOf(unit, view);
-  const turn = (turnOf(unit) * Math.PI) / 180;
-  const box = (Math.abs(Math.cos(turn)) * height + Math.abs(Math.sin(turn)) * width) / 2 + (unit.side === 1 ? 0.2 : 0);
-  const arrow = Math.sin((unit.angle * Math.PI) / 180) * ((isVehicle(unit, battleRules) ? width : height) / 2 + 0.85);
-  return { high: Math.max(box, -arrow) + 0.15, low: Math.max(box, arrow) + 0.15 };
+  const isPhoto = view === 'photos';
+  const extra = unit.side === 1 ? 2 * DOUBLE : 0;
+  const turn = isPhoto ? 0 : turnOf(unit);
+  return { width, height, extra, turn, nose: noseOf(width + extra, height + extra, unit.angle - turn, NOSE[isPhoto ? 'photo' : 'symbol']) };
 }
+
+/** How far a unit and its point reach over and under its centre, whatever its facing. */
+function reachOf(unit: Placed, view: BattleView): { high: number; low: number } {
+  const { width, height, extra, turn, nose } = frameOf(unit, view);
+  const radians = (turn * Math.PI) / 180;
+  const box = (Math.abs(Math.cos(radians)) * (height + extra) + Math.abs(Math.sin(radians)) * (width + extra)) / 2;
+  const tip = Math.sin((unit.angle * Math.PI) / 180) * Math.hypot(nose.tip.x, nose.tip.y);
+  return { high: Math.max(box, -tip) + 0.15, low: Math.max(box, tip) + 0.15 };
+}
+
+/** Distance to the marks at the corners of a unit. */
+const sideOf = (view: BattleView) => (view === 'photos' ? { x: 1.85, y: 1.35 } : { x: 1.45, y: 1.05 });
 
 function UnitShape({ unit, colour, view }: { unit: Placed; colour: string; view: BattleView }) {
   const { colours } = useTheme();
-  const { width, height } = boxOf(unit, view);
   const isPhoto = view === 'photos';
   const isLong = isVehicle(unit, battleRules);
-  const turn = turnOf(unit);
+  const { width, height, extra, turn, nose } = frameOf(unit, view);
   const box = { x: -width / 2, y: -height / 2, width, height };
+  const outer = { x: box.x - extra / 2, y: box.y - extra / 2, width: width + extra, height: height + extra };
   return (
     <>
       <g transform={`rotate(${turn})`}>
-        {isLong
-          ? <path d={`M${width / 2} ${-height / 2}L${width / 2 + 0.75} 0L${width / 2} ${height / 2}Z`} fill={colour} />
-          : <path d={`M-0.6 ${box.y - 0.1}L0 ${box.y - 0.85}L0.6 ${box.y - 0.1}Z`} fill={colour} />}
-        <rect {...box} fill={colours.ground} />
+        {/* The dark edge parts it from the terrain. */}
+        <path data-nose d={nose.path} fill={colour} stroke={colours.ground} style={{ ...outline(0.14), paintOrder: 'stroke' }} />
+        <rect {...outer} fill={colours.ground} />
         {isPhoto && <UnitPhoto unit={unit} />}
-        <rect {...box} fill="none" stroke={colour} strokeWidth={0.2} />
+        <rect {...box} fill="none" stroke={colour} style={outline(0.1)} />
         {/* The outline of side B is double. */}
-        {unit.side === 1 && <rect x={box.x - 0.25} y={box.y - 0.25} width={width + 0.5} height={height + 0.5} fill="none" stroke={colour} strokeWidth={0.1} />}
+        {unit.side === 1 && <rect {...outer} fill="none" stroke={colour} style={outline(0.08)} />}
         {!isPhoto && !isLong && <UnitSymbol unit={unit} />}
       </g>
       {/* The symbol of a vehicle does not turn with it. */}
       {!isPhoto && isLong && <UnitSymbol unit={unit} />}
-      <StateMarks unit={unit} side={isPhoto ? { x: 2, y: 1.5 } : { x: 1.45, y: 1.05 }} {...reachOf(unit, view)} />
+      <StateMarks unit={unit} side={sideOf(view)} {...reachOf(unit, view)} />
     </>
+  );
+}
+
+/** A unit that can still do something, with what it can do. It is beside it, where neither its facing nor its name reach. */
+function PendingBadge({ unit, view, phase }: { unit: Placed; view: BattleView; phase: Phase }) {
+  const { colours } = useTheme();
+  const x = sideOf(view).x + 0.65;
+  const looksThere = Math.cos((unit.angle * Math.PI) / 180) > 0.75;
+  return (
+    <g data-pending pointerEvents="none" transform={`translate(${looksThere ? -x : x} 0)`}>
+      <circle r={PENDING} fill={colours.sand} stroke={colours.ground} strokeWidth={0.14} />
+      <g transform="scale(0.044) translate(-12 -12)"><PendingIcon phase={phase} colour={colours.ground} /></g>
+    </g>
   );
 }
 
 function Backing({ unit, view }: { unit: Placed; view: BattleView }) {
   const { colours } = useTheme();
   const { width, height } = boxOf(unit, view);
-  return <rect x={-width / 2} y={-height / 2} width={width} height={height} transform={`rotate(${turnOf(unit)})`} fill={colours.ground} />;
+  return <rect x={-width / 2} y={-height / 2} width={width} height={height} transform={view === 'photos' ? undefined : `rotate(${turnOf(unit)})`} fill={colours.ground} />;
 }
 
-export default function BattleUnits({ battle, view = 'symbols', selectedId, targetIds, inRange, pending }: Props) {
+/** It grows with the unit until the map is twice as large, and then keeps its size on the screen. */
+function UnitName({ name, y }: { name: string; y: number }) {
+  const { colours } = useTheme();
+  const shrink = 'max(1, var(--map-zoom, 1) / 2)';
+  return (
+    <text
+      data-name
+      y={y}
+      opacity={NAME.opacity}
+      textAnchor="middle"
+      fill={colours.sand}
+      stroke={colours.ground}
+      strokeLinejoin="round"
+      pointerEvents="none"
+      style={{ fontSize: `calc(${NAME.size}px / ${shrink})`, fontWeight: 700, strokeWidth: `calc(0.22px / ${shrink})`, paintOrder: 'stroke' }}
+    >
+      {name}
+    </text>
+  );
+}
+
+export default function BattleUnits({ battle, view = 'symbols', hasNames = false, selectedId, targetIds, inRange, pending }: Props) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
   const sideColours = [palette.info.main, palette.warning.main];
@@ -162,6 +235,7 @@ export default function BattleUnits({ battle, view = 'symbols', selectedId, targ
       ))}
       {battle.units.filter(isPlaced).map((unit) => {
         const isSelected = unit.id === selectedId;
+        const high = reachOf(unit, view).high + (unit.watching ? WATCH : 0);
         const label = [t(`battle.side.${unit.side}`), unitName(unit), ...stateTexts(unit, battle, t)].join('. ');
         return (
           <g key={unit.id} data-part={`unit:${unit.id}`} data-dimmed={opacityOf(unit) !== undefined || undefined} role="img" aria-label={label} transform={`translate(${unit.at.x} ${unit.at.y})`} style={{ cursor: 'pointer' }}>
@@ -190,10 +264,9 @@ export default function BattleUnits({ battle, view = 'symbols', selectedId, targ
             {opacityOf(unit) !== undefined && <Backing unit={unit} view={view} />}
             <g opacity={opacityOf(unit)}>
               <UnitShape unit={unit} colour={sideColours[unit.side]!} view={view} />
+              {hasNames && <UnitName name={shortUnitName(unit)} y={-high - 0.15} />}
             </g>
-            {pending?.has(unit.id) && (
-              <path transform={`translate(0 ${-Math.max(1.45, reachOf(unit, view).high + (unit.watching ? WATCH : 0))})`} d="M-0.35 -0.55L0.35 -0.55L0 0Z" fill={colours.sand} />
-            )}
+            {pending?.has(unit.id) && <PendingBadge unit={unit} view={view} phase={battle.phase} />}
           </g>
         );
       })}

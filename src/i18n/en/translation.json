@@ -216,7 +216,10 @@
       "redo": "Redo",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "snap": "Whole inches",
+      "whole": "Whole table",
+      "step": "Step",
+      "freeStep": "Free",
+      "turnStep": "Turn",
       "x": "X",
       "y": "Y",
       "elementWidth": "Width",
@@ -235,7 +238,7 @@
       "backward": "Send backward",
       "backOrder": "Send to back",
       "duplicate": "Duplicate",
-      "keys": "Arrows move what is chosen. R turns it, Del deletes it, Ctrl+Z undoes and Ctrl+D duplicates.",
+      "keys": "The wheel zooms, and dragging an empty place moves the table. Arrows move what is chosen, or the table. R turns it, Del deletes it, Ctrl+Z undoes and Ctrl+D duplicates. With Shift, dragging ignores the steps.",
       "position": "{{name}}: {{x}}, {{y}}",
       "deleted": "{{name}} deleted",
       "full": "The map has as many elements as it can have."
@@ -341,12 +344,11 @@
     "concedeTitle": "Concede the battle?",
     "concedeText": "{{side}} loses the battle. This cannot be undone.",
     "table": "Table",
-    "keys": "N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes. A click on the map, out of the units, deselects.",
+    "keys": "The wheel zooms, and dragging the table moves it. +, - and 0 zoom in, zoom out and show the whole table, and the arrows move it when no unit uses them. N chooses the next unit that can do something. The arrows place a unit or trace its path, P or Shift+click add a point in a straight line, M moves or confirms the deployment, R turns it, Esc cancels and Ctrl+Z undoes. A click on the map, out of the units, deselects.",
     "units": {
       "title": "Units",
       "pending": "Can still do something",
       "next": "Next unit",
-      "none": "Choose a unit on the table or in the list.",
       "profile": "See its profile",
       "profileNewTab": "See the profile of {{name}} in a new tab"
     },
@@ -417,7 +419,6 @@
       "shoot": "Shoot",
       "chooseTarget": "Choose a target on the table or in the list.",
       "weapons": "Weapons",
-      "weaponsOf": "Weapons of {{name}}",
       "noTarget": "Without target",
       "waiting": "Choose its target on the table",
       "aimed": "{{target}}, up to {{chance}}%",
@@ -536,6 +537,8 @@
     },
     "turnHandle": "Drag to turn the unit",
     "unitView": {
+      "names": "Names of the units",
+      "auras": "Command range",
       "symbols": "Show symbols",
       "photos": "Show photographs"
     },
@@ -665,6 +668,13 @@
       "aim": "The shooter aimed in its last turn.",
       "watch": "Hurried shot in the turn of the enemy.",
       "smoke": "Smoke or dust makes it hard to see."
+    },
+    "help": "Keys",
+    "lastEvent": "Last event",
+    "bar": {
+      "hitPoints": "Hit points",
+      "organisation": "Organisation",
+      "value": "{{current}} of {{total}}"
     }
   },
   "keywordDialog": {

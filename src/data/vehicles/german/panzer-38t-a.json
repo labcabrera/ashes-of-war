@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-38t-a",
   "name": "Panzer 38(t) Ausf. A",
+  "shortName": "Pz. 38(t) A",
   "type": "tank",
   "faction": "german",
   "from": 1939,

@@ -1,6 +1,7 @@
 {
   "id": "german-sanitatsunteroffizier",
   "name": "Sanitätsunteroffizier",
+  "shortName": "Sanitäter",
   "type": "infantry",
   "roles": [
     "medic"

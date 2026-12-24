@@ -1,6 +1,7 @@
 {
   "id": "german-sniper-01",
   "name": "Wehrmacht Sniper Team",
+  "shortName": "Sniper",
   "type": "infantry",
   "roles": [
     "sniper"

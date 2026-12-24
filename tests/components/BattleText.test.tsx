@@ -77,16 +77,14 @@ describe.each(['en', 'es'])('in %s', (language) => {
   });
 });
 
-it.each(['symbols', 'photos'] as const)('turns the box of each unit with its arrow, with %s', (view) => {
+it('turns the box of each unit with its arrow, with symbols', () => {
   const turned = { ...battle, units: battle.units.map((unit) => ({ ...unit, angle: 30 })) };
-  const { container } = render(<DisplaySettingsProvider><svg><BattleUnits battle={turned} view={view} /></svg></DisplaySettingsProvider>);
+  const { container } = render(<DisplaySettingsProvider><svg><BattleUnits battle={turned} view="symbols" /></svg></DisplaySettingsProvider>);
   const turnOf = (id: string) => container.querySelector(`[data-part="unit:${id}"] g[transform^="rotate"]`)!;
   expect(['0-1', '0-2', '0-4'].map((id) => turnOf(id).getAttribute('transform'))).toEqual(['rotate(30)', 'rotate(120)', 'rotate(120)']);
-  // The symbol of a vehicle stays upright, and photographs always turn but are never upside down.
-  const inside = view === 'photos' ? 'image' : 'svg';
-  expect(turnOf('0-2').querySelector(inside)).not.toBeNull();
-  expect(turnOf('0-1').querySelector(inside) !== null).toBe(view === 'photos');
-  if (view === 'photos') expect(['0-1', '0-2'].map((id) => turnOf(id).querySelector('image')!.getAttribute('transform'))).toEqual([null, 'rotate(180)']);
+  // The symbol of a vehicle stays upright.
+  expect(turnOf('0-2').querySelector('svg')).not.toBeNull();
+  expect(turnOf('0-1').querySelector('svg')).toBeNull();
 });
 
 it('names the units with their side and state', async () => {

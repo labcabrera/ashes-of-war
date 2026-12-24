@@ -111,7 +111,7 @@ export function deriveUnit(
   const { id, name, faction, from, to, imageUrl, roles } = entry;
   const { resilience, recover, morale, resourceCosts, weapons, keywords } = entry.game;
   const common = {
-    id, name, faction, roles, from, to, imageUrl, resilience, recover, morale, resourceCosts, weapons, keywords,
+    id, name, shortName: entry.shortName ?? name, faction, roles, from, to, imageUrl, resilience, recover, morale, resourceCosts, weapons, keywords,
     cost: value('cost'),
     hitPoints: value('hitPoints'),
     toHit: value('toHit'),

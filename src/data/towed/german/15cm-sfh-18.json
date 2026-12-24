@@ -1,6 +1,7 @@
 {
   "id": "german-15cm-sfh-18",
   "name": "15 cm sFH 18",
+  "shortName": "sFH 18",
   "type": "towed-artillery",
   "faction": "german",
   "from": 1939,

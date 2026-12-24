@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-field-medic",
   "name": "Red Army Field Medic",
+  "shortName": "Medic",
   "type": "infantry",
   "roles": [
     "medic"

@@ -8,21 +8,24 @@ import { profileOf } from '../../domain/battle/field';
 import type { Battle, Side } from '../../domain/battle/types';
 import { sideName, stateTexts, unitName } from '../../utils/battleText';
 import NatoSymbol from '../symbols/NatoSymbol';
+import PendingIcon from './PendingIcon';
 
 interface Props {
   battle: Battle;
   selectedId?: string;
   pending?: ReadonlySet<string>;
   onSelect: (id: string) => void;
+  /** Takes all the height of its place, instead of its own. */
+  isTall?: boolean;
 }
 
-export default function UnitRoster({ battle, selectedId, pending, onSelect }: Props) {
+export default function UnitRoster({ battle, selectedId, pending, onSelect, isTall }: Props) {
   const { t } = useTranslation();
   const sides: Side[] = battle.active === 0 ? [0, 1] : [1, 0];
   return (
-    <Paper component="section" aria-label={t('battle.units.title')} sx={{ p: 0 }}>
+    <Paper component="section" aria-label={t('battle.units.title')} sx={{ p: 0, ...(isTall && { height: '100%', display: 'flex', flexDirection: 'column' }) }}>
       <Typography variant="h5" component="h2" sx={{ px: 2, pt: 2, pb: 1 }}>{t('battle.units.title')}</Typography>
-      <Box sx={{ maxHeight: 340, overflowY: 'auto' }}>
+      <Box sx={{ ...(!isTall && { maxHeight: 340 }), overflowY: 'auto' }}>
         {sides.map((side) => (
           <List
             key={side}
@@ -43,7 +46,10 @@ export default function UnitRoster({ battle, selectedId, pending, onSelect }: Pr
                 <NatoSymbol symbol={profileOf(unit, battleRules).type} width={30} />
                 <Box component="span" sx={{ minWidth: 0 }}>
                   <Typography component="span" sx={{ display: 'block', fontWeight: 600, overflowWrap: 'anywhere' }}>
-                    {unitName(unit)}{pending?.has(unit.id) && ' ▾'}
+                    {unitName(unit)}
+                    {pending?.has(unit.id) && (
+                      <Box component="svg" viewBox="0 0 24 24" aria-hidden sx={{ width: 16, height: 16, ml: 0.75, verticalAlign: '-2px' }}><PendingIcon phase={battle.phase} /></Box>
+                    )}
                   </Typography>
                   <Typography component="span" variant="body2" color="text.secondary" sx={{ display: 'block' }}>
                     {[...stateTexts(unit, battle, t), ...(pending?.has(unit.id) ? [t('battle.units.pending')] : [])].join('. ')}

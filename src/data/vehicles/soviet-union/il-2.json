@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-il-2",
   "name": "Ilyushin Il-2 Shturmovik",
+  "shortName": "Il-2",
   "type": "aircraft",
   "faction": "soviet-union",
   "from": 1941,

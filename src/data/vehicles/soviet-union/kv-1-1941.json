@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-kv-1-1941",
   "name": "KV-1 Model 1941",
+  "shortName": "KV-1",
   "type": "tank",
   "faction": "soviet-union",
   "from": 1941,

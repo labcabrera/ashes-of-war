@@ -50,6 +50,8 @@ export type UnitExceptions = {
 interface BaseUnit {
   id: string;
   name: string;
+  /** For where there is little room. The same as `name` when that one is short. */
+  shortName: string;
   faction: FactionId;
   /** Functions it can play in a company. */
   roles?: UnitRole[];

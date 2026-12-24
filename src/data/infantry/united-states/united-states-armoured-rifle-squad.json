@@ -1,6 +1,7 @@
 {
   "id": "united-states-armoured-rifle-squad",
   "name": "Armored Rifle Squad",
+  "shortName": "Armored Rifles",
   "type": "infantry",
   "roles": [
     "armoured-infantry"

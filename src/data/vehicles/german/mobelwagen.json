@@ -1,6 +1,7 @@
 {
   "id": "german-mobelwagen",
   "name": "Flakpanzer IV \"Möbelwagen\"",
+  "shortName": "Möbelwagen",
   "type": "sp-anti-aircraft",
   "faction": "german",
   "from": 1944,

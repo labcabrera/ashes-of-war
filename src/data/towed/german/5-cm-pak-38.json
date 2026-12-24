@@ -1,6 +1,7 @@
 {
   "id": "german-5-cm-pak-38",
   "name": "5 cm PaK 38",
+  "shortName": "PaK 38",
   "type": "towed-anti-tank",
   "faction": "german",
   "from": 1940,

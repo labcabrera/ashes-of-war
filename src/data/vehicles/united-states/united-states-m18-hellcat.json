@@ -1,6 +1,7 @@
 {
   "id": "united-states-m18-hellcat",
   "name": "M18 Hellcat",
+  "shortName": "Hellcat",
   "type": "tank-destroyer",
   "faction": "united-states",
   "from": 1943,

@@ -1,6 +1,7 @@
 {
   "id": "german-jagdpanzer-iv",
   "name": "Jagdpanzer IV",
+  "shortName": "Jagdpz. IV",
   "type": "tank-destroyer",
   "faction": "german",
   "from": 1944,

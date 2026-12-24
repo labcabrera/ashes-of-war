@@ -1,6 +1,7 @@
 {
   "id": "united-states-m4a4-sherman",
   "name": "M4A4 Sherman",
+  "shortName": "M4A4",
   "type": "tank",
   "faction": "united-states",
   "from": 1942,

@@ -1,6 +1,7 @@
 {
   "id": "german-sturmpanzer-iv",
   "name": "Sturmpanzer IV (Brummbär)",
+  "shortName": "Brummbär",
   "type": "assault-gun",
   "faction": "german",
   "from": 1943,

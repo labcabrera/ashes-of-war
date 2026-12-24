@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-iv-hj",
   "name": "Panzer IV Ausf. H/J",
+  "shortName": "Pz. IV H/J",
   "type": "tank",
   "faction": "german",
   "from": 1943,

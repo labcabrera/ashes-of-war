@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-sniper",
   "name": "Red Army Sniper",
+  "shortName": "Sniper",
   "type": "infantry",
   "roles": [
     "sniper"

@@ -1,6 +1,7 @@
 {
   "id": "german-wehrmacht-grenadier-squad",
   "name": "Wehrmacht Grenadier Squad",
+  "shortName": "Grenadiers",
   "type": "infantry",
   "roles": [
     "rifle"

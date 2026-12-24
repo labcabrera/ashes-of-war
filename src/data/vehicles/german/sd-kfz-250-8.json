@@ -1,6 +1,7 @@
 {
   "id": "german-sd-kfz-250-8",
   "name": "Sd.Kfz. 250/8 (Stummel)",
+  "shortName": "Sd.Kfz. 250/8",
   "type": "mechanised",
   "faction": "german",
   "from": 1943,

@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-45mm-m1937",
   "name": "45 mm M1937 (53-K)",
+  "shortName": "53-K",
   "type": "towed-anti-tank",
   "faction": "soviet-union",
   "from": 1941,

@@ -1,6 +1,7 @@
 {
   "id": "german-medium-mortar-team",
   "name": "8 cm Mortar Team",
+  "shortName": "8 cm Mortar",
   "type": "infantry",
   "roles": [
     "mortar"

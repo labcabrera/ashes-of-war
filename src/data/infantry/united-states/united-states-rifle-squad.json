@@ -1,6 +1,7 @@
 {
   "id": "united-states-rifle-squad",
   "name": "Rifle Squad",
+  "shortName": "Rifles",
   "type": "infantry",
   "roles": [
     "rifle"

@@ -1,6 +1,7 @@
 {
   "id": "german-kompanietrupp",
   "name": "Kompanietrupp (HQ)",
+  "shortName": "HQ",
   "type": "infantry",
   "roles": [
     "command"
@@ -50,7 +51,7 @@
     ],
     "keywords": [
       "radio",
-      "hq"
+      "hq-3-16"
     ],
     "resilience": 3,
     "recover": 3,

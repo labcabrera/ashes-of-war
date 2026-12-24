@@ -1,6 +1,7 @@
 {
   "id": "german-nashorn",
   "name": "Nashorn (Hornisse)",
+  "shortName": "Nashorn",
   "type": "tank-destroyer",
   "faction": "german",
   "from": 1943,

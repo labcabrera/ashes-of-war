@@ -1,6 +1,7 @@
 {
   "id": "german-7.5-cm-pak-40",
   "name": "7.5 cm PaK 40",
+  "shortName": "PaK 40",
   "type": "towed-anti-tank",
   "faction": "german",
   "from": 1942,

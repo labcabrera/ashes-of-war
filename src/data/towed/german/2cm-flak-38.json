@@ -1,6 +1,7 @@
 {
   "id": "german-2cm-flak-38",
   "name": "2 cm FlaK 38",
+  "shortName": "FlaK 38",
   "type": "towed-anti-aircraft",
   "faction": "german",
   "from": 1940,

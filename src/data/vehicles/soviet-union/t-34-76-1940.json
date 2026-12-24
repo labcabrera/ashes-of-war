@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-t-34-76-1940",
   "name": "T-34-76 (1940)",
+  "shortName": "T-34 (1940)",
   "type": "tank",
   "faction": "soviet-union",
   "from": 1940,

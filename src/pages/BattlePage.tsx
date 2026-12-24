@@ -3,6 +3,7 @@
  */
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Alert, Box, Button, Typography, useMediaQuery } from '@mui/material';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import BattleGame from '../components/battle/BattleGame';
@@ -21,6 +22,7 @@ export default function BattlePage() {
   const { t } = useTranslation();
   const isLarge = useMediaQuery((theme) => theme.breakpoints.up('md'));
   const battles = useBattles();
+  const [isNoticeClosed, setIsNoticeClosed] = useState(false);
   const battle = battles.battles.find(({ id }) => id === battleId);
 
   const [a, b] = battle?.forces ?? [];
@@ -38,12 +40,12 @@ export default function BattlePage() {
     );
   }
   return (
-    <Box>
+    <Box {...(isLarge && { 'data-fills-window': true, sx: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } })}>
       {/* The name takes no room on the screen: it is only read aloud. */}
       <Typography variant="h1" sx={HIDDEN}>{title}</Typography>
-      {battle.phase === 'finished' && back}
+      {battle.phase === 'finished' && <Box>{back}</Box>}
       <BattleNotices battles={battles} />
-      {battle.rulesetVersion !== ruleset.version && <Alert severity="info" sx={{ mb: 2 }}>{t('battle.rulesChanged')}</Alert>}
+      {battle.rulesetVersion !== ruleset.version && !isNoticeClosed && <Alert severity="info" onClose={() => setIsNoticeClosed(true)} sx={isLarge ? undefined : { mb: 2 }}>{t('battle.rulesChanged')}</Alert>}
       {!isLarge && battle.phase !== 'finished' && <Alert severity="info" sx={{ mb: 2 }}>{t('battle.smallScreen')}</Alert>}
       {battle.result && <BattleResultPanel battle={battle} result={battle.result} />}
       <BattleGame key={battle.id} battle={battle} onChange={battles.saveBattle} isPlayable={isLarge} />

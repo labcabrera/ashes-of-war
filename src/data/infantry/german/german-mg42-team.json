@@ -1,6 +1,7 @@
 {
   "id": "german-mg42-team",
   "name": "MG42 Team",
+  "shortName": "MG42",
   "type": "infantry",
   "roles": [
     "machine-gun"

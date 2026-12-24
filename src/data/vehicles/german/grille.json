@@ -1,6 +1,7 @@
 {
   "id": "german-grille",
   "name": "Sturmpanzer 38(t) Grille",
+  "shortName": "Grille",
   "type": "sp-artillery",
   "faction": "german",
   "from": 1943,

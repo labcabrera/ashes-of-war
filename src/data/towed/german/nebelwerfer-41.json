@@ -1,6 +1,7 @@
 {
   "id": "german-nebelwerfer-41",
   "name": "15 cm Nebelwerfer 41",
+  "shortName": "Nebelwerfer 41",
   "type": "towed-artillery",
   "faction": "german",
   "from": 1941,

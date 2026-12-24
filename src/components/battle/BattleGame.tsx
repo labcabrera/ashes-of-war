@@ -2,50 +2,38 @@
  * BattleGame - the table of a battle and everything the players can do on it. It only sends orders: the rules are in
  * src/domain/battle.
  */
-import FlagIcon from '@mui/icons-material/Flag';
-import RotateLeftIcon from '@mui/icons-material/RotateLeft';
-import RotateRightIcon from '@mui/icons-material/RotateRight';
-import SkipNextIcon from '@mui/icons-material/SkipNext';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import CropLandscapeIcon from '@mui/icons-material/CropLandscape';
-import PhotoIcon from '@mui/icons-material/PhotoOutlined';
-import UndoIcon from '@mui/icons-material/Undo';
-import { Alert, Box, Button, IconButton, Link, MenuItem, Paper, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { Alert, Box, Button, Paper, Stack, Typography, useMediaQuery, useTheme } from '@mui/material';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { battleRules as rules, battleValues } from '../../data/battle';
+import { battleRules as rules } from '../../data/battle';
 import { aimAt, aimsOf, nextShot, type Aims } from '../../domain/battle/aims';
 import { effectRolls, extrasFor, saveFor, canShootSomething, fireModes, firingProblem, planShot, weaponsOf } from '../../domain/battle/fire';
 import { RollNeeded } from '../../domain/battle/dice';
 import { lastMove } from '../../domain/battle/history';
 import { bearing, distanceBetween, isPlaced, paceProblem, planMove, placeProblem, profileOf, walk } from '../../domain/battle/field';
 import { freeSpot, isWaiting } from '../../domain/battle/force';
-import { enemyOf, follows, followsWith, roundOf } from '../../domain/battle/orders';
-import { ACTIONS, isRefusal, type Battle, type BattleUnit, type Extra, type Order, type Refusal, type Side } from '../../domain/battle/types';
+import { enemyOf, followsWith } from '../../domain/battle/orders';
+import { isRefusal, type Battle, type BattleUnit, type Extra, type Order, type Refusal, type Side } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
 import { useReach } from '../../hooks/useReach';
 import { PACES, type Pace } from '../../domain/types';
 import { attackTexts, eventText, formatDistance, reasonText, sideName, stateTexts, unitName } from '../../utils/battleText';
-import { useDisplaySettings } from '../../hooks/useDisplaySettings';
 import ConfirmDialog from '../common/ConfirmDialog';
-import PageLink from '../common/PageLink';
-import MapDrawing from '../maps/MapDrawing';
-import ZoomFrame, { ZoomButtons } from '../maps/ZoomFrame';
-import BattleLog from './BattleLog';
-import BattleUnits from './BattleUnits';
+import type { MapCamera } from '../maps/MapFrame';
 import UnitImage from '../units/UnitImage';
-import PhaseSteps from './PhaseSteps';
-import Reach from './Reach';
+import BattleBar from './BattleBar';
+import BattleLog from './BattleLog';
+import BattleTable from './BattleTable';
 import ReservePanel from './ReservePanel';
 import RollDialog from './RollDialog';
 import type { RolledStep } from './RollFlow';
+import TableTools, { DRAWER_WIDTH, TableDrawer, TOOLS_WIDTH, type Drawer } from './TableTools';
 import TargetList from './TargetList';
-import TurnHandle, { handleOf } from './TurnHandle';
-import UndoMove from './UndoMove';
+import { ActionOrders, MoveOrders, TurnButtons, WatchOrders } from './UnitOrders';
+import UnitPanel, { UnitState, type Corner } from './UnitPanel';
 import UnitRoster from './UnitRoster';
 import UnitRules from './UnitRules';
-import WatchPanel from './WatchPanel';
-import WeaponsDialog, { type Corner } from './WeaponsDialog';
+import WeaponList from './WeaponList';
 
 interface Rolling {
   /** The battle before the order. */
@@ -70,7 +58,6 @@ const ARROWS: Record<string, Point> = {
   ArrowDown: { x: 0, y: 1 },
 };
 const TURN = 15;
-const MARGIN = 1.5;
 /** A click that trembles a little does not move anything. */
 const MIN_DRAG_PIXELS = 3;
 /** A unit that is dropped closer than this to its place, in inches, does not move. */
@@ -81,7 +68,7 @@ const round = (value: number) => Math.round(value * 10) / 10;
 interface Props {
   battle: Battle;
   onChange: (battle: Battle) => void;
-  /** Without it, the battle is only shown. */
+  /** With it, the battle fills its place. Without it, it is only shown, on a small screen. */
   isPlayable: boolean;
 }
 
@@ -106,9 +93,7 @@ function pendingUnits(battle: Battle): ReadonlySet<string> {
 
 export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   const { t } = useTranslation();
-  const { breakpoints, colours, palette } = useTheme();
-  const { battleView, setBattleView } = useDisplaySettings();
-  /** With less room, the weapons go under the table instead of over it. */
+  const { breakpoints, colours } = useTheme();
   const isWide = useMediaQuery(breakpoints.up('lg'));
   const [past, setPast] = useState<Battle[]>([]);
   const [selectedId, setSelectedId] = useState<string>();
@@ -123,15 +108,17 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   /** An order that waits for its dice. */
   const [rolling, setRolling] = useState<Rolling>();
   const [isConceding, setIsConceding] = useState(false);
-  /** Where a unit is being dragged. */
+  const [drawer, setDrawer] = useState<Drawer>();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   /** Where a unit that is being turned looks, by its front or by its back. */
   const [turning, setTurning] = useState<{ id: string; angle: number; by: 'front' | 'behind' }>();
+  /** Where a unit is being dragged. */
   const [ghost, setGhost] = useState<{ id: string; at: Point; screen: Point }>();
   const drag = useRef<{ id: string; screen: Point; hasMoved: boolean; isCancelled?: boolean; turnsBy?: 'front' | 'behind' }>(undefined);
   /** The browser also sends a click to a card that has been dragged. */
   const ignoresClick = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
+  const camera = useRef<MapCamera>(null);
 
   const { phase, active, reaction } = battle;
   const isOver = phase === 'finished';
@@ -157,7 +144,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   useEffect(() => {
     if (shownBattle.current === battle) return;
     shownBattle.current = battle;
-    if (document.activeElement === document.body) frameRef.current?.focus({ preventScroll: true });
+    if (document.activeElement === document.body) camera.current?.focus();
   }, [battle]);
 
   const say = (refusal: Refusal) => {
@@ -262,6 +249,13 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     setSelectedId(id);
   }
 
+  /** From the list, a unit may be out of what is seen of the table. */
+  function selectInList(id: string) {
+    const at = battle.units.find((unit) => unit.id === id)?.at;
+    if (at) camera.current?.reveal(at);
+    select(id);
+  }
+
   /** Gives a target to the chosen weapon. */
   function aim(id: string) {
     const target = battle.units.find((unit) => unit.id === id);
@@ -331,8 +325,9 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     const next = ids.find((id) => order.indexOf(id) > order.indexOf(selectedId ?? '')) ?? ids[0]!;
     clearDraft();
     setWeapon(undefined);
-    setSelectedId(next);
     const unit = battle.units.find(({ id }) => id === next)!;
+    if (unit.at) camera.current?.reveal(unit.at);
+    setSelectedId(next);
     setAnnouncement([unitName(unit), ...stateTexts(unit, battle, t)].join('. '));
   }
 
@@ -403,21 +398,24 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
 
   function handleKey(event: KeyboardEvent) {
     // Menus and dialogs also send their keys here, although they are elsewhere on the page.
-    if (!canPlay || (event.target as Element).closest('input, textarea, [role="combobox"], [role="listbox"], [role="dialog"][aria-modal], [role="alertdialog"]')) return;
+    if (!isPlayable || (event.target as Element).closest('input, textarea, [role="combobox"], [role="listbox"], [role="dialog"][aria-modal], [role="alertdialog"]')) return;
     const key = event.key.toLowerCase();
     const isCommand = event.ctrlKey || event.metaKey;
     const act = (action: () => void) => {
       event.preventDefault();
       action();
     };
-    if (isCommand && key === 'z') act(undo);
-    else if (isCommand || event.altKey || reaction) return;
-    else if (ARROWS[event.key] && own && (phase === 'deployment' || mover)) act(() => nudge(ARROWS[event.key]!));
+    if (canPlay && isCommand && key === 'z') act(undo);
+    else if (isCommand || event.altKey) return;
+    else if (!canPlay || reaction) {
+      if (camera.current?.followKey(event.key)) event.preventDefault();
+    } else if (ARROWS[event.key] && own && (phase === 'deployment' || mover)) act(() => nudge(ARROWS[event.key]!));
     else if (key === 'n') act(selectNext);
     else if (key === 'p' && trace) act(() => setPath([...path.slice(0, -1), trace.end, trace.end]));
     else if (key === 'm') act(() => (phase === 'deployment' ? play({ type: 'next' }) : move()));
     else if (key === 'r') act(() => turn(event.shiftKey ? -TURN : TURN));
-    else if (event.key === 'Escape') act(() => (ghost || turning ? stopDrag() : path.length > 0 ? clearDraft() : weapon !== undefined ? setWeapon(undefined) : setSelectedId(undefined)));
+    else if (event.key === 'Escape') act(() => (ghost || turning ? stopDrag() : path.length > 0 ? clearDraft() : weapon !== undefined ? setWeapon(undefined) : selected ? setSelectedId(undefined) : setDrawer(undefined)));
+    else if (camera.current?.followKey(event.key)) event.preventDefault();
   }
 
   /** Position of the pointer on the table, in inches. */
@@ -541,8 +539,6 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
   const ghostAt = ghost && (mover ? (trace?.end ?? mover.at) : isOnMap(ghost.at) ? ghost.at : undefined);
   const changed = ghost && ghostAt ? { id: ghost.id, at: ghostAt, ...(trace && { angle: bearing(trace.steps[trace.steps.length - 2] ?? trace.end, trace.end) }) } : turning && { id: turning.id, angle: turning.angle };
   const shown = changed ? { ...battle, units: battle.units.map((unit) => (unit.id === changed.id ? { ...unit, ...changed } : unit)) } : battle;
-  const target = battle.units.find(({ id }) => id === reaction?.target);
-  const { map } = battle;
   const shooter = own && phase === 'combat' && isPlaced(own) && !firingProblem(battle, own) ? own : undefined;
   const weapons = shooter ? aimsOf(battle, rules, shooter, aims[shooter.id] ?? {}) : [];
   const chosen = weapons.find(({ index, problem: reason }) => index === weapon && !reason);
@@ -551,159 +547,92 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     ? battle.units.filter(isPlaced).filter((enemy) => enemy.side !== shooter.side && chosen.profiles.some((profile) =>
       !isRefusal(planShot(battle, rules, shooter, { weapon: chosen.index, profile: profile.id, target: enemy })))).map(({ id }) => id)
     : []);
-  /** The corner of the table where the dialog hides less: above all not the shooter, and then its enemies. */
-  const corner = (): Corner => {
-    const corners = (['left', 'right'] as const).flatMap((side) => (['top', 'bottom'] as const).map((end) => {
-      const hidden = battle.units.filter(isPlaced).filter(({ at }) =>
-        (side === 'left' ? at.x < map.width * 0.33 : at.x > map.width * 0.67)
-          && (end === 'top' ? at.y < map.height * 0.5 : at.y > map.height * 0.5));
-      return { place: { [side]: 16, [end]: 56 }, cost: hidden.reduce((total, { id, side: owner }) => total + (id === shooter?.id ? 20 : owner !== shooter?.side ? 3 : 1), 0) };
-    }));
-    return corners.sort((a, b) => a.cost - b.cost)[0]!.place;
-  };
-  const weaponsDialog = shooter && (
-    <WeaponsDialog
-      key={shooter.id}
-      name={unitName(shooter)}
-      weapons={weapons}
-      chosen={chosen?.index}
-      onChoose={(index) => {
-        setProblem(undefined);
-        setWeapon(index);
-      }}
-      onRelease={(index) => setAims({ ...aims, [shooter.id]: { ...aims[shooter.id], [index]: {} } })}
-      onShoot={shootAll}
-      onClose={deselect}
-      corner={isWide ? corner() : undefined}
-    />
-  );
-
-  const orderPanel = () => {
-    if (phase === 'initiative') return <Typography>{t('battle.hint.initiative')}</Typography>;
-    if (phase === 'zone' && canPlay) {
-      const [a, b] = map.zones.map(({ x, y, width, height }) => ({ x: x + width / 2, y: y + height / 2 })) as [Point, Point];
-      const isUpright = Math.abs(a.y - b.y) >= Math.abs(a.x - b.x);
-      const isFirstBefore = isUpright ? a.y <= b.y : a.x <= b.x;
-      const places = isUpright ? ['top', 'bottom'] : ['left', 'right'];
-      return (
-        <Stack spacing={1.5}>
-          <Typography variant="h5" component="h2">{sideName(battle, active, t)}</Typography>
-          <Typography>{t('battle.hint.zone')}</Typography>
-          {([0, 1] as const).map((zone) => (
-            <Button key={zone} variant="outlined" onClick={() => chooseZone(zone)}>
-              {t('battle.zone.choose', { number: zone + 1, place: t(`battle.zone.place.${places[(zone === 0) === isFirstBefore ? 0 : 1]}`) })}
-            </Button>
-          ))}
-        </Stack>
-      );
-    }
-    if (reaction && watcher && selected && isPlaced(selected)) {
-      return (
-        <Alert severity="warning" icon={false} role="alert" sx={{ '& .MuiAlert-message': { width: '100%' } }}>
-          <Typography variant="h5" component="h2">{t('battle.watch.title', { side: sideName(battle, deciding, t) })}</Typography>
-          <Typography sx={{ mb: 1.5 }}>{t('battle.watch.text', { target: target && unitName(target) })}</Typography>
-          <TextField select fullWidth size="small" label={t('battle.watch.unit')} value={watcher.unit} onChange={(event) => setSelectedId(event.target.value)} sx={{ mb: 1.5 }}>
-            {reaction.watchers.map(({ unit: id }) => (
-              <MenuItem key={id} value={id}>{unitName(battle.units.find((unit) => unit.id === id)!)}</MenuItem>
-            ))}
-          </TextField>
-          {target && isPlaced(target) && (
-            <WatchPanel key={selected.id} battle={battle} unit={selected} target={target} at={watcher.at} onShoot={(index, profile) => play({ type: 'react', unit: selected.id, weapon: index, profile })} />
-          )}
-          <Button variant="outlined" onClick={() => play({ type: 'pass' })} sx={{ mt: 1.5 }}>{t('battle.watch.pass')}</Button>
-        </Alert>
-      );
-    }
-    if (!selected) return <Typography color="text.secondary">{t('battle.units.none')}</Typography>;
-    const turnButtons = turner && (
-      <Box>
-        <IconButton aria-label={t('battle.turnLeft')} title={t('battle.turnLeft')} onClick={() => turn(-TURN)}><RotateLeftIcon /></IconButton>
-        <IconButton aria-label={t('battle.turnRight')} title={t('battle.turnRight')} onClick={() => turn(TURN)}><RotateRightIcon /></IconButton>
-      </Box>
-    );
-    return (
-      <Stack spacing={1.5}>
-        <Box>
-          <Typography variant="h5" component="h2">{unitName(selected)}</Typography>
-          <Typography variant="body2" color="text.secondary">{[t(`battle.side.${selected.side}`), ...stateTexts(selected, battle, t)].join('. ')}</Typography>
-          {/* In another tab, so that the path or the target being chosen are not lost. */}
-          <Link href={`/units/${encodeURIComponent(selected.unitId)}`} target="_blank" rel="noreferrer" variant="body2" aria-label={t('battle.units.profileNewTab', { name: unitName(selected) })}>
-            {t('battle.units.profile')}
-          </Link>
-        </Box>
-
-        {own && phase === 'deployment' && !own.at && (
-          <Box><Button variant="outlined" onClick={autoPlace}>{t('battle.deploy.place')}</Button></Box>
-        )}
-
-        {mover && moverPace && (
-          <>
-            <ToggleButtonGroup exclusive fullWidth size="small" aria-label={t('battle.move.pace')} value={moverPace} onChange={(_, value: Pace | null) => value && setPace(value)}>
-              {PACES.map((value) => {
-                const refusal = paceProblem(rules, mover, value);
-                return (
-                  <ToggleButton key={value} value={value} disabled={refusal !== undefined}>{t(`units.detail.movement.${value}`)}</ToggleButton>
-                );
-              })}
-            </ToggleButtonGroup>
-            {paceProblem(rules, mover, 'dash') && <Typography variant="body2" color="text.secondary">{t(`battle.reason.${paceProblem(rules, mover, 'dash')}`)}</Typography>}
-            {trace && plan && (
-              <Box>
-                <Typography>
-                  {t('battle.move.distance', { distance: formatDistance(trace.distance), used: Math.round(trace.used * 100) })}
-                  {trace.stoppedBy && ` ${t(`battle.move.stopped.${trace.stoppedBy}`)}`}
-                </Typography>
-                {isRefusal(plan) && <Typography>{reasonText(plan, t)}</Typography>}
-              </Box>
-            )}
-            <Stack direction="row" spacing={1}>
-              <Button variant="contained" disabled={!plan || isRefusal(plan) || ghost !== undefined} onClick={move}>{t('battle.move.do')}</Button>
-              <Button disabled={path.length === 0} onClick={clearDraft}>{t('battle.move.clear')}</Button>
-            </Stack>
-          </>
-        )}
-        {own && phase === 'movement' && !own.pace && !moverPace && <Typography variant="body2">{t('battle.reason.immobile')}</Typography>}
-        {turnButtons}
-
-        {own && phase === 'actions' && ACTIONS.map((action) => {
-          const refusal = follows(battle, { type: 'act', unit: own.id, action }, rules);
-          return (
-            <Box key={action}>
-              <Button variant="outlined" size="small" disabled={isRefusal(refusal)} onClick={() => play({ type: 'act', unit: own.id, action })}>
-                {t(`battle.action.${action}`)}
-              </Button>
-              <Typography variant="body2" color="text.secondary">
-                {isRefusal(refusal) ? reasonText(refusal, t) : t(`battle.actionHelp.${action}`, { aim: battleValues.aim, watch: battleValues.watch })}
-              </Typography>
-            </Box>
-          );
-        })}
-
-        {own && phase === 'combat' && firingProblem(battle, own) && <Typography>{reasonText(firingProblem(battle, own)!, t)}</Typography>}
-        {shooter && (chosen
-          ? <TargetList battle={battle} unit={shooter} weapon={chosen.index} targetId={chosen.target?.id} onTarget={aim} />
-          : <Typography color="text.secondary">{t('battle.fire.chooseWeapon')}</Typography>)}
-      </Stack>
-    );
-  };
-
   const isDeploying = phase === 'deployment' && canPlay;
-  const orders = (
-    <Paper sx={{ p: isDeploying ? 1 : 2 }}>
-      {problem && !isDeploying && <Alert severity="warning" sx={{ mb: 1.5 }}>{problem}</Alert>}
-      {orderPanel()}
-    </Paper>
-  );
-  const details = (
+
+  /** The corner of the table where a panel hides less: above all not its unit, and then its enemies. */
+  function placeFor(size: { width: number; height: number }): Corner {
+    const matrix = svgRef.current?.getScreenCTM();
+    const room = svgRef.current?.closest('[data-table]')?.getBoundingClientRect();
+    if (!matrix || !room) return { top: 8, right: 8 };
+    const unitSize = 2 * Math.abs(matrix.a);
+    const units = battle.units.filter(isPlaced).map(({ id, side, at }) => {
+      const { x, y } = new DOMPoint(at.x, at.y).matrixTransform(matrix);
+      return { x: x - room.left, y: y - room.top, weight: id === selected?.id ? 1000 : side === selected?.side ? 1 : 3 };
+    });
+    const right = drawer ? DRAWER_WIDTH + 16 : 8;
+    const places = (['right', 'left'] as const).flatMap((side) => (['top', 'bottom'] as const).map((end) => {
+      const left = side === 'left' ? TOOLS_WIDTH + 4 : room.width - right - size.width;
+      const top = end === 'top' ? 8 : room.height - 8 - size.height;
+      const cost = units.reduce((total, { x, y, weight }) => {
+        const isHidden = x > left - unitSize && x < left + size.width + unitSize && y > top - unitSize && y < top + size.height + unitSize;
+        return total + (isHidden ? weight : 0);
+      }, 0);
+      return { place: { [side]: side === 'left' ? left : right, [end]: 8 }, cost };
+    }));
+    return places.sort((a, b) => a.cost - b.cost)[0]!.place;
+  }
+
+  const orders = own && (
     <>
-      {selected && phase !== 'initiative' && phase !== 'zone' && <UnitRules unit={profileOf(selected, rules)} />}
-      <UnitRoster battle={battle} selectedId={selected?.id} pending={pending} onSelect={select} />
-      <BattleLog battle={battle} />
+      {phase === 'deployment' && !own.at && <Box><Button variant="outlined" onClick={autoPlace}>{t('battle.deploy.place')}</Button></Box>}
+      {mover && moverPace && (
+        <MoveOrders
+          mover={mover}
+          pace={moverPace}
+          trace={trace}
+          plan={plan}
+          hasPath={path.length > 0}
+          isDragging={ghost !== undefined}
+          onPace={setPace}
+          onMove={move}
+          onClear={clearDraft}
+        />
+      )}
+      {phase === 'movement' && !own.pace && !moverPace && <Typography variant="body2">{t('battle.reason.immobile')}</Typography>}
+      {turner && <TurnButtons onTurn={(direction) => turn(direction * TURN)} />}
+      {phase === 'actions' && <ActionOrders battle={battle} unit={own} onOrder={play} />}
+      {phase === 'combat' && firingProblem(battle, own) && <Typography>{reasonText(firingProblem(battle, own)!, t)}</Typography>}
+      {shooter && weapons.length === 0 && <Typography color="text.secondary">{t('battle.fire.noWeapons')}</Typography>}
+      {shooter && weapons.length > 0 && (
+        <WeaponList
+          weapons={weapons}
+          chosen={chosen?.index}
+          onChoose={(index) => {
+            setProblem(undefined);
+            setWeapon(index);
+          }}
+          onRelease={(index) => setAims({ ...aims, [shooter.id]: { ...aims[shooter.id], [index]: {} } })}
+        />
+      )}
+      {shooter && chosen && <TargetList battle={battle} unit={shooter} weapon={chosen.index} targetId={chosen.target?.id} onTarget={aim} />}
     </>
   );
-  /** The units of a side beside the table, with the orders under those of the one that deploys. */
+  const ready = weapons.filter(({ target: aimed, shot }) => aimed && shot && !isRefusal(shot)).length;
+  const panel = canPlay && selected && (
+    <UnitPanel
+      key={selected.id}
+      battle={battle}
+      unit={selected}
+      label={unitName(selected)}
+      placeFor={placeFor}
+      isBesideDrawer={drawer !== undefined}
+      isFaded={ghost !== undefined || turning !== undefined}
+      isProfileOpen={isProfileOpen}
+      onProfile={setIsProfileOpen}
+      onClose={reaction ? undefined : deselect}
+      footer={shooter && weapons.length > 0 && (
+        <Button fullWidth variant="contained" disabled={ready === 0} onClick={shootAll}>
+          {ready === 0 ? t('battle.fire.shoot') : t('battle.fire.shootWith', { count: ready })}
+        </Button>
+      )}
+    >
+      {reaction && watcher ? <WatchOrders battle={battle} watcher={watcher} onWatcher={setSelectedId} onOrder={play} /> : orders}
+    </UnitPanel>
+  );
+
+  /** The units of a side at its edge of the table. */
   const reserveOf = (side: Side) => (
-    <Stack spacing={1.5} sx={{ minWidth: 0 }}>
+    <Box sx={{ flex: 'none', width: isWide ? 236 : 150, minHeight: 0, p: 0.5, '& > *': { maxHeight: '100%' } }}>
       <ReservePanel
         battle={battle}
         side={side}
@@ -716,138 +645,108 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
         onAuto={autoPlace}
         onAll={() => play({ type: 'placeAll' })}
       />
-      {side === active && orders}
-    </Stack>
+    </Box>
   );
 
-  const line = (points: Point[]) => points.map(({ x, y }) => `${x},${y}`).join(' ');
-  return (
-    <Box onKeyDown={handleKey}>
-      {!isOver && (
-        <Paper sx={{ px: 1, py: 1, mb: 1.5, display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 1.5, rowGap: 1 }}>
-          <IconButton component={PageLink} to="/battles" aria-label={t('battle.back')} title={t('battle.back')}><ArrowBackIcon /></IconButton>
-          <Box sx={{ flex: '1 1 180px', minWidth: 0 }}>
-            <Typography variant="h5" component="h2" sx={{ overflowWrap: 'anywhere' }}>
-              {phase === 'initiative'
-                ? t('battle.phase.initiative')
-                : [battle.playerTurn > 0 && t('battle.turnOf', { turn: roundOf(battle), total: battleValues.turns }), sideName(battle, active, t)].filter(Boolean).join(' · ')}
-            </Typography>
-            {isPlayable && <Typography variant="body2" color="text.secondary">{t(`battle.hint.${phase}`)}</Typography>}
-          </Box>
-          <PhaseSteps phase={phase} />
-          {isPlayable && (
-            <>
-              {phase !== 'zone' && (
-                <Button
-                  variant={pending.size === 0 ? 'contained' : 'outlined'}
-                  disabled={reaction !== undefined || (phase === 'deployment' && pending.size > 0)}
-                  onClick={() => play({ type: 'next' })}
-                >
-                  {t(`battle.next.${phase}`)}
-                </Button>
-              )}
-            </>
-          )}
-        </Paper>
-      )}
+  const table = (
+    <BattleTable
+      battle={battle}
+      shown={shown}
+      selected={selected}
+      svgRef={svgRef}
+      handlers={{ onPointerDown: handleDown, onPointerMove: handleMove, onPointerUp: handleUp, onPointerCancel: cancelDrag, onClick: handleClick }}
+      isPlayable={isPlayable}
+      camera={camera}
+      canMove={() => drag.current === undefined}
+      onZoom={setZoom}
+      roomForTools={isDeploying ? TOOLS_WIDTH : 0}
+      reach={reach}
+      origin={ghost && mover?.at}
+      path={trace && { trace, isValid: !plan || !isRefusal(plan) }}
+      watch={reaction && watcher?.at}
+      shooter={shooter}
+      weapons={weapons}
+      weapon={chosen?.index}
+      turner={turner}
+      turning={turning}
+      isDragging={ghost !== undefined}
+      undo={moved && movedAt && !ghost && !turning ? { unit: moved.unit, at: movedAt, onUndo: undoMove } : undefined}
+      wrong={ghost && ghostProblem && isOnMap(ghost.at) ? ghost.at : undefined}
+      targetIds={targetIds}
+      inRange={inRange}
+      pending={pending}
+    />
+  );
+  const lastEvent = battle.log[battle.log.length - 1];
 
-      <Box
-        sx={{
-          display: 'grid', gap: 1.5, alignItems: 'start',
-          gridTemplateColumns: isDeploying
-            ? { md: '150px minmax(0, 1fr) 150px', lg: '236px minmax(0, 1fr) 236px' }
-            : { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) 320px' },
-        }}
-      >
-        {isDeploying && reserveOf(0)}
-        <Stack spacing={1.5} sx={{ minWidth: 0 }}>
-          <Paper sx={{ p: 1, position: 'relative' }}>
-            {isWide && weaponsDialog}
-            <Box role="group" aria-label={t('maps.editor.tools')} sx={{ display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.5 }}>
-              {canPlay && (
-                <>
-                  <IconButton aria-label={t('battle.undo')} title={t('battle.undo')} disabled={past.length === 0 || reaction !== undefined} onClick={undo}><UndoIcon /></IconButton>
-                  <IconButton aria-label={t('battle.units.next')} title={t('battle.units.next')} disabled={pending.size === 0} onClick={selectNext}><SkipNextIcon /></IconButton>
-                </>
+  return (
+    <Box onKeyDown={handleKey} sx={isPlayable ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } : undefined}>
+      {!isOver && <BattleBar battle={battle} isPlayable={isPlayable} hasPending={pending.size > 0} onNext={() => play({ type: 'next' })} onZone={chooseZone} />}
+
+      {isPlayable ? (
+        <>
+          <Box sx={{ flex: 1, minHeight: 0, display: 'flex' }}>
+            {isDeploying && reserveOf(0)}
+            <Box data-table sx={{ flex: 1, minWidth: 0, position: 'relative', overflow: 'hidden' }}>
+              {table}
+              <TableTools
+                zoom={zoom}
+                camera={camera}
+                drawer={drawer}
+                onDrawer={setDrawer}
+                play={canPlay ? {
+                  canUndo: past.length > 0 && !reaction,
+                  onUndo: undo,
+                  hasPending: pending.size > 0,
+                  onNextUnit: selectNext,
+                  onConcede: phase === 'initiative' ? undefined : () => setIsConceding(true),
+                } : undefined}
+              />
+              {drawer && (
+                <TableDrawer onClose={() => setDrawer(undefined)}>
+                  {drawer === 'units' && <UnitRoster battle={battle} selectedId={selected?.id} pending={pending} onSelect={selectInList} isTall />}
+                  {drawer === 'log' && <BattleLog battle={battle} isTall />}
+                  {drawer === 'keys' && (
+                    <Paper component="section" aria-label={t('battle.help')} sx={{ p: 2 }}>
+                      <Typography variant="h5" component="h2" sx={{ mb: 1 }}>{t('battle.help')}</Typography>
+                      <Typography variant="body2">{t('battle.keys')}</Typography>
+                    </Paper>
+                  )}
+                </TableDrawer>
               )}
-              <ZoomButtons zoom={zoom} onChange={setZoom} />
-              <Button
-                size="small"
-                startIcon={battleView === 'photos' ? <CropLandscapeIcon /> : <PhotoIcon />}
-                onClick={() => setBattleView(battleView === 'photos' ? 'symbols' : 'photos')}
-              >
-                {t(battleView === 'photos' ? 'battle.unitView.symbols' : 'battle.unitView.photos')}
-              </Button>
-              {canPlay && phase !== 'initiative' && <Button size="small" startIcon={<FlagIcon />} onClick={() => setIsConceding(true)} sx={{ ml: 'auto' }}>{t('battle.concede')}</Button>}
+              {panel}
+              {problem && (
+                <Alert
+                  severity="warning"
+                  onClose={() => setProblem(undefined)}
+                  sx={{ position: 'absolute', zIndex: 4, bottom: 8, left: '50%', transform: 'translateX(-50%)', width: 'max-content', maxWidth: 'min(420px, 90%)' }}
+                >
+                  {problem}
+                </Alert>
+              )}
             </Box>
-            <ZoomFrame ref={frameRef} zoom={zoom} ratio={(map.width + 2 * MARGIN) / (map.height + 2 * MARGIN)} label={t('battle.table')}>
-              <MapDrawing
-                ref={svgRef}
-                map={map}
-                label={map.name}
-                zoneNames={phase === 'initiative' || phase === 'zone' ? ['1', '2'] : undefined}
-                margin={MARGIN}
-                onPointerDown={handleDown}
-                onPointerMove={handleMove}
-                onPointerUp={handleUp}
-                onPointerCancel={cancelDrag}
-                onClick={handleClick}
-                style={{ userSelect: 'none' }}
-              >
-                {reach && <Reach reach={reach} />}
-                {ghost && mover && <circle cx={mover.at.x} cy={mover.at.y} r={1.3} fill="none" stroke={colours.muted} strokeWidth={0.2} strokeDasharray="0.5 0.35" pointerEvents="none" />}
-                {trace && (
-                  <g pointerEvents="none">
-                    <polyline points={line(trace.steps)} fill="none" stroke={colours.sand} strokeWidth={0.3} />
-                    <circle cx={trace.end.x} cy={trace.end.y} r={1.3} fill="none" stroke={plan && isRefusal(plan) ? palette.primary.main : colours.sand} strokeWidth={0.3} />
-                    {plan && isRefusal(plan) && (
-                      <path d={`M${trace.end.x - 0.9} ${trace.end.y - 0.9}l1.8 1.8m0 -1.8l-1.8 1.8`} stroke={palette.primary.main} strokeWidth={0.3} />
-                    )}
-                  </g>
-                )}
-                {reaction && watcher && selected?.at && (
-                  <g pointerEvents="none">
-                    <line x1={selected.at.x} y1={selected.at.y} x2={watcher.at.x} y2={watcher.at.y} stroke={palette.primary.main} strokeWidth={0.2} strokeDasharray="0.8 0.5" />
-                    <circle cx={watcher.at.x} cy={watcher.at.y} r={0.7} fill="none" stroke={palette.primary.main} strokeWidth={0.3} />
-                  </g>
-                )}
-                {shooter && weapons.map(({ index, target: aimed }) => aimed && (
-                  <line
-                    key={index}
-                    x1={shooter.at.x}
-                    y1={shooter.at.y}
-                    x2={aimed.at.x}
-                    y2={aimed.at.y}
-                    stroke={palette.primary.main}
-                    strokeWidth={index === chosen?.index ? 0.35 : 0.2}
-                    strokeDasharray="0.8 0.5"
-                    pointerEvents="none"
-                  />
-                ))}
-                <BattleUnits battle={shown} view={battleView} selectedId={selected?.id} targetIds={targetIds} inRange={inRange} pending={pending} />
-                {turner && !ghost && <TurnHandle at={turner.at} angle={turning?.angle ?? turner.angle} table={map} isBehind={turning && turning.by === 'behind'} />}
-                {moved && movedAt && !ghost && !turning && (
-                  <UndoMove
-                    at={movedAt}
-                    handle={turner?.id === moved.unit ? handleOf({ at: turner.at, angle: turner.angle, table: map }) : undefined}
-                    table={map}
-                    onUndo={undoMove}
-                  />
-                )}
-                {ghost && ghostProblem && isOnMap(ghost.at) && (
-                  <path d={`M${ghost.at.x - 1.6} ${ghost.at.y - 1.6}l3.2 3.2m0 -3.2l-3.2 3.2`} stroke={palette.primary.main} strokeWidth={0.4} pointerEvents="none" />
-                )}
-              </MapDrawing>
-            </ZoomFrame>
-            {/* The orders may be out of the screen, under the units to deploy. */}
-            {problem && isDeploying && <Alert severity="warning" sx={{ mt: 1 }}>{problem}</Alert>}
-            {canPlay && <Typography variant="body2" color="text.secondary" sx={{ mt: 1, px: 1 }}>{t('battle.keys')}</Typography>}
+            {isDeploying && reserveOf(1)}
+          </Box>
+          <Paper square component="section" aria-label={t('battle.lastEvent')} sx={{ flex: 'none', px: 1.5, py: 0.25 }}>
+            <Typography variant="body2" color="text.secondary" noWrap title={lastEvent && eventText(lastEvent, battle, t)}>
+              {lastEvent ? eventText(lastEvent, battle, t) : t('battle.log.empty')}
+            </Typography>
           </Paper>
-          {!isWide && weaponsDialog}
-          {isDeploying && details}
+        </>
+      ) : (
+        <Stack spacing={1.5} sx={{ mt: 1.5 }}>
+          <Paper sx={{ p: 1 }}>{table}</Paper>
+          {selected && (
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h5" component="h2" sx={{ mb: 1 }}>{unitName(selected)}</Typography>
+              <UnitState battle={battle} unit={selected} />
+              <UnitRules unit={profileOf(selected, rules)} />
+            </Paper>
+          )}
+          <UnitRoster battle={battle} selectedId={selected?.id} pending={pending} onSelect={select} />
+          <BattleLog battle={battle} />
         </Stack>
-        {isDeploying ? reserveOf(1) : <Stack spacing={1.5} sx={{ minWidth: 0 }}>{orders}{details}</Stack>}
-      </Box>
+      )}
 
       <Box aria-live="polite" data-testid="announcement" sx={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' }}>
         {announcement}

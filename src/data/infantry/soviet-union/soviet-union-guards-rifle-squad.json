@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-guards-rifle-squad",
   "name": "Red Army Guards Rifle Squad",
+  "shortName": "Guards",
   "type": "infantry",
   "roles": [
     "rifle"

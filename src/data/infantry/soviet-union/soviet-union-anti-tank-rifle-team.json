@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-anti-tank-rifle-team",
   "name": "Anti-tank Rifle Team",
+  "shortName": "AT Rifle",
   "type": "infantry",
   "roles": [
     "anti-tank"

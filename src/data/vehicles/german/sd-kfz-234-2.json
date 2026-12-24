@@ -1,6 +1,7 @@
 {
   "id": "german-sd-kfz-234-2",
   "name": "Sd.Kfz. 234/2 Puma",
+  "shortName": "Puma",
   "type": "mechanised",
   "roles": [
     "reconnaissance"

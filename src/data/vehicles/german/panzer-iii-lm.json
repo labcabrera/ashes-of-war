@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-iii-lm",
   "name": "Panzer III Ausf. L/M",
+  "shortName": "Pz. III L/M",
   "type": "tank",
   "faction": "german",
   "from": 1942,

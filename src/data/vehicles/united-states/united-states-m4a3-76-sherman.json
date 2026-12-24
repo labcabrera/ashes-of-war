@@ -1,6 +1,7 @@
 {
   "id": "united-states-m4a3-76-sherman",
   "name": "M4A3(76)W Sherman",
+  "shortName": "M4A3(76)W",
   "type": "tank",
   "faction": "united-states",
   "from": 1944,

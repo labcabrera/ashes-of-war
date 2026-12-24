@@ -1,6 +1,7 @@
 {
   "id": "united-states-m8-greyhound",
   "name": "M8 Greyhound",
+  "shortName": "Greyhound",
   "type": "mechanised",
   "roles": [
     "reconnaissance"

@@ -12,11 +12,17 @@ export type BattleView = 'symbols' | 'photos';
 interface Settings {
   theme: ThemeId;
   battleView: BattleView;
+  /** Whether the units on the table have their name over them. */
+  hasUnitNames: boolean;
+  /** Whether the distance of the units in command is drawn. */
+  hasCommandAuras: boolean;
 }
 
 interface DisplaySettings extends Settings {
   setTheme: (theme: ThemeId) => void;
   setBattleView: (view: BattleView) => void;
+  setHasUnitNames: (hasUnitNames: boolean) => void;
+  setHasCommandAuras: (hasCommandAuras: boolean) => void;
 }
 
 export const DISPLAY_SETTINGS_KEY = 'aow:display-settings';
@@ -26,14 +32,16 @@ const DisplaySettingsContext = createContext<DisplaySettings | undefined>(undefi
 /** Settings of earlier versions, or that cannot be read, give the default ones. */
 function readSettings(): Settings {
   try {
-    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown } | null;
+    const stored = JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY) ?? 'null') as { theme?: unknown; battleView?: unknown; hasUnitNames?: unknown; hasCommandAuras?: unknown } | null;
     return {
       theme: THEME_IDS.find((id) => id === stored?.theme) ?? DEFAULT_THEME,
       battleView: stored?.battleView === 'photos' ? 'photos' : 'symbols',
+      hasUnitNames: stored?.hasUnitNames === true,
+      hasCommandAuras: stored?.hasCommandAuras === true,
     };
   } catch (error) {
     console.warn('[display-settings] Failed to read settings:', error);
-    return { theme: DEFAULT_THEME, battleView: 'symbols' };
+    return { theme: DEFAULT_THEME, battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false };
   }
 }
 
@@ -51,7 +59,13 @@ export function DisplaySettingsProvider({ children }: { children: ReactNode }) {
         console.warn('[display-settings] Failed to save settings:', error);
       }
     };
-    return { ...settings, setTheme: (theme) => change({ theme }), setBattleView: (battleView) => change({ battleView }) };
+    return {
+      ...settings,
+      setTheme: (theme) => change({ theme }),
+      setBattleView: (battleView) => change({ battleView }),
+      setHasUnitNames: (hasUnitNames) => change({ hasUnitNames }),
+      setHasCommandAuras: (hasCommandAuras) => change({ hasCommandAuras }),
+    };
   }, [settings]);
 
   return (

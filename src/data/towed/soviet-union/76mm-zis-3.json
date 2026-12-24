@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-76mm-zis-3",
   "name": "76 mm ZiS-3",
+  "shortName": "ZiS-3",
   "type": "towed-anti-tank",
   "faction": "soviet-union",
   "from": 1942,

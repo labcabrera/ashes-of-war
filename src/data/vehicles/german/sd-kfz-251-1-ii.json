@@ -1,6 +1,7 @@
 {
   "id": "german-sd-kfz-251-1-ii",
   "name": "Sd.Kfz. 251/1 II",
+  "shortName": "251/1 II",
   "type": "mechanised",
   "faction": "german",
   "from": 1941,

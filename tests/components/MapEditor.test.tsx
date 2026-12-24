@@ -61,8 +61,27 @@ it('leaves the keys of a field to the field', async () => {
   expect(onChange).not.toHaveBeenCalled();
 });
 
+it('moves and turns by the steps that are chosen', async () => {
+  const choose = async (label: string, option: string) => {
+    await userEvent.click(screen.getByRole('combobox', { name: label }));
+    await userEvent.click(screen.getByRole('option', { name: option }));
+  };
+  await press('Woods 1');
+  const key = (name: string) => fireEvent.keyDown(screen.getByRole('button', { name: 'Woods 1' }), { key: name });
+  key('ArrowRight');
+  key('r');
+  expect(saved().elements[0]).toMatchObject({ x: 11, angle: 15 });
+  await choose('Step', '0.25"');
+  await choose('Turn', '1°');
+  key('ArrowRight');
+  key('r');
+  expect(saved().elements[0]).toMatchObject({ x: 11.25, angle: 16 });
+});
+
 it('zooms in and out', async () => {
   expect(screen.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
   await press('Zoom in');
   expect(screen.getByRole('button', { name: 'Zoom out' })).toBeEnabled();
+  await press('Whole table');
+  expect(screen.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
 });

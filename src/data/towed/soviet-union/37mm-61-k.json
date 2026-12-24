@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-37mm-61-k",
   "name": "37 mm 61-K",
+  "shortName": "61-K",
   "type": "towed-anti-aircraft",
   "faction": "soviet-union",
   "from": 1939,

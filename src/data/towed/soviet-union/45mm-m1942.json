@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-45mm-m1942",
   "name": "45 mm M1942 (M-42)",
+  "shortName": "M-42",
   "type": "towed-anti-tank",
   "faction": "soviet-union",
   "from": 1942,

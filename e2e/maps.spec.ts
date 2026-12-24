@@ -21,16 +21,18 @@ const keepMaps = (page: Page, ...maps: unknown[]) => keep(page, { _version: 1, m
 
 const table = (page: Page, name = 'Empty') => page.getByRole('group', { name, exact: true });
 
+/** A place of the table on the screen, in inches. */
+const spot = (page: Page, at: [number, number], name?: string) => table(page, name).evaluate((svg, [x, y]) => {
+  const point = new DOMPoint(x, y).matrixTransform((svg as SVGSVGElement).getScreenCTM()!);
+  return [point.x, point.y] as [number, number];
+}, at);
+
 /** Drags with the mouse between two points of the table, in inches. */
 async function drag(page: Page, from: [number, number], to: [number, number], name?: string) {
   await table(page, name).scrollIntoViewIfNeeded();
-  const box = (await table(page, name).boundingBox())!;
-  // The editor leaves a margin around the table.
-  const inch = box.width / 75;
-  const at = ([x, y]: [number, number]) => [box.x + (x + 1.5) * inch, box.y + (y + 1.5) * inch] as const;
-  await page.mouse.move(...at(from));
+  await page.mouse.move(...(await spot(page, from, name)));
   await page.mouse.down();
-  await page.mouse.move(...at(to), { steps: 5 });
+  await page.mouse.move(...(await spot(page, to, name)), { steps: 5 });
   await page.mouse.up();
 }
 
@@ -94,14 +96,13 @@ test.describe('editor', () => {
       await table(page).waitFor();
       const session = await context.newCDPSession(page);
       const swipe = async (from: [number, number], to: [number, number]) => {
-        const box = (await table(page).boundingBox())!;
-        const inch = box.width / 75;
+        const [start, end] = [await spot(page, from), await spot(page, to)];
         const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', share?: number) =>
           session.send('Input.dispatchTouchEvent', {
             type,
             touchPoints: share === undefined ? [] : [{
-              x: box.x + (from[0] + (to[0] - from[0]) * share + 1.5) * inch,
-              y: box.y + (from[1] + (to[1] - from[1]) * share + 1.5) * inch,
+              x: start[0] + (end[0] - start[0]) * share,
+              y: start[1] + (end[1] - start[1]) * share,
             }],
           });
         await send('touchStart', 0);
@@ -161,6 +162,32 @@ test.describe('editor', () => {
     await drag(page, [72, 12], [40, 7]);
     await expect(warning).toBeHidden();
     await expect.poll(async () => (await storedMaps(page))[0].zones[0]).toEqual({ x: 0, y: 0, width: 40, height: 7 });
+  });
+
+  test('the table is zoomed and moved, and what is dragged follows the finer steps', async ({ page }) => {
+    await keepMaps(page, { ...emptyMap, elements: [{ id: 'a', kind: 'wall', x: 36, y: 24, width: 6, height: 1, angle: 0 }] });
+    await page.goto('/maps/own');
+    await table(page).scrollIntoViewIfNeeded();
+    const before = await spot(page, [36, 24]);
+    await page.mouse.move(...before);
+    for (let turn = 0; turn < 3; turn += 1) await page.mouse.wheel(0, -200);
+    await expect(page.getByRole('button', { name: 'Zoom out' })).toBeEnabled();
+    const after = await spot(page, [36, 24]);
+    expect(Math.hypot(after[0] - before[0], after[1] - before[1])).toBeLessThan(1);
+    await drag(page, [30, 20], [33, 22]);
+    expect((await spot(page, [36, 24]))[0]).toBeGreaterThan(after[0] + 20);
+    expect(await elementsOf(page)).toMatchObject([{ x: 36, y: 24 }]);
+
+    await page.getByRole('combobox', { name: 'Step' }).click();
+    await page.getByRole('option', { name: '0.25"' }).click();
+    // Until it has faded, the menu is still over the table.
+    await expect(page.locator('.MuiPopover-root')).toHaveCount(0);
+    await drag(page, [36, 24], [37.3, 25.1]);
+    await expect.poll(() => elementsOf(page)).toMatchObject([{ x: 37.25, y: 25 }]);
+    await page.keyboard.down('Shift');
+    await drag(page, [37.25, 25], [38.35, 25]);
+    await page.keyboard.up('Shift');
+    await expect.poll(async () => (await elementsOf(page))[0].x).toBeCloseTo(38.35, 1);
   });
 
   test('a small map is built without a pointer', async ({ page }) => {

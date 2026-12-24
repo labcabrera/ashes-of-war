@@ -1,6 +1,7 @@
 {
   "id": "german-panzer-iv-a",
   "name": "Panzer IV Ausf. A",
+  "shortName": "Pz. IV A",
   "type": "tank",
   "faction": "german",
   "from": 1937,

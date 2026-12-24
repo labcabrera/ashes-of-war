@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { Battle } from '../../domain/battle/types';
 import { eventText } from '../../utils/battleText';
 
-export default function BattleLog({ battle }: { battle: Battle }) {
+export default function BattleLog({ battle, isTall }: { battle: Battle; /** Takes all the height of its place, instead of its own. */ isTall?: boolean }) {
   const { t } = useTranslation();
   const { log, forces, units } = battle;
   const entries = useMemo(
@@ -15,10 +15,10 @@ export default function BattleLog({ battle }: { battle: Battle }) {
     [log, forces, units, t],
   );
   return (
-    <Paper component="section" aria-label={t('battle.log.title')} sx={{ p: 2 }}>
+    <Paper component="section" aria-label={t('battle.log.title')} sx={{ p: 2, ...(isTall && { height: '100%', display: 'flex', flexDirection: 'column' }) }}>
       <Typography variant="h5" component="h2" sx={{ mb: 1 }}>{t('battle.log.title')}</Typography>
       {entries.length === 0 && <Typography color="text.secondary">{t('battle.log.empty')}</Typography>}
-      <Box component="ol" reversed tabIndex={0} aria-label={t('battle.log.title')} sx={{ listStyle: 'none', m: 0, p: 0, maxHeight: 340, overflowY: 'auto' }}>
+      <Box component="ol" reversed tabIndex={0} aria-label={t('battle.log.title')} sx={{ listStyle: 'none', m: 0, p: 0, ...(!isTall && { maxHeight: 340 }), overflowY: 'auto' }}>
         {entries.map(({ index, isTurn, text }) => (
           <Typography
             key={index}

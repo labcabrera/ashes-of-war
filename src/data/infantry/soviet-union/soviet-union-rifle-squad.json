@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-rifle-squad",
   "name": "Red Army Rifle Squad",
+  "shortName": "Rifles",
   "type": "infantry",
   "roles": [
     "rifle"

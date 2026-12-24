@@ -37,6 +37,8 @@ const palettes = {
     accentDark: '#949c98',
     /** Decorative lines. */
     line: '#474f53',
+    /** Hills, which stay behind everything else. */
+    relief: '#363e42',
     /** Edges that have to be seen, such as those of form controls. */
     edge: '#7c878c',
     mandatory: '#1a2a33',
@@ -54,6 +56,7 @@ const palettes = {
     accent: '#e0bd6a',
     accentDark: '#b0914a',
     line: '#574439',
+    relief: '#42332b',
     edge: '#917a69',
     mandatory: '#1c2830',
     missing: '#3d1a16',
@@ -70,6 +73,7 @@ const palettes = {
     accent: '#d8cfae',
     accentDark: '#a89f7c',
     line: '#485139',
+    relief: '#373f2c',
     edge: '#7f8a68',
     mandatory: '#1b2930',
     missing: '#351e19',

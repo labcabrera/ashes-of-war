@@ -1,6 +1,7 @@
 {
   "id": "german-7.5cm-leig-18",
   "name": "7.5 cm leIG 18",
+  "shortName": "leIG 18",
   "type": "towed-artillery",
   "faction": "german",
   "from": 1939,

@@ -1,6 +1,7 @@
 {
   "id": "german-8.8-cm-pak-43",
   "name": "8.8 cm PaK 43",
+  "shortName": "PaK 43",
   "type": "towed-anti-tank",
   "faction": "german",
   "from": 1943,

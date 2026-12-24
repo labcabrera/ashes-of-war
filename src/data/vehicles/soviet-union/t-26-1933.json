@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-t-26-1933",
   "name": "T-26 Model 1933",
+  "shortName": "T-26",
   "type": "tank",
   "faction": "soviet-union",
   "from": 1933,

@@ -9,6 +9,14 @@ import { calculatedFields } from '../ruleset/calculated.ts';
 import { countInt, d6Target, meta, nonNegative, override, positiveInt, source, text, year } from './common.ts';
 import { ARMOURED_TYPES, RESOURCE_KEYS, TOWED_TYPES, UNIT_ROLES, VEHICLE_TYPES, WEAPON_MOUNTS } from './values.ts';
 
+/** Longest name that fits over a unit on the table of a battle. */
+export const SHORT_NAME_LENGTH = 14;
+const unitMeta = {
+  ...meta,
+  /** Name for where there is little room. Needed when `name` is longer than it can be. */
+  shortName: text.max(SHORT_NAME_LENGTH).optional(),
+};
+
 const pace = z.strictObject({ road: nonNegative, crossCountry: nonNegative, rough: nonNegative });
 export const movementSchema = z.strictObject({ tactical: pace, cruise: pace, dash: pace });
 
@@ -22,7 +30,7 @@ const facings = <T extends z.ZodType>(value: T) =>
   z.strictObject({ front: value, side: value, rear: value, exposed: value });
 
 const KEYWORD =
-  /^(air-support|anti-air|explosives|half-track|hq|hq-\d+|independent|low-reliability|medic|open-topped|rare|radio|indirect-fire|reconnaissance|section-command-\d+-\d+|sniper|transport-\d+)$/;
+  /^(air-support|anti-air|explosives|half-track|hq(-\d+){0,2}|independent|low-reliability|medic|open-topped|rare|radio|indirect-fire|reconnaissance|section-command-\d+-\d+|sniper|transport-\d+)$/;
 
 const keyword = z.string().regex(KEYWORD, 'must be a supported keyword');
 
@@ -67,7 +75,7 @@ const built = {
 const roles = z.array(z.enum(UNIT_ROLES)).min(1);
 
 const infantryShape = z.strictObject({
-  ...meta,
+  ...unitMeta,
   type: z.literal('infantry'),
   /** The type says nothing about what infantry does, so its role is required. */
   roles,
@@ -78,7 +86,7 @@ const infantryShape = z.strictObject({
 });
 
 const vehicleShape = z.strictObject({
-  ...meta,
+  ...unitMeta,
   type: z.enum(VEHICLE_TYPES),
   roles: roles.optional(),
   historical: z.strictObject({
@@ -95,7 +103,7 @@ const vehicleShape = z.strictObject({
 });
 
 const towedShape = z.strictObject({
-  ...meta,
+  ...unitMeta,
   type: z.enum(TOWED_TYPES),
   roles: roles.optional(),
   historical: z.strictObject({ ...built, combatWeightTons: z.number().positive() }),

@@ -1,6 +1,7 @@
 {
   "id": "german-jagdpanzer-38t",
   "name": "Jagdpanzer 38(t) Hetzer",
+  "shortName": "Hetzer",
   "type": "tank-destroyer",
   "faction": "german",
   "from": 1944,

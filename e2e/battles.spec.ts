@@ -42,10 +42,10 @@ const keepBattle = (page: Page, ...args: Parameters<typeof battle>) => keep(page
 /** A place of the table on the screen, in inches. */
 async function spot(page: Page, [x, y]: [number, number]): Promise<[number, number]> {
   const table = page.getByRole('group', { name: 'Empty', exact: true });
-  await table.scrollIntoViewIfNeeded();
-  const box = (await table.boundingBox())!;
-  const inch = box.width / 75;
-  return [box.x + (x + 1.5) * inch, box.y + (y + 1.5) * inch];
+  return table.evaluate((svg, [left, top]) => {
+    const point = new DOMPoint(left, top).matrixTransform((svg as SVGSVGElement).getScreenCTM()!);
+    return [point.x, point.y] as [number, number];
+  }, [x, y] as const);
 }
 const press = async (page: Page, at: [number, number]) => page.mouse.click(...(await spot(page, at)));
 async function drag(page: Page, from: [number, number], to: [number, number]) {
@@ -57,6 +57,14 @@ async function drag(page: Page, from: [number, number], to: [number, number]) {
 const phase = (page: Page) => page.getByRole('list', { name: 'Phases' }).locator('[aria-current="step"]');
 const roster = (page: Page) => page.getByRole('region', { name: 'Units' });
 const log = (page: Page) => page.getByRole('region', { name: 'Log' });
+/** Opens what a button has over the table, and leaves it there. */
+const openDrawer = async (page: Page, name: 'Units' | 'Log' | 'Keys') => {
+  const button = page.getByRole('button', { name, exact: true });
+  if (await button.getAttribute('aria-expanded') === 'false') await button.click();
+};
+const panel = (page: Page, name: string | RegExp = 'Tiger I') => page.getByRole('dialog', { name, exact: typeof name === 'string' });
+/** Any part of the table, as it is seen. */
+const viewBox = (page: Page) => page.getByRole('group', { name: 'Empty', exact: true }).getAttribute('viewBox');
 
 /** Rolls every group of dice that an order needs. */
 async function rollDice(page: Page) {
@@ -105,6 +113,7 @@ test.describe('on a large screen', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Kampfgruppe against Rifles' })).toBeVisible();
     await page.getByRole('button', { name: 'Roll the dice' }).click();
     await rollDice(page);
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/^Initiative: .*It goes to Side (A: Ana \(Kampfgruppe\)|B: Rifles)/)).toBeVisible();
     const [before] = await stored(page);
     await page.getByRole('button', { name: 'Zone 2 (bottom)' }).click();
@@ -126,6 +135,7 @@ test.describe('on a large screen', () => {
     await page.evaluate((key) => localStorage.removeItem(key), ARMIES_KEY);
     await page.goto('/battles');
     await page.getByRole('link', { name: 'Continue' }).click();
+    await openDrawer(page, 'Units');
     await expect(roster(page).getByRole('button', { name: /^Tiger I/ })).toBeVisible();
   });
 
@@ -195,10 +205,14 @@ test.describe('on a large screen', () => {
     await expect(page.getByText(/^Goes 5\.\d" and uses/)).toBeVisible();
     await page.getByRole('button', { name: 'Move', exact: true }).click();
     await expect.poll(async () => Math.round((await storedUnit(page, '0-1')).at.x)).toBe(24);
+    // The last event is always seen, without opening the log.
+    await expect(page.getByRole('region', { name: 'Last event' })).toContainText(/moves 5/);
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/moves 5/)).toBeVisible();
     await page.getByRole('button', { name: 'Undo', exact: true }).click();
     await expect.poll(async () => (await storedUnit(page, '0-1')).at).toEqual({ x: 20, y: 10 });
     await expect(log(page).getByText('Nothing has happened yet.')).toBeVisible();
+    await log(page).locator('..').getByRole('button', { name: 'Close' }).click();
 
     // Farther than it can go, the way ends where it can.
     await page.keyboard.down('Shift');
@@ -221,6 +235,9 @@ test.describe('on a large screen', () => {
     await expect(rules).toHaveCount(0);
     await press(page, [20, 10]);
     await expect(zone).toBeVisible();
+    // The profile is folded until it is asked for, and stays open for the next units.
+    await expect(rules).toHaveCount(0);
+    await panel(page).getByRole('button', { name: 'Game profile' }).click();
     await expect(rules).toContainText('8.8 cm KwK 36');
     await expect(rules).toContainText('Armour Profile');
     const tactical = await zone.locator('path').first().getAttribute('d');
@@ -229,11 +246,12 @@ test.describe('on a large screen', () => {
 
     // A key inside the dialog of a rule does nothing on the table.
     await rules.getByRole('button').first().click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    const explanation = page.locator('[role="dialog"][aria-modal]');
+    await expect(explanation).toBeVisible();
     await page.keyboard.press('n');
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toBeHidden();
-    await expect(rules).toContainText('Tiger I');
+    await expect(explanation).toBeHidden();
+    await expect(panel(page)).toBeVisible();
 
     // Escape leaves it where it was.
     const start = { x: 20, y: 10 };
@@ -269,7 +287,9 @@ test.describe('on a large screen', () => {
     await drag(page, [50, 10], [52, 12]);
     await expect.poll(async () => (await storedUnit(page, '0-2')).pace).toBe('cruise');
     await press(page, [60, 45]);
-    await expect(rules).toContainText('T-34');
+    await expect(panel(page, /^T-34/)).toBeVisible();
+    await expect(rules).toBeVisible();
+    await expect(panel(page, /^T-34/).getByRole('button', { name: 'Move', exact: true })).toHaveCount(0);
   });
 
   test('units are turned with a handle, also after moving', async ({ page }) => {
@@ -308,6 +328,100 @@ test.describe('on a large screen', () => {
     await expect.poll(() => angle('0-3')).toBe(0);
   });
 
+  test('the table takes the room of the window, without scrolling the page', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('1-1', T34!, [60, 45])]);
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto('/battles/b1');
+    const [[left, top], [right, bottom]] = [await spot(page, [0, 0]), await spot(page, [72, 48])];
+    expect(right - left).toBeGreaterThan(1300);
+    const table = (await page.getByRole('region', { name: 'Table' }).boundingBox())!;
+    expect(top).toBeGreaterThanOrEqual(table.y);
+    expect(bottom).toBeLessThanOrEqual(table.y + table.height);
+    const scrolls = () => page.evaluate(() => document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth);
+    expect(await scrolls()).toBe(false);
+    await page.setViewportSize({ width: 900, height: 700 });
+    expect(await scrolls()).toBe(false);
+    // The zones are only for the deployment.
+    await expect(page.locator('[data-part^="zone:"]')).toHaveCount(0);
+
+    // The log does not change what is seen.
+    const seen = await viewBox(page);
+    await openDrawer(page, 'Log');
+    await log(page).locator('..').getByRole('button', { name: 'Close' }).click();
+    await expect(log(page)).toHaveCount(0);
+    expect(await viewBox(page)).toBe(seen);
+  });
+
+  test('the wheel zooms at the pointer, and dragging moves the table or a unit', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('1-1', T34!, [40, 24])]);
+    await page.goto('/battles/b1');
+    const start = { x: 20, y: 10 };
+    const at = async () => (await storedUnit(page, '0-1')).at;
+    const before = await spot(page, [30, 20]);
+    await page.mouse.move(...before);
+    for (let turn = 0; turn < 2; turn += 1) await page.mouse.wheel(0, -200);
+    await expect.poll(async () => Number((await viewBox(page))!.split(' ')[3])).toBeLessThan(30);
+    const after = await spot(page, [30, 20]);
+    expect(Math.hypot(after[0] - before[0], after[1] - before[1])).toBeLessThan(1);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+
+    // From an empty place, with a unit chosen: it is still chosen, and nothing is ordered.
+    await press(page, [20, 10]);
+    await expect(panel(page)).toBeVisible();
+    const push = async (from: [number, number], button: 'left' | 'middle') => {
+      const [x, y] = await spot(page, from);
+      await page.mouse.move(x, y);
+      await page.mouse.down({ button });
+      await page.mouse.move(x + 60, y + 40, { steps: 4 });
+      await page.mouse.up({ button });
+      const moved = await spot(page, from);
+      return [Math.round(moved[0] - x), Math.round(moved[1] - y)];
+    };
+    expect(await push([30, 18], 'left')).toEqual([60, 40]);
+    await expect(panel(page)).toBeVisible();
+    // Units that cannot be moved move the table too, and the middle button always does.
+    expect(await push([40, 24], 'left')).toEqual([60, 40]);
+    await expect(panel(page)).toBeVisible();
+    expect(await push([20, 10], 'middle')).toEqual([60, 40]);
+    expect(await at()).toEqual(start);
+
+    // A unit that can move is dragged, and the table stays.
+    const seen = await viewBox(page);
+    await drag(page, [20, 10], [23, 11]);
+    await expect.poll(async () => Math.round((await at()).x)).toBe(23);
+    expect(await viewBox(page)).toBe(seen);
+
+    await page.getByRole('button', { name: 'Whole table' }).click();
+    await expect(page.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
+    const whole = await viewBox(page);
+    await page.keyboard.press('+');
+    await expect.poll(() => viewBox(page)).not.toBe(whole);
+    await page.keyboard.press('0');
+    await expect.poll(() => viewBox(page)).toBe(whole);
+  });
+
+  test('the panel of a unit shows two bars and does not hide it', async ({ page }) => {
+    const corners: Array<[number, number]> = [[4, 4], [68, 4], [4, 44], [68, 44]];
+    await keepBattle(page, 'movement', [
+      ...corners.map((place, index) => piece(`0-${index}`, TIGER!, place, { hitPoints: 7, disorder: 2, number: index + 1 })),
+      piece('1-1', T34!, [36, 24]),
+    ]);
+    await page.goto('/battles/b1');
+    for (const [index, place] of corners.entries()) {
+      // Another panel may be over the next unit.
+      await page.keyboard.press('Escape');
+      const [x, y] = await spot(page, place);
+      await page.mouse.click(x, y);
+      const dialog = panel(page, `Tiger I ${index + 1}`);
+      await expect(dialog.getByRole('meter', { name: 'Hit points' })).toHaveAttribute('aria-valuetext', '7 of 11');
+      await expect(dialog.getByRole('meter', { name: 'Organisation' })).toHaveAttribute('aria-valuetext', '4 of 6');
+      const box = (await dialog.boundingBox())!;
+      expect(x > box.x && x < box.x + box.width && y > box.y && y < box.y + box.height).toBe(false);
+    }
+    await panel(page, 'Tiger I 4').getByRole('button', { name: 'Close' }).click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
   test('the last movement is undone under its unit, until another one moves', async ({ page }) => {
     await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('0-2', GRENADIERS!, [50, 10]), piece('1-1', T34!, [60, 45])]);
     await page.goto('/battles/b1');
@@ -342,13 +456,12 @@ test.describe('on a large screen', () => {
     const units = [piece('0-1', TIGER!, [20, 10]), piece('0-2', GRENADIERS!, [50, 10]), piece('1-1', T34!, [20, 34])];
     await keepBattle(page, 'movement', units);
     await page.goto('/battles/b1');
-    const profile = page.getByRole('region', { name: 'Game profile' });
     // Inside its zone, on the line of its front arc, and out of it.
     for (const place of [[23, 13], [60, 30]] as Array<[number, number]>) {
       await press(page, [20, 10]);
       await expect(page.getByTestId('reach')).toBeVisible();
       await press(page, place);
-      await expect(profile).toHaveCount(0);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(page.getByTestId('reach')).toHaveCount(0);
     }
     expect((await storedUnit(page, '0-1')).at).toEqual({ x: 20, y: 10 });
@@ -377,7 +490,27 @@ test.describe('on a large screen', () => {
       await page.getByRole('button', { name: 'Move', exact: true }).tap();
       await expect.poll(async () => Math.round((await storedUnit(page, '0-1')).at.x)).toBe(24);
       await tap([60, 20]);
-      await expect(page.getByRole('region', { name: 'Game profile' })).toHaveCount(0);
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    });
+
+    test('a finger moves the table and two zoom', async ({ page, context }) => {
+      await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('1-1', T34!, [60, 45])]);
+      await page.goto('/battles/b1');
+      const [x, y] = await spot(page, [36, 24]);
+      const session = await context.newCDPSession(page);
+      const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...points: Array<[number, number]>) =>
+        session.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([left, top], id) => ({ x: left, y: top, id })) });
+      const height = async () => Number((await viewBox(page))!.split(' ')[3]);
+      const whole = await height();
+      await send('touchStart', [x - 40, y], [x + 40, y]);
+      for (const apart of [60, 90, 120]) await send('touchMove', [x - apart, y], [x + apart, y]);
+      await send('touchEnd');
+      await expect.poll(async () => whole / (await height())).toBeCloseTo(3, 0);
+      const before = await spot(page, [36, 24]);
+      await send('touchStart', [x, y]);
+      for (const step of [20, 40, 60]) await send('touchMove', [x + step, y]);
+      await send('touchEnd');
+      expect(Math.round((await spot(page, [36, 24]))[0] - before[0])).toBe(60);
     });
   });
 
@@ -388,7 +521,7 @@ test.describe('on a large screen', () => {
     });
     await page.goto('/battles/b1');
     await press(page, [20, 10]);
-    await page.getByRole('dialog', { name: 'Weapons of Tiger I' }).getByRole('button', { name: /KwK 36/ }).click();
+    await panel(page).getByRole('button', { name: /KwK 36/ }).click();
     const targets = page.getByLabel('Targets');
     await expect(targets.getByRole('button', { name: /Rifle/ })).toContainText('Building blocks the sight.');
     await press(page, [20, 34]);
@@ -405,12 +538,14 @@ test.describe('on a large screen', () => {
     await expect(modes.first()).toBeChecked();
     await expect(modes.first()).toBeFocused();
     await rollDice(page);
+    await openDrawer(page, 'Log');
     const entry = log(page).getByText(/Tiger I \(A\) shoots .* at T-34.*Hits/);
     await expect(entry).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
     const text = await entry.innerText();
     const [saved] = await stored(page);
     await page.reload();
+    await openDrawer(page, 'Log');
     await expect(entry).toHaveText(text);
     expect((await stored(page))[0].dice).toBe(saved.dice);
   });
@@ -419,7 +554,7 @@ test.describe('on a large screen', () => {
     await keepBattle(page, 'combat', [piece('0-1', TIGER!, [20, 10]), piece('0-2', GRENADIERS!, [50, 10]), piece('1-1', T34!, [20, 34]), piece('1-2', RIFLES!, [26, 30])]);
     await page.goto('/battles/b1');
     await press(page, [20, 10]);
-    const weapons = page.getByRole('dialog', { name: 'Weapons of Tiger I' });
+    const weapons = panel(page);
     const shoot = weapons.getByRole('button', { name: /^Shoot/ });
     const gun = weapons.getByRole('button', { name: /^1 x .*KwK 36/ });
     const machineGun = weapons.getByRole('button', { name: /^\d x MG/ }).first();
@@ -442,7 +577,7 @@ test.describe('on a large screen', () => {
 
     // The targets are kept while looking at another unit, and can be taken away.
     await press(page, [50, 10]);
-    await expect(page.getByRole('dialog', { name: /^Weapons of Wehrmacht/ })).toBeVisible();
+    await expect(panel(page, /^Wehrmacht/)).toBeVisible();
     await press(page, [20, 10]);
     await expect(shoot).toHaveText('Shoot with 2 weapons');
     await weapons.getByRole('button', { name: /^Remove the target of MG/ }).click();
@@ -460,6 +595,7 @@ test.describe('on a large screen', () => {
 
     await shoot.click();
     await rollDice(page);
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/^Tiger I \(A\) shoots/)).toHaveCount(2);
     await expect(gun).toBeDisabled();
     await expect(gun).toContainText('This weapon has already been fired.');
@@ -485,10 +621,36 @@ test.describe('on a large screen', () => {
     await expect(photos).toHaveCount(4);
     await press(page, [20, 34]);
     await expect(page.getByRole('button', { name: 'Shoot with 1 weapon' })).toBeEnabled();
+    const names = page.getByRole('button', { name: 'Names of the units' });
+    await expect(page.locator('[data-name]')).toHaveCount(0);
+    await names.click();
+    await expect(page.locator('[data-name]')).toHaveCount(4);
     await page.reload();
     await expect(photos).toHaveCount(4);
+    await expect(names).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-name]')).toHaveCount(4);
     await page.getByRole('button', { name: 'Show symbols' }).click();
     await expect(photos).toHaveCount(0);
+  });
+
+  test('the command range is shown when it is asked for, and follows its unit', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', 'german-kompanietrupp', [20, 10], { hitPoints: 3 }), piece('0-2', TIGER!, [50, 10]), piece('1-1', T34!, [60, 45])]);
+    await page.goto('/battles/b1');
+    const aura = page.locator('[data-aura]');
+    const button = page.getByRole('button', { name: 'Command range' });
+    await expect(aura).toHaveCount(0);
+    await button.click();
+    await expect(aura).toHaveCount(1);
+    await expect(aura.locator('circle').first()).toHaveAttribute('r', '16');
+    await drag(page, [20, 10], [23, 10]);
+    await expect.poll(async () => Number(await aura.locator('circle').first().getAttribute('cx'))).toBeCloseTo(23, 0);
+    // The line does not get in the way of what is under it.
+    await press(page, [50, 10]);
+    await expect(panel(page)).toBeVisible();
+    await page.reload();
+    await expect(aura).toHaveCount(1);
+    await button.click();
+    await expect(aura).toHaveCount(0);
   });
 
   test('the player on watch decides before the battle goes on', async ({ page }) => {
@@ -505,6 +667,7 @@ test.describe('on a large screen', () => {
     await expect(page.getByRole('group', { name: 'Modifiers', exact: true })).toContainText(/on watch.*-2/i);
     await rollDice(page);
     await expect(page.getByRole('heading', { name: /is on watch/ })).toBeHidden();
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/T-34.*\(B\) shoots/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
   });
@@ -517,6 +680,7 @@ test.describe('on a large screen', () => {
       await within.getByRole('button', { name }).first().focus();
       await page.keyboard.press('Enter');
     };
+    await enter(/^Units$/);
     await enter(/^Wehrmacht/, roster(page));
     for (const key of ['ArrowRight', 'ArrowRight', 'p', 'ArrowDown', 'ArrowDown']) await page.keyboard.press(key);
     await expect(said).toContainText(': 32, 12. 4"');
@@ -611,6 +775,7 @@ test.describe('on a large screen', () => {
     await expect(dialog.getByText('1 hit.')).toBeVisible();
     expect((await storedUnit(page, '0-1')).fired).toEqual([0]);
     await dialog.getByRole('button', { name: 'Close' }).click();
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/Tiger I \(A\) shoots .* 5\b/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
   });
@@ -657,7 +822,9 @@ test.describe('on a large screen', () => {
     await expect(dialog.getByText(new RegExp(`Saves of 3\\+: .* Cover avoids ${casualties} casualties`))).toBeVisible();
     await page.keyboard.press('Enter');
     expect(await storedUnit(page, '1-1')).toMatchObject({ hitPoints: 6, disorder: 6 });
+    await openDrawer(page, 'Log');
     await expect(log(page).getByText(/Saves of 3\+/)).toBeVisible();
+    await log(page).locator('..').getByRole('button', { name: 'Close' }).click();
 
     // In the open, the bonus of the machine gun is explained and nothing else can be added for it.
     await shootAt(/^\d x MG/, [34, 4]);

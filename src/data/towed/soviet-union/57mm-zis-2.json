@@ -1,6 +1,7 @@
 {
   "id": "soviet-union-57mm-zis-2",
   "name": "57 mm ZiS-2",
+  "shortName": "ZiS-2",
   "type": "towed-anti-tank",
   "faction": "soviet-union",
   "from": 1943,

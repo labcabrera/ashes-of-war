@@ -1,6 +1,7 @@
 {
   "id": "united-states-bazooka-team",
   "name": "Bazooka Team",
+  "shortName": "Bazooka",
   "type": "infantry",
   "roles": [
     "anti-tank"

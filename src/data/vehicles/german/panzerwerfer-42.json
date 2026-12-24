@@ -1,6 +1,7 @@
 {
   "id": "german-panzerwerfer-42",
   "name": "Sd.Kfz. 4/1 (Panzerwerfer 42)",
+  "shortName": "Panzerwerfer",
   "type": "sp-artillery",
   "faction": "german",
   "from": 1943,
