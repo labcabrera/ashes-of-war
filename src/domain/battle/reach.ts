@@ -3,7 +3,7 @@
  * costs less. The rules are still those of `walk`: this only looks for paths.
  */
 import { centreOf, terrainAt } from '../map/geometry.ts';
-import { isLine, type Point } from '../map/types.ts';
+import { isLine, MOVEMENT_CLASSES, type MapElement, type Point, type TerrainEffects } from '../map/types.ts';
 import type { Pace } from '../types.ts';
 import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, planMove, profileOf, unitsUnder, type Placed } from './field.ts';
 import { isRefusal, type BattleRules, type BattleView } from './types.ts';
@@ -32,43 +32,71 @@ export interface Reach {
   towards: (place: Point) => Point[] | undefined;
 }
 
-export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pace: Pace): Reach {
-  const { width, height } = battle.map;
-  const speeds = profileOf(unit, rules).movement[pace];
-  const columns = Math.floor(width / REACH_STEP) + 1;
-  const rows = Math.floor(height / REACH_STEP) + 1;
+type MovementClass = TerrainEffects['movement'];
 
+interface Ground {
+  at: (point: Point) => MovementClass;
+  /** Kind of ground of a square of a sample, as its place in `MOVEMENT_CLASSES`. It is impassable when any of its corners is. */
+  square: (column: number, row: number) => number;
+}
+
+function readGround(elements: MapElement[], { width, height }: BattleView['map'], rules: BattleRules): Ground {
   // A circle around each element saves most of the checks.
-  const elements = elementsOf(battle, rules).map((element) => {
+  const circles = elements.map((element) => {
     const centre = centreOf(element);
     const radius = isLine(element)
       ? Math.max(...element.points.map((point) => distanceBetween(point, centre))) + element.width / 2
       : Math.hypot(element.width, element.height) / 2;
     return { element, centre, squaredRadius: radius * radius * 1.0001 };
   });
-  const speedAt = (point: Point) => {
-    const near = elements.filter(({ centre: { x, y }, squaredRadius }) => (x - point.x) ** 2 + (y - point.y) ** 2 <= squaredRadius).map(({ element }) => element);
-    const { movement } = terrainAt({ elements: near }, point, rules.terrain);
-    return movement === 'impassable' ? 0 : speeds[movement];
+  const at = (point: Point) => {
+    const near = circles.filter(({ centre: { x, y }, squaredRadius }) => (x - point.x) ** 2 + (y - point.y) ** 2 <= squaredRadius).map(({ element }) => element);
+    return terrainAt({ elements: near }, point, rules.terrain).movement;
   };
+  const across = Math.ceil(width / SAMPLE) + 2;
+  const UNKNOWN = 255;
   /** Remembers a value for each place of a grid of samples. */
-  const remember = (offset: number) => {
-    const across = Math.ceil(width / SAMPLE) + 2;
-    const values = new Float64Array(across * (Math.ceil(height / SAMPLE) + 2)).fill(-1);
+  const remember = (read: (column: number, row: number) => number) => {
+    const values = new Uint8Array(across * (Math.ceil(height / SAMPLE) + 2)).fill(UNKNOWN);
     return (column: number, row: number) => {
       const index = row * across + column;
-      if (values[index]! < 0) values[index] = speedAt({ x: (column + offset) * SAMPLE, y: (row + offset) * SAMPLE });
+      if (values[index] === UNKNOWN) values[index] = read(column, row);
       return values[index]!;
     };
   };
-  const [middle, corner] = [remember(0.5), remember(0)];
+  const impassable = MOVEMENT_CLASSES.indexOf('impassable');
+  const corner = remember((column, row) => MOVEMENT_CLASSES.indexOf(at({ x: column * SAMPLE, y: row * SAMPLE })));
+  const square = remember((column, row) => {
+    const isClear = [corner(column, row), corner(column + 1, row), corner(column, row + 1), corner(column + 1, row + 1)].every((kind) => kind !== impassable);
+    return isClear ? MOVEMENT_CLASSES.indexOf(at({ x: (column + 0.5) * SAMPLE, y: (row + 0.5) * SAMPLE })) : impassable;
+  });
+  return { at, square };
+}
+
+/** The ground is the same for every unit until a vehicle is destroyed, so the last one is kept. */
+let lastGround: { elements: MapElement[]; map: BattleView['map']; rules: BattleRules; ground: Ground } | undefined;
+function groundOf(battle: BattleView, rules: BattleRules): Ground {
+  const elements = elementsOf(battle, rules);
+  const isSame = lastGround?.map === battle.map && lastGround.rules === rules && JSON.stringify(lastGround.elements) === JSON.stringify(elements);
+  if (!isSame) lastGround = { elements, map: battle.map, rules, ground: readGround(elements, battle.map, rules) };
+  return lastGround!.ground;
+}
+
+export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pace: Pace): Reach {
+  const { width, height } = battle.map;
+  const speeds = profileOf(unit, rules).movement[pace];
+  const columns = Math.floor(width / REACH_STEP) + 1;
+  const rows = Math.floor(height / REACH_STEP) + 1;
+
+  const ground = groundOf(battle, rules);
+  const speedOf = (kind: MovementClass) => (kind === 'impassable' ? 0 : speeds[kind]);
+  /** Speed for each kind of ground, in the order of the squares. */
+  const speedBy = MOVEMENT_CLASSES.map(speedOf);
 
   /** Speed at a place. It keeps a little away from what cannot be crossed, except where the unit already is. */
   function speedNear(x: number, y: number): number {
-    const [column, row] = [Math.floor(x / SAMPLE), Math.floor(y / SAMPLE)];
-    if (Math.hypot(x - unit.at.x, y - unit.at.y) < 2 * SAMPLE) return speedAt({ x, y });
-    const isClear = corner(column, row) && corner(column + 1, row) && corner(column, row + 1) && corner(column + 1, row + 1);
-    return isClear ? middle(column, row) : 0;
+    if ((x - unit.at.x) ** 2 + (y - unit.at.y) ** 2 < 4 * SAMPLE * SAMPLE) return speedOf(ground.at({ x, y }));
+    return speedBy[ground.square(Math.floor(x / SAMPLE), Math.floor(y / SAMPLE))]!;
   }
 
   const enemies = battle.units.filter((other) => isPlaced(other) && other.side !== unit.side) as Placed[];
@@ -80,13 +108,16 @@ export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pa
     if (length === 0) return 0;
     const parts = Math.ceil(length / SAMPLE);
     const [dx, dy] = [(to.x - from.x) / parts, (to.y - from.y) / parts];
+    const [left, right] = [Math.min(from.x, to.x) - NEAR, Math.max(from.x, to.x) + NEAR];
+    const [top, bottom] = [Math.min(from.y, to.y) - NEAR, Math.max(from.y, to.y) + NEAR];
+    const beside = enemies.filter(({ at }) => at.x > left && at.x < right && at.y > top && at.y < bottom);
     let cost = 0;
     for (let part = 0; part < parts; part += 1) {
       const speed = speedNear(from.x + dx * (part + 0.5), from.y + dy * (part + 0.5));
       if (speed === 0) return Infinity;
       cost += length / parts / speed;
       const [x, y] = [from.x + dx * (part + 1), from.y + dy * (part + 1)];
-      const isNear = enemies.some(({ at }) => Math.abs(at.x - x) < NEAR && Math.abs(at.y - y) < NEAR);
+      const isNear = beside.some(({ at }) => Math.abs(at.x - x) < NEAR && Math.abs(at.y - y) < NEAR);
       if (isNear && unitsUnder(onlyEnemies, rules, unit, { x, y }, bearing(from, to)).length > 0) return Infinity;
     }
     return cost;
