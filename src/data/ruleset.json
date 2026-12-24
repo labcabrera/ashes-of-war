@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "movement": {
     "paces": { "tactical": 0.45, "cruise": 0.8, "dash": 1 },
     "roughFactor": 0.5
@@ -10,10 +10,10 @@
     "infantry": 8,
     "aircraft": 7,
     "towedBands": [
-      { "maxTons": 0.7, "value": 6 },
-      { "maxTons": 3, "value": 5 }
+      { "maxTons": 0.7, "value": 7 },
+      { "maxTons": 3, "value": 6 }
     ],
-    "heavierTowed": 4,
+    "heavierTowed": 5,
     "vehicleBands": [
       { "maxTons": 10, "value": 7 },
       { "maxTons": 35, "value": 6 }

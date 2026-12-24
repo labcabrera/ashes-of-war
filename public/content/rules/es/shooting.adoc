@@ -28,9 +28,9 @@ El disparo involucra dos valores definidos en el perfil de las unidades:
 |Objetivo |To-Hit
 |Infantería |8
 |Aeronaves |7
-|Armas remolcadas de hasta 0,7 toneladas |6
-|Armas remolcadas de hasta 3 toneladas |5
-|Armas remolcadas más pesadas |4
+|Armas remolcadas de hasta 0,7 toneladas |7
+|Armas remolcadas de hasta 3 toneladas |6
+|Armas remolcadas más pesadas |5
 |Vehículos de hasta 10 toneladas |7
 |Vehículos de hasta 35 toneladas |6
 |Vehículos más pesados |5

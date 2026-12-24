@@ -14,7 +14,7 @@ german-10.5-cm-lefH-18 movement.tactical.rough 0
 german-10.5-cm-lefH-18 recover 3
 german-10.5-cm-lefH-18 resilience 3
 german-10.5-cm-lefH-18 to 1945
-german-10.5-cm-lefH-18 toHit 5
+german-10.5-cm-lefH-18 toHit 6
 german-10.5-cm-lefH-18 weapons [{"id":"german-lefh-18","count":1,"type":"normal"}]
 german-15cm-sfh-18 cost 28
 german-15cm-sfh-18 from 1939
@@ -32,7 +32,7 @@ german-15cm-sfh-18 movement.tactical.rough 0
 german-15cm-sfh-18 recover 3
 german-15cm-sfh-18 resilience 3
 german-15cm-sfh-18 to 1945
-german-15cm-sfh-18 toHit 4
+german-15cm-sfh-18 toHit 5
 german-15cm-sfh-18 weapons [{"id":"german-sfh-18","count":1,"type":"normal"}]
 german-2cm-flak-38 cost 14
 german-2cm-flak-38 from 1940
@@ -50,7 +50,7 @@ german-2cm-flak-38 movement.tactical.rough 0
 german-2cm-flak-38 recover 3
 german-2cm-flak-38 resilience 3
 german-2cm-flak-38 to 1945
-german-2cm-flak-38 toHit 6
+german-2cm-flak-38 toHit 7
 german-2cm-flak-38 weapons [{"id":"german-2cm-flak-38","count":1,"type":"normal"}]
 german-3.7-cm-pak-36 cost 12
 german-3.7-cm-pak-36 from 1939
@@ -68,7 +68,7 @@ german-3.7-cm-pak-36 movement.tactical.rough 0
 german-3.7-cm-pak-36 recover 3
 german-3.7-cm-pak-36 resilience 3
 german-3.7-cm-pak-36 to 1942
-german-3.7-cm-pak-36 toHit 6
+german-3.7-cm-pak-36 toHit 7
 german-3.7-cm-pak-36 weapons [{"id":"german-pak-36","count":1,"type":"normal"}]
 german-5-cm-pak-38 cost 18
 german-5-cm-pak-38 from 1940
@@ -86,7 +86,7 @@ german-5-cm-pak-38 movement.tactical.rough 0
 german-5-cm-pak-38 recover 3
 german-5-cm-pak-38 resilience 3
 german-5-cm-pak-38 to 1945
-german-5-cm-pak-38 toHit 5
+german-5-cm-pak-38 toHit 6
 german-5-cm-pak-38 weapons [{"id":"german-pak-38","count":1,"type":"normal"}]
 german-7.5-cm-pak-40 cost 24
 german-7.5-cm-pak-40 from 1942
@@ -104,7 +104,7 @@ german-7.5-cm-pak-40 movement.tactical.rough 0
 german-7.5-cm-pak-40 recover 3
 german-7.5-cm-pak-40 resilience 3
 german-7.5-cm-pak-40 to 1945
-german-7.5-cm-pak-40 toHit 5
+german-7.5-cm-pak-40 toHit 6
 german-7.5-cm-pak-40 weapons [{"id":"german-pak-40-l46","count":1,"type":"normal"}]
 german-7.5cm-leig-18 cost 14
 german-7.5cm-leig-18 from 1939
@@ -122,7 +122,7 @@ german-7.5cm-leig-18 movement.tactical.rough 0
 german-7.5cm-leig-18 recover 3
 german-7.5cm-leig-18 resilience 3
 german-7.5cm-leig-18 to 1945
-german-7.5cm-leig-18 toHit 6
+german-7.5cm-leig-18 toHit 7
 german-7.5cm-leig-18 weapons [{"id":"german-leig-18","count":1,"type":"normal"}]
 german-8.8-cm-pak-43 cost 42
 german-8.8-cm-pak-43 from 1943
@@ -140,7 +140,7 @@ german-8.8-cm-pak-43 movement.tactical.rough 0
 german-8.8-cm-pak-43 recover 3
 german-8.8-cm-pak-43 resilience 3
 german-8.8-cm-pak-43 to 1945
-german-8.8-cm-pak-43 toHit 4
+german-8.8-cm-pak-43 toHit 5
 german-8.8-cm-pak-43 weapons [{"id":"german-pak-43-l71","count":1,"type":"normal"}]
 german-88mm-flak-36 cost 35
 german-88mm-flak-36 from 1939
@@ -158,7 +158,7 @@ german-88mm-flak-36 movement.tactical.rough 0
 german-88mm-flak-36 recover 3
 german-88mm-flak-36 resilience 3
 german-88mm-flak-36 to 1945
-german-88mm-flak-36 toHit 4
+german-88mm-flak-36 toHit 5
 german-88mm-flak-36 weapons [{"id":"german-88mm-flak-36","count":1,"type":"normal"}]
 german-elefant armor.exposed.armorInclination 0
 german-elefant armor.exposed.armorMM 30
@@ -692,7 +692,7 @@ german-nebelwerfer-41 movement.tactical.rough 0
 german-nebelwerfer-41 recover 3
 german-nebelwerfer-41 resilience 3
 german-nebelwerfer-41 to 1945
-german-nebelwerfer-41 toHit 6
+german-nebelwerfer-41 toHit 7
 german-nebelwerfer-41 weapons [{"id":"german-nebelwerfer-41","count":1,"type":"normal"}]
 german-ostwind armor.exposed.armorInclination 0
 german-ostwind armor.exposed.armorMM 3
@@ -2089,7 +2089,7 @@ soviet-union-100mm-bs-3 movement.tactical.rough 0
 soviet-union-100mm-bs-3 recover 4
 soviet-union-100mm-bs-3 resilience 3
 soviet-union-100mm-bs-3 to 1945
-soviet-union-100mm-bs-3 toHit 4
+soviet-union-100mm-bs-3 toHit 5
 soviet-union-100mm-bs-3 weapons [{"id":"soviet-union-bs-3","count":1,"type":"normal"}]
 soviet-union-122mm-howitzer-m1938 cost 23
 soviet-union-122mm-howitzer-m1938 from 1941
@@ -2107,7 +2107,7 @@ soviet-union-122mm-howitzer-m1938 movement.tactical.rough 0
 soviet-union-122mm-howitzer-m1938 recover 4
 soviet-union-122mm-howitzer-m1938 resilience 3
 soviet-union-122mm-howitzer-m1938 to 1945
-soviet-union-122mm-howitzer-m1938 toHit 5
+soviet-union-122mm-howitzer-m1938 toHit 6
 soviet-union-122mm-howitzer-m1938 weapons [{"id":"soviet-union-m-30","count":1,"type":"normal"}]
 soviet-union-37mm-61-k cost 18
 soviet-union-37mm-61-k from 1939
@@ -2125,7 +2125,7 @@ soviet-union-37mm-61-k movement.tactical.rough 0
 soviet-union-37mm-61-k recover 4
 soviet-union-37mm-61-k resilience 3
 soviet-union-37mm-61-k to 1945
-soviet-union-37mm-61-k toHit 5
+soviet-union-37mm-61-k toHit 6
 soviet-union-37mm-61-k weapons [{"id":"soviet-union-37mm-61-k","count":1,"type":"normal"}]
 soviet-union-45mm-m1937 cost 12
 soviet-union-45mm-m1937 from 1941
@@ -2143,7 +2143,7 @@ soviet-union-45mm-m1937 movement.tactical.rough 0
 soviet-union-45mm-m1937 recover 4
 soviet-union-45mm-m1937 resilience 3
 soviet-union-45mm-m1937 to 1943
-soviet-union-45mm-m1937 toHit 6
+soviet-union-45mm-m1937 toHit 7
 soviet-union-45mm-m1937 weapons [{"id":"soviet-union-45mm-m1937","count":1,"type":"normal"}]
 soviet-union-45mm-m1942 cost 15
 soviet-union-45mm-m1942 from 1942
@@ -2161,7 +2161,7 @@ soviet-union-45mm-m1942 movement.tactical.rough 0
 soviet-union-45mm-m1942 recover 4
 soviet-union-45mm-m1942 resilience 3
 soviet-union-45mm-m1942 to 1945
-soviet-union-45mm-m1942 toHit 6
+soviet-union-45mm-m1942 toHit 7
 soviet-union-45mm-m1942 weapons [{"id":"soviet-union-45mm-m1942","count":1,"type":"normal"}]
 soviet-union-57mm-zis-2 cost 22
 soviet-union-57mm-zis-2 from 1943
@@ -2179,7 +2179,7 @@ soviet-union-57mm-zis-2 movement.tactical.rough 0
 soviet-union-57mm-zis-2 recover 4
 soviet-union-57mm-zis-2 resilience 3
 soviet-union-57mm-zis-2 to 1945
-soviet-union-57mm-zis-2 toHit 5
+soviet-union-57mm-zis-2 toHit 6
 soviet-union-57mm-zis-2 weapons [{"id":"soviet-union-zis-2","count":1,"type":"normal"}]
 soviet-union-76mm-zis-3 cost 18
 soviet-union-76mm-zis-3 from 1942
@@ -2197,7 +2197,7 @@ soviet-union-76mm-zis-3 movement.tactical.rough 0
 soviet-union-76mm-zis-3 recover 4
 soviet-union-76mm-zis-3 resilience 3
 soviet-union-76mm-zis-3 to 1945
-soviet-union-76mm-zis-3 toHit 5
+soviet-union-76mm-zis-3 toHit 6
 soviet-union-76mm-zis-3 weapons [{"id":"soviet-union-zis-3","count":1,"type":"normal"}]
 soviet-union-anti-tank-rifle-team cost 9
 soviet-union-anti-tank-rifle-team from 1941
@@ -3101,7 +3101,7 @@ united-states-105mm-m101 movement.tactical.rough 0
 united-states-105mm-m101 recover 4
 united-states-105mm-m101 resilience 3
 united-states-105mm-m101 to 1945
-united-states-105mm-m101 toHit 5
+united-states-105mm-m101 toHit 6
 united-states-105mm-m101 weapons [{"id":"united-states-105mm-m2a1","count":1,"type":"normal"}]
 united-states-57mm-m1 cost 22
 united-states-57mm-m1 from 1942
@@ -3119,7 +3119,7 @@ united-states-57mm-m1 movement.tactical.rough 0
 united-states-57mm-m1 recover 4
 united-states-57mm-m1 resilience 3
 united-states-57mm-m1 to 1945
-united-states-57mm-m1 toHit 5
+united-states-57mm-m1 toHit 6
 united-states-57mm-m1 weapons [{"id":"united-states-57mm-m1","count":1,"type":"normal"}]
 united-states-armoured-rifle-squad cost 11
 united-states-armoured-rifle-squad from 1942

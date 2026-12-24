@@ -40,7 +40,7 @@ of towed weapons and the rest of their values as they were.
 
 #### Scenario: Trying another weight
 - **WHEN** a user raises the limit of the first band of towed weapons to 2 tonnes
-- **THEN** the PaK 40 is shown with its to-hit going from 5 to 6
+- **THEN** the PaK 40 is shown with its to-hit going from 6 to 7
 
 #### Scenario: Old draft
 - **WHEN** a user returns to a draft saved when all the towed weapons had the same value

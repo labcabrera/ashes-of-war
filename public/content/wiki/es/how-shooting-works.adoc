@@ -41,7 +41,7 @@ El terreno que tapa la visión impide el disparo, salvo el elemento en el que es
 |===
 |Objetivo |To-hit
 |Infantería |8
-|Armas remolcadas |6, 5 o 4, de la más ligera a la más pesada
+|Armas remolcadas |7, 6 o 5, de la más ligera a la más pesada
 |Vehículos |7 hasta 10 toneladas, 6 hasta 35 y 5 los más pesados
 |===
 

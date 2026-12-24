@@ -257,7 +257,7 @@ describe('infantry in the open and in cover', () => {
   });
 
   it.each([
-    ['light', WOODS, [8, 8, 9], [5, 5, 6]], ['heavy', RUINS, [10, 8, 11], [7, 5, 8]], ['fortified', TRENCH, [12, 10, 13], [9, 7, 10]],
+    ['light', WOODS, [8, 8, 9], [6, 6, 7]], ['heavy', RUINS, [10, 8, 11], [8, 6, 9]], ['fortified', TRENCH, [12, 10, 13], [10, 8, 11]],
   ])('makes a gun easier to hit than a squad in %s cover', (_, element, squad, gun) => {
     const needs = (unitId: string) => ([[RIFLE, 'support'], [GUN, 'support'], [GUN, 'precision']] as const)
       .map(([weapon, profile]) => need(facing({ unitId }, element), weapon, profile));

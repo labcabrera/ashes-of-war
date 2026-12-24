@@ -61,7 +61,7 @@ describe('to-hit', () => {
     for (const type of ['towed-anti-tank', 'towed-anti-aircraft', 'towed-artillery'] as const) {
       const values = [0.3, 0.7, 0.71, 3, 3.01, 7].map((combatWeightTons) =>
         deriveUnit({ ...pak, type, historical: { ...pak.historical, combatWeightTons } }, ruleset).toHit);
-      expect(values).toEqual([6, 6, 5, 5, 4, 4]);
+      expect(values).toEqual([7, 7, 6, 6, 5, 5]);
     }
   });
 });

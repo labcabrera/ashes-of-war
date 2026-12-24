@@ -29,7 +29,7 @@ Algunas unidades no podrán moverse a determinadas velocidades (por ejemplo una 
 
 === Dificultad de impacto (To-Hit)
 
-Resultado total necesario para impactar a la unidad. Depende de su tipo y de su tamaño: 8 para la infantería, 7 para las aeronaves, entre 6 y 4 para las armas remolcadas y entre 7 y 5 para los vehículos, según su peso. Consulta link:/rules/shooting[Disparo].
+Resultado total necesario para impactar a la unidad. Depende de su tipo y de su tamaño: 8 para la infantería, 7 para las aeronaves, entre 7 y 5 para las armas remolcadas y entre 7 y 5 para los vehículos, según su peso. Consulta link:/rules/shooting[Disparo].
 
 === Resistencia (Resilience)
 

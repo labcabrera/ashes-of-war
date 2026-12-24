@@ -59,7 +59,7 @@ describe('BalancePage', () => {
     render(<BalancePage />);
     fireEvent.change(screen.getByLabelText('Towed, band 1: up to (t)'), { target: { value: '2' } });
     const row = within(units()).getByText(allUnits.find(({ id }) => id === 'german-7.5-cm-pak-40')!.name).closest('tr')!;
-    expect(within(row).getAllByRole('cell').map(({ textContent }) => textContent).slice(-3)).toEqual(['5', '6', '+1']);
+    expect(within(row).getAllByRole('cell').map(({ textContent }) => textContent).slice(-3)).toEqual(['6', '7', '+1']);
   });
 
   describe('with a ruleset from when all the towed weapons had the same to-hit', () => {
