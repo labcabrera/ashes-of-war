@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diceFrom, outcomeOf, rollAgain, RollNeeded, ROLL_KINDS, ROLL_PARTS, sum } from '../../../src/domain/battle/dice';
+import { diceFrom, outcomeOf, rollAgain, RollNeeded, ROLL_KINDS, ROLL_PARTS, sum, worthOf } from '../../../src/domain/battle/dice';
 import { EXTRAS, type Battle, type Extra, type Order } from '../../../src/domain/battle/types';
 import en from '../../../src/i18n/en/translation.json';
 import es from '../../../src/i18n/es/translation.json';
@@ -15,11 +15,11 @@ const queue = (...groups: number[][]) => () => groups.shift()!;
 
 describe('dice given by the players', () => {
   it('are asked for group by group, with what each one needs', () => {
-    const { battle, requests } = rollWith(duel({ angle: 90 }), gun, queue([6], [6], [3], [6], [4]));
-    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'again', 'again', 'damage', 'lost']);
+    const { battle, requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [3], [1], [1], [4]));
+    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'again', 'again', 'penetration', 'damage', 'lost']);
     expect(requests[1]!.dice[0]!.need).toBe(requests[0]!.dice[0]!.need! - 6);
     expect(battle.log.find(({ type }) => type === 'shot')).toMatchObject({ rolls: [[6, 6, 3]], hits: 1 });
-    expect(battle.log.find(({ type }) => type === 'armour')).toMatchObject({ damage: { roll: 6 } });
+    expect(battle.log.find(({ type }) => type === 'armour')).toMatchObject({ die: { roll: 1 }, damage: { roll: 1 } });
   });
 
   it('decide the result', () => {
@@ -50,7 +50,7 @@ describe('dice given by the players', () => {
 
   it('explain what is added to them, which always gives what they need', () => {
     const total = (parts: Array<{ value: number }> = []) => sum(parts.map(({ value }) => value));
-    const { requests } = rollWith(duel({ angle: 90 }), gun, queue([6], [6], [3], [6], [4]));
+    const { requests } = rollWith(duel({ angle: 180 }), gun, queue([6], [6], [3], [1], [1], [4]));
     for (const { kind, dice } of requests) {
       for (const { goal, need, parts, bonus, impact } of dice) {
         if (goal !== undefined) expect(goal - total(parts), kind).toBe(need);
@@ -97,6 +97,11 @@ describe('dice given by the players', () => {
     expect(() => followsWith(duel(), gun, rules, [[7]])).toThrow();
     expect(() => followsWith(duel(), gun, rules, [[2, 3]])).toThrow();
   });
+});
+
+it('a D3 is half of the die, rounding up', () => {
+  expect([1, 2, 3, 4, 5, 6].map((value) => worthOf({ isD3: true }, value))).toEqual([1, 1, 2, 2, 3, 3]);
+  expect(worthOf({ bonus: 3 }, 4)).toBe(7);
 });
 
 it('a result passes, fails or is rolled again', () => {

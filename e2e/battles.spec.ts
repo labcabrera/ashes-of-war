@@ -530,7 +530,7 @@ test.describe('on a large screen', () => {
     // The way of shooting is chosen here, with the values of each one.
     const modes = page.getByRole('radiogroup', { name: 'Choose how it shoots' }).getByRole('radio');
     await expect(modes.first()).toBeChecked();
-    await expect(modes.first()).toContainText('Penetration 12 against armour 9 (front)');
+    await expect(modes.first()).toContainText('Penetration 12 + D6 -3 against armour 9 (front)');
     await expect(modes.first()).toContainText(/Ballistic\s*\+\d/);
     await modes.nth(1).click();
     await expect(modes.nth(1)).toBeChecked();
@@ -750,11 +750,18 @@ test.describe('on a large screen', () => {
     await expect(dialog.getByRole('button', { name: 'Die 1: 5, passes' }).locator('[data-face="5"]')).toBeVisible();
     await dialog.getByRole('button', { name: 'Continue' }).click();
 
-    // The hit goes through the side, and what is left cannot be avoided.
+    // The hit on the side rolls to go through, and what is left cannot be avoided.
+    await expect(dialog.getByRole('heading', { name: 'Penetration', exact: true })).toBeVisible();
+    await expect(dialog.getByRole('group', { name: 'Modifiers', exact: true })).toContainText('fixed value of the roll');
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toHaveCount(0);
+    await dialog.getByRole('button', { name: 'Enter the results' }).click();
+    await page.keyboard.press('4');
+    await expect(dialog.getByRole('button', { name: 'Die 1: 4, passes' })).toBeVisible();
+    await dialog.getByRole('button', { name: 'Continue' }).click();
     await expect(dialog.getByRole('heading', { name: 'Damage' })).toBeVisible();
     // What has been rolled before is still there.
     const steps = dialog.getByRole('list', { name: 'Steps of the roll' }).locator('> li');
-    await expect(steps).toHaveCount(2);
+    await expect(steps).toHaveCount(3);
     await expect(steps.first().getByRole('img', { name: '5, passes' })).toBeVisible();
     await expect(steps.last()).toContainText(/It penetrates by \+\d+/);
     await expect(dialog.getByRole('group', { name: 'Penetration against armour' })).toContainText(/Armour|armour/);

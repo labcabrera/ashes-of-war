@@ -8,7 +8,7 @@ import ReplayIcon from '@mui/icons-material/Replay';
 import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogTitle, ToggleButton, Typography } from '@mui/material';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { groupsOf, outcomeOf, rollAgain, type RollKind, type RollNeeded } from '../../domain/battle/dice';
+import { groupsOf, outcomeOf, rollAgain, worthOf, type RollKind, type RollNeeded } from '../../domain/battle/dice';
 import { battleValues } from '../../data/battle';
 import { extraModifier } from '../../domain/battle/fire';
 import type { Battle, Extra } from '../../domain/battle/types';
@@ -162,7 +162,7 @@ export default function RollDialog({ battle, roll, done, results, hasNext, detai
               </ButtonBase>
             ) : face}
             {Mark && <Mark aria-hidden sx={{ fontSize: 16, color: outcome === 'fail' ? 'text.secondary' : 'text.primary' }} />}
-            {value !== undefined && die.bonus !== undefined && die.bonus !== 0 && <Typography variant="body2" sx={{ fontWeight: 600 }}>{`= ${value + die.bonus}`}</Typography>}
+            {value !== undefined && (die.isD3 || (die.bonus ?? 0) !== 0) && <Typography variant="body2" sx={{ fontWeight: 600 }}>{`= ${worthOf(die, value)}`}</Typography>}
             {old && <Typography variant="caption" color="text.secondary">{old}</Typography>}
           </Box>
         );

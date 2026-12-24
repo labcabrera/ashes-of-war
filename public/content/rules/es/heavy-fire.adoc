@@ -91,11 +91,11 @@ Cada vehículo tiene cuatro niveles de blindaje. Cuando un vehiculo recibe un im
 
 Cada perfil tiene 4 valores de blindaje: frontal, lateral, trasero y expuesto. Dependiendo del éxito del disparo y del ángulo desde el que recibe el disparo se determinará el tipo de blindaje.
 
-Funcionará del mismo modo que en disparo, tiras un dado, aplicas los bonificadores y resuelves el blindaje afectado.
+Por cada impacto se tira un *D6 - 3* y se suman la penetración del arma a esa distancia, el modificador por ángulo y el margen del impacto. Este dado no se repite con un 6.
 
 Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 a la penetración, hasta un máximo de +3 (por ejemplo, un resultado de 6 contra un _to-hit_ de 3 da un +3).
 
-El impacto penetra si el total supera el blindaje de la cara afectada. Si no lo supera, el vehículo hace un chequeo de resistencia con un D6, y si lo falla pierde un punto de organización.
+El impacto penetra si el total supera el blindaje de la cara afectada. Contra un objetivo sin blindaje no se tira: siempre penetra. Si no lo supera, el vehículo hace un chequeo de resistencia con un D6, y si lo falla pierde un punto de organización.
 
 [NOTE]
 ====
@@ -103,7 +103,7 @@ El impacto penetra si el total supera el blindaje de la cara afectada. Si no lo 
 
 Un Panzer IV Ausf. G dispara su KwK 40 L/48, con penetración 11 24/15/-1, al frontal de un IS-1 situado a 40". El blindaje frontal del IS-1 es 14.
 
-* Tirada: 3
+* Tirada: 6 - 3 = +3
 * Penetración base: 11
 * Distancia (16" más allá de la distancia base): -2
 * Éxito en el impacto (6 contra un _to-hit_ de 3): +3
@@ -119,10 +119,12 @@ Cuando un impacto penetra se tira un D6 y se suman el daño del arma y los punto
 [cols="1,2,2", options="header"]
 |===
 |Total |Resultado |Puntos de vida perdidos
-|0-6 |Daño superficial |1
-|7-10 |Daño normal |D6
-|>10 |Daño crítico |D6+6
+|0-6 |Daño superficial |D3
+|7-10 |Daño normal |D6+3
+|>10 |Daño crítico |Todos: queda destruido
 |===
+
+Un D3 es la mitad de un D6, redondeando hacia arriba.
 
 El vehículo pierde también un punto de organización. Sin puntos de vida queda destruido, y sus restos se quedan en la mesa como terreno accidentado con cobertura ligera.
 
@@ -137,7 +139,7 @@ El Panzer IV del ejemplo anterior saca un 5:
 * Penetración (15 contra 14): +1
 * Total: 8
 
-El daño es normal: el IS-1 pierde un D6 de puntos de vida y un punto de organización.
+El daño es normal: el IS-1 pierde D6+3 puntos de vida y un punto de organización.
 ====
 
 === Daño de las armas

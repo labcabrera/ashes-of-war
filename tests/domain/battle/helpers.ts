@@ -19,7 +19,7 @@ export const listOf = (...unitIds: Array<string | [string, number]>) => ({
 export const [T34, TIGER, PANZER, SHERMAN] = ['soviet-union-t-34-76-1942', 'german-tiger-i', 'german-panzer-iv-g', 'united-states-m4-sherman'] as const;
 export const [GRENADIERS, RIFLES, PAK, STUG] = ['german-wehrmacht-grenadier-squad', 'soviet-union-rifle-squad', 'german-7.5-cm-pak-40', 'german-stug-iii-g'] as const;
 
-type Piece = Partial<BattleUnit> & { unitId: string; side: 0 | 1; at: { x: number; y: number } };
+export type Piece = Partial<BattleUnit> & { unitId: string; side: 0 | 1; at: { x: number; y: number } };
 
 /** A battle in progress with the units given, named "0-1", "1-1"... Side 0 plays. */
 export function scene(phase: Phase, pieces: Piece[], elements: MapElement[] = [], dice = 1): Battle {

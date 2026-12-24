@@ -111,7 +111,11 @@ export default function FireModes({ weapon, modes, chosen, target, from, at, onC
               {!isOut && impact && (
                 <Typography component="span" variant={isLarge ? 'body1' : 'body2'} sx={{ display: 'block', mt: isLarge ? 1.25 : 0.75 }}>
                   {t('battle.fire.armour', {
-                    penetration: impact.angle ? `${impact.penetration} ${formatModifier(impact.angle)}` : impact.penetration,
+                    penetration: [
+                      impact.penetration,
+                      impact.angle !== 0 && formatModifier(impact.angle),
+                      impact.armour > 0 && `+ D6 ${formatModifier(battleRules.values.penetrationDie)}`,
+                    ].filter((part) => part !== false).join(' '),
                     armour: impact.armour,
                     facing: t(`battle.facing.${impact.facing}`),
                   })}

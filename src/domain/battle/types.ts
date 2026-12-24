@@ -44,7 +44,10 @@ export interface BattleValues {
   maxMargin: number;
   /** Reduction of the penetration by the angle of the impact, in degrees. */
   angles: Array<{ upTo: number; modifier: number }>;
-  damage: { superficialMax: number; normalMax: number; criticalBonus: number };
+  /** Added to the die of penetration. */
+  penetrationDie: number;
+  /** Totals up to which damage is superficial (a D3) and normal (a D6 and a bonus). Over them it destroys the target. */
+  damage: { superficialMax: number; normalMax: number; normalBonus: number };
   moraleDistance: number;
   jamFailures: number;
   /** A light weapon is a machine gun with a profile that reaches both. */
@@ -202,8 +205,10 @@ export type BattleEvent =
       angle: number;
       margin: number;
       armour: number;
-      /** Only when it penetrates. */
-      damage?: { roll: number; total: number; lost: number };
+      /** Die of penetration and what is added to it. Without armour, and in battles saved before version 4, there is none. */
+      die?: { roll: number; modifier: number };
+      /** Only when it penetrates. A critical hit destroys the target, except in battles saved before version 4. */
+      damage?: { roll: number; total: number; lost: number; destroys?: true };
       /** Resilience check when it does not. */
       check?: { roll: number; need: number };
     }

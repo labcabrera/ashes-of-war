@@ -4,7 +4,7 @@
  */
 import type { Modifier } from './types.ts';
 
-export const ROLL_KINDS = ['initiative', 'morale', 'recover', 'shot', 'again', 'reliability', 'suppression', 'save', 'resilience', 'damage', 'lost'] as const;
+export const ROLL_KINDS = ['initiative', 'morale', 'recover', 'shot', 'again', 'reliability', 'suppression', 'save', 'penetration', 'resilience', 'damage', 'lost'] as const;
 export type RollKind = (typeof ROLL_KINDS)[number];
 
 /** Something that is added to a die, or compared to decide it. */
@@ -14,7 +14,7 @@ export interface RollPart {
   /** Added by the players. */
   isAdded?: boolean;
 }
-export const ROLL_PARTS = ['rolled', 'suppression', 'explosive', 'damage', 'excess', 'critical', 'penetration', 'angle', 'margin', 'armour'] as const;
+export const ROLL_PARTS = ['rolled', 'suppression', 'explosive', 'damage', 'excess', 'normal', 'penetration', 'angle', 'margin', 'dieModifier', 'penetrationDie', 'armour'] as const;
 
 /** What a die is rolled for. */
 export interface DieRequest {
@@ -24,6 +24,8 @@ export interface DieRequest {
   need?: number;
   /** What is added to the result. */
   bonus?: number;
+  /** Rolled as a D3: half of the die, rounding up. */
+  isD3?: boolean;
   /** Value of the profile that has to be reached. `need` is what is left of it for the die, without its `parts`. */
   goal?: number;
   /** What makes up the bonus. */
@@ -97,6 +99,9 @@ export function diceRolled(state: number, groups: ReadonlyArray<readonly number[
     },
   };
 }
+
+/** What a die is worth for what it was rolled, with its bonus. */
+export const worthOf = ({ bonus = 0, isD3 }: DieRequest, value: number): number => (isD3 ? Math.ceil(value / 2) : value) + bonus;
 
 export type Outcome = 'pass' | 'fail' | 'again';
 

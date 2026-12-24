@@ -1,7 +1,7 @@
 /**
  * Names of the units of a battle, and texts of what happens in it.
  */
-import { outcomeOf, ROLL_PARTS, type DieRequest, type RollPart } from '../domain/battle/dice';
+import { outcomeOf, worthOf, ROLL_PARTS, type DieRequest, type RollPart } from '../domain/battle/dice';
 import { battleRules } from '../data/battle';
 import { fullHitPoints, type Shot } from '../domain/battle/fire';
 import { isGun, profileOf } from '../domain/battle/field';
@@ -105,13 +105,16 @@ export function eventText(event: BattleEvent, battle: Pick<Battle, 'forces' | 'u
     case 'jam':
       return t('battle.log.jam', { unit: name(event.unit), weapon: battleRules.weapons.get(event.weapon)?.name ?? event.weapon });
     case 'armour': {
-      const { penetration, angle, margin, damage, check } = event;
-      const parts = [String(penetration), ...[angle, margin].filter((value) => value !== 0).map(formatModifier)].join(' ');
+      const { penetration, angle, margin, die, damage, check } = event;
+      const parts = [
+        [String(penetration), ...[angle, margin].filter((value) => value !== 0).map(formatModifier)].join(' '),
+        die && t('battle.log.penetrationDie', { roll: die.roll, modifier: formatModifier(die.modifier) }),
+      ].filter(Boolean).join(', ');
       const hit = t('battle.log.armour', {
-        target: name(event.target), facing: t(`battle.facing.${event.facing}`), total: penetration + angle + margin, parts, armour: event.armour,
+        target: name(event.target), facing: t(`battle.facing.${event.facing}`), total: penetration + angle + margin + (die ? die.roll + die.modifier : 0), parts, armour: event.armour,
       });
       const effect = damage
-        ? t('battle.log.penetrated', { ...damage })
+        ? t(damage.destroys ? 'battle.log.destroyed' : 'battle.log.penetrated', { ...damage })
         : t(`battle.log.stopped.${check !== undefined && check.roll >= check.need}`, { ...check });
       return `${hit} ${effect}`;
     }
@@ -144,7 +147,11 @@ export function dieName(battle: Battle, { unit: id, side }: DieRequest, t: Trans
 /** What a group of dice has given: how many pass, or the results with their bonus. */
 export function rollSummary(dice: DieRequest[], values: number[], t: Translate): string {
   if (dice[0]?.need === undefined) {
-    const results = values.map((value, index) => (dice[index]?.bonus ? `${value} ${dice[index].bonus < 0 ? '-' : '+'} ${Math.abs(dice[index].bonus)} = ${value + dice[index].bonus}` : value));
+    const results = values.map((value, index) => {
+      const die = dice[index]!;
+      if (die.isD3) return t('battle.roll.halved', { value, half: worthOf(die, value) });
+      return die.bonus ? `${value} ${die.bonus < 0 ? '-' : '+'} ${Math.abs(die.bonus)} = ${worthOf(die, value)}` : value;
+    });
     return t('battle.roll.results', { results: results.join(', ') });
   }
   const outcomes = dice.map((die, index) => outcomeOf(die, values[index]!));

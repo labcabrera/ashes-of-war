@@ -24,7 +24,8 @@
     { "upTo": 45, "modifier": -2 },
     { "upTo": 90, "modifier": -3 }
   ],
-  "damage": { "superficialMax": 6, "normalMax": 10, "criticalBonus": 6 },
+  "penetrationDie": -3,
+  "damage": { "superficialMax": 6, "normalMax": 10, "normalBonus": 3 },
   "moraleDistance": 8,
   "jamFailures": 2,
   "machineGun": { "shots": 4, "range": 25 },

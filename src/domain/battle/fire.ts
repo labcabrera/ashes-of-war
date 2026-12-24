@@ -4,7 +4,7 @@
 import { penetrationAt } from '../ruleset/penetration.ts';
 import type { Point } from '../map/types.ts';
 import type { UnitWeapon, Weapon, WeaponProfile } from '../types.ts';
-import { chanceOf, sum, type DieRequest, type Dice, type RollKind, type RollPart } from './dice.ts';
+import { chanceOf, sum, worthOf, type DieRequest, type Dice, type RollKind, type RollPart } from './dice.ts';
 import {
   bearing, coverOf, distanceBetween, impactOn, isGun, isInfantry, isPlaced, isRaised, profileOf, sightBlocker, turnBetween, type Placed,
 } from './field.ts';
@@ -211,11 +211,14 @@ function effectOf(target: BattleUnit, profile: WeaponProfile, rules: BattleRules
   return profile.penetration ? 'armour' : 'light';
 }
 
-const EFFECT_ROLLS = { checks: ['suppression', 'save'], light: [], armour: ['resilience', 'damage', 'lost'] } as const satisfies Record<string, readonly RollKind[]>;
+const hasArmour = (unit: BattleUnit, rules: BattleRules) => Object.values(profileOf(unit, rules).armor ?? {}).some((side) => side.value > 0);
+
+const EFFECT_ROLLS = { checks: ['suppression', 'save'], light: [], armour: ['penetration', 'resilience', 'damage', 'lost'] } as const satisfies Record<string, readonly RollKind[]>;
 
 /** Rolls that can come after those of the shots, depending on their results. */
 export const effectRolls = (target: BattleUnit, profile: WeaponProfile, rules: BattleRules, canSave = false): readonly RollKind[] =>
-  EFFECT_ROLLS[effectOf(target, profile, rules)].filter((kind) => kind !== 'save' || canSave);
+  EFFECT_ROLLS[effectOf(target, profile, rules)].filter((kind) =>
+    (kind !== 'save' || canSave) && ((kind !== 'penetration' && kind !== 'resilience') || hasArmour(target, rules)));
 
 /** Checks of infantry, or of the crew of a gun, for each hit, and saves of the casualties that cover can avoid. */
 function suppress(target: BattleUnit, hits: number, suppression: number, save: ReturnType<typeof saveFor>, rules: BattleRules, dice: Dice): BattleEvent {
@@ -272,46 +275,62 @@ export function impactFor(target: Placed, from: Point, profile: WeaponProfile, r
   return { facing, penetration: base, angle: reduction, armour };
 }
 
-/** Every hit on a vehicle, given by its margin. Those after the one that destroys it do nothing. */
+/**
+ * Every hit on a vehicle, given by its margin. Those after the one that destroys it do nothing. Each one rolls to go through the
+ * armour, if there is any; then those that are stopped check the resilience, and the rest roll their damage and what it takes.
+ */
 function strikeArmour(target: Placed, from: Point, at: Point, profile: WeaponProfile, margins: number[], rules: BattleRules, dice: Dice): BattleEvent[] {
-  const { superficialMax, normalMax, criticalBonus } = rules.values.damage;
+  const { penetrationDie: modifier, damage: { superficialMax, normalMax, normalBonus } } = rules.values;
   const { resilience } = profileOf(target, rules);
   const impact = impactFor(target, from, profile, rules, at);
-  const excessOf = (margin: number) => impact.penetration + impact.angle + margin - impact.armour;
+  const { penetration, angle, armour } = impact;
   const unit = target.id;
-  const impactParts = (margin: number) =>
-    partsOf({ penetration: impact.penetration, angle: impact.angle, margin, armour: -impact.armour });
-  const through = margins.filter((margin) => excessOf(margin) > 0);
-  const stopped = margins.filter((margin) => excessOf(margin) <= 0);
-  const checks = dice.ask({ kind: 'resilience', dice: stopped.map((margin) => ({ unit, need: resilience, impact: impactParts(margin) })) });
-  const bonuses = through.map((margin) => (profile.damage ?? 0) + excessOf(margin));
-  const damages = dice.ask({
-    kind: 'damage', dice: through.map((margin, index) => ({
-      unit, bonus: bonuses[index]!, parts: partsOf({ damage: profile.damage ?? 0, excess: excessOf(margin) }), impact: impactParts(margin),
-    })),
-  })
-    .map((roll, index) => ({ roll, total: roll + bonuses[index]! }));
-  const extraOf = (total: number) => (total <= normalMax ? 0 : criticalBonus);
-  const losses = dice.ask({
-    kind: 'lost', dice: damages.filter(({ total }) => total > superficialMax).map(({ total }) => ({ unit, bonus: extraOf(total), parts: partsOf({ critical: extraOf(total) }) })),
+
+  const goal = armour + 1;
+  const entries = dice.ask({
+    kind: 'penetration', dice: armour === 0 ? [] : margins.map((margin) => {
+      const parts = partsOf({ penetration, angle, margin, dieModifier: modifier });
+      return { unit, goal, need: goal - sum(parts.map(({ value }) => value)), parts };
+    }),
+  });
+  const hits = margins.map((margin, index) => {
+    const roll = entries[index];
+    const added = roll === undefined ? 0 : roll + modifier;
+    const excess = penetration + angle + margin + added - armour;
+    return {
+      margin, excess, isThrough: armour === 0 || excess > 0,
+      die: roll === undefined ? undefined : { roll, modifier },
+      parts: partsOf({ penetration, angle, margin, penetrationDie: added, armour: -armour }),
+    };
   });
 
+  const checks = dice.ask({ kind: 'resilience', dice: hits.filter(({ isThrough }) => !isThrough).map(({ parts }) => ({ unit, need: resilience, impact: parts })) });
+  const through = hits.filter(({ isThrough }) => isThrough);
+  const bonusOf = (excess: number) => (profile.damage ?? 0) + excess;
+  const damages = dice.ask({
+    kind: 'damage', dice: through.map(({ excess, parts }) => ({ unit, bonus: bonusOf(excess), parts: partsOf({ damage: profile.damage ?? 0, excess }), impact: parts })),
+  }).map((roll, index) => ({ roll, total: roll + bonusOf(through[index]!.excess) }));
+  const lossOf = (total: number): DieRequest =>
+    (total <= superficialMax ? { unit, bonus: 0, isD3: true } : { unit, bonus: normalBonus, parts: partsOf({ normal: normalBonus }) });
+  const losses = dice.ask({ kind: 'lost', dice: damages.filter(({ total }) => total <= normalMax).map(({ total }) => lossOf(total)) });
+
   const events: BattleEvent[] = [];
-  for (const margin of margins) {
+  for (const { margin, die, isThrough } of hits) {
     if (isOut(target, rules)) break;
-    const event = { type: 'armour', target: unit, ...impact, margin } as const;
-    if (excessOf(margin) <= 0) {
+    const event = { type: 'armour', target: unit, ...impact, margin, ...(die && { die }) } as const;
+    if (!isThrough) {
       const roll = checks.shift()!;
       if (roll < resilience) target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
       events.push({ ...event, check: { roll, need: resilience } });
       continue;
     }
     const { roll, total } = damages.shift()!;
-    const lost = total <= superficialMax ? 1 : losses.shift()! + extraOf(total);
+    const destroys = total > normalMax;
+    const lost = destroys ? target.hitPoints : worthOf(lossOf(total), losses.shift()!);
     target.hitPoints = Math.max(0, target.hitPoints - lost);
     target.disorder = Math.min(MAX_DISORDER, target.disorder + 1);
     target.bloodied = true;
-    events.push({ ...event, damage: { roll, total, lost } });
+    events.push({ ...event, damage: { roll, total, lost, ...(destroys && { destroys }) } });
   }
   return events;
 }

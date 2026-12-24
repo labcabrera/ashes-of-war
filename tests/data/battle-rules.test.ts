@@ -87,11 +87,12 @@ it('counts the organisation by what is lost, never by what is left', () => {
 
 it('has the penetration and the damage', () => {
   const heavy = chapter('heavy-fire');
-  const { superficialMax, normalMax, criticalBonus } = values.damage;
+  const { superficialMax, normalMax, normalBonus } = values.damage;
   expect(heavy).toContain(`hasta un máximo de +${values.maxMargin}`);
-  expect(heavy).toContain(`|0-${superficialMax} |Daño superficial |1`);
-  expect(heavy).toContain(`|${superficialMax + 1}-${normalMax} |Daño normal |D6`);
-  expect(heavy).toContain(`|>${normalMax} |Daño crítico |D6+${criticalBonus}`);
+  expect(heavy).toContain(`se tira un *D6 - ${-values.penetrationDie}*`);
+  expect(heavy).toContain(`|0-${superficialMax} |Daño superficial |D3`);
+  expect(heavy).toContain(`|${superficialMax + 1}-${normalMax} |Daño normal |D6+${normalBonus}`);
+  expect(heavy).toContain(`|>${normalMax} |Daño crítico |Todos: queda destruido`);
   const [straight, ...angles] = values.angles;
   expect(straight).toEqual({ upTo: 15, modifier: 0 });
   expect(angles.map(({ upTo }) => upTo)).toEqual([30, 45, 90]);
@@ -147,6 +148,8 @@ it('has the same values in the summary of the wiki', () => {
     `El dado es un 1 y falla |${values.naturalOneDisorder} puntos`,
     `hasta un máximo de +${values.maxMargin}`,
     `${angles[1]!.modifier} de 15º a 30º, ${angles[2]!.modifier} de 30º a 45º y ${angles[3]!.modifier} a partir`,
-    `|D6+${damage.criticalBonus}`,
+    `|Normal |D6+${damage.normalBonus}`,
+    '|Crítico |Todos: queda destruido',
+    `*D6 - ${-values.penetrationDie} + penetración`,
   ]) expect(summary).toContain(text);
 });

@@ -505,6 +505,8 @@
       "jam": "{{weapon}} of {{unit}} jams.",
       "armour": "Hit on {{target}} ({{facing}}): penetration {{total}} ({{parts}}) against armour {{armour}}.",
       "penetrated": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. It loses {{lost}} hit points and 1 of organisation.",
+      "destroyed": "It penetrates. Damage: {{roll}} on the die, {{total}} in all. Critical hit: it is destroyed.",
+      "penetrationDie": "{{roll}} on the die {{modifier}}",
       "stopped": {
         "true": "It does not penetrate. Resilience: {{roll}} ({{need}}+), passed.",
         "false": "It does not penetrate. Resilience: {{roll}} ({{need}}+), failed: 1 of organisation lost."
@@ -554,6 +556,7 @@
         "reliability": "Jams",
         "suppression": "Suppression",
         "save": "Cover save",
+        "penetration": "Penetration",
         "resilience": "Resilience of the armour",
         "damage": "Damage",
         "lost": "Hit points lost"
@@ -567,9 +570,10 @@
         "reliability": "One die for each 1 of the weapon. It jams if too many fail.",
         "suppression": "One die for each hit, to keep the organisation.",
         "save": "One die for each casualty. If it passes, cover avoids it, but not the organisation lost.",
+        "penetration": "One die for each hit on the armour. It goes through when the total exceeds it. A 6 is not rolled again.",
         "resilience": "The armour has stopped the hit. The crew loses organisation if it fails.",
         "damage": "One die for each hit that penetrates, plus the damage of the weapon.",
-        "lost": "What the vehicle loses for each serious hit."
+        "lost": "What each hit takes: a D3 if it is superficial, a D6 and a bonus if it is normal. A critical hit destroys the vehicle without rolling."
       },
       "outcome": {
         "pass": "passes",
@@ -604,10 +608,12 @@
         "explosive": "high explosive",
         "damage": "damage of the weapon",
         "excess": "excess of penetration",
-        "critical": "critical hit",
+        "normal": "normal damage",
         "penetration": "penetration",
         "angle": "angle",
         "margin": "margin of the hit",
+        "dieModifier": "fixed value of the roll",
+        "penetrationDie": "die of penetration",
         "armour": "armour"
       },
       "before": "before: {{values}}",
@@ -627,10 +633,12 @@
         "explosive": "Fragments reach those in cover.",
         "damage": "It depends on the calibre of the weapon.",
         "excess": "How much the penetration exceeds the armour.",
-        "critical": "The damage is more than 10.",
+        "normal": "The damage is 7 or more.",
         "penetration": "That of the weapon at this distance.",
         "angle": "The shot arrives at a slant.",
         "margin": "How much the shot exceeds what it needed, up to 3.",
+        "dieModifier": "It is always added to this die.",
+        "penetrationDie": "What the die gave, with its fixed value.",
         "armour": "Plate that receives the hit."
       },
       "added": "{{name}} (added)",
@@ -639,11 +647,15 @@
       "goalName": {
         "toHit": "To-hit of the target",
         "resilience": "Resilience of the target",
-        "save": "Save of the cover"
+        "save": "Save of the cover",
+        "penetration": "Total to penetrate"
       },
       "because": "The die needs {{need}} or more: {{goal}} of the target, with {{total}} for the shooter.",
       "becauseCheck": "The die needs {{need}} or more: {{goal}} of resilience, with {{total}}.",
       "becauseSave": "The die needs {{need}} or more: {{goal}} of the cover, with {{total}}.",
+      "becausePenetration": "The die needs {{need}} or more: {{goal}} to exceed armour {{armour}}, with {{total}}.",
+      "d3": "D3: half of the die, rounding up",
+      "halved": "{{value}} → {{half}}",
       "extras": "Add modifiers",
       "extrasHelp": "Of the rulebook, for what the table does not show. They are chosen before rolling.",
       "extra": {

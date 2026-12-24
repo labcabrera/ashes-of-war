@@ -11,13 +11,15 @@ import ModifierStack from './ModifierStack';
 const GOALS: Partial<Record<RollKind, { name: string; because: string }>> = {
   suppression: { name: 'resilience', because: 'becauseCheck' },
   save: { name: 'save', because: 'becauseSave' },
+  penetration: { name: 'penetration', because: 'becausePenetration' },
 };
 
-function useTotals({ parts, impact, failsOnOne, bonus, need }: DieRequest) {
+function useTotals({ parts, impact, failsOnOne, bonus, need, isD3 }: DieRequest) {
   const { t } = useTranslation();
   const excess = impact && sum(impact.map(({ value }) => value));
   return {
-    total: parts ? sum(parts.map(({ value }) => value)) : bonus,
+    d3Text: isD3 && t('battle.roll.d3'),
+    total: isD3 ? undefined : parts ? sum(parts.map(({ value }) => value)) : bonus,
     need: need === undefined ? undefined : Math.max(failsOnOne ? 2 : 1, need),
     impactText: excess !== undefined && t(excess > 0 ? 'battle.roll.through' : 'battle.roll.stopped', { excess: formatModifier(excess) }),
   };
@@ -25,10 +27,10 @@ function useTotals({ parts, impact, failsOnOne, bonus, need }: DieRequest) {
 
 export function RollBrief({ die }: { die: DieRequest }) {
   const { t } = useTranslation();
-  const { total, need, impactText } = useTotals(die);
+  const { total, need, impactText, d3Text } = useTotals(die);
   return (
     <Typography variant="body2" color="text.secondary">
-      {[impactText, total !== undefined && t('battle.roll.bonus', { bonus: formatModifier(total) }), need !== undefined && t('battle.roll.need', { need })].filter(Boolean).join(' · ')}
+      {[impactText, d3Text, total !== undefined && t('battle.roll.bonus', { bonus: formatModifier(total) }), need !== undefined && t('battle.roll.need', { need })].filter(Boolean).join(' · ')}
     </Typography>
   );
 }
@@ -37,7 +39,7 @@ export function RollBrief({ die }: { die: DieRequest }) {
 export function RollFigures({ kind, die }: { kind: RollKind; die: DieRequest }) {
   const { t } = useTranslation();
   const { colours } = useTheme();
-  const { total, need, impactText } = useTotals(die);
+  const { total, need, impactText, d3Text } = useTotals(die);
   const { goal } = die;
   const { name, because } = GOALS[kind] ?? { name: 'toHit', because: 'because' };
   const figure = (label: string, value: string) => (
@@ -54,9 +56,10 @@ export function RollFigures({ kind, die }: { kind: RollKind; die: DieRequest }) 
         {need !== undefined && figure(t('battle.roll.onDie'), `${need}+`)}
       </Box>
       {impactText && <Typography sx={{ mt: 0.75, fontWeight: 600 }}>{impactText}</Typography>}
+      {d3Text && <Typography sx={{ fontWeight: 600 }}>{d3Text}</Typography>}
       {goal !== undefined && total !== undefined && (
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-          {t(`battle.roll.${because}`, { need, goal, total: formatModifier(total) })}
+          {t(`battle.roll.${because}`, { need, goal, armour: goal - 1, total: formatModifier(total) })}
         </Typography>
       )}
     </Box>

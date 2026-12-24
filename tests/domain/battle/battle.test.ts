@@ -10,7 +10,7 @@ import { ACTIONS, isRefusal, type Battle, type BattleEvent, type BattleUnit, typ
 import battleJson from '../../../src/data/battle.json';
 import { PACES } from '../../../src/domain/types';
 import type { MapElement } from '../../../src/domain/map/types';
-import { GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until, rollWith } from './helpers';
+import { type Piece, GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until, rollWith } from './helpers';
 
 const at = (x: number, y = 24) => ({ x, y });
 const MAIN = 0;
@@ -109,28 +109,58 @@ describe('armour', () => {
     return play(battle, { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' });
   };
 
-  it('of a Tiger I stops a T-34/76 from the front, whatever it rolls, but not from the side', () => {
-    const impacts = Array.from({ length: 3000 }, (_, dice) => last(shot(at(12), TIGER)(dice), 'armour')).filter(Boolean);
-    expect(impacts.length).toBeGreaterThan(1000);
-    expect(impacts.every(({ facing, margin, damage }) => facing === 'front' && margin <= 3 && !damage)).toBe(true);
-    const battle = until(shot(at(36, 0), TIGER), ({ log }) => log.some((event) => event.type === 'armour' && event.margin === 2));
-    expect(last(battle, 'armour')).toMatchObject({ facing: 'side', penetration: 7, armour: 8, angle: 0, damage: { total: expect.any(Number) as number } });
+  const strike = (target: Pick<Piece, 'unitId'>, first: number, ...rest: number[][]) => {
+    const groups = [[first], ...rest];
+    return rollWith(scene('combat', [{ unitId: T34, side: 0, at: at(12) }, { side: 1, at: at(36), angle: 180, ...target }]), { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' }, () => groups.shift()!);
+  };
+
+  it('of a Tiger I is only gone through from the front with a good die', () => {
+    // Penetration 7 with a margin of 3, against 10.
+    const stopped = strike({ unitId: TIGER }, 5, [3], [3]);
+    expect(stopped.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'resilience']);
+    expect(stopped.requests[1]!.dice).toEqual([expect.objectContaining({ goal: 11, need: 4 })]);
+    expect(last(stopped.battle, 'armour')).toMatchObject({ facing: 'front', penetration: 7, margin: 3, armour: 10, die: { roll: 3, modifier: -3 }, check: { roll: 3 } });
+    const through = strike({ unitId: TIGER }, 5, [4], [1], [5]);
+    expect(through.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage', 'lost']);
+    expect(last(through.battle, 'armour').damage).toBeDefined();
+  });
+
+  it('that is too thick is never gone through', () => {
+    const { requests } = strike({ unitId: 'german-panther-g' }, 5, [6], [3]);
+    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'resilience']);
+  });
+
+  it('that does not exist needs no die', () => {
+    const { requests, battle } = strike({ unitId: 'german-sd-kfz-10-4' }, 5, [1], [1]);
+    expect(requests.map(({ kind }) => kind)).not.toContain('penetration');
+    expect(last(battle, 'armour').die).toBeUndefined();
+    expect(last(battle, 'armour').damage).toBeDefined();
   });
 
   it('costs one point of organisation when it stops the shot and the check fails', () => {
-    const battle = until(shot(at(12), TIGER), ({ log }) => log.some((event) => event.type === 'armour' && event.check!.roll < 3));
+    const battle = until(shot(at(12), TIGER), ({ log }) => log.some((event) => event.type === 'armour' && event.check !== undefined && event.check.roll < 3));
     expect(unit(battle, '1-1')).toMatchObject({ disorder: 1, hitPoints: 11 });
   });
 
   it.each([
-    ['superficial', 1, 6, (lost: number) => lost === 1],
-    ['normal', 7, 10, (lost: number) => lost >= 1 && lost <= 6],
-    ['critical', 11, 99, (lost: number) => lost >= 7 && lost <= 12],
+    ['superficial', 0, 6, (lost: number) => lost >= 1 && lost <= 3],
+    ['normal', 7, 10, (lost: number) => lost >= 4 && lost <= 9],
   ])('gives %s damage', (_, from, to, isRight) => {
-    const battles = Array.from({ length: 400 }, (__, dice) => shot(at(12), T34, PANZER)(dice));
-    const damages = battles.map((battle) => last(battle, 'armour')?.damage).filter((damage) => damage && damage.total >= from && damage.total <= to);
+    const battles = Array.from({ length: 1500 }, (__, dice) => shot(at(12), TIGER, 'soviet-union-t-34-85')(dice));
+    const damages = battles.map((battle) => battle.log.find((event) => event.type === 'armour')?.damage).filter((damage) => damage && damage.total >= from && damage.total <= to);
     expect(damages.length).toBeGreaterThan(0);
-    expect(damages.every((damage) => isRight(damage!.lost))).toBe(true);
+    expect(damages.every((damage) => isRight(damage!.lost) && !damage!.destroys)).toBe(true);
+  });
+
+  it('that is gone through by far is destroyed, whatever hit points it has left, without rolling them', () => {
+    const { requests, battle } = rollWith(
+      scene('combat', [{ unitId: TIGER, side: 0, at: at(12) }, { unitId: T34, side: 1, at: at(36), angle: 90 }]),
+      { type: 'shoot', unit: '0-1', weapon: MAIN, profile: 'apcbc', target: '1-1' },
+      ({ request: { kind } }) => [kind === 'shot' ? 4 : 6],
+    );
+    expect(requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage']);
+    expect(last(battle, 'armour').damage).toMatchObject({ lost: 7, destroys: true });
+    expect(unit(battle, '1-1').status).toBe('destroyed');
   });
 
   it('leaves a wreck that is rough ground with cover', () => {
@@ -535,11 +565,12 @@ describe('averages of the approved rules', () => {
   }
 
   it.each([
-    [PANZER, T34, 24, 2.8],
-    [T34, PANZER, 24, 8.9],
-    [TIGER, T34, 24, 1.7],
-    ['soviet-union-t-34-85', TIGER, 24, 2.5],
-    ['german-panther-g', 'soviet-union-t-34-85', 48, 4.8],
+    [PANZER, T34, 24, 2],
+    [T34, PANZER, 24, 4],
+    [TIGER, T34, 24, 1.4],
+    ['soviet-union-t-34-85', TIGER, 24, 1.7],
+    [T34, TIGER, 24, 8.2],
+    ['german-panther-g', 'soviet-union-t-34-85', 48, 2.6],
   ])('%s destroys %s at %i inches in %f turns', (shooter, target, distance, expected) => {
     expect(Math.abs(turnsToDestroy(shooter, target, distance) / expected - 1)).toBeLessThan(0.1);
   });

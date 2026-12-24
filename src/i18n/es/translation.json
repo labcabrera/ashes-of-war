@@ -505,6 +505,8 @@
       "jam": "{{weapon}} de {{unit}} se encasquilla.",
       "armour": "Impacto en {{target}} ({{facing}}): penetración {{total}} ({{parts}}) contra blindaje {{armour}}.",
       "penetrated": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Pierde {{lost}} puntos de vida y 1 de organización.",
+      "destroyed": "Penetra. Daño: {{roll}} en el dado, {{total}} en total. Impacto crítico: queda destruido.",
+      "penetrationDie": "{{roll}} en el dado {{modifier}}",
       "stopped": {
         "true": "No penetra. Resistencia: {{roll}} ({{need}}+), superada.",
         "false": "No penetra. Resistencia: {{roll}} ({{need}}+), fallada: pierde 1 de organización."
@@ -554,6 +556,7 @@
         "reliability": "Encasquillamiento",
         "suppression": "Supresión",
         "save": "Salvación por cobertura",
+        "penetration": "Penetración",
         "resilience": "Resistencia del blindaje",
         "damage": "Daño",
         "lost": "Puntos de vida perdidos"
@@ -567,9 +570,10 @@
         "reliability": "Un dado por cada 1 del arma. Se encasquilla si fallan demasiados.",
         "suppression": "Un dado por impacto, para mantener la organización.",
         "save": "Un dado por cada baja. Si se consigue, la cobertura la evita, pero no la organización perdida.",
+        "penetration": "Un dado por cada impacto en el blindaje. Penetra si el total lo supera. El 6 no se repite.",
         "resilience": "El blindaje ha parado el impacto. Si falla, se pierde organización.",
         "damage": "Un dado por cada impacto que penetra, más el daño del arma.",
-        "lost": "Lo que pierde el vehículo por cada impacto grave."
+        "lost": "Lo que quita cada impacto: un D3 si es superficial, un D6 con un bono si es normal. Un impacto crítico destruye el vehículo sin tirar."
       },
       "outcome": {
         "pass": "acierta",
@@ -604,10 +608,12 @@
         "explosive": "alto explosivo",
         "damage": "daño del arma",
         "excess": "exceso de penetración",
-        "critical": "impacto crítico",
+        "normal": "daño normal",
         "penetration": "penetración",
         "angle": "ángulo",
         "margin": "margen del impacto",
+        "dieModifier": "valor fijo de la tirada",
+        "penetrationDie": "dado de penetración",
         "armour": "blindaje"
       },
       "before": "antes: {{values}}",
@@ -627,10 +633,12 @@
         "explosive": "La metralla llega a quien está a cubierto.",
         "damage": "Depende del calibre del arma.",
         "excess": "Lo que la penetración supera al blindaje.",
-        "critical": "El daño es mayor de 10.",
+        "normal": "El daño es de 7 o más.",
         "penetration": "La del arma a esta distancia.",
         "angle": "El disparo llega inclinado.",
         "margin": "Lo que el disparo supera a lo necesario, hasta 3.",
+        "dieModifier": "Se suma siempre a este dado.",
+        "penetrationDie": "Lo que ha dado el dado, con su valor fijo.",
         "armour": "Plancha que recibe el impacto."
       },
       "added": "{{name}} (añadido)",
@@ -639,11 +647,15 @@
       "goalName": {
         "toHit": "To-hit del objetivo",
         "resilience": "Resistencia del objetivo",
-        "save": "Salvación de la cobertura"
+        "save": "Salvación de la cobertura",
+        "penetration": "Total para penetrar"
       },
       "because": "El dado necesita {{need}} o más: {{goal}} del objetivo, con {{total}} para quien dispara.",
       "becauseCheck": "El dado necesita {{need}} o más: {{goal}} de resistencia, con {{total}}.",
       "becauseSave": "El dado necesita {{need}} o más: {{goal}} de la cobertura, con {{total}}.",
+      "becausePenetration": "El dado necesita {{need}} o más: {{goal}} para superar el blindaje {{armour}}, con {{total}}.",
+      "d3": "D3: la mitad del dado, redondeando hacia arriba",
+      "halved": "{{value}} → {{half}}",
       "extras": "Añadir modificadores",
       "extrasHelp": "Del reglamento, para lo que la mesa no refleja. Se eligen antes de tirar.",
       "extra": {

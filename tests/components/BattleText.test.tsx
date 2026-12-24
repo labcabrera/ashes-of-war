@@ -38,6 +38,9 @@ const examples: { [Type in BattleEvent['type']]: Array<Extract<BattleEvent, { ty
   armour: [
     { ...armour, damage: { roll: 4, total: 12, lost: 9 } },
     { ...armour, check: { roll: 2, need: 3 } },
+    { ...armour, die: { roll: 5, modifier: -3 }, damage: { roll: 4, total: 9, lost: 6 } },
+    { ...armour, die: { roll: 5, modifier: -3 }, damage: { roll: 4, total: 12, lost: 7, destroys: true } },
+    { ...armour, die: { roll: 1, modifier: -3 }, check: { roll: 2, need: 3 } },
     { ...armour, check: { roll: 4, need: 3 } },
   ],
   light: [{ type: 'light', target: '1-1', lost: 2 }],
