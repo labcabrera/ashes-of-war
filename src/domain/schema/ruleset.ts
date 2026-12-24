@@ -7,6 +7,13 @@ import { FACTION_IDS } from './values.ts';
 
 const positive = z.number().positive();
 
+/** Values by combat weight: the first band whose weight is not exceeded applies. */
+const weightBands = z
+  .array(z.strictObject({ maxTons: positive, value: positiveInt }))
+  .refine((bands) => bands.every((band, i) => i === 0 || band.maxTons > bands[i - 1]!.maxTons), {
+    message: 'must be sorted by weight',
+  });
+
 /** Resources granted for every 100 points of an army. */
 const resourceRates = z.strictObject({ fuel: nonNegative, logistics: nonNegative, intelligence: nonNegative });
 
@@ -30,14 +37,11 @@ export const rulesetSchema = z.strictObject({
   }),
   toHit: z.strictObject({
     infantry: positiveInt,
-    towed: positiveInt,
     aircraft: positiveInt,
-    /** The first band whose weight is not exceeded applies. */
-    vehicleBands: z
-      .array(z.strictObject({ maxTons: positive, value: positiveInt }))
-      .refine((bands) => bands.every((band, i) => i === 0 || band.maxTons > bands[i - 1]!.maxTons), {
-        message: 'must be sorted by weight',
-      }),
+    towedBands: weightBands,
+    /** Towed weapons heavier than every band. */
+    heavierTowed: positiveInt,
+    vehicleBands: weightBands,
     /** Vehicles heavier than every band. */
     heavierVehicles: positiveInt,
   }),

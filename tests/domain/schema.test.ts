@@ -186,6 +186,11 @@ describe('catalogue schemas', () => {
     expect(rulesetSchema.safeParse(without(ruleset, 'armour')).success).toBe(false);
   });
 
+  it.each(['towedBands', 'vehicleBands'] as const)('rejects %s that are not sorted by weight', (bands) => {
+    const toHit = { ...ruleset.toHit, [bands]: [...ruleset.toHit[bands]].reverse() };
+    expect(rulesetSchema.safeParse({ ...ruleset, toHit }).error?.issues).toEqual([expect.objectContaining({ message: 'must be sorted by weight' })]);
+  });
+
   it('accepts valid entries of every kind', () => {
     expect(validateCatalogue(valid)).toEqual([]);
   });

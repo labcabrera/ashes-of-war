@@ -292,7 +292,7 @@ Players MUST NOT be able to add the modifier of an exposed target to one that al
 
 #### Scenario: Choosing between modes
 - **WHEN** a player compares the modes of a machine gun against infantry in the open
-- **THEN** the automatic ones show +4, the precise one +1, and each one its chance to hit
+- **THEN** the automatic ones show +5, the precise one +2, and each one its chance to hit
 
 ### Requirement: Battles started with earlier rules go on
 A battle saved before a change of the rules SHALL still open with its log, its units and its dice, and go on with the new rules. A battle that is already beyond the last turn MUST end when the player who is

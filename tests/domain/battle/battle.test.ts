@@ -62,7 +62,7 @@ describe('roll to hit', () => {
     expect(modifiers(duel({ aimTurn: 1 }))).toEqual({ ballistic: 2, aim: 2 });
     expect(modifiers(duel({ aimTurn: 1 }, { pace: 'tactical' }))).toEqual({ ballistic: 2 });
     expect(modifiers(duel({}, {}, [hill]))).toEqual({ ballistic: 2, raised: 1 });
-    expect(modifiers(duel({}, { unitId: RIFLES, pace: 'dash' }))).toEqual({ ballistic: 2, exposed: 3 });
+    expect(modifiers(duel({}, { unitId: RIFLES, pace: 'dash' }))).toEqual({ ballistic: 2, exposed: 4 });
     expect(modifiers(duel({}, {}, [{ ...hill, kind: 'ruins', x: 40 }]))).toEqual({ ballistic: 2, cover: -4 });
   });
 
@@ -206,19 +206,40 @@ describe('infantry in the open and in cover', () => {
 
   it('changes the bonus with the weapon and its way of shooting', () => {
     const squad = facing({ unitId: RIFLES });
-    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, open: 1 });
-    expect(modifiers(squad, GUN, 'support-high')).toEqual({ ballistic: -2, open: 4 });
+    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, open: 2 });
+    expect(modifiers(squad, GUN, 'support-high')).toEqual({ ballistic: -2, open: 5 });
     expect(shotOf(squad, GUN, 'support-high')).toMatchObject({ need: 5 });
-    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 4 });
-    expect(modifiers(squad, GUN, 'precision')).toEqual({ ballistic: 1, open: 1 });
-    expect(modifiers(facing({ unitId: GRENADIERS }, undefined, PPSH, 30), 0, 'saturation')).toEqual({ ballistic: 0, open: 1 });
+    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 5 });
+    expect(modifiers(squad, GUN, 'precision')).toEqual({ ballistic: 1, open: 2 });
+    expect(modifiers(facing({ unitId: GRENADIERS }, undefined, PPSH, 30), 0, 'saturation')).toEqual({ ballistic: 0, open: 2 });
+  });
+
+  const need = (battle: Battle, weapon: number, profile: string) => (shotOf(battle, weapon, profile) as Shot).need;
+
+  it('needs the same in the open as when the to-hit of infantry was 7', () => {
+    for (const [pace, needs] of [[undefined, [4, 5, 3, 5, 6]], ['dash', [2, 5, 3, 3, 4]]] as const) {
+      const squad = facing({ unitId: RIFLES, pace });
+      expect([
+        need(squad, RIFLE, 'support'), need(squad, GUN, 'support-high'), need(squad, GUN, 'support'), need(squad, GUN, 'precision'),
+        need(facing({ unitId: GRENADIERS, pace }, undefined, PPSH, 30), 0, 'saturation'),
+      ]).toEqual(needs);
+    }
+  });
+
+  it.each([
+    ['light', WOODS, [8, 8, 9], [5, 5, 6]], ['heavy', RUINS, [10, 8, 11], [7, 5, 8]], ['fortified', TRENCH, [12, 10, 13], [9, 7, 10]],
+  ])('makes a gun easier to hit than a squad in %s cover', (_, element, squad, gun) => {
+    const needs = (unitId: string) => ([[RIFLE, 'support'], [GUN, 'support'], [GUN, 'precision']] as const)
+      .map(([weapon, profile]) => need(facing({ unitId }, element), weapon, profile));
+    expect(needs(RIFLES)).toEqual(squad);
+    expect(needs(PAK)).toEqual(gun);
   });
 
   it('gives only the highest bonus to infantry that dashes', () => {
     const squad = facing({ unitId: RIFLES, pace: 'dash' });
-    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, exposed: 3 });
-    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 4 });
-    expect(modifiers(facing({ unitId: RIFLES, pace: 'dash' }, WOODS), GUN, 'support')).toEqual({ ballistic: 0, exposed: 3 });
+    expect(modifiers(squad, RIFLE, 'support')).toEqual({ ballistic: 2, exposed: 4 });
+    expect(modifiers(squad, GUN, 'support')).toEqual({ ballistic: 0, open: 5 });
+    expect(modifiers(facing({ unitId: RIFLES, pace: 'dash' }, WOODS), GUN, 'support')).toEqual({ ballistic: 0, exposed: 4 });
   });
 
   it('is not for crews, vehicles nor infantry that has dug in', () => {
@@ -246,9 +267,14 @@ describe('infantry in the open and in cover', () => {
   });
 
   /** Everything hits, and the dice of the checks and the saves are those given. */
-  const attack = (battle: Battle, weapon: number, profile: string, checks: number, saves: number) =>
-    rollWith(battle, { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' }, ({ request: { kind, dice } }) =>
-      dice.map(() => ({ shot: 6, again: 5, suppression: checks, save: saves } as Record<string, number>)[kind] ?? 6));
+  const attack = (battle: Battle, weapon: number, profile: string, checks: number, saves: number) => {
+    // Two 6 and a 5 reach any need of these tests.
+    const again = [6];
+    return rollWith(battle, { type: 'shoot', unit: '0-1', weapon, profile, target: '1-1' }, ({ request: { kind, dice } }) => {
+      const value = kind === 'again' ? again.pop() ?? 5 : ({ suppression: checks, save: saves } as Record<string, number>)[kind] ?? 6;
+      return dice.map(() => value);
+    });
+  };
   const savesOf = ({ requests }: ReturnType<typeof attack>) => requests.filter(({ kind }) => kind === 'save').map(({ dice }) => [dice.length, dice[0]!.need]);
 
   it('saves casualties, but not organisation, in one step', () => {
@@ -509,16 +535,16 @@ describe('averages of the approved rules', () => {
     [T34, PANZER, 24, 8.9],
     [TIGER, T34, 24, 1.7],
     ['soviet-union-t-34-85', TIGER, 24, 2.5],
-    ['german-panther-g', 'soviet-union-t-34-85', 48, 3.7],
+    ['german-panther-g', 'soviet-union-t-34-85', 48, 4.8],
   ])('%s destroys %s at %i inches in %f turns', (shooter, target, distance, expected) => {
     expect(Math.abs(turnsToDestroy(shooter, target, distance) / expected - 1)).toBeLessThan(0.1);
   });
 
   /** Hit points and organisation that an intact squad loses in one turn of fire at 24 inches. */
   it.each([
-    ['an MG team', 'german-mg42-team', ['support-high', 'support'], RIFLES, [[1.8, 4.95], [0.13, 1.94], [0.06, 1.88]]],
-    ['a grenadier squad', GRENADIERS, ['support', 'support-high', 'support'], RIFLES, [[2.39, 5.4], [0.17, 2.22], [0.09, 2.11]]],
-    ['a rifle squad', RIFLES, ['support', 'support'], GRENADIERS, [[1.25, 3.77], [0.1, 1], [0.05, 0.9]]],
+    ['an MG team', 'german-mg42-team', ['support-high', 'support'], RIFLES, [[1.8, 4.95], [0.1, 1.59], [0.04, 1.45]]],
+    ['a grenadier squad', GRENADIERS, ['support', 'support-high', 'support'], RIFLES, [[2.39, 5.4], [0.13, 1.83], [0.05, 1.61]]],
+    ['a rifle squad', RIFLES, ['support', 'support'], GRENADIERS, [[1.25, 3.77], [0.11, 1], [0.04, 0.78]]],
   ])('%s wears down infantry in the open and suppresses it in cover', (_, shooter, profiles, target, expected) => {
     const GAMES = 3000;
     for (const [index, kind] of ([undefined, 'woods', 'ruins'] as const).entries()) {

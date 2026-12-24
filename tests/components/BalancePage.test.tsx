@@ -43,6 +43,49 @@ describe('BalancePage', () => {
     expect(localStorage.getItem(DRAFT_KEY)).toBeNull();
   });
 
+  it.each([
+    ['en', 'Towed, band 1: up to (t)', 'Towed, band 2: to-hit', 'Heavier towed weapons'],
+    ['es', 'Remolcadas, tramo 1: hasta (t)', 'Remolcadas, tramo 2: to-hit', 'Armas remolcadas más pesadas'],
+  ])('names the bands of towed weapons in %s', async (language, weight, value, heavier) => {
+    await i18n.changeLanguage(language);
+    render(<BalancePage />);
+    const [first, second] = ruleset.toHit.towedBands;
+    expect(screen.getByLabelText(weight)).toHaveValue(first!.maxTons);
+    expect(screen.getByLabelText(value)).toHaveValue(second!.value);
+    expect(screen.getByLabelText(heavier)).toHaveValue(ruleset.toHit.heavierTowed);
+  });
+
+  it('shows the to-hit of the PaK 40 with another weight for the first band', () => {
+    render(<BalancePage />);
+    fireEvent.change(screen.getByLabelText('Towed, band 1: up to (t)'), { target: { value: '2' } });
+    const row = within(units()).getByText(allUnits.find(({ id }) => id === 'german-7.5-cm-pak-40')!.name).closest('tr')!;
+    expect(within(row).getAllByRole('cell').map(({ textContent }) => textContent).slice(-3)).toEqual(['5', '6', '+1']);
+  });
+
+  describe('with a ruleset from when all the towed weapons had the same to-hit', () => {
+    const { towedBands, heavierTowed, ...toHit } = ruleset.toHit;
+    const old = { ...ruleset, version: '0.5.0', armour: { mmPerPoint: 12 }, toHit: { ...toHit, infantry: 9, towed: 7 } };
+    const expected = { ...old, toHit: { ...toHit, infantry: 9, towedBands, heavierTowed } };
+    const exported = () => {
+      vi.mocked(downloadJson).mockClear();
+      fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+      return vi.mocked(downloadJson).mock.calls[0]![1];
+    };
+
+    it('keeps the rest of the draft', () => {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(old));
+      render(<BalancePage />);
+      expect(exported()).toEqual(expected);
+    });
+
+    it('imports the file', async () => {
+      render(<BalancePage />);
+      importFile(JSON.stringify(old));
+      await waitFor(() => expect(scale()).toHaveValue(12));
+      expect(exported()).toEqual(expected);
+    });
+  });
+
   it('does not apply an invalid coefficient', () => {
     render(<BalancePage />);
     fireEvent.change(scale(), { target: { value: '0' } });

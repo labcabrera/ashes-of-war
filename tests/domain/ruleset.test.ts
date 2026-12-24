@@ -4,8 +4,9 @@ import { compareCatalogues } from '../../src/domain/ruleset/compare';
 import { damageBonus } from '../../src/domain/ruleset/damage';
 import { deriveCatalogue, deriveUnit, deriveWeapon } from '../../src/domain/ruleset/derive';
 import { penetrationAt, penetrationFromTable } from '../../src/domain/ruleset/penetration';
+import { toHitValue } from '../../src/domain/ruleset/to-hit';
 import type { VehicleEntry, WeaponEntry } from '../../src/domain/types';
-import { squad, tank } from './fixtures';
+import { gun as pak, squad, tank } from './fixtures';
 
 const withHistorical = (change: Partial<VehicleEntry['historical']>): VehicleEntry => ({
   ...tank,
@@ -49,9 +50,18 @@ describe('armour', () => {
 
 describe('to-hit', () => {
   it('makes heavier vehicles easier to hit than infantry', () => {
-    const values = [8, 24, 38, 57].map((combatWeightTons) => deriveUnit(withHistorical({ combatWeightTons }), ruleset).toHit);
-    expect(values).toEqual([6, 5, 4, 3]);
-    expect(deriveUnit(squad, ruleset).toHit).toBe(7);
+    const values = [8, 10, 10.1, 35, 35.1, 57].map((combatWeightTons) => deriveUnit(withHistorical({ combatWeightTons }), ruleset).toHit);
+    expect(values).toEqual([6, 6, 5, 5, 3, 3]);
+    expect(deriveUnit(squad, ruleset).toHit).toBe(8);
+    expect(toHitValue({ ...tank, type: 'aircraft' }, ruleset)).toBe(7);
+  });
+
+  it('makes heavier towed weapons easier to hit, whatever their type', () => {
+    for (const type of ['towed-anti-tank', 'towed-anti-aircraft', 'towed-artillery'] as const) {
+      const values = [0.3, 0.7, 0.71, 3, 3.01, 7].map((combatWeightTons) =>
+        deriveUnit({ ...pak, type, historical: { ...pak.historical, combatWeightTons } }, ruleset).toHit);
+      expect(values).toEqual([6, 6, 5, 5, 4, 4]);
+    }
   });
 });
 
@@ -115,8 +125,8 @@ describe('penetration', () => {
 });
 
 describe('hitting', () => {
-  it('needs a 5 to hit infantry with a profile that needed a 5 before', () => {
-    expect(ruleset.toHit.infantry - 2).toBe(5);
+  it('needs a 6 to hit infantry with a rifle and no modifiers', () => {
+    expect(ruleset.toHit.infantry - 2).toBe(6);
   });
 });
 

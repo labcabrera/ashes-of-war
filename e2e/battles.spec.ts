@@ -646,8 +646,8 @@ test.describe('on a large screen', () => {
     await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toBeVisible();
     await enterAll('6');
     await expect(step('Extra dice of the sixes')).toBeVisible();
-    // With a 7, a 1 is not enough after the 6.
-    await expect(dialog.getByText('The die needs 2 or more: 7 of the target, with +6 for the shooter.')).toBeVisible();
+    // A 1 is not enough after the 6.
+    await expect(dialog.getByText('The die needs 2 or more: 8 of the target, with +6 for the shooter.')).toBeVisible();
     await enterAll('5');
     await expect(step('Suppression')).toBeVisible();
     const casualties = await enterAll('1');
@@ -664,8 +664,8 @@ test.describe('on a large screen', () => {
     await expect(modifiers).toContainText(/target in the open/i);
     await expect(modifiers).toContainText('Infantry without cover.');
     const modes = dialog.getByRole('radio');
-    await expect(modes.filter({ hasText: 'Support' }).first()).toContainText(/target in the open \+4/i);
-    await expect(modes.filter({ hasText: 'Precision' })).toContainText(/target in the open \+1/i);
+    await expect(modes.filter({ hasText: 'Support' }).first()).toContainText(/target in the open \+5/i);
+    await expect(modes.filter({ hasText: 'Precision' })).toContainText(/target in the open \+2/i);
     await expect(dialog.getByRole('button', { name: /^Exposed target/ })).toHaveCount(0);
   });
 

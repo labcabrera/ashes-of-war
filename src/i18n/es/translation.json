@@ -1266,12 +1266,16 @@
       },
       "toHit": {
         "infantry": "Infantería",
-        "towed": "Armas remolcadas",
         "aircraft": "Aeronaves",
+        "heavierTowed": "Armas remolcadas más pesadas",
         "heavierVehicles": "Vehículos más pesados",
-        "band": {
-          "maxTons": "Tramo {{number}}: hasta (t)",
-          "value": "Tramo {{number}}: to-hit"
+        "towedBands": {
+          "maxTons": "Remolcadas, tramo {{number}}: hasta (t)",
+          "value": "Remolcadas, tramo {{number}}: to-hit"
+        },
+        "vehicleBands": {
+          "maxTons": "Vehículos, tramo {{number}}: hasta (t)",
+          "value": "Vehículos, tramo {{number}}: to-hit"
         }
       },
       "damage": {

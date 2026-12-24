@@ -85,8 +85,8 @@ export default function RulesetEditor({ ruleset, published, onChange }: Props) {
   const { t } = useTranslation();
 
   function label([group, ...path]: Path): string {
-    if (path[0] === 'vehicleBands') {
-      return t(`balance.fields.toHit.band.${path[2]}`, { number: Number(path[1]) + 1 });
+    if (path[0] === 'vehicleBands' || path[0] === 'towedBands') {
+      return t(`balance.fields.toHit.${path[0]}.${path[2]}`, { number: Number(path[1]) + 1 });
     }
     if (path[0] === 'calibreBands') {
       return t(`balance.fields.damage.band.${path[2]}`, { number: Number(path[1]) + 1 });

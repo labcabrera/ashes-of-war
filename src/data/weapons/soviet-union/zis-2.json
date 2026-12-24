@@ -73,14 +73,14 @@
         "id": "apcbc",
         "name": "APCBC",
         "shots": 1,
-        "ballistic": 2,
+        "ballistic": 3,
         "rangeModifier": "40/15/-1"
       },
       {
         "id": "he",
         "name": "HE",
         "shots": 1,
-        "ballistic": 2,
+        "ballistic": 3,
         "rangeModifier": "40/15/-1",
         "armourPenetration": 0,
         "suppressionModifier": -1,

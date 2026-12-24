@@ -1266,12 +1266,16 @@
       },
       "toHit": {
         "infantry": "Infantry",
-        "towed": "Towed weapons",
         "aircraft": "Aircraft",
+        "heavierTowed": "Heavier towed weapons",
         "heavierVehicles": "Heavier vehicles",
-        "band": {
-          "maxTons": "Band {{number}}: up to (t)",
-          "value": "Band {{number}}: to-hit"
+        "towedBands": {
+          "maxTons": "Towed, band {{number}}: up to (t)",
+          "value": "Towed, band {{number}}: to-hit"
+        },
+        "vehicleBands": {
+          "maxTons": "Vehicles, band {{number}}: up to (t)",
+          "value": "Vehicles, band {{number}}: to-hit"
         }
       },
       "damage": {

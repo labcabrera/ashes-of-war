@@ -9,9 +9,20 @@ import { schemaErrors } from '../domain/schema/validate';
 
 export const DRAFT_KEY = 'aow:ruleset-draft';
 
-/** Drafts and files from before weapons had damage take the published one. */
-const completed = (value: unknown): unknown =>
-  value && typeof value === 'object' && !('damage' in value) ? { ...value, damage: published.damage } : value;
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+
+/**
+ * Drafts and files from before weapons had damage, or from when all the towed weapons had the same to-hit, take the
+ * published values of what they lack.
+ */
+function completed(value: unknown): unknown {
+  if (!isObject(value)) return value;
+  const whole = 'damage' in value ? value : { ...value, damage: published.damage };
+  if (!isObject(whole.toHit) || !('towed' in whole.toHit) || 'towedBands' in whole.toHit) return whole;
+  const { towedBands, heavierTowed } = published.toHit;
+  const toHit = Object.fromEntries(Object.entries(whole.toHit).filter(([key]) => key !== 'towed'));
+  return { ...whole, toHit: { ...toHit, towedBands, heavierTowed } };
+}
 
 function readDraft(): Ruleset | undefined {
   try {

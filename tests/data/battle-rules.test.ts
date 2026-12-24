@@ -33,6 +33,23 @@ it('has the modifiers to hit', () => {
   expect(chapter('shooting')).toContain(`arco frontal de ${values.frontArc}º`);
 });
 
+it('has the to-hit of each type and weight', () => {
+  const { infantry, aircraft, towedBands, heavierTowed, vehicleBands, heavierVehicles } = ruleset.toHit;
+  const tons = (value: number) => String(value).replace('.', ',');
+  const rows = [
+    ['Infantería', infantry],
+    ['Aeronaves', aircraft],
+    ...towedBands.map(({ maxTons, value }) => [`Armas remolcadas de hasta ${tons(maxTons)} toneladas`, value]),
+    ['Armas remolcadas más pesadas', heavierTowed],
+    ...vehicleBands.map(({ maxTons, value }) => [`Vehículos de hasta ${tons(maxTons)} toneladas`, value]),
+    ['Vehículos más pesados', heavierVehicles],
+  ];
+  const table = chapter('shooting').split('|Objetivo |To-Hit\n')[1]!.split('\n|===')[0]!;
+  expect(table.split('\n')).toEqual(rows.map(([title, value]) => `|${title} |${value}`));
+  expect(chapter('unit-profile')).toContain(`${infantry} para la infantería, ${aircraft} para las aeronaves, entre ${towedBands[0]!.value} y ${heavierTowed} para las armas remolcadas y entre ${vehicleBands[0]!.value} y ${heavierVehicles} para los vehículos`);
+  expect(chapter('light-fire')).toContain(`a cubierto (_to-hit_ ${infantry})`);
+});
+
 it('says that a 1 never completes a hit', () => {
   expect(chapter('shooting')).toContain('para llegar a un 7 hace falta un 6 seguido de 2+');
 });

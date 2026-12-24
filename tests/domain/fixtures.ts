@@ -1,4 +1,4 @@
-import type { InfantryEntry, VehicleEntry } from '../../src/domain/types';
+import type { InfantryEntry, TowedEntry, VehicleEntry } from '../../src/domain/types';
 
 const plate = (thicknessMM: number, inclinationDeg = 0) => ({ thicknessMM, inclinationDeg });
 
@@ -37,5 +37,25 @@ export const squad: InfantryEntry = {
     morale: 4,
     members: 10,
     baseCount: 2,
+  },
+};
+
+export const gun: TowedEntry = {
+  id: 'german-pak',
+  name: 'PaK',
+  type: 'towed-anti-tank',
+  faction: 'german',
+  from: 1941,
+  to: 1945,
+  reviewedAt: '2026-06-10',
+  historical: { combatWeightTons: 1.5, sourceUrl: 'https://example.org/pak' },
+  game: {
+    cost: 24,
+    hitPoints: 8,
+    movement: { tactical: pace, cruise: pace, dash: pace },
+    resilience: 3,
+    recover: 3,
+    morale: 4,
+    casualtiesThreshold: 3,
   },
 };
