@@ -82,7 +82,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   only for exceptions. `draft` marks companies the owner has not reviewed.
 - `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.
 - `damage` of the ruleset gives what each weapon adds to the damage of a penetration, by its calibre.
-- Penetration is calculated for ammunition with a `penetrationTable`; otherwise `armourPenetration` is written by
+- Penetration is calculated for ammunition with a `penetrationTable`, less the `reduction` of the ruleset, since the margin and the die are added in the game; otherwise `armourPenetration` is written by
   hand. Aircraft, infantry and towed weapons have hand-written cost, hit points and movement.
 - `shortName` is the name over a unit on the table of a battle, of 14 characters at most. It is needed when `name` is longer, and different for
   each unit of a faction.

@@ -8,11 +8,11 @@ import { tank } from '../domain/fixtures';
 
 describe('UnitExceptions', () => {
   afterAll(() => i18n.changeLanguage('en'));
-  const unit = deriveUnit({ ...tank, overrides: { toHit: { value: 6, reason: 'Low profile' } } }, ruleset);
+  const unit = deriveUnit({ ...tank, overrides: { toHit: { value: 7, reason: 'Low profile' } } }, ruleset);
 
   it.each([
-    ['en', 'To-hit: 6 (calculated: 5) — Low profile'],
-    ['es', 'To-hit: 6 (calculado: 5) — Low profile'],
+    ['en', 'To-hit: 7 (calculated: 6) — Low profile'],
+    ['es', 'To-hit: 7 (calculado: 6) — Low profile'],
   ])('shows the value in use, the calculated one and the reason in %s', async (language, text) => {
     await i18n.changeLanguage(language);
     const { container } = render(<UnitExceptions unit={unit} />);

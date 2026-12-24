@@ -173,7 +173,7 @@ german-elefant armor.rear.value 9
 german-elefant armor.side.armorInclination 30
 german-elefant armor.side.armorMM 80
 german-elefant armor.side.value 9
-german-elefant cost 72
+german-elefant cost 71
 german-elefant from 1944
 german-elefant hitPoints 12
 german-elefant morale 4
@@ -189,7 +189,7 @@ german-elefant movement.tactical.rough 2
 german-elefant recover 3
 german-elefant resilience 3
 german-elefant to 1944
-german-elefant toHit 3
+german-elefant toHit 5
 german-elefant weapons [{"id":"german-kwk-43-l71","count":1,"type":"hull"},{"id":"german-mg-34-42","count":2,"type":"hull"}]
 german-fallschirmjager cost 14
 german-fallschirmjager from 1940
@@ -222,7 +222,7 @@ german-ferdinand armor.rear.value 9
 german-ferdinand armor.side.armorInclination 30
 german-ferdinand armor.side.armorMM 80
 german-ferdinand armor.side.value 9
-german-ferdinand cost 72
+german-ferdinand cost 71
 german-ferdinand from 1943
 german-ferdinand hitPoints 12
 german-ferdinand morale 4
@@ -238,7 +238,7 @@ german-ferdinand movement.tactical.rough 2
 german-ferdinand recover 3
 german-ferdinand resilience 3
 german-ferdinand to 1943
-german-ferdinand toHit 3
+german-ferdinand toHit 5
 german-ferdinand weapons [{"id":"german-kwk-43-l71","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-grille armor.exposed.armorInclination 0
 german-grille armor.exposed.armorMM 10
@@ -269,7 +269,7 @@ german-grille movement.tactical.rough 4
 german-grille recover 3
 german-grille resilience 3
 german-grille to 1944
-german-grille toHit 5
+german-grille toHit 6
 german-grille weapons [{"id":"german-sig-33","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-hummel armor.exposed.armorInclination 0
 german-hummel armor.exposed.armorMM 10
@@ -300,7 +300,7 @@ german-hummel movement.tactical.rough 5
 german-hummel recover 3
 german-hummel resilience 3
 german-hummel to 1945
-german-hummel toHit 5
+german-hummel toHit 6
 german-hummel weapons [{"id":"german-sfh-18","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-jagdpanther armor.exposed.armorInclination 0
 german-jagdpanther armor.exposed.armorMM 15
@@ -315,7 +315,7 @@ german-jagdpanther armor.rear.value 5
 german-jagdpanther armor.side.armorInclination 30
 german-jagdpanther armor.side.armorMM 50
 german-jagdpanther armor.side.value 6
-german-jagdpanther cost 62
+german-jagdpanther cost 60
 german-jagdpanther from 1944
 german-jagdpanther hitPoints 9
 german-jagdpanther morale 4
@@ -331,7 +331,7 @@ german-jagdpanther movement.tactical.rough 7
 german-jagdpanther recover 3
 german-jagdpanther resilience 3
 german-jagdpanther to 1945
-german-jagdpanther toHit 3
+german-jagdpanther toHit 5
 german-jagdpanther weapons [{"id":"german-kwk-43-l71","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-jagdpanzer-38t armor.exposed.armorInclination 0
 german-jagdpanzer-38t armor.exposed.armorMM 10
@@ -346,7 +346,7 @@ german-jagdpanzer-38t armor.rear.value 2
 german-jagdpanzer-38t armor.side.armorInclination 40
 german-jagdpanzer-38t armor.side.armorMM 20
 german-jagdpanzer-38t armor.side.value 3
-german-jagdpanzer-38t cost 37
+german-jagdpanzer-38t cost 36
 german-jagdpanzer-38t from 1944
 german-jagdpanzer-38t hitPoints 5
 german-jagdpanzer-38t morale 4
@@ -362,7 +362,7 @@ german-jagdpanzer-38t movement.tactical.rough 4
 german-jagdpanzer-38t recover 3
 german-jagdpanzer-38t resilience 3
 german-jagdpanzer-38t to 1945
-german-jagdpanzer-38t toHit 5
+german-jagdpanzer-38t toHit 6
 german-jagdpanzer-38t weapons [{"id":"german-kwk-40-l48","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-jagdpanzer-iv armor.exposed.armorInclination 0
 german-jagdpanzer-iv armor.exposed.armorMM 10
@@ -378,7 +378,7 @@ german-jagdpanzer-iv armor.rear.value 2
 german-jagdpanzer-iv armor.side.armorInclination 30
 german-jagdpanzer-iv armor.side.armorMM 30
 german-jagdpanzer-iv armor.side.value 3
-german-jagdpanzer-iv cost 38
+german-jagdpanzer-iv cost 36
 german-jagdpanzer-iv from 1944
 german-jagdpanzer-iv hitPoints 7
 german-jagdpanzer-iv morale 4
@@ -394,7 +394,7 @@ german-jagdpanzer-iv movement.tactical.rough 4
 german-jagdpanzer-iv recover 3
 german-jagdpanzer-iv resilience 3
 german-jagdpanzer-iv to 1945
-german-jagdpanzer-iv toHit 5
+german-jagdpanzer-iv toHit 6
 german-jagdpanzer-iv weapons [{"id":"german-kwk-40-l48","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-jagdtiger armor.exposed.armorInclination 0
 german-jagdtiger armor.exposed.armorMM 40
@@ -409,7 +409,7 @@ german-jagdtiger armor.rear.value 9
 german-jagdtiger armor.side.armorInclination 25
 german-jagdtiger armor.side.armorMM 80
 german-jagdtiger armor.side.value 9
-german-jagdtiger cost 76
+german-jagdtiger cost 75
 german-jagdtiger from 1944
 german-jagdtiger hitPoints 12
 german-jagdtiger morale 4
@@ -425,7 +425,7 @@ german-jagdtiger movement.tactical.rough 4
 german-jagdtiger recover 3
 german-jagdtiger resilience 3
 german-jagdtiger to 1945
-german-jagdtiger toHit 3
+german-jagdtiger toHit 5
 german-jagdtiger weapons [{"id":"german-pak-44-l55","count":1,"type":"hull"},{"id":"german-mg-34-42","count":2,"type":"hull"}]
 german-ju-87 cost 22
 german-ju-87 from 1939
@@ -479,7 +479,7 @@ german-kradschutzen movement.tactical.rough 8
 german-kradschutzen recover 3
 german-kradschutzen resilience 3
 german-kradschutzen to 1945
-german-kradschutzen toHit 6
+german-kradschutzen toHit 7
 german-kradschutzen weapons [{"id":"german-mg-34-42","count":1,"type":"normal"},{"id":"german-mauser-kar-98k","count":8,"type":"normal"}]
 german-marder-i armor.exposed.armorInclination 0
 german-marder-i armor.exposed.armorMM 5
@@ -495,7 +495,7 @@ german-marder-i armor.rear.value 1
 german-marder-i armor.side.armorInclination 45
 german-marder-i armor.side.armorMM 9
 german-marder-i armor.side.value 1
-german-marder-i cost 26
+german-marder-i cost 24
 german-marder-i from 1942
 german-marder-i hitPoints 5
 german-marder-i morale 4
@@ -511,7 +511,7 @@ german-marder-i movement.tactical.rough 4
 german-marder-i recover 3
 german-marder-i resilience 3
 german-marder-i to 1945
-german-marder-i toHit 6
+german-marder-i toHit 7
 german-marder-i weapons [{"id":"german-pak-40-l46","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-marder-ii armor.exposed.armorInclination 0
 german-marder-ii armor.exposed.armorMM 5
@@ -527,7 +527,7 @@ german-marder-ii armor.rear.value 2
 german-marder-ii armor.side.armorInclination 0
 german-marder-ii armor.side.armorMM 15
 german-marder-ii armor.side.value 2
-german-marder-ii cost 29
+german-marder-ii cost 28
 german-marder-ii from 1942
 german-marder-ii hitPoints 5
 german-marder-ii morale 4
@@ -543,7 +543,7 @@ german-marder-ii movement.tactical.rough 5
 german-marder-ii recover 3
 german-marder-ii resilience 3
 german-marder-ii to 1945
-german-marder-ii toHit 5
+german-marder-ii toHit 6
 german-marder-ii weapons [{"id":"german-pak-40-l46","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-marder-iii armor.exposed.armorInclination 0
 german-marder-iii armor.exposed.armorMM 5
@@ -559,7 +559,7 @@ german-marder-iii armor.rear.value 2
 german-marder-iii armor.side.armorInclination 0
 german-marder-iii armor.side.armorMM 30
 german-marder-iii armor.side.value 3
-german-marder-iii cost 31
+german-marder-iii cost 30
 german-marder-iii from 1942
 german-marder-iii hitPoints 5
 german-marder-iii morale 4
@@ -575,7 +575,7 @@ german-marder-iii movement.tactical.rough 5
 german-marder-iii recover 3
 german-marder-iii resilience 3
 german-marder-iii to 1945
-german-marder-iii toHit 5
+german-marder-iii toHit 6
 german-marder-iii weapons [{"id":"german-pak-40-l46","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-medium-mortar-team cost 13
 german-medium-mortar-team from 1939
@@ -627,7 +627,7 @@ german-mobelwagen armor.rear.value 3
 german-mobelwagen armor.side.armorInclination 0
 german-mobelwagen armor.side.armorMM 30
 german-mobelwagen armor.side.value 3
-german-mobelwagen cost 30
+german-mobelwagen cost 29
 german-mobelwagen from 1944
 german-mobelwagen hitPoints 7
 german-mobelwagen morale 4
@@ -643,7 +643,7 @@ german-mobelwagen movement.tactical.rough 4
 german-mobelwagen recover 3
 german-mobelwagen resilience 3
 german-mobelwagen to 1945
-german-mobelwagen toHit 5
+german-mobelwagen toHit 6
 german-mobelwagen weapons [{"id":"german-37mm-flak-43","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-nashorn armor.exposed.armorInclination 0
 german-nashorn armor.exposed.armorMM 5
@@ -658,7 +658,7 @@ german-nashorn armor.rear.value 2
 german-nashorn armor.side.armorInclination 0
 german-nashorn armor.side.armorMM 20
 german-nashorn armor.side.value 2
-german-nashorn cost 45
+german-nashorn cost 43
 german-nashorn from 1943
 german-nashorn hitPoints 7
 german-nashorn morale 4
@@ -674,7 +674,7 @@ german-nashorn movement.tactical.rough 5
 german-nashorn recover 3
 german-nashorn resilience 3
 german-nashorn to 1945
-german-nashorn toHit 5
+german-nashorn toHit 6
 german-nashorn weapons [{"id":"german-kwk-43-l71","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-nebelwerfer-41 cost 24
 german-nebelwerfer-41 from 1941
@@ -709,7 +709,7 @@ german-ostwind armor.side.armorInclination 0
 german-ostwind armor.side.armorMM 30
 german-ostwind armor.side.notes "Hull side plate plus the open nine-sided turret's vertical armour."
 german-ostwind armor.side.value 3
-german-ostwind cost 30
+german-ostwind cost 29
 german-ostwind from 1944
 german-ostwind hitPoints 7
 german-ostwind morale 4
@@ -725,7 +725,7 @@ german-ostwind movement.tactical.rough 4
 german-ostwind recover 3
 german-ostwind resilience 3
 german-ostwind to 1945
-german-ostwind toHit 5
+german-ostwind toHit 6
 german-ostwind weapons [{"id":"german-37mm-flak-43","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panther-a armor.exposed.armorInclination 0
 german-panther-a armor.exposed.armorMM 16
@@ -741,7 +741,7 @@ german-panther-a armor.rear.value 5
 german-panther-a armor.side.armorInclination 40
 german-panther-a armor.side.armorMM 40
 german-panther-a armor.side.value 5
-german-panther-a cost 52
+german-panther-a cost 51
 german-panther-a from 1943
 german-panther-a hitPoints 9
 german-panther-a morale 4
@@ -757,7 +757,7 @@ german-panther-a movement.tactical.rough 7
 german-panther-a recover 3
 german-panther-a resilience 3
 german-panther-a to 1944
-german-panther-a toHit 3
+german-panther-a toHit 5
 german-panther-a weapons [{"id":"german-kwk-42-l70","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panther-d armor.exposed.armorInclination 0
 german-panther-d armor.exposed.armorMM 16
@@ -773,7 +773,7 @@ german-panther-d armor.rear.value 5
 german-panther-d armor.side.armorInclination 40
 german-panther-d armor.side.armorMM 40
 german-panther-d armor.side.value 5
-german-panther-d cost 52
+german-panther-d cost 51
 german-panther-d from 1943
 german-panther-d hitPoints 9
 german-panther-d morale 4
@@ -789,7 +789,7 @@ german-panther-d movement.tactical.rough 7
 german-panther-d recover 3
 german-panther-d resilience 3
 german-panther-d to 1943
-german-panther-d toHit 3
+german-panther-d toHit 5
 german-panther-d weapons [{"id":"german-kwk-42-l70","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-panther-g armor.exposed.armorInclination 0
 german-panther-g armor.exposed.armorMM 16
@@ -805,7 +805,7 @@ german-panther-g armor.rear.value 5
 german-panther-g armor.side.armorInclination 40
 german-panther-g armor.side.armorMM 50
 german-panther-g armor.side.value 7
-german-panther-g cost 53
+german-panther-g cost 52
 german-panther-g from 1944
 german-panther-g hitPoints 9
 german-panther-g morale 4
@@ -821,7 +821,7 @@ german-panther-g movement.tactical.rough 7
 german-panther-g recover 3
 german-panther-g resilience 3
 german-panther-g to 1945
-german-panther-g toHit 3
+german-panther-g toHit 5
 german-panther-g weapons [{"id":"german-kwk-42-l70","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-38t-a armor.exposed.armorInclination 0
 german-panzer-38t-a armor.exposed.armorMM 8
@@ -836,7 +836,7 @@ german-panzer-38t-a armor.rear.value 2
 german-panzer-38t-a armor.side.armorInclination 0
 german-panzer-38t-a armor.side.armorMM 15
 german-panzer-38t-a armor.side.value 2
-german-panzer-38t-a cost 19
+german-panzer-38t-a cost 18
 german-panzer-38t-a from 1939
 german-panzer-38t-a hitPoints 5
 german-panzer-38t-a morale 4
@@ -852,7 +852,7 @@ german-panzer-38t-a movement.tactical.rough 3
 german-panzer-38t-a recover 3
 german-panzer-38t-a resilience 3
 german-panzer-38t-a to 1942
-german-panzer-38t-a toHit 6
+german-panzer-38t-a toHit 7
 german-panzer-38t-a weapons [{"id":"german-kwk-38t","count":1,"type":"turret"},{"id":"german-mg-37t","count":1,"type":"coaxial"},{"id":"german-mg-37t","count":1,"type":"hull"}]
 german-panzer-38t-ef armor.exposed.armorInclination 0
 german-panzer-38t-ef armor.exposed.armorMM 8
@@ -869,7 +869,7 @@ german-panzer-38t-ef armor.side.armorInclination 0
 german-panzer-38t-ef armor.side.armorMM 30
 german-panzer-38t-ef armor.side.notes "Two plates of 15 mm."
 german-panzer-38t-ef armor.side.value 3
-german-panzer-38t-ef cost 21
+german-panzer-38t-ef cost 20
 german-panzer-38t-ef from 1940
 german-panzer-38t-ef hitPoints 5
 german-panzer-38t-ef morale 4
@@ -885,7 +885,7 @@ german-panzer-38t-ef movement.tactical.rough 3
 german-panzer-38t-ef recover 3
 german-panzer-38t-ef resilience 3
 german-panzer-38t-ef to 1942
-german-panzer-38t-ef toHit 6
+german-panzer-38t-ef toHit 7
 german-panzer-38t-ef weapons [{"id":"german-kwk-38t","count":1,"type":"turret"},{"id":"german-mg-37t","count":1,"type":"coaxial"},{"id":"german-mg-37t","count":1,"type":"hull"}]
 german-panzer-i-a armor.exposed.armorInclination 0
 german-panzer-i-a armor.exposed.armorMM 6
@@ -916,7 +916,7 @@ german-panzer-i-a movement.tactical.rough 3
 german-panzer-i-a recover 3
 german-panzer-i-a resilience 3
 german-panzer-i-a to 1941
-german-panzer-i-a toHit 6
+german-panzer-i-a toHit 7
 german-panzer-i-a weapons [{"id":"german-mg-13","count":2,"type":"turret"}]
 german-panzer-ii-a armor.exposed.armorInclination 0
 german-panzer-ii-a armor.exposed.armorMM 6
@@ -931,7 +931,7 @@ german-panzer-ii-a armor.rear.value 1
 german-panzer-ii-a armor.side.armorInclination 0
 german-panzer-ii-a armor.side.armorMM 14.5
 german-panzer-ii-a armor.side.value 1
-german-panzer-ii-a cost 15
+german-panzer-ii-a cost 14
 german-panzer-ii-a from 1937
 german-panzer-ii-a hitPoints 5
 german-panzer-ii-a morale 4
@@ -947,7 +947,7 @@ german-panzer-ii-a movement.tactical.rough 3
 german-panzer-ii-a recover 3
 german-panzer-ii-a resilience 3
 german-panzer-ii-a to 1942
-german-panzer-ii-a toHit 6
+german-panzer-ii-a toHit 7
 german-panzer-ii-a weapons [{"id":"german-kwk-30-l55","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-panzer-iii-fg armor.exposed.armorInclination 0
 german-panzer-iii-fg armor.exposed.armorMM 16
@@ -962,7 +962,7 @@ german-panzer-iii-fg armor.rear.value 3
 german-panzer-iii-fg armor.side.armorInclination 0
 german-panzer-iii-fg armor.side.armorMM 30
 german-panzer-iii-fg armor.side.value 3
-german-panzer-iii-fg cost 22
+german-panzer-iii-fg cost 21
 german-panzer-iii-fg from 1940
 german-panzer-iii-fg hitPoints 6
 german-panzer-iii-fg morale 4
@@ -978,7 +978,7 @@ german-panzer-iii-fg movement.tactical.rough 3
 german-panzer-iii-fg recover 3
 german-panzer-iii-fg resilience 3
 german-panzer-iii-fg to 1943
-german-panzer-iii-fg toHit 5
+german-panzer-iii-fg toHit 6
 german-panzer-iii-fg weapons [{"id":"german-kwk-38-l42","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iii-j armor.exposed.armorInclination 0
 german-panzer-iii-j armor.exposed.armorMM 16
@@ -994,7 +994,7 @@ german-panzer-iii-j armor.rear.value 5
 german-panzer-iii-j armor.side.armorInclination 0
 german-panzer-iii-j armor.side.armorMM 30
 german-panzer-iii-j armor.side.value 3
-german-panzer-iii-j cost 27
+german-panzer-iii-j cost 26
 german-panzer-iii-j from 1941
 german-panzer-iii-j hitPoints 6
 german-panzer-iii-j morale 4
@@ -1010,7 +1010,7 @@ german-panzer-iii-j movement.tactical.rough 4
 german-panzer-iii-j recover 3
 german-panzer-iii-j resilience 3
 german-panzer-iii-j to 1943
-german-panzer-iii-j toHit 5
+german-panzer-iii-j toHit 6
 german-panzer-iii-j weapons [{"id":"german-kwk-39","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iii-lm armor.exposed.armorInclination 0
 german-panzer-iii-lm armor.exposed.armorMM 16
@@ -1026,7 +1026,7 @@ german-panzer-iii-lm armor.rear.value 5
 german-panzer-iii-lm armor.side.armorInclination 0
 german-panzer-iii-lm armor.side.armorMM 30
 german-panzer-iii-lm armor.side.value 3
-german-panzer-iii-lm cost 29
+german-panzer-iii-lm cost 28
 german-panzer-iii-lm from 1942
 german-panzer-iii-lm hitPoints 6
 german-panzer-iii-lm morale 4
@@ -1042,7 +1042,7 @@ german-panzer-iii-lm movement.tactical.rough 4
 german-panzer-iii-lm recover 3
 german-panzer-iii-lm resilience 3
 german-panzer-iii-lm to 1945
-german-panzer-iii-lm toHit 5
+german-panzer-iii-lm toHit 6
 german-panzer-iii-lm weapons [{"id":"german-kwk-39","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iii-n armor.exposed.armorInclination 0
 german-panzer-iii-n armor.exposed.armorMM 16
@@ -1058,7 +1058,7 @@ german-panzer-iii-n armor.rear.value 5
 german-panzer-iii-n armor.side.armorInclination 0
 german-panzer-iii-n armor.side.armorMM 30
 german-panzer-iii-n armor.side.value 3
-german-panzer-iii-n cost 26
+german-panzer-iii-n cost 24
 german-panzer-iii-n from 1942
 german-panzer-iii-n hitPoints 6
 german-panzer-iii-n morale 4
@@ -1074,7 +1074,7 @@ german-panzer-iii-n movement.tactical.rough 4
 german-panzer-iii-n recover 3
 german-panzer-iii-n resilience 3
 german-panzer-iii-n to 1945
-german-panzer-iii-n toHit 5
+german-panzer-iii-n toHit 6
 german-panzer-iii-n weapons [{"id":"german-kwk-37-l24","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iv-70 armor.exposed.armorInclination 0
 german-panzer-iv-70 armor.exposed.armorMM 20
@@ -1089,7 +1089,7 @@ german-panzer-iv-70 armor.rear.value 2
 german-panzer-iv-70 armor.side.armorInclination 30
 german-panzer-iv-70 armor.side.armorMM 40
 german-panzer-iv-70 armor.side.value 5
-german-panzer-iv-70 cost 45
+german-panzer-iv-70 cost 44
 german-panzer-iv-70 from 1944
 german-panzer-iv-70 hitPoints 7
 german-panzer-iv-70 morale 4
@@ -1105,7 +1105,7 @@ german-panzer-iv-70 movement.tactical.rough 4
 german-panzer-iv-70 recover 3
 german-panzer-iv-70 resilience 3
 german-panzer-iv-70 to 1945
-german-panzer-iv-70 toHit 5
+german-panzer-iv-70 toHit 6
 german-panzer-iv-70 weapons [{"id":"german-kwk-42-l70","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iv-a armor.exposed.armorInclination 0
 german-panzer-iv-a armor.exposed.armorMM 8
@@ -1120,7 +1120,7 @@ german-panzer-iv-a armor.rear.value 1
 german-panzer-iv-a armor.side.armorInclination 0
 german-panzer-iv-a armor.side.armorMM 14.5
 german-panzer-iv-a armor.side.value 1
-german-panzer-iv-a cost 18
+german-panzer-iv-a cost 17
 german-panzer-iv-a from 1937
 german-panzer-iv-a hitPoints 6
 german-panzer-iv-a morale 4
@@ -1136,7 +1136,7 @@ german-panzer-iv-a movement.tactical.rough 4
 german-panzer-iv-a recover 3
 german-panzer-iv-a resilience 3
 german-panzer-iv-a to 1941
-german-panzer-iv-a toHit 5
+german-panzer-iv-a toHit 6
 german-panzer-iv-a weapons [{"id":"german-kwk-37-l24","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iv-bc armor.exposed.armorInclination 0
 german-panzer-iv-bc armor.exposed.armorMM 8
@@ -1152,7 +1152,7 @@ german-panzer-iv-bc armor.rear.value 1
 german-panzer-iv-bc armor.side.armorInclination 0
 german-panzer-iv-bc armor.side.armorMM 14.5
 german-panzer-iv-bc armor.side.value 1
-german-panzer-iv-bc cost 21
+german-panzer-iv-bc cost 19
 german-panzer-iv-bc from 1938
 german-panzer-iv-bc hitPoints 6
 german-panzer-iv-bc morale 4
@@ -1168,7 +1168,7 @@ german-panzer-iv-bc movement.tactical.rough 5
 german-panzer-iv-bc recover 3
 german-panzer-iv-bc resilience 3
 german-panzer-iv-bc to 1945
-german-panzer-iv-bc toHit 5
+german-panzer-iv-bc toHit 6
 german-panzer-iv-bc weapons [{"id":"german-kwk-37-l24","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-panzer-iv-d armor.exposed.armorInclination 0
 german-panzer-iv-d armor.exposed.armorMM 10
@@ -1183,7 +1183,7 @@ german-panzer-iv-d armor.rear.value 2
 german-panzer-iv-d armor.side.armorInclination 0
 german-panzer-iv-d armor.side.armorMM 20
 german-panzer-iv-d armor.side.value 2
-german-panzer-iv-d cost 21
+german-panzer-iv-d cost 20
 german-panzer-iv-d from 1939
 german-panzer-iv-d hitPoints 6
 german-panzer-iv-d morale 4
@@ -1199,7 +1199,7 @@ german-panzer-iv-d movement.tactical.rough 5
 german-panzer-iv-d recover 3
 german-panzer-iv-d resilience 3
 german-panzer-iv-d to 1944
-german-panzer-iv-d toHit 5
+german-panzer-iv-d toHit 6
 german-panzer-iv-d weapons [{"id":"german-kwk-37-l24","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iv-g armor.exposed.armorInclination 0
 german-panzer-iv-g armor.exposed.armorMM 10
@@ -1215,7 +1215,7 @@ german-panzer-iv-g armor.rear.value 2
 german-panzer-iv-g armor.side.armorInclination 0
 german-panzer-iv-g armor.side.armorMM 30
 german-panzer-iv-g armor.side.value 3
-german-panzer-iv-g cost 35
+german-panzer-iv-g cost 34
 german-panzer-iv-g from 1942
 german-panzer-iv-g hitPoints 6
 german-panzer-iv-g morale 4
@@ -1231,7 +1231,7 @@ german-panzer-iv-g movement.tactical.rough 5
 german-panzer-iv-g recover 3
 german-panzer-iv-g resilience 3
 german-panzer-iv-g to 1945
-german-panzer-iv-g toHit 5
+german-panzer-iv-g toHit 6
 german-panzer-iv-g weapons [{"id":"german-kwk-40-l48","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzer-iv-hj armor.exposed.armorInclination 0
 german-panzer-iv-hj armor.exposed.armorMM 12
@@ -1246,7 +1246,7 @@ german-panzer-iv-hj armor.rear.value 2
 german-panzer-iv-hj armor.side.armorInclination 0
 german-panzer-iv-hj armor.side.armorMM 30
 german-panzer-iv-hj armor.side.value 3
-german-panzer-iv-hj cost 36
+german-panzer-iv-hj cost 35
 german-panzer-iv-hj from 1943
 german-panzer-iv-hj hitPoints 7
 german-panzer-iv-hj morale 4
@@ -1262,7 +1262,7 @@ german-panzer-iv-hj movement.tactical.rough 4
 german-panzer-iv-hj recover 3
 german-panzer-iv-hj resilience 3
 german-panzer-iv-hj to 1945
-german-panzer-iv-hj toHit 5
+german-panzer-iv-hj toHit 6
 german-panzer-iv-hj weapons [{"id":"german-kwk-40-l48","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-panzergrenadier-squad cost 12
 german-panzergrenadier-squad from 1942
@@ -1329,7 +1329,7 @@ german-panzerwerfer-42 movement.tactical.rough 4
 german-panzerwerfer-42 recover 3
 german-panzerwerfer-42 resilience 3
 german-panzerwerfer-42 to 1945
-german-panzerwerfer-42 toHit 6
+german-panzerwerfer-42 toHit 7
 german-panzerwerfer-42 weapons [{"id":"german-panzerwerfer-42","count":1,"type":"hull"}]
 german-pionier-squad cost 13
 german-pionier-squad from 1939
@@ -1380,7 +1380,7 @@ german-sd-kfz-10-4 armor.rear.value 0
 german-sd-kfz-10-4 armor.side.armorInclination 0
 german-sd-kfz-10-4 armor.side.armorMM 0
 german-sd-kfz-10-4 armor.side.value 0
-german-sd-kfz-10-4 cost 17
+german-sd-kfz-10-4 cost 16
 german-sd-kfz-10-4 from 1941
 german-sd-kfz-10-4 hitPoints 4
 german-sd-kfz-10-4 morale 4
@@ -1396,7 +1396,7 @@ german-sd-kfz-10-4 movement.tactical.rough 10
 german-sd-kfz-10-4 recover 3
 german-sd-kfz-10-4 resilience 3
 german-sd-kfz-10-4 to 1945
-german-sd-kfz-10-4 toHit 6
+german-sd-kfz-10-4 toHit 7
 german-sd-kfz-10-4 weapons [{"id":"german-2cm-flak-38","count":1,"type":"hull"}]
 german-sd-kfz-222 armor.exposed.armorInclination 0
 german-sd-kfz-222 armor.exposed.armorMM 0
@@ -1411,7 +1411,7 @@ german-sd-kfz-222 armor.rear.value 1
 german-sd-kfz-222 armor.side.armorInclination 35
 german-sd-kfz-222 armor.side.armorMM 8
 german-sd-kfz-222 armor.side.value 1
-german-sd-kfz-222 cost 18
+german-sd-kfz-222 cost 16
 german-sd-kfz-222 from 1939
 german-sd-kfz-222 hitPoints 4
 german-sd-kfz-222 morale 4
@@ -1427,7 +1427,7 @@ german-sd-kfz-222 movement.tactical.rough 9
 german-sd-kfz-222 recover 3
 german-sd-kfz-222 resilience 3
 german-sd-kfz-222 to 1944
-german-sd-kfz-222 toHit 6
+german-sd-kfz-222 toHit 7
 german-sd-kfz-222 weapons [{"id":"german-kwk-30-l55","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-sd-kfz-231 armor.exposed.armorInclination 0
 german-sd-kfz-231 armor.exposed.armorMM 6
@@ -1442,7 +1442,7 @@ german-sd-kfz-231 armor.rear.value 1
 german-sd-kfz-231 armor.side.armorInclination 35
 german-sd-kfz-231 armor.side.armorMM 8
 german-sd-kfz-231 armor.side.value 1
-german-sd-kfz-231 cost 19
+german-sd-kfz-231 cost 18
 german-sd-kfz-231 from 1937
 german-sd-kfz-231 hitPoints 5
 german-sd-kfz-231 morale 4
@@ -1458,7 +1458,7 @@ german-sd-kfz-231 movement.tactical.rough 7
 german-sd-kfz-231 recover 3
 german-sd-kfz-231 resilience 3
 german-sd-kfz-231 to 1943
-german-sd-kfz-231 toHit 6
+german-sd-kfz-231 toHit 7
 german-sd-kfz-231 weapons [{"id":"german-kwk-38","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-sd-kfz-234-2 armor.exposed.armorInclination 0
 german-sd-kfz-234-2 armor.exposed.armorMM 6
@@ -1474,7 +1474,7 @@ german-sd-kfz-234-2 armor.rear.value 1
 german-sd-kfz-234-2 armor.side.armorInclination 30
 german-sd-kfz-234-2 armor.side.armorMM 8
 german-sd-kfz-234-2 armor.side.value 1
-german-sd-kfz-234-2 cost 26
+german-sd-kfz-234-2 cost 25
 german-sd-kfz-234-2 from 1943
 german-sd-kfz-234-2 hitPoints 5
 german-sd-kfz-234-2 morale 4
@@ -1490,7 +1490,7 @@ german-sd-kfz-234-2 movement.tactical.rough 7
 german-sd-kfz-234-2 recover 3
 german-sd-kfz-234-2 resilience 3
 german-sd-kfz-234-2 to 1945
-german-sd-kfz-234-2 toHit 5
+german-sd-kfz-234-2 toHit 6
 german-sd-kfz-234-2 weapons [{"id":"german-kwk-39","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-sd-kfz-250-8 armor.exposed.armorInclination 0
 german-sd-kfz-250-8 armor.exposed.armorMM 6
@@ -1505,7 +1505,7 @@ german-sd-kfz-250-8 armor.rear.value 1
 german-sd-kfz-250-8 armor.side.armorInclination 35
 german-sd-kfz-250-8 armor.side.armorMM 8
 german-sd-kfz-250-8 armor.side.value 1
-german-sd-kfz-250-8 cost 15
+german-sd-kfz-250-8 cost 14
 german-sd-kfz-250-8 from 1943
 german-sd-kfz-250-8 hitPoints 4
 german-sd-kfz-250-8 morale 4
@@ -1521,7 +1521,7 @@ german-sd-kfz-250-8 movement.tactical.rough 2
 german-sd-kfz-250-8 recover 3
 german-sd-kfz-250-8 resilience 3
 german-sd-kfz-250-8 to 1945
-german-sd-kfz-250-8 toHit 6
+german-sd-kfz-250-8 toHit 7
 german-sd-kfz-250-8 weapons [{"id":"german-kwk-37-l24","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-sd-kfz-250-9 armor.exposed.armorInclination 0
 german-sd-kfz-250-9 armor.exposed.armorMM 6
@@ -1536,7 +1536,7 @@ german-sd-kfz-250-9 armor.rear.value 1
 german-sd-kfz-250-9 armor.side.armorInclination 35
 german-sd-kfz-250-9 armor.side.armorMM 8
 german-sd-kfz-250-9 armor.side.value 1
-german-sd-kfz-250-9 cost 14
+german-sd-kfz-250-9 cost 13
 german-sd-kfz-250-9 from 1943
 german-sd-kfz-250-9 hitPoints 4
 german-sd-kfz-250-9 morale 4
@@ -1552,7 +1552,7 @@ german-sd-kfz-250-9 movement.tactical.rough 2
 german-sd-kfz-250-9 recover 3
 german-sd-kfz-250-9 resilience 3
 german-sd-kfz-250-9 to 1945
-german-sd-kfz-250-9 toHit 6
+german-sd-kfz-250-9 toHit 7
 german-sd-kfz-250-9 weapons [{"id":"german-kwk-38","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-sd-kfz-251-1 armor.exposed.armorInclination 0
 german-sd-kfz-251-1 armor.exposed.armorMM 6
@@ -1583,7 +1583,7 @@ german-sd-kfz-251-1 movement.tactical.rough 5
 german-sd-kfz-251-1 recover 3
 german-sd-kfz-251-1 resilience 3
 german-sd-kfz-251-1 to 1945
-german-sd-kfz-251-1 toHit 6
+german-sd-kfz-251-1 toHit 7
 german-sd-kfz-251-1 weapons [{"id":"german-mg-34-42","count":2,"type":"hull"}]
 german-sd-kfz-251-1-ii armor.exposed.armorInclination 0
 german-sd-kfz-251-1-ii armor.exposed.armorMM 6
@@ -1614,7 +1614,7 @@ german-sd-kfz-251-1-ii movement.tactical.rough 5
 german-sd-kfz-251-1-ii recover 3
 german-sd-kfz-251-1-ii resilience 3
 german-sd-kfz-251-1-ii to 1944
-german-sd-kfz-251-1-ii toHit 6
+german-sd-kfz-251-1-ii toHit 7
 german-sd-kfz-251-1-ii weapons [{"id":"german-wurfrahmen-40","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-sd-kfz-7-1 armor.exposed.armorInclination 0
 german-sd-kfz-7-1 armor.exposed.armorMM 3
@@ -1630,7 +1630,7 @@ german-sd-kfz-7-1 armor.rear.value 1
 german-sd-kfz-7-1 armor.side.armorInclination 0
 german-sd-kfz-7-1 armor.side.armorMM 8
 german-sd-kfz-7-1 armor.side.value 1
-german-sd-kfz-7-1 cost 17
+german-sd-kfz-7-1 cost 16
 german-sd-kfz-7-1 from 1940
 german-sd-kfz-7-1 hitPoints 5
 german-sd-kfz-7-1 morale 4
@@ -1646,7 +1646,7 @@ german-sd-kfz-7-1 movement.tactical.rough 6
 german-sd-kfz-7-1 recover 3
 german-sd-kfz-7-1 resilience 3
 german-sd-kfz-7-1 to 1945
-german-sd-kfz-7-1 toHit 5
+german-sd-kfz-7-1 toHit 6
 german-sd-kfz-7-1 weapons [{"id":"german-2cm-flakvierling-38","count":1,"type":"hull"}]
 german-sniper-01 cost 9
 german-sniper-01 from 1941
@@ -1680,7 +1680,7 @@ german-stug-iii-a-e armor.rear.value 3
 german-stug-iii-a-e armor.side.armorInclination 0
 german-stug-iii-a-e armor.side.armorMM 30
 german-stug-iii-a-e armor.side.value 3
-german-stug-iii-a-e cost 24
+german-stug-iii-a-e cost 23
 german-stug-iii-a-e from 1940
 german-stug-iii-a-e hitPoints 6
 german-stug-iii-a-e morale 4
@@ -1696,7 +1696,7 @@ german-stug-iii-a-e movement.tactical.rough 5
 german-stug-iii-a-e recover 3
 german-stug-iii-a-e resilience 3
 german-stug-iii-a-e to 1942
-german-stug-iii-a-e toHit 5
+german-stug-iii-a-e toHit 6
 german-stug-iii-a-e weapons [{"id":"german-kwk-37-l24","count":1,"type":"hull"}]
 german-stug-iii-f armor.exposed.armorInclination 0
 german-stug-iii-f armor.exposed.armorMM 11
@@ -1712,7 +1712,7 @@ german-stug-iii-f armor.rear.value 3
 german-stug-iii-f armor.side.armorInclination 0
 german-stug-iii-f armor.side.armorMM 30
 german-stug-iii-f armor.side.value 3
-german-stug-iii-f cost 32
+german-stug-iii-f cost 31
 german-stug-iii-f from 1942
 german-stug-iii-f hitPoints 6
 german-stug-iii-f morale 4
@@ -1728,7 +1728,7 @@ german-stug-iii-f movement.tactical.rough 5
 german-stug-iii-f recover 3
 german-stug-iii-f resilience 3
 german-stug-iii-f to 1942
-german-stug-iii-f toHit 5
+german-stug-iii-f toHit 6
 german-stug-iii-f weapons [{"id":"german-kwk-40-l43","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-stug-iii-g armor.exposed.armorInclination 0
 german-stug-iii-g armor.exposed.armorMM 11
@@ -1743,7 +1743,7 @@ german-stug-iii-g armor.rear.value 5
 german-stug-iii-g armor.side.armorInclination 11
 german-stug-iii-g armor.side.armorMM 30
 german-stug-iii-g armor.side.value 3
-german-stug-iii-g cost 36
+german-stug-iii-g cost 35
 german-stug-iii-g from 1942
 german-stug-iii-g hitPoints 6
 german-stug-iii-g morale 4
@@ -1759,7 +1759,7 @@ german-stug-iii-g movement.tactical.rough 5
 german-stug-iii-g recover 3
 german-stug-iii-g resilience 3
 german-stug-iii-g to 1945
-german-stug-iii-g toHit 5
+german-stug-iii-g toHit 6
 german-stug-iii-g weapons [{"id":"german-kwk-40-l48","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-stug-iv armor.exposed.armorInclination 0
 german-stug-iv armor.exposed.armorMM 11
@@ -1775,7 +1775,7 @@ german-stug-iv armor.rear.value 3
 german-stug-iv armor.side.armorInclination 11
 german-stug-iv armor.side.armorMM 30
 german-stug-iv armor.side.value 3
-german-stug-iv cost 36
+german-stug-iv cost 34
 german-stug-iv from 1943
 german-stug-iv hitPoints 6
 german-stug-iv morale 4
@@ -1791,7 +1791,7 @@ german-stug-iv movement.tactical.rough 5
 german-stug-iv recover 3
 german-stug-iv resilience 3
 german-stug-iv to 1945
-german-stug-iv toHit 5
+german-stug-iv toHit 6
 german-stug-iv weapons [{"id":"german-kwk-40-l48","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"coaxial"}]
 german-stuh-42 armor.exposed.armorInclination 0
 german-stuh-42 armor.exposed.armorMM 16
@@ -1822,7 +1822,7 @@ german-stuh-42 movement.tactical.rough 5
 german-stuh-42 recover 3
 german-stuh-42 resilience 3
 german-stuh-42 to 1945
-german-stuh-42 toHit 5
+german-stuh-42 toHit 6
 german-stuh-42 weapons [{"id":"german-stuh-42","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-sturmpanzer-iv armor.exposed.armorInclination 0
 german-sturmpanzer-iv armor.exposed.armorMM 15
@@ -1854,7 +1854,7 @@ german-sturmpanzer-iv movement.tactical.rough 5
 german-sturmpanzer-iv recover 3
 german-sturmpanzer-iv resilience 3
 german-sturmpanzer-iv to 1945
-german-sturmpanzer-iv toHit 5
+german-sturmpanzer-iv toHit 6
 german-sturmpanzer-iv weapons [{"id":"german-stuh-43","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-sturmpionier-squad cost 17
 german-sturmpionier-squad from 1941
@@ -1904,7 +1904,7 @@ german-sturmtiger movement.tactical.rough 4
 german-sturmtiger recover 3
 german-sturmtiger resilience 3
 german-sturmtiger to 1945
-german-sturmtiger toHit 3
+german-sturmtiger toHit 5
 german-sturmtiger weapons [{"id":"german-rw-61","count":1,"type":"hull"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-tiger-i armor.exposed.armorInclination 0
 german-tiger-i armor.exposed.armorMM 25
@@ -1920,7 +1920,7 @@ german-tiger-i armor.rear.value 8
 german-tiger-i armor.side.armorInclination 0
 german-tiger-i armor.side.armorMM 80
 german-tiger-i armor.side.value 8
-german-tiger-i cost 49
+german-tiger-i cost 47
 german-tiger-i from 1942
 german-tiger-i hitPoints 11
 german-tiger-i morale 4
@@ -1936,7 +1936,7 @@ german-tiger-i movement.tactical.rough 5
 german-tiger-i recover 3
 german-tiger-i resilience 3
 german-tiger-i to 1945
-german-tiger-i toHit 3
+german-tiger-i toHit 5
 german-tiger-i weapons [{"id":"german-kwk-36-l56","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"hull"}]
 german-tiger-ii armor.exposed.armorInclination 0
 german-tiger-ii armor.exposed.armorMM 40
@@ -1952,7 +1952,7 @@ german-tiger-ii armor.rear.value 9
 german-tiger-ii armor.side.armorInclination 25
 german-tiger-ii armor.side.armorMM 80
 german-tiger-ii armor.side.value 9
-german-tiger-ii cost 75
+german-tiger-ii cost 73
 german-tiger-ii from 1944
 german-tiger-ii hitPoints 12
 german-tiger-ii morale 4
@@ -1968,7 +1968,7 @@ german-tiger-ii movement.tactical.rough 4
 german-tiger-ii recover 3
 german-tiger-ii resilience 3
 german-tiger-ii to 1945
-german-tiger-ii toHit 3
+german-tiger-ii toHit 5
 german-tiger-ii weapons [{"id":"german-8,8-cm-kwk-43","count":1,"type":"turret"},{"id":"german-mg-34-42","count":1,"type":"coaxial"},{"id":"german-mg-34-42","count":2,"type":"turret"}]
 german-wehrmacht-assault-squad cost 14
 german-wehrmacht-assault-squad from 1944
@@ -2071,7 +2071,7 @@ german-wespe movement.tactical.rough 5
 german-wespe recover 3
 german-wespe resilience 3
 german-wespe to 1945
-german-wespe toHit 5
+german-wespe toHit 6
 german-wespe weapons [{"id":"german-lefh-18","count":1,"type":"hull"}]
 soviet-union-100mm-bs-3 cost 36
 soviet-union-100mm-bs-3 from 1944
@@ -2248,7 +2248,7 @@ soviet-union-ba-10 armor.rear.value 1
 soviet-union-ba-10 armor.side.armorInclination 0
 soviet-union-ba-10 armor.side.armorMM 10
 soviet-union-ba-10 armor.side.value 1
-soviet-union-ba-10 cost 17
+soviet-union-ba-10 cost 16
 soviet-union-ba-10 from 1938
 soviet-union-ba-10 hitPoints 4
 soviet-union-ba-10 morale 4
@@ -2264,7 +2264,7 @@ soviet-union-ba-10 movement.tactical.rough 5
 soviet-union-ba-10 recover 4
 soviet-union-ba-10 resilience 3
 soviet-union-ba-10 to 1945
-soviet-union-ba-10 toHit 6
+soviet-union-ba-10 toHit 7
 soviet-union-ba-10 weapons [{"id":"soviet-union-20-k","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-ba-64 armor.exposed.armorInclination 0
 soviet-union-ba-64 armor.exposed.armorMM 0
@@ -2295,7 +2295,7 @@ soviet-union-ba-64 movement.tactical.rough 5
 soviet-union-ba-64 recover 4
 soviet-union-ba-64 resilience 3
 soviet-union-ba-64 to 1945
-soviet-union-ba-64 toHit 6
+soviet-union-ba-64 toHit 7
 soviet-union-ba-64 weapons [{"id":"soviet-union-dt","count":1,"type":"turret"}]
 soviet-union-bm-13 armor.exposed.armorInclination 0
 soviet-union-bm-13 armor.exposed.armorMM 0
@@ -2327,7 +2327,7 @@ soviet-union-bm-13 movement.tactical.rough 5
 soviet-union-bm-13 recover 4
 soviet-union-bm-13 resilience 3
 soviet-union-bm-13 to 1945
-soviet-union-bm-13 toHit 6
+soviet-union-bm-13 toHit 7
 soviet-union-bm-13 weapons [{"id":"soviet-union-m-13","count":1,"type":"hull"}]
 soviet-union-bt-7 armor.exposed.armorInclination 0
 soviet-union-bt-7 armor.exposed.armorMM 10
@@ -2342,7 +2342,7 @@ soviet-union-bt-7 armor.rear.value 1
 soviet-union-bt-7 armor.side.armorInclination 0
 soviet-union-bt-7 armor.side.armorMM 13
 soviet-union-bt-7 armor.side.value 1
-soviet-union-bt-7 cost 21
+soviet-union-bt-7 cost 20
 soviet-union-bt-7 from 1935
 soviet-union-bt-7 hitPoints 5
 soviet-union-bt-7 morale 4
@@ -2358,7 +2358,7 @@ soviet-union-bt-7 movement.tactical.rough 9
 soviet-union-bt-7 recover 4
 soviet-union-bt-7 resilience 3
 soviet-union-bt-7 to 1945
-soviet-union-bt-7 toHit 5
+soviet-union-bt-7 toHit 6
 soviet-union-bt-7 weapons [{"id":"soviet-union-20-k","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"}]
 soviet-union-company-command cost 7
 soviet-union-company-command from 1941
@@ -2461,7 +2461,7 @@ soviet-union-is-1 armor.rear.value 9
 soviet-union-is-1 armor.side.armorInclination 15
 soviet-union-is-1 armor.side.armorMM 90
 soviet-union-is-1 armor.side.value 9
-soviet-union-is-1 cost 50
+soviet-union-is-1 cost 49
 soviet-union-is-1 from 1943
 soviet-union-is-1 hitPoints 9
 soviet-union-is-1 morale 4
@@ -2477,7 +2477,7 @@ soviet-union-is-1 movement.tactical.rough 4
 soviet-union-is-1 recover 4
 soviet-union-is-1 resilience 3
 soviet-union-is-1 to 1944
-soviet-union-is-1 toHit 3
+soviet-union-is-1 toHit 5
 soviet-union-is-1 weapons [{"id":"soviet-union-d-5t","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-is-2 armor.exposed.armorInclination 0
 soviet-union-is-2 armor.exposed.armorMM 15
@@ -2493,7 +2493,7 @@ soviet-union-is-2 armor.rear.value 9
 soviet-union-is-2 armor.side.armorInclination 15
 soviet-union-is-2 armor.side.armorMM 90
 soviet-union-is-2 armor.side.value 9
-soviet-union-is-2 cost 58
+soviet-union-is-2 cost 56
 soviet-union-is-2 from 1943
 soviet-union-is-2 hitPoints 9
 soviet-union-is-2 morale 4
@@ -2509,7 +2509,7 @@ soviet-union-is-2 movement.tactical.rough 4
 soviet-union-is-2 recover 4
 soviet-union-is-2 resilience 3
 soviet-union-is-2 to 1945
-soviet-union-is-2 toHit 3
+soviet-union-is-2 toHit 5
 soviet-union-is-2 weapons [{"id":"soviet-union-d-25t","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-isu-122 armor.exposed.armorInclination 0
 soviet-union-isu-122 armor.exposed.armorMM 20
@@ -2524,7 +2524,7 @@ soviet-union-isu-122 armor.rear.value 6
 soviet-union-isu-122 armor.side.armorInclination 0
 soviet-union-isu-122 armor.side.armorMM 90
 soviet-union-isu-122 armor.side.value 9
-soviet-union-isu-122 cost 48
+soviet-union-isu-122 cost 47
 soviet-union-isu-122 from 1944
 soviet-union-isu-122 hitPoints 9
 soviet-union-isu-122 morale 4
@@ -2540,7 +2540,7 @@ soviet-union-isu-122 movement.tactical.rough 4
 soviet-union-isu-122 recover 4
 soviet-union-isu-122 resilience 3
 soviet-union-isu-122 to 1945
-soviet-union-isu-122 toHit 3
+soviet-union-isu-122 toHit 5
 soviet-union-isu-122 weapons [{"id":"soviet-union-a-19s","count":1,"type":"hull"}]
 soviet-union-isu-152 armor.exposed.armorInclination 0
 soviet-union-isu-152 armor.exposed.armorMM 20
@@ -2571,7 +2571,7 @@ soviet-union-isu-152 movement.tactical.rough 4
 soviet-union-isu-152 recover 4
 soviet-union-isu-152 resilience 3
 soviet-union-isu-152 to 1945
-soviet-union-isu-152 toHit 3
+soviet-union-isu-152 toHit 5
 soviet-union-isu-152 weapons [{"id":"soviet-union-ml-20s","count":1,"type":"hull"}]
 soviet-union-kv-1-1941 armor.exposed.armorInclination 0
 soviet-union-kv-1-1941 armor.exposed.armorMM 30
@@ -2586,7 +2586,7 @@ soviet-union-kv-1-1941 armor.rear.value 9
 soviet-union-kv-1-1941 armor.side.armorInclination 0
 soviet-union-kv-1-1941 armor.side.armorMM 75
 soviet-union-kv-1-1941 armor.side.value 8
-soviet-union-kv-1-1941 cost 37
+soviet-union-kv-1-1941 cost 36
 soviet-union-kv-1-1941 from 1941
 soviet-union-kv-1-1941 hitPoints 9
 soviet-union-kv-1-1941 morale 4
@@ -2602,7 +2602,7 @@ soviet-union-kv-1-1941 movement.tactical.rough 3
 soviet-union-kv-1-1941 recover 4
 soviet-union-kv-1-1941 resilience 3
 soviet-union-kv-1-1941 to 1945
-soviet-union-kv-1-1941 toHit 3
+soviet-union-kv-1-1941 toHit 5
 soviet-union-kv-1-1941 weapons [{"id":"soviet-union-zis-5-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"},{"id":"soviet-union-dt","count":1,"type":"turret"}]
 soviet-union-medium-mortar-team cost 11
 soviet-union-medium-mortar-team from 1941
@@ -2672,7 +2672,7 @@ soviet-union-su-100 armor.rear.value 5
 soviet-union-su-100 armor.side.armorInclination 20
 soviet-union-su-100 armor.side.armorMM 45
 soviet-union-su-100 armor.side.value 5
-soviet-union-su-100 cost 51
+soviet-union-su-100 cost 50
 soviet-union-su-100 from 1944
 soviet-union-su-100 hitPoints 7
 soviet-union-su-100 morale 4
@@ -2688,7 +2688,7 @@ soviet-union-su-100 movement.tactical.rough 9
 soviet-union-su-100 recover 4
 soviet-union-su-100 resilience 3
 soviet-union-su-100 to 1945
-soviet-union-su-100 toHit 5
+soviet-union-su-100 toHit 6
 soviet-union-su-100 weapons [{"id":"soviet-union-d-10s","count":1,"type":"hull"}]
 soviet-union-su-122 armor.exposed.armorInclination 0
 soviet-union-su-122 armor.exposed.armorMM 20
@@ -2719,7 +2719,7 @@ soviet-union-su-122 movement.tactical.rough 6
 soviet-union-su-122 recover 4
 soviet-union-su-122 resilience 3
 soviet-union-su-122 to 1945
-soviet-union-su-122 toHit 5
+soviet-union-su-122 toHit 6
 soviet-union-su-122 weapons [{"id":"soviet-union-m-30","count":1,"type":"hull"}]
 soviet-union-su-152 armor.exposed.armorInclination 0
 soviet-union-su-152 armor.exposed.armorMM 20
@@ -2750,7 +2750,7 @@ soviet-union-su-152 movement.tactical.rough 4
 soviet-union-su-152 recover 4
 soviet-union-su-152 resilience 3
 soviet-union-su-152 to 1945
-soviet-union-su-152 toHit 3
+soviet-union-su-152 toHit 5
 soviet-union-su-152 weapons [{"id":"soviet-union-ml-20s","count":1,"type":"hull"}]
 soviet-union-su-76 armor.exposed.armorInclination 0
 soviet-union-su-76 armor.exposed.armorMM 5
@@ -2765,7 +2765,7 @@ soviet-union-su-76 armor.rear.value 2
 soviet-union-su-76 armor.side.armorInclination 20
 soviet-union-su-76 armor.side.armorMM 15
 soviet-union-su-76 armor.side.value 2
-soviet-union-su-76 cost 26
+soviet-union-su-76 cost 25
 soviet-union-su-76 from 1942
 soviet-union-su-76 hitPoints 5
 soviet-union-su-76 morale 4
@@ -2781,7 +2781,7 @@ soviet-union-su-76 movement.tactical.rough 7
 soviet-union-su-76 recover 4
 soviet-union-su-76 resilience 3
 soviet-union-su-76 to 1945
-soviet-union-su-76 toHit 5
+soviet-union-su-76 toHit 6
 soviet-union-su-76 weapons [{"id":"soviet-union-zis-3","count":1,"type":"hull"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-su-85 armor.exposed.armorInclination 0
 soviet-union-su-85 armor.exposed.armorMM 20
@@ -2797,7 +2797,7 @@ soviet-union-su-85 armor.rear.value 5
 soviet-union-su-85 armor.side.armorInclination 20
 soviet-union-su-85 armor.side.armorMM 45
 soviet-union-su-85 armor.side.value 5
-soviet-union-su-85 cost 41
+soviet-union-su-85 cost 40
 soviet-union-su-85 from 1943
 soviet-union-su-85 hitPoints 7
 soviet-union-su-85 morale 4
@@ -2813,7 +2813,7 @@ soviet-union-su-85 movement.tactical.rough 9
 soviet-union-su-85 recover 4
 soviet-union-su-85 resilience 3
 soviet-union-su-85 to 1945
-soviet-union-su-85 toHit 5
+soviet-union-su-85 toHit 6
 soviet-union-su-85 weapons [{"id":"soviet-union-d-5t","count":1,"type":"hull"}]
 soviet-union-t-26-1933 armor.exposed.armorInclination 0
 soviet-union-t-26-1933 armor.exposed.armorMM 6
@@ -2828,7 +2828,7 @@ soviet-union-t-26-1933 armor.rear.value 2
 soviet-union-t-26-1933 armor.side.armorInclination 0
 soviet-union-t-26-1933 armor.side.armorMM 15
 soviet-union-t-26-1933 armor.side.value 2
-soviet-union-t-26-1933 cost 18
+soviet-union-t-26-1933 cost 17
 soviet-union-t-26-1933 from 1933
 soviet-union-t-26-1933 hitPoints 5
 soviet-union-t-26-1933 morale 4
@@ -2844,7 +2844,7 @@ soviet-union-t-26-1933 movement.tactical.rough 4
 soviet-union-t-26-1933 recover 4
 soviet-union-t-26-1933 resilience 3
 soviet-union-t-26-1933 to 1945
-soviet-union-t-26-1933 toHit 6
+soviet-union-t-26-1933 toHit 7
 soviet-union-t-26-1933 weapons [{"id":"soviet-union-20-k","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"turret"}]
 soviet-union-t-34-76-1940 armor.exposed.armorInclination 0
 soviet-union-t-34-76-1940 armor.exposed.armorMM 10
@@ -2860,7 +2860,7 @@ soviet-union-t-34-76-1940 armor.rear.value 6
 soviet-union-t-34-76-1940 armor.side.armorInclination 40
 soviet-union-t-34-76-1940 armor.side.armorMM 45
 soviet-union-t-34-76-1940 armor.side.value 6
-soviet-union-t-34-76-1940 cost 35
+soviet-union-t-34-76-1940 cost 34
 soviet-union-t-34-76-1940 from 1940
 soviet-union-t-34-76-1940 hitPoints 7
 soviet-union-t-34-76-1940 morale 4
@@ -2876,7 +2876,7 @@ soviet-union-t-34-76-1940 movement.tactical.rough 9
 soviet-union-t-34-76-1940 recover 4
 soviet-union-t-34-76-1940 resilience 3
 soviet-union-t-34-76-1940 to 1944
-soviet-union-t-34-76-1940 toHit 5
+soviet-union-t-34-76-1940 toHit 6
 soviet-union-t-34-76-1940 weapons [{"id":"soviet-union-l-11-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-t-34-76-1941 armor.exposed.armorInclination 0
 soviet-union-t-34-76-1941 armor.exposed.armorMM 10
@@ -2892,7 +2892,7 @@ soviet-union-t-34-76-1941 armor.rear.value 6
 soviet-union-t-34-76-1941 armor.side.armorInclination 40
 soviet-union-t-34-76-1941 armor.side.armorMM 45
 soviet-union-t-34-76-1941 armor.side.value 6
-soviet-union-t-34-76-1941 cost 38
+soviet-union-t-34-76-1941 cost 36
 soviet-union-t-34-76-1941 from 1941
 soviet-union-t-34-76-1941 hitPoints 7
 soviet-union-t-34-76-1941 morale 4
@@ -2908,7 +2908,7 @@ soviet-union-t-34-76-1941 movement.tactical.rough 9
 soviet-union-t-34-76-1941 recover 4
 soviet-union-t-34-76-1941 resilience 3
 soviet-union-t-34-76-1941 to 1944
-soviet-union-t-34-76-1941 toHit 5
+soviet-union-t-34-76-1941 toHit 6
 soviet-union-t-34-76-1941 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-t-34-76-1942 armor.exposed.armorInclination 0
 soviet-union-t-34-76-1942 armor.exposed.armorMM 10
@@ -2924,7 +2924,7 @@ soviet-union-t-34-76-1942 armor.rear.value 6
 soviet-union-t-34-76-1942 armor.side.armorInclination 40
 soviet-union-t-34-76-1942 armor.side.armorMM 45
 soviet-union-t-34-76-1942 armor.side.value 6
-soviet-union-t-34-76-1942 cost 38
+soviet-union-t-34-76-1942 cost 36
 soviet-union-t-34-76-1942 from 1942
 soviet-union-t-34-76-1942 hitPoints 7
 soviet-union-t-34-76-1942 morale 4
@@ -2940,7 +2940,7 @@ soviet-union-t-34-76-1942 movement.tactical.rough 9
 soviet-union-t-34-76-1942 recover 4
 soviet-union-t-34-76-1942 resilience 3
 soviet-union-t-34-76-1942 to 1944
-soviet-union-t-34-76-1942 toHit 5
+soviet-union-t-34-76-1942 toHit 6
 soviet-union-t-34-76-1942 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-t-34-76-1943 armor.exposed.armorInclination 0
 soviet-union-t-34-76-1943 armor.exposed.armorMM 10
@@ -2956,7 +2956,7 @@ soviet-union-t-34-76-1943 armor.rear.value 6
 soviet-union-t-34-76-1943 armor.side.armorInclination 40
 soviet-union-t-34-76-1943 armor.side.armorMM 45
 soviet-union-t-34-76-1943 armor.side.value 6
-soviet-union-t-34-76-1943 cost 41
+soviet-union-t-34-76-1943 cost 39
 soviet-union-t-34-76-1943 from 1943
 soviet-union-t-34-76-1943 hitPoints 7
 soviet-union-t-34-76-1943 morale 4
@@ -2972,7 +2972,7 @@ soviet-union-t-34-76-1943 movement.tactical.rough 9
 soviet-union-t-34-76-1943 recover 4
 soviet-union-t-34-76-1943 resilience 3
 soviet-union-t-34-76-1943 to 1944
-soviet-union-t-34-76-1943 toHit 5
+soviet-union-t-34-76-1943 toHit 6
 soviet-union-t-34-76-1943 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-t-34-85 armor.exposed.armorInclination 0
 soviet-union-t-34-85 armor.exposed.armorMM 12
@@ -2988,7 +2988,7 @@ soviet-union-t-34-85 armor.rear.value 6
 soviet-union-t-34-85 armor.side.armorInclination 40
 soviet-union-t-34-85 armor.side.armorMM 45
 soviet-union-t-34-85 armor.side.value 6
-soviet-union-t-34-85 cost 47
+soviet-union-t-34-85 cost 46
 soviet-union-t-34-85 from 1944
 soviet-union-t-34-85 hitPoints 8
 soviet-union-t-34-85 morale 4
@@ -3004,7 +3004,7 @@ soviet-union-t-34-85 movement.tactical.rough 7
 soviet-union-t-34-85 recover 4
 soviet-union-t-34-85 resilience 3
 soviet-union-t-34-85 to 1945
-soviet-union-t-34-85 toHit 5
+soviet-union-t-34-85 toHit 6
 soviet-union-t-34-85 weapons [{"id":"soviet-union-d-5t","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull"}]
 soviet-union-t-60 armor.exposed.armorInclination 0
 soviet-union-t-60 armor.exposed.armorMM 10
@@ -3019,7 +3019,7 @@ soviet-union-t-60 armor.rear.value 2
 soviet-union-t-60 armor.side.armorInclination 0
 soviet-union-t-60 armor.side.armorMM 15
 soviet-union-t-60 armor.side.value 2
-soviet-union-t-60 cost 18
+soviet-union-t-60 cost 16
 soviet-union-t-60 from 1941
 soviet-union-t-60 hitPoints 4
 soviet-union-t-60 morale 4
@@ -3035,7 +3035,7 @@ soviet-union-t-60 movement.tactical.rough 7
 soviet-union-t-60 recover 4
 soviet-union-t-60 resilience 3
 soviet-union-t-60 to 1945
-soviet-union-t-60 toHit 6
+soviet-union-t-60 toHit 7
 soviet-union-t-60 weapons [{"id":"soviet-union-tnsh","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"}]
 soviet-union-t-70 armor.exposed.armorInclination 0
 soviet-union-t-70 armor.exposed.armorMM 10
@@ -3050,7 +3050,7 @@ soviet-union-t-70 armor.rear.value 2
 soviet-union-t-70 armor.side.armorInclination 0
 soviet-union-t-70 armor.side.armorMM 15
 soviet-union-t-70 armor.side.value 2
-soviet-union-t-70 cost 26
+soviet-union-t-70 cost 25
 soviet-union-t-70 from 1942
 soviet-union-t-70 hitPoints 5
 soviet-union-t-70 morale 4
@@ -3066,7 +3066,7 @@ soviet-union-t-70 movement.tactical.rough 8
 soviet-union-t-70 recover 4
 soviet-union-t-70 resilience 3
 soviet-union-t-70 to 1945
-soviet-union-t-70 toHit 6
+soviet-union-t-70 toHit 7
 soviet-union-t-70 weapons [{"id":"soviet-union-20-k","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"}]
 soviet-union-zis-5 cost 10
 soviet-union-zis-5 from 1939
@@ -3084,7 +3084,7 @@ soviet-union-zis-5 movement.tactical.rough 6
 soviet-union-zis-5 recover 4
 soviet-union-zis-5 resilience 3
 soviet-union-zis-5 to 1945
-soviet-union-zis-5 toHit 6
+soviet-union-zis-5 toHit 7
 united-states-105mm-m101 cost 21
 united-states-105mm-m101 from 1941
 united-states-105mm-m101 hitPoints 8
@@ -3224,7 +3224,7 @@ united-states-m10 armor.rear.value 4
 united-states-m10 armor.side.armorInclination 0
 united-states-m10 armor.side.armorMM 38
 united-states-m10 armor.side.value 4
-united-states-m10 cost 38
+united-states-m10 cost 36
 united-states-m10 from 1942
 united-states-m10 hitPoints 7
 united-states-m10 morale 4
@@ -3240,7 +3240,7 @@ united-states-m10 movement.tactical.rough 6
 united-states-m10 recover 4
 united-states-m10 resilience 3
 united-states-m10 to 1945
-united-states-m10 toHit 5
+united-states-m10 toHit 6
 united-states-m10 weapons [{"id":"united-states-3-inch-m7","count":1,"type":"turret"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m18-hellcat armor.exposed.armorInclination 0
 united-states-m18-hellcat armor.exposed.armorMM 0
@@ -3255,7 +3255,7 @@ united-states-m18-hellcat armor.rear.value 1
 united-states-m18-hellcat armor.side.armorInclination 23
 united-states-m18-hellcat armor.side.armorMM 13
 united-states-m18-hellcat armor.side.value 1
-united-states-m18-hellcat cost 30
+united-states-m18-hellcat cost 29
 united-states-m18-hellcat from 1943
 united-states-m18-hellcat hitPoints 6
 united-states-m18-hellcat morale 4
@@ -3271,7 +3271,7 @@ united-states-m18-hellcat movement.tactical.rough 7
 united-states-m18-hellcat recover 4
 united-states-m18-hellcat resilience 3
 united-states-m18-hellcat to 1945
-united-states-m18-hellcat toHit 5
+united-states-m18-hellcat toHit 6
 united-states-m18-hellcat weapons [{"id":"soviet-union-76mm-m1","count":1,"type":"turret"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m3-half-track armor.exposed.armorInclination 0
 united-states-m3-half-track armor.exposed.armorMM 0
@@ -3302,7 +3302,7 @@ united-states-m3-half-track movement.tactical.rough 3
 united-states-m3-half-track recover 4
 united-states-m3-half-track resilience 3
 united-states-m3-half-track to 1945
-united-states-m3-half-track toHit 6
+united-states-m3-half-track toHit 7
 united-states-m3-half-track weapons [{"id":"united-states-browning-m1919","count":1,"type":"hull"}]
 united-states-m3-stuart armor.exposed.armorInclination 0
 united-states-m3-stuart armor.exposed.armorMM 13
@@ -3316,7 +3316,7 @@ united-states-m3-stuart armor.rear.value 3
 united-states-m3-stuart armor.side.armorInclination 0
 united-states-m3-stuart armor.side.armorMM 25
 united-states-m3-stuart armor.side.value 3
-united-states-m3-stuart cost 25
+united-states-m3-stuart cost 24
 united-states-m3-stuart from 1941
 united-states-m3-stuart hitPoints 5
 united-states-m3-stuart morale 4
@@ -3332,7 +3332,7 @@ united-states-m3-stuart movement.tactical.rough 7
 united-states-m3-stuart recover 4
 united-states-m3-stuart resilience 3
 united-states-m3-stuart to 1945
-united-states-m3-stuart toHit 5
+united-states-m3-stuart toHit 6
 united-states-m3-stuart weapons [{"id":"united-states-37mm-m6","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"turret"}]
 united-states-m36 armor.exposed.armorInclination 0
 united-states-m36 armor.exposed.armorMM 0
@@ -3347,7 +3347,7 @@ united-states-m36 armor.rear.value 4
 united-states-m36 armor.side.armorInclination 0
 united-states-m36 armor.side.armorMM 38
 united-states-m36 armor.side.value 4
-united-states-m36 cost 41
+united-states-m36 cost 40
 united-states-m36 from 1944
 united-states-m36 hitPoints 7
 united-states-m36 morale 4
@@ -3363,7 +3363,7 @@ united-states-m36 movement.tactical.rough 7
 united-states-m36 recover 4
 united-states-m36 resilience 3
 united-states-m36 to 1945
-united-states-m36 toHit 5
+united-states-m36 toHit 6
 united-states-m36 weapons [{"id":"united-states-90mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4-sherman armor.exposed.armorInclination 0
 united-states-m4-sherman armor.exposed.armorMM 25
@@ -3377,7 +3377,7 @@ united-states-m4-sherman armor.rear.value 4
 united-states-m4-sherman armor.side.armorInclination 0
 united-states-m4-sherman armor.side.armorMM 38
 united-states-m4-sherman armor.side.value 4
-united-states-m4-sherman cost 34
+united-states-m4-sherman cost 33
 united-states-m4-sherman from 1942
 united-states-m4-sherman hitPoints 7
 united-states-m4-sherman morale 4
@@ -3393,7 +3393,7 @@ united-states-m4-sherman movement.tactical.rough 4
 united-states-m4-sherman recover 4
 united-states-m4-sherman resilience 3
 united-states-m4-sherman to 1945
-united-states-m4-sherman toHit 5
+united-states-m4-sherman toHit 6
 united-states-m4-sherman weapons [{"id":"soviet-union-75mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4a1-sherman armor.exposed.armorInclination 0
 united-states-m4a1-sherman armor.exposed.armorMM 25
@@ -3407,7 +3407,7 @@ united-states-m4a1-sherman armor.rear.value 4
 united-states-m4a1-sherman armor.side.armorInclination 0
 united-states-m4a1-sherman armor.side.armorMM 38
 united-states-m4a1-sherman armor.side.value 4
-united-states-m4a1-sherman cost 34
+united-states-m4a1-sherman cost 33
 united-states-m4a1-sherman from 1942
 united-states-m4a1-sherman hitPoints 7
 united-states-m4a1-sherman morale 4
@@ -3423,7 +3423,7 @@ united-states-m4a1-sherman movement.tactical.rough 4
 united-states-m4a1-sherman recover 4
 united-states-m4a1-sherman resilience 3
 united-states-m4a1-sherman to 1945
-united-states-m4a1-sherman toHit 5
+united-states-m4a1-sherman toHit 6
 united-states-m4a1-sherman weapons [{"id":"soviet-union-75mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4a2-sherman armor.exposed.armorInclination 0
 united-states-m4a2-sherman armor.exposed.armorMM 25
@@ -3437,7 +3437,7 @@ united-states-m4a2-sherman armor.rear.value 4
 united-states-m4a2-sherman armor.side.armorInclination 0
 united-states-m4a2-sherman armor.side.armorMM 38
 united-states-m4a2-sherman armor.side.value 4
-united-states-m4a2-sherman cost 36
+united-states-m4a2-sherman cost 35
 united-states-m4a2-sherman from 1942
 united-states-m4a2-sherman hitPoints 7
 united-states-m4a2-sherman morale 4
@@ -3453,7 +3453,7 @@ united-states-m4a2-sherman movement.tactical.rough 6
 united-states-m4a2-sherman recover 4
 united-states-m4a2-sherman resilience 3
 united-states-m4a2-sherman to 1945
-united-states-m4a2-sherman toHit 5
+united-states-m4a2-sherman toHit 6
 united-states-m4a2-sherman weapons [{"id":"soviet-union-75mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4a3-76-sherman armor.exposed.armorInclination 0
 united-states-m4a3-76-sherman armor.exposed.armorMM 19
@@ -3468,7 +3468,7 @@ united-states-m4a3-76-sherman armor.rear.value 4
 united-states-m4a3-76-sherman armor.side.armorInclination 0
 united-states-m4a3-76-sherman armor.side.armorMM 38
 united-states-m4a3-76-sherman armor.side.value 4
-united-states-m4a3-76-sherman cost 41
+united-states-m4a3-76-sherman cost 40
 united-states-m4a3-76-sherman from 1944
 united-states-m4a3-76-sherman hitPoints 8
 united-states-m4a3-76-sherman morale 4
@@ -3484,7 +3484,7 @@ united-states-m4a3-76-sherman movement.tactical.rough 6
 united-states-m4a3-76-sherman recover 4
 united-states-m4a3-76-sherman resilience 3
 united-states-m4a3-76-sherman to 1945
-united-states-m4a3-76-sherman toHit 5
+united-states-m4a3-76-sherman toHit 6
 united-states-m4a3-76-sherman weapons [{"id":"soviet-union-76mm-m1","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4a3-sherman armor.exposed.armorInclination 0
 united-states-m4a3-sherman armor.exposed.armorMM 25
@@ -3498,7 +3498,7 @@ united-states-m4a3-sherman armor.rear.value 4
 united-states-m4a3-sherman armor.side.armorInclination 0
 united-states-m4a3-sherman armor.side.armorMM 38
 united-states-m4a3-sherman armor.side.value 4
-united-states-m4a3-sherman cost 36
+united-states-m4a3-sherman cost 34
 united-states-m4a3-sherman from 1944
 united-states-m4a3-sherman hitPoints 7
 united-states-m4a3-sherman morale 4
@@ -3514,7 +3514,7 @@ united-states-m4a3-sherman movement.tactical.rough 6
 united-states-m4a3-sherman recover 4
 united-states-m4a3-sherman resilience 3
 united-states-m4a3-sherman to 1945
-united-states-m4a3-sherman toHit 5
+united-states-m4a3-sherman toHit 6
 united-states-m4a3-sherman weapons [{"id":"soviet-union-75mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m4a4-sherman armor.exposed.armorInclination 0
 united-states-m4a4-sherman armor.exposed.armorMM 25
@@ -3528,7 +3528,7 @@ united-states-m4a4-sherman armor.rear.value 4
 united-states-m4a4-sherman armor.side.armorInclination 0
 united-states-m4a4-sherman armor.side.armorMM 38
 united-states-m4a4-sherman armor.side.value 4
-united-states-m4a4-sherman cost 35
+united-states-m4a4-sherman cost 34
 united-states-m4a4-sherman from 1942
 united-states-m4a4-sherman hitPoints 7
 united-states-m4a4-sherman morale 4
@@ -3544,7 +3544,7 @@ united-states-m4a4-sherman movement.tactical.rough 5
 united-states-m4a4-sherman recover 4
 united-states-m4a4-sherman resilience 3
 united-states-m4a4-sherman to 1945
-united-states-m4a4-sherman toHit 5
+united-states-m4a4-sherman toHit 6
 united-states-m4a4-sherman weapons [{"id":"soviet-union-75mm-m3","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-m5a1-stuart armor.exposed.armorInclination 0
 united-states-m5a1-stuart armor.exposed.armorMM 13
@@ -3559,7 +3559,7 @@ united-states-m5a1-stuart armor.rear.value 3
 united-states-m5a1-stuart armor.side.armorInclination 0
 united-states-m5a1-stuart armor.side.armorMM 29
 united-states-m5a1-stuart armor.side.value 3
-united-states-m5a1-stuart cost 26
+united-states-m5a1-stuart cost 25
 united-states-m5a1-stuart from 1942
 united-states-m5a1-stuart hitPoints 5
 united-states-m5a1-stuart morale 4
@@ -3575,7 +3575,7 @@ united-states-m5a1-stuart movement.tactical.rough 9
 united-states-m5a1-stuart recover 4
 united-states-m5a1-stuart resilience 3
 united-states-m5a1-stuart to 1945
-united-states-m5a1-stuart toHit 5
+united-states-m5a1-stuart toHit 6
 united-states-m5a1-stuart weapons [{"id":"united-states-37mm-m6","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m1919","count":1,"type":"hull"},{"id":"united-states-browning-m1919","count":1,"type":"turret"}]
 united-states-m7-priest armor.exposed.armorInclination 0
 united-states-m7-priest armor.exposed.armorMM 0
@@ -3606,7 +3606,7 @@ united-states-m7-priest movement.tactical.rough 5
 united-states-m7-priest recover 4
 united-states-m7-priest resilience 3
 united-states-m7-priest to 1945
-united-states-m7-priest toHit 5
+united-states-m7-priest toHit 6
 united-states-m7-priest weapons [{"id":"united-states-105mm-m2a1","count":1,"type":"hull"},{"id":"united-states-browning-m2hb","count":1,"type":"hull"}]
 united-states-m8-greyhound armor.exposed.armorInclination 0
 united-states-m8-greyhound armor.exposed.armorMM 0
@@ -3621,7 +3621,7 @@ united-states-m8-greyhound armor.rear.value 1
 united-states-m8-greyhound armor.side.armorInclination 22
 united-states-m8-greyhound armor.side.armorMM 9.53
 united-states-m8-greyhound armor.side.value 1
-united-states-m8-greyhound cost 23
+united-states-m8-greyhound cost 22
 united-states-m8-greyhound from 1943
 united-states-m8-greyhound hitPoints 4
 united-states-m8-greyhound morale 4
@@ -3637,7 +3637,7 @@ united-states-m8-greyhound movement.tactical.rough 11
 united-states-m8-greyhound recover 4
 united-states-m8-greyhound resilience 3
 united-states-m8-greyhound to 1945
-united-states-m8-greyhound toHit 6
+united-states-m8-greyhound toHit 7
 united-states-m8-greyhound weapons [{"id":"united-states-37mm-m6","count":1,"type":"turret"},{"id":"united-states-browning-m1919","count":1,"type":"coaxial"},{"id":"united-states-browning-m2hb","count":1,"type":"turret"}]
 united-states-rifle-squad cost 10
 united-states-rifle-squad from 1942
@@ -3659,7 +3659,7 @@ united-states-rifle-squad toHit 8
 united-states-rifle-squad weapons [{"id":"united-states-bar-m1918a2","count":1,"type":"normal"},{"id":"united-states-m1-garand","count":9,"type":"normal"}]
 german-2cm-flak-38/ap ballistic 1
 german-2cm-flak-38/ap damage 0
-german-2cm-flak-38/ap penetration.base 3
+german-2cm-flak-38/ap penetration.base 2
 german-2cm-flak-38/ap penetration.calculated false
 german-2cm-flak-38/ap rangeModifier "30/15/-1"
 german-2cm-flak-38/ap shots 4
@@ -3672,7 +3672,7 @@ german-2cm-flak-38/aa rangeModifier "20/15/-1"
 german-2cm-flak-38/aa shots 4
 german-2cm-flakvierling-38/ap ballistic 1
 german-2cm-flakvierling-38/ap damage 0
-german-2cm-flakvierling-38/ap penetration.base 3
+german-2cm-flakvierling-38/ap penetration.base 2
 german-2cm-flakvierling-38/ap penetration.calculated false
 german-2cm-flakvierling-38/ap rangeModifier "20/10/-1"
 german-2cm-flakvierling-38/ap shots 6
@@ -3685,7 +3685,7 @@ german-2cm-flakvierling-38/aa rangeModifier "20/15/-1"
 german-2cm-flakvierling-38/aa shots 8
 german-37mm-flak-43/ap ballistic 1
 german-37mm-flak-43/ap damage 1
-german-37mm-flak-43/ap penetration.base 6
+german-37mm-flak-43/ap penetration.base 5
 german-37mm-flak-43/ap penetration.calculated false
 german-37mm-flak-43/ap rangeModifier "25/12/-1"
 german-37mm-flak-43/ap shots 5
@@ -3707,7 +3707,7 @@ german-5cm-granatwerfer-36/he suppressionModifier -2
 german-8,8-cm-kwk-43/apcbc ballistic 2
 german-8,8-cm-kwk-43/apcbc characteristics ["sustained-fire-5-plus"]
 german-8,8-cm-kwk-43/apcbc damage 3
-german-8,8-cm-kwk-43/apcbc penetration.base 21
+german-8,8-cm-kwk-43/apcbc penetration.base 20
 german-8,8-cm-kwk-43/apcbc penetration.baseDistance 24
 german-8,8-cm-kwk-43/apcbc penetration.calculated true
 german-8,8-cm-kwk-43/apcbc penetration.modifier -1
@@ -3724,7 +3724,7 @@ german-8,8-cm-kwk-43/he shots 1
 german-8,8-cm-kwk-43/he suppressionModifier -3
 german-88mm-flak-36/apcbc ballistic 2
 german-88mm-flak-36/apcbc damage 3
-german-88mm-flak-36/apcbc penetration.base 16
+german-88mm-flak-36/apcbc penetration.base 15
 german-88mm-flak-36/apcbc penetration.calculated false
 german-88mm-flak-36/apcbc rangeModifier "45/15/-1"
 german-88mm-flak-36/apcbc shots 1
@@ -3768,7 +3768,7 @@ german-flammenwerfer-41/flame shots 3
 german-flammenwerfer-41/flame suppressionModifier -4
 german-kwk-30-l55/ap ballistic 1
 german-kwk-30-l55/ap damage 0
-german-kwk-30-l55/ap penetration.base 3
+german-kwk-30-l55/ap penetration.base 2
 german-kwk-30-l55/ap penetration.calculated false
 german-kwk-30-l55/ap rangeModifier "30/15/-1"
 german-kwk-30-l55/ap shots 3
@@ -3781,7 +3781,7 @@ german-kwk-30-l55/he shots 3
 german-kwk-30-l55/he suppressionModifier -1
 german-kwk-36-l56/apcbc ballistic 3
 german-kwk-36-l56/apcbc damage 3
-german-kwk-36-l56/apcbc penetration.base 12
+german-kwk-36-l56/apcbc penetration.base 11
 german-kwk-36-l56/apcbc penetration.baseDistance 24
 german-kwk-36-l56/apcbc penetration.calculated true
 german-kwk-36-l56/apcbc penetration.modifier -1
@@ -3791,7 +3791,7 @@ german-kwk-36-l56/apcbc shots 1
 german-kwk-36-l56/apcr ballistic 3
 german-kwk-36-l56/apcr characteristics ["limited-ammunition-1"]
 german-kwk-36-l56/apcr damage 3
-german-kwk-36-l56/apcr penetration.base 18
+german-kwk-36-l56/apcr penetration.base 17
 german-kwk-36-l56/apcr penetration.baseDistance 24
 german-kwk-36-l56/apcr penetration.calculated true
 german-kwk-36-l56/apcr penetration.modifier -1
@@ -3809,7 +3809,7 @@ german-kwk-36-l56/he suppressionModifier -2
 german-kwk-37-l24/apcbc ballistic 2
 german-kwk-37-l24/apcbc characteristics ["area-3"]
 german-kwk-37-l24/apcbc damage 2
-german-kwk-37-l24/apcbc penetration.base 4
+german-kwk-37-l24/apcbc penetration.base 3
 german-kwk-37-l24/apcbc penetration.baseDistance 24
 german-kwk-37-l24/apcbc penetration.calculated true
 german-kwk-37-l24/apcbc penetration.modifier -1
@@ -3826,7 +3826,7 @@ german-kwk-37-l24/he shots 2
 german-kwk-37-l24/he suppressionModifier -2
 german-kwk-38/ap ballistic 1
 german-kwk-38/ap damage 0
-german-kwk-38/ap penetration.base 3
+german-kwk-38/ap penetration.base 2
 german-kwk-38/ap penetration.calculated false
 german-kwk-38/ap rangeModifier "30/15/-1"
 german-kwk-38/ap shots 4
@@ -3840,7 +3840,7 @@ german-kwk-38/he shots 4
 german-kwk-38/he suppressionModifier -1
 german-kwk-38-l42/apcbc ballistic 2
 german-kwk-38-l42/apcbc damage 1
-german-kwk-38-l42/apcbc penetration.base 5
+german-kwk-38-l42/apcbc penetration.base 4
 german-kwk-38-l42/apcbc penetration.baseDistance 24
 german-kwk-38-l42/apcbc penetration.calculated true
 german-kwk-38-l42/apcbc penetration.modifier -1
@@ -3857,7 +3857,7 @@ german-kwk-38-l42/he shots 2
 german-kwk-38-l42/he suppressionModifier -1
 german-kwk-38t/ap ballistic 1
 german-kwk-38t/ap damage 1
-german-kwk-38t/ap penetration.base 4
+german-kwk-38t/ap penetration.base 3
 german-kwk-38t/ap penetration.baseDistance 24
 german-kwk-38t/ap penetration.calculated true
 german-kwk-38t/ap penetration.modifier -1
@@ -3873,7 +3873,7 @@ german-kwk-38t/he shots 2
 german-kwk-38t/he suppressionModifier -1
 german-kwk-39/apcbc ballistic 2
 german-kwk-39/apcbc damage 1
-german-kwk-39/apcbc penetration.base 7
+german-kwk-39/apcbc penetration.base 6
 german-kwk-39/apcbc penetration.baseDistance 24
 german-kwk-39/apcbc penetration.calculated true
 german-kwk-39/apcbc penetration.modifier -1
@@ -3891,7 +3891,7 @@ german-kwk-39/he suppressionModifier -1
 german-kwk-40-l43/apcbc ballistic 2
 german-kwk-40-l43/apcbc characteristics ["sustained-fire-5-plus"]
 german-kwk-40-l43/apcbc damage 2
-german-kwk-40-l43/apcbc penetration.base 10
+german-kwk-40-l43/apcbc penetration.base 9
 german-kwk-40-l43/apcbc penetration.baseDistance 24
 german-kwk-40-l43/apcbc penetration.calculated true
 german-kwk-40-l43/apcbc penetration.modifier -1
@@ -3909,7 +3909,7 @@ german-kwk-40-l43/he suppressionModifier -2
 german-kwk-40-l48/apcbc ballistic 2
 german-kwk-40-l48/apcbc characteristics ["sustained-fire-5-plus"]
 german-kwk-40-l48/apcbc damage 2
-german-kwk-40-l48/apcbc penetration.base 11
+german-kwk-40-l48/apcbc penetration.base 10
 german-kwk-40-l48/apcbc penetration.baseDistance 24
 german-kwk-40-l48/apcbc penetration.calculated true
 german-kwk-40-l48/apcbc penetration.modifier -1
@@ -3926,7 +3926,7 @@ german-kwk-40-l48/he shots 1
 german-kwk-40-l48/he suppressionModifier -2
 german-kwk-42-l70/apcbc ballistic 3
 german-kwk-42-l70/apcbc damage 2
-german-kwk-42-l70/apcbc penetration.base 14
+german-kwk-42-l70/apcbc penetration.base 13
 german-kwk-42-l70/apcbc penetration.baseDistance 24
 german-kwk-42-l70/apcbc penetration.calculated true
 german-kwk-42-l70/apcbc penetration.modifier -1
@@ -3936,7 +3936,7 @@ german-kwk-42-l70/apcbc shots 1
 german-kwk-42-l70/apcr ballistic 3
 german-kwk-42-l70/apcr characteristics ["limited-ammunition-1"]
 german-kwk-42-l70/apcr damage 2
-german-kwk-42-l70/apcr penetration.base 20
+german-kwk-42-l70/apcr penetration.base 19
 german-kwk-42-l70/apcr penetration.baseDistance 24
 german-kwk-42-l70/apcr penetration.calculated true
 german-kwk-42-l70/apcr penetration.modifier -1
@@ -3953,7 +3953,7 @@ german-kwk-42-l70/he shots 1
 german-kwk-42-l70/he suppressionModifier -2
 german-kwk-43-l71/apcbc ballistic 3
 german-kwk-43-l71/apcbc damage 3
-german-kwk-43-l71/apcbc penetration.base 21
+german-kwk-43-l71/apcbc penetration.base 20
 german-kwk-43-l71/apcbc penetration.baseDistance 24
 german-kwk-43-l71/apcbc penetration.calculated true
 german-kwk-43-l71/apcbc penetration.modifier -1
@@ -3963,7 +3963,7 @@ german-kwk-43-l71/apcbc shots 1
 german-kwk-43-l71/apcr ballistic 3
 german-kwk-43-l71/apcr characteristics ["limited-ammunition-1"]
 german-kwk-43-l71/apcr damage 3
-german-kwk-43-l71/apcr penetration.base 25
+german-kwk-43-l71/apcr penetration.base 24
 german-kwk-43-l71/apcr penetration.baseDistance 24
 german-kwk-43-l71/apcr penetration.calculated true
 german-kwk-43-l71/apcr penetration.modifier -1
@@ -4053,7 +4053,7 @@ german-nebelwerfer-41/salvo shots 6
 german-nebelwerfer-41/salvo suppressionModifier -3
 german-pak-36/ap ballistic 1
 german-pak-36/ap damage 1
-german-pak-36/ap penetration.base 3
+german-pak-36/ap penetration.base 2
 german-pak-36/ap penetration.baseDistance 24
 german-pak-36/ap penetration.calculated true
 german-pak-36/ap penetration.modifier -1
@@ -4069,7 +4069,7 @@ german-pak-36/he shots 2
 german-pak-36/he suppressionModifier -1
 german-pak-38/apcbc ballistic 2
 german-pak-38/apcbc damage 1
-german-pak-38/apcbc penetration.base 7
+german-pak-38/apcbc penetration.base 6
 german-pak-38/apcbc penetration.baseDistance 24
 german-pak-38/apcbc penetration.calculated true
 german-pak-38/apcbc penetration.modifier -1
@@ -4086,7 +4086,7 @@ german-pak-38/he shots 2
 german-pak-38/he suppressionModifier -1
 german-pak-40-l46/apcbc ballistic 3
 german-pak-40-l46/apcbc damage 2
-german-pak-40-l46/apcbc penetration.base 11
+german-pak-40-l46/apcbc penetration.base 10
 german-pak-40-l46/apcbc penetration.baseDistance 24
 german-pak-40-l46/apcbc penetration.calculated true
 german-pak-40-l46/apcbc penetration.modifier -1
@@ -4103,7 +4103,7 @@ german-pak-40-l46/he shots 1
 german-pak-40-l46/he suppressionModifier -2
 german-pak-43-l71/apcbc ballistic 3
 german-pak-43-l71/apcbc damage 3
-german-pak-43-l71/apcbc penetration.base 21
+german-pak-43-l71/apcbc penetration.base 20
 german-pak-43-l71/apcbc penetration.baseDistance 24
 german-pak-43-l71/apcbc penetration.calculated true
 german-pak-43-l71/apcbc penetration.modifier -1
@@ -4113,7 +4113,7 @@ german-pak-43-l71/apcbc shots 1
 german-pak-43-l71/apcr ballistic 3
 german-pak-43-l71/apcr characteristics ["limited-ammunition-1"]
 german-pak-43-l71/apcr damage 3
-german-pak-43-l71/apcr penetration.base 25
+german-pak-43-l71/apcr penetration.base 24
 german-pak-43-l71/apcr penetration.baseDistance 24
 german-pak-43-l71/apcr penetration.calculated true
 german-pak-43-l71/apcr penetration.modifier -1
@@ -4130,7 +4130,7 @@ german-pak-43-l71/he shots 1
 german-pak-43-l71/he suppressionModifier -3
 german-pak-44-l55/apcbc ballistic 3
 german-pak-44-l55/apcbc damage 4
-german-pak-44-l55/apcbc penetration.base 20
+german-pak-44-l55/apcbc penetration.base 19
 german-pak-44-l55/apcbc penetration.baseDistance 24
 german-pak-44-l55/apcbc penetration.calculated true
 german-pak-44-l55/apcbc penetration.modifier -1
@@ -4240,7 +4240,7 @@ german-wurfrahmen-40/rocket shots 1
 german-wurfrahmen-40/rocket suppressionModifier -6
 soviet-union-20-k/apcbc ballistic 2
 soviet-union-20-k/apcbc damage 1
-soviet-union-20-k/apcbc penetration.base 4
+soviet-union-20-k/apcbc penetration.base 3
 soviet-union-20-k/apcbc penetration.baseDistance 24
 soviet-union-20-k/apcbc penetration.calculated true
 soviet-union-20-k/apcbc penetration.modifier -1
@@ -4257,7 +4257,7 @@ soviet-union-20-k/he shots 1
 soviet-union-20-k/he suppressionModifier -1
 soviet-union-37mm-61-k/ap ballistic 1
 soviet-union-37mm-61-k/ap damage 1
-soviet-union-37mm-61-k/ap penetration.base 6
+soviet-union-37mm-61-k/ap penetration.base 5
 soviet-union-37mm-61-k/ap penetration.calculated false
 soviet-union-37mm-61-k/ap rangeModifier "25/12/-1"
 soviet-union-37mm-61-k/ap shots 5
@@ -4270,7 +4270,7 @@ soviet-union-37mm-61-k/aa rangeModifier "25/20/-1"
 soviet-union-37mm-61-k/aa shots 5
 soviet-union-45mm-m1937/apcbc ballistic 2
 soviet-union-45mm-m1937/apcbc damage 1
-soviet-union-45mm-m1937/apcbc penetration.base 5
+soviet-union-45mm-m1937/apcbc penetration.base 4
 soviet-union-45mm-m1937/apcbc penetration.calculated false
 soviet-union-45mm-m1937/apcbc rangeModifier "35/10/-1"
 soviet-union-45mm-m1937/apcbc shots 1
@@ -4284,7 +4284,7 @@ soviet-union-45mm-m1937/he shots 1
 soviet-union-45mm-m1937/he suppressionModifier -1
 soviet-union-45mm-m1942/apcbc ballistic 2
 soviet-union-45mm-m1942/apcbc damage 1
-soviet-union-45mm-m1942/apcbc penetration.base 7
+soviet-union-45mm-m1942/apcbc penetration.base 6
 soviet-union-45mm-m1942/apcbc penetration.calculated false
 soviet-union-45mm-m1942/apcbc rangeModifier "40/10/-1"
 soviet-union-45mm-m1942/apcbc shots 1
@@ -4298,7 +4298,7 @@ soviet-union-45mm-m1942/he shots 1
 soviet-union-45mm-m1942/he suppressionModifier -1
 soviet-union-75mm-m3/apcbc ballistic 2
 soviet-union-75mm-m3/apcbc damage 2
-soviet-union-75mm-m3/apcbc penetration.base 8
+soviet-union-75mm-m3/apcbc penetration.base 7
 soviet-union-75mm-m3/apcbc penetration.baseDistance 24
 soviet-union-75mm-m3/apcbc penetration.calculated true
 soviet-union-75mm-m3/apcbc penetration.modifier -1
@@ -4315,7 +4315,7 @@ soviet-union-75mm-m3/he shots 1
 soviet-union-75mm-m3/he suppressionModifier -2
 soviet-union-76mm-m1/apcbc ballistic 2
 soviet-union-76mm-m1/apcbc damage 2
-soviet-union-76mm-m1/apcbc penetration.base 11
+soviet-union-76mm-m1/apcbc penetration.base 10
 soviet-union-76mm-m1/apcbc penetration.baseDistance 24
 soviet-union-76mm-m1/apcbc penetration.calculated true
 soviet-union-76mm-m1/apcbc penetration.modifier -1
@@ -4340,7 +4340,7 @@ soviet-union-82mm-mortar/he shots 2
 soviet-union-82mm-mortar/he suppressionModifier -3
 soviet-union-a-19s/apcbc ballistic 2
 soviet-union-a-19s/apcbc damage 4
-soviet-union-a-19s/apcbc penetration.base 14
+soviet-union-a-19s/apcbc penetration.base 13
 soviet-union-a-19s/apcbc penetration.baseDistance 24
 soviet-union-a-19s/apcbc penetration.calculated true
 soviet-union-a-19s/apcbc penetration.modifier -1
@@ -4357,7 +4357,7 @@ soviet-union-a-19s/he shots 1
 soviet-union-a-19s/he suppressionModifier -4
 soviet-union-bs-3/apcbc ballistic 2
 soviet-union-bs-3/apcbc damage 3
-soviet-union-bs-3/apcbc penetration.base 16
+soviet-union-bs-3/apcbc penetration.base 15
 soviet-union-bs-3/apcbc penetration.calculated false
 soviet-union-bs-3/apcbc rangeModifier "50/15/-1"
 soviet-union-bs-3/apcbc shots 1
@@ -4371,7 +4371,7 @@ soviet-union-bs-3/he shots 1
 soviet-union-bs-3/he suppressionModifier -3
 soviet-union-d-10s/apcbc ballistic 2
 soviet-union-d-10s/apcbc damage 3
-soviet-union-d-10s/apcbc penetration.base 16
+soviet-union-d-10s/apcbc penetration.base 15
 soviet-union-d-10s/apcbc penetration.baseDistance 24
 soviet-union-d-10s/apcbc penetration.calculated true
 soviet-union-d-10s/apcbc penetration.modifier -1
@@ -4388,7 +4388,7 @@ soviet-union-d-10s/he shots 1
 soviet-union-d-10s/he suppressionModifier -3
 soviet-union-d-25t/apcbc ballistic 2
 soviet-union-d-25t/apcbc damage 4
-soviet-union-d-25t/apcbc penetration.base 18
+soviet-union-d-25t/apcbc penetration.base 17
 soviet-union-d-25t/apcbc penetration.calculated false
 soviet-union-d-25t/apcbc rangeModifier "50/20/-1"
 soviet-union-d-25t/apcbc shots 1
@@ -4402,7 +4402,7 @@ soviet-union-d-25t/he shots 1
 soviet-union-d-25t/he suppressionModifier -4
 soviet-union-d-5t/apcbc ballistic 2
 soviet-union-d-5t/apcbc damage 3
-soviet-union-d-5t/apcbc penetration.base 12
+soviet-union-d-5t/apcbc penetration.base 11
 soviet-union-d-5t/apcbc penetration.baseDistance 24
 soviet-union-d-5t/apcbc penetration.calculated true
 soviet-union-d-5t/apcbc penetration.modifier -1
@@ -4435,7 +4435,7 @@ soviet-union-dt/precision shots 2
 soviet-union-dt/precision suppressionModifier 0
 soviet-union-f-32-76-2/apcbc ballistic 2
 soviet-union-f-32-76-2/apcbc damage 2
-soviet-union-f-32-76-2/apcbc penetration.base 5
+soviet-union-f-32-76-2/apcbc penetration.base 4
 soviet-union-f-32-76-2/apcbc penetration.calculated false
 soviet-union-f-32-76-2/apcbc rangeModifier "50/10/-1"
 soviet-union-f-32-76-2/apcbc shots 1
@@ -4449,7 +4449,7 @@ soviet-union-f-32-76-2/he shots 1
 soviet-union-f-32-76-2/he suppressionModifier -2
 soviet-union-f-34-76-2/apcbc ballistic 2
 soviet-union-f-34-76-2/apcbc damage 2
-soviet-union-f-34-76-2/apcbc penetration.base 7
+soviet-union-f-34-76-2/apcbc penetration.base 6
 soviet-union-f-34-76-2/apcbc penetration.baseDistance 24
 soviet-union-f-34-76-2/apcbc penetration.calculated true
 soviet-union-f-34-76-2/apcbc penetration.modifier -1
@@ -4466,7 +4466,7 @@ soviet-union-f-34-76-2/he shots 1
 soviet-union-f-34-76-2/he suppressionModifier -2
 soviet-union-l-11-76-2/apcbc ballistic 2
 soviet-union-l-11-76-2/apcbc damage 2
-soviet-union-l-11-76-2/apcbc penetration.base 5
+soviet-union-l-11-76-2/apcbc penetration.base 4
 soviet-union-l-11-76-2/apcbc penetration.calculated false
 soviet-union-l-11-76-2/apcbc rangeModifier "50/10/-1"
 soviet-union-l-11-76-2/apcbc shots 1
@@ -4535,7 +4535,7 @@ soviet-union-ppsh-41/support shots 3
 soviet-union-ppsh-41/support suppressionModifier 0
 soviet-union-ptrd-41/ap ballistic 2
 soviet-union-ptrd-41/ap damage 0
-soviet-union-ptrd-41/ap penetration.base 3
+soviet-union-ptrd-41/ap penetration.base 2
 soviet-union-ptrd-41/ap penetration.baseDistance 24
 soviet-union-ptrd-41/ap penetration.calculated true
 soviet-union-ptrd-41/ap penetration.modifier -1
@@ -4552,7 +4552,7 @@ soviet-union-rs-82/rocket shots 1
 soviet-union-rs-82/rocket suppressionModifier -4
 soviet-union-tnsh/ap ballistic 1
 soviet-union-tnsh/ap damage 0
-soviet-union-tnsh/ap penetration.base 3
+soviet-union-tnsh/ap penetration.base 2
 soviet-union-tnsh/ap penetration.calculated false
 soviet-union-tnsh/ap rangeModifier "30/15/-1"
 soviet-union-tnsh/ap shots 3
@@ -4565,7 +4565,7 @@ soviet-union-tnsh/he shots 3
 soviet-union-tnsh/he suppressionModifier -1
 soviet-union-vya-23/ap ballistic 1
 soviet-union-vya-23/ap damage 0
-soviet-union-vya-23/ap penetration.base 3
+soviet-union-vya-23/ap penetration.base 2
 soviet-union-vya-23/ap penetration.calculated false
 soviet-union-vya-23/ap rangeModifier "20/10/-2"
 soviet-union-vya-23/ap shots 3
@@ -4578,7 +4578,7 @@ soviet-union-vya-23/strafing shots 6
 soviet-union-vya-23/strafing suppressionModifier -2
 soviet-union-zis-2/apcbc ballistic 3
 soviet-union-zis-2/apcbc damage 1
-soviet-union-zis-2/apcbc penetration.base 10
+soviet-union-zis-2/apcbc penetration.base 9
 soviet-union-zis-2/apcbc penetration.baseDistance 24
 soviet-union-zis-2/apcbc penetration.calculated true
 soviet-union-zis-2/apcbc penetration.modifier -1
@@ -4595,7 +4595,7 @@ soviet-union-zis-2/he shots 1
 soviet-union-zis-2/he suppressionModifier -1
 soviet-union-zis-3/apcbc ballistic 2
 soviet-union-zis-3/apcbc damage 2
-soviet-union-zis-3/apcbc penetration.base 7
+soviet-union-zis-3/apcbc penetration.base 6
 soviet-union-zis-3/apcbc penetration.baseDistance 24
 soviet-union-zis-3/apcbc penetration.calculated true
 soviet-union-zis-3/apcbc penetration.modifier -1
@@ -4612,7 +4612,7 @@ soviet-union-zis-3/he shots 1
 soviet-union-zis-3/he suppressionModifier -2
 soviet-union-zis-5-76-2/apcbc ballistic 2
 soviet-union-zis-5-76-2/apcbc damage 2
-soviet-union-zis-5-76-2/apcbc penetration.base 7
+soviet-union-zis-5-76-2/apcbc penetration.base 6
 soviet-union-zis-5-76-2/apcbc penetration.baseDistance 24
 soviet-union-zis-5-76-2/apcbc penetration.calculated true
 soviet-union-zis-5-76-2/apcbc penetration.modifier -1
@@ -4637,7 +4637,7 @@ united-states-105mm-m2a1/he shots 1
 united-states-105mm-m2a1/he suppressionModifier -4
 united-states-3-inch-m7/apcbc ballistic 2
 united-states-3-inch-m7/apcbc damage 2
-united-states-3-inch-m7/apcbc penetration.base 11
+united-states-3-inch-m7/apcbc penetration.base 10
 united-states-3-inch-m7/apcbc penetration.baseDistance 24
 united-states-3-inch-m7/apcbc penetration.calculated true
 united-states-3-inch-m7/apcbc penetration.modifier -1
@@ -4654,7 +4654,7 @@ united-states-3-inch-m7/he shots 1
 united-states-3-inch-m7/he suppressionModifier -2
 united-states-37mm-m6/ap ballistic 1
 united-states-37mm-m6/ap damage 1
-united-states-37mm-m6/ap penetration.base 5
+united-states-37mm-m6/ap penetration.base 4
 united-states-37mm-m6/ap penetration.calculated false
 united-states-37mm-m6/ap rangeModifier "40/10/-1"
 united-states-37mm-m6/ap shots 2
@@ -4668,7 +4668,7 @@ united-states-37mm-m6/he shots 2
 united-states-37mm-m6/he suppressionModifier -1
 united-states-57mm-m1/apcbc ballistic 2
 united-states-57mm-m1/apcbc damage 1
-united-states-57mm-m1/apcbc penetration.base 9
+united-states-57mm-m1/apcbc penetration.base 8
 united-states-57mm-m1/apcbc penetration.baseDistance 24
 united-states-57mm-m1/apcbc penetration.calculated true
 united-states-57mm-m1/apcbc penetration.modifier -1
@@ -4693,7 +4693,7 @@ united-states-60mm-m2/he shots 2
 united-states-60mm-m2/he suppressionModifier -2
 united-states-90mm-m3/apcbc ballistic 2
 united-states-90mm-m3/apcbc damage 3
-united-states-90mm-m3/apcbc penetration.base 13
+united-states-90mm-m3/apcbc penetration.base 12
 united-states-90mm-m3/apcbc penetration.baseDistance 24
 united-states-90mm-m3/apcbc penetration.calculated true
 united-states-90mm-m3/apcbc penetration.modifier -1

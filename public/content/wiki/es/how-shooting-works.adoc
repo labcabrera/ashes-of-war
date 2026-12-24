@@ -42,7 +42,7 @@ El terreno que tapa la visión impide el disparo, salvo el elemento en el que es
 |Objetivo |To-hit
 |Infantería |8
 |Armas remolcadas |6, 5 o 4, de la más ligera a la más pesada
-|Vehículos |6 hasta 10 toneladas, 5 hasta 35 y 3 los más pesados
+|Vehículos |7 hasta 10 toneladas, 6 hasta 35 y 5 los más pesados
 |===
 
 === Modificadores más habituales
@@ -145,9 +145,9 @@ Antes de disparar podrá recuperar organización en su fase de mando. Si no recu
 
 === Un Panzer IV Ausf. G contra un T-34
 
-Dispara de frente a un T-34-76 de 1942 a 40", sin moverse. Su cañón tiene _balistic_ +2, penetración 11 (24/15/-1) y daño +2. El T-34 tiene un _to-hit_ de 5 y blindaje frontal 9.
+Dispara de frente a un T-34-76 de 1942 a 40", sin moverse. Su cañón tiene _balistic_ +2, penetración 10 (24/15/-1) y daño +2. El T-34 tiene un _to-hit_ de 6 y blindaje frontal 9.
 
-. *Impactar:* saca un 4, y 4 + 2 = 6. Impacta con un margen de +1.
-. *Penetrar:* saca un 5, y 5 - 3 + 11 - 2 por la distancia + 1 de margen = 12. Supera el blindaje por 3.
-. *Daño:* saca un 3, y 3 + 2 + 3 = 8. Es un daño normal.
+. *Impactar:* saca un 5, y 5 + 2 = 7. Impacta con un margen de +1.
+. *Penetrar:* saca un 5, y 5 - 3 + 10 - 2 por la distancia + 1 de margen = 11. Supera el blindaje por 2.
+. *Daño:* saca un 4, y 4 + 2 + 2 = 8. Es un daño normal.
 . *Resultado:* tira D6+3 y saca un 2: pierde 5. El T-34 se queda con 2 de sus 7 puntos de vida y pierde un punto de organización.

@@ -7,6 +7,7 @@ import { penetrationAt, penetrationFromTable } from '../../src/domain/ruleset/pe
 import { toHitValue } from '../../src/domain/ruleset/to-hit';
 import type { VehicleEntry, WeaponEntry } from '../../src/domain/types';
 import { gun as pak, squad, tank } from './fixtures';
+import { rulesetSchema } from '../../src/domain/schema/ruleset';
 
 const withHistorical = (change: Partial<VehicleEntry['historical']>): VehicleEntry => ({
   ...tank,
@@ -51,7 +52,7 @@ describe('armour', () => {
 describe('to-hit', () => {
   it('makes heavier vehicles easier to hit than infantry', () => {
     const values = [8, 10, 10.1, 35, 35.1, 57].map((combatWeightTons) => deriveUnit(withHistorical({ combatWeightTons }), ruleset).toHit);
-    expect(values).toEqual([6, 6, 5, 5, 3, 3]);
+    expect(values).toEqual([7, 7, 6, 6, 5, 5]);
     expect(deriveUnit(squad, ruleset).toHit).toBe(8);
     expect(toHitValue({ ...tank, type: 'aircraft' }, ruleset)).toBe(7);
   });
@@ -90,14 +91,26 @@ describe('penetration', () => {
     },
   };
 
-  it('gives the KwK 36 a profile of 12 24/20/-1', () => {
+  it('gives the KwK 36 a profile of 11 24/20/-1', () => {
     expect(penetrationFromTable({ penetrationAngleDeg: 30, penetrationTable: table }, ruleset)).toEqual({
-      base: 12, baseDistance: 24, step: 20, modifier: -1,
+      base: 11, baseDistance: 24, step: 20, modifier: -1,
     });
   });
 
+  it('takes the reduction from the base value, which is never below 0', () => {
+    const base = (reduction: number) =>
+      penetrationFromTable({ penetrationAngleDeg: 30, penetrationTable: table }, { ...ruleset, penetration: { ...ruleset.penetration, reduction } })?.base;
+    expect([0, 1, 2, 20].map(base)).toEqual([12, 11, 10, 0]);
+  });
+
+  it('has no reduction in rulesets from before it existed', () => {
+    const { reduction, ...penetration } = ruleset.penetration;
+    expect(reduction).toBe(1);
+    expect(rulesetSchema.parse({ ...ruleset, penetration }).penetration.reduction).toBe(0);
+  });
+
   it('counts the slope of the plate the table was measured against', () => {
-    expect(penetrationFromTable({ penetrationAngleDeg: 0, penetrationTable: table }, ruleset)?.base).toBe(11);
+    expect(penetrationFromTable({ penetrationAngleDeg: 0, penetrationTable: table }, ruleset)?.base).toBe(10);
   });
 
   it('falls by one point for every started step beyond the base distance', () => {
@@ -107,14 +120,14 @@ describe('penetration', () => {
 
   it('keeps hand-written penetration without a table and marks it', () => {
     const profiles = deriveWeapon(gun, ruleset).profiles;
-    expect(profiles[0]?.penetration).toMatchObject({ base: 12, calculated: true });
+    expect(profiles[0]?.penetration).toMatchObject({ base: 11, calculated: true });
     expect(profiles[1]?.penetration).toEqual({ base: 10, calculated: false });
   });
 
   it('accepts a justified exception', () => {
     const value = { base: 13, baseDistance: 24, step: 20, modifier: -1 };
     const [profile] = deriveWeapon({ ...gun, overrides: { ap: { value, reason: 'Playtest' } } }, ruleset).profiles;
-    expect(profile?.penetration).toMatchObject({ base: 13, exception: { reason: 'Playtest', calculated: { base: 12 } } });
+    expect(profile?.penetration).toMatchObject({ base: 13, exception: { reason: 'Playtest', calculated: { base: 11 } } });
   });
 
   it('raises the cost of the vehicle that carries the gun', () => {
@@ -139,9 +152,9 @@ describe('vehicle hit points', () => {
 
 describe('exceptions', () => {
   it('uses the exception and keeps the calculated value and the reason', () => {
-    const unit = deriveUnit({ ...tank, overrides: { toHit: { value: 6, reason: 'Low profile' } } }, ruleset);
-    expect(unit.toHit).toBe(6);
-    expect(unit.exceptions).toEqual({ toHit: { reason: 'Low profile', calculated: 5 } });
+    const unit = deriveUnit({ ...tank, overrides: { toHit: { value: 7, reason: 'Low profile' } } }, ruleset);
+    expect(unit.toHit).toBe(7);
+    expect(unit.exceptions).toEqual({ toHit: { reason: 'Low profile', calculated: 6 } });
   });
 
   it('keeps plate details when armour is an exception', () => {

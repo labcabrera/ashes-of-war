@@ -25,7 +25,7 @@ describe('unit pages', () => {
   it('shows to-hit and penetration in the profile', () => {
     open(`/units/${tiger!.id}`);
     expect(screen.getByText('To-hit').parentElement?.parentElement).toHaveTextContent(`To-hit${tiger!.toHit}`);
-    expect(screen.getByRole('cell', { name: /^12 24\// })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /^11 24\// })).toBeInTheDocument();
   });
 
   it('opens the keywords of each unit, in the profile and in the comparison', async () => {

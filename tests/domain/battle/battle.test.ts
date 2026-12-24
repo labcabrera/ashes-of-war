@@ -55,7 +55,7 @@ describe('roll to hit', () => {
 
   it('adds every modifier', () => {
     expect(modifiers(duel())).toEqual({ ballistic: 2 });
-    expect((shotOf(duel()) as Shot)).toMatchObject({ need: 3, shots: 1, chance: 4 / 6 });
+    expect((shotOf(duel()) as Shot)).toMatchObject({ need: 4, shots: 1, chance: 3 / 6 });
     expect(modifiers(duel({}, { at: at(71) }))).toEqual({ ballistic: 2, distance: -2 });
     expect(modifiers(duel({ pace: 'tactical', disorder: 3 }))).toEqual({ ballistic: 2, pace: -2, disorder: -2 });
     expect(modifiers(duel({ pace: 'cruise' }))).toMatchObject({ pace: -4 });
@@ -79,7 +79,7 @@ describe('roll to hit', () => {
       return { toHit, hits, asked };
     };
     const ruins: MapElement = { ...hill, kind: 'ruins', x: 40 };
-    expect(shotOf(duel({}, {}, [ruins]))).toMatchObject({ need: 7, chance: 5 / 36 });
+    expect(shotOf(duel({}, {}, [ruins]))).toMatchObject({ need: 8, chance: 5 / 36 });
     expect(shoot({}, [ruins], 6, 1).hits).toBe(0);
     expect(shoot({}, [ruins], 6, 2).hits).toBe(1);
     // Here the 6 was already enough.
@@ -115,12 +115,12 @@ describe('armour', () => {
   };
 
   it('of a Tiger I is only gone through from the front with a good die', () => {
-    // Penetration 7 with a margin of 3, against 10.
-    const stopped = strike({ unitId: TIGER }, 5, [3], [3]);
+    // Penetration 6 with a margin of 2, against 10.
+    const stopped = strike({ unitId: TIGER }, 5, [5], [3]);
     expect(stopped.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'resilience']);
-    expect(stopped.requests[1]!.dice).toEqual([expect.objectContaining({ goal: 11, need: 4 })]);
-    expect(last(stopped.battle, 'armour')).toMatchObject({ facing: 'front', penetration: 7, margin: 3, armour: 10, die: { roll: 3, modifier: -3 }, check: { roll: 3 } });
-    const through = strike({ unitId: TIGER }, 5, [4], [1], [5]);
+    expect(stopped.requests[1]!.dice).toEqual([expect.objectContaining({ goal: 11, need: 6 })]);
+    expect(last(stopped.battle, 'armour')).toMatchObject({ facing: 'front', penetration: 6, margin: 2, armour: 10, die: { roll: 5, modifier: -3 }, check: { roll: 3 } });
+    const through = strike({ unitId: TIGER }, 5, [6], [1], [5]);
     expect(through.requests.map(({ kind }) => kind)).toEqual(['shot', 'penetration', 'damage', 'lost']);
     expect(last(through.battle, 'armour').damage).toBeDefined();
   });
@@ -550,11 +550,11 @@ it('plays whole battles with random orders inside the limits', () => {
 
 describe('averages of the approved rules', () => {
   /** Mean number of turns to destroy a target that does nothing. */
-  function turnsToDestroy(shooter: string, target: string, distance: number): number {
+  function turnsToDestroy(shooter: string, target: string, distance: number, angle: number): number {
     const GAMES = 1500;
     let total = 0;
     for (let game = 0; game < GAMES; game += 1) {
-      let battle = scene('combat', [{ unitId: shooter, side: 0, at: at(5) }, { unitId: target, side: 1, at: at(5 + distance), angle: 180 }], [], game * 7919);
+      let battle = scene('combat', [{ unitId: shooter, side: 0, at: at(5) }, { unitId: target, side: 1, at: at(5 + distance), angle }], [], game * 7919);
       while (battle.phase !== 'finished' && total < GAMES * 30) {
         battle = play(battle, { type: 'shoot', unit: '0-1', weapon: 0, profile: 'apcbc', target: '1-1' });
         battle = { ...battle, units: battle.units.map((member) => (member.side === 0 ? { ...member, fired: [] } : member)) };
@@ -565,14 +565,15 @@ describe('averages of the approved rules', () => {
   }
 
   it.each([
-    [PANZER, T34, 24, 2],
-    [T34, PANZER, 24, 4],
-    [TIGER, T34, 24, 1.4],
-    ['soviet-union-t-34-85', TIGER, 24, 1.7],
-    [T34, TIGER, 24, 8.2],
-    ['german-panther-g', 'soviet-union-t-34-85', 48, 2.6],
-  ])('%s destroys %s at %i inches in %f turns', (shooter, target, distance, expected) => {
-    expect(Math.abs(turnsToDestroy(shooter, target, distance) / expected - 1)).toBeLessThan(0.1);
+    [PANZER, T34, 24, 3.3, 180],
+    [T34, PANZER, 24, 8.6, 180],
+    [TIGER, T34, 24, 2, 180],
+    ['soviet-union-t-34-85', TIGER, 24, 2.9, 180],
+    // From the side: the front of a Tiger I is almost out of reach.
+    [T34, TIGER, 24, 9.8, 90],
+    ['german-panther-g', 'soviet-union-t-34-85', 48, 4.9, 180],
+  ])('%s destroys %s at %i inches in %f turns, turned %i degrees', (shooter, target, distance, expected, angle) => {
+    expect(Math.abs(turnsToDestroy(shooter, target, distance, angle) / expected - 1)).toBeLessThan(0.1);
   });
 
   /** Hit points and organisation that an intact squad loses in one turn of fire at 24 inches. */

@@ -52,11 +52,11 @@ Siendo:
 
 [NOTE]
 ====
-El cañón 8.8 cm KwK 36 L/56 del Tiger I tiene un perfil de penetración 12 24/20/-1. Los valores de penetración efectivos serán:
+El cañón 8.8 cm KwK 36 L/56 del Tiger I tiene un perfil de penetración 11 24/20/-1. Los valores de penetración efectivos serán:
 
 |===
 |Distancia | 0-24" | 25-44" | 45-64"
-|Penetración | 12 | 11 | 10
+|Penetración | 11 | 10 | 9
 |===
 ====
 
@@ -67,8 +67,9 @@ El perfil se calcula a partir de las tablas históricas de penetración de cada 
 * Una pulgada equivale a 25 metros, de modo que la distancia base de 24" son 600 metros.
 * Los datos se convierten a su equivalente contra una plancha vertical, dividiéndolos entre el coseno del ángulo de la prueba.
 * Cada 10 mm son un punto de penetración.
+* Se resta 1 punto, porque en el juego se suman además el margen del impacto y el dado.
 
-El proyectil PzGr. 39 del KwK 36 perforaba unos 108 mm a 600 metros contra una plancha inclinada 30º: 108 / cos 30º = 125 mm, es decir, penetración 12.
+El proyectil PzGr. 39 del KwK 36 perforaba unos 108 mm a 600 metros contra una plancha inclinada 30º: 108 / cos 30º = 125 mm, que son 12 puntos. Con el punto que se resta, tiene penetración 11.
 
 Las municiones sin tabla histórica tienen un valor de penetración asignado a mano, señalado con un asterisco, que no varía con la distancia.
 
@@ -93,7 +94,7 @@ Cada perfil tiene 4 valores de blindaje: frontal, lateral, trasero y expuesto. D
 
 Por cada impacto se tira un *D6 - 3* y se suman la penetración del arma a esa distancia, el modificador por ángulo y el margen del impacto. Este dado no se repite con un 6.
 
-Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 a la penetración, hasta un máximo de +3 (por ejemplo, un resultado de 6 contra un _to-hit_ de 3 da un +3).
+Por cada valor en la tirada de impacto que sobrepase el valor necesario de acierto tendremos un +1 a la penetración, hasta un máximo de +3 (por ejemplo, un resultado de 9 contra un _to-hit_ de 6 da un +3).
 
 El impacto penetra si el total supera el blindaje de la cara afectada. Contra un objetivo sin blindaje no se tira: siempre penetra. Si no lo supera, el vehículo hace un chequeo de resistencia con un D6, y si lo falla pierde un punto de organización.
 
@@ -101,13 +102,12 @@ El impacto penetra si el total supera el blindaje de la cara afectada. Contra un
 ====
 *Ejemplo*
 
-Un Panzer IV Ausf. G dispara su KwK 40 L/48, con penetración 11 24/15/-1, al frontal de un IS-1 situado a 40". El blindaje frontal del IS-1 es 14.
+Un Panzer IV Ausf. G dispara su KwK 40 L/48, con penetración 10 24/15/-1, al frontal de un IS-1 situado a 24". El blindaje frontal del IS-1 es 14.
 
 * Tirada: 6 - 3 = +3
-* Penetración base: 11
-* Distancia (16" más allá de la distancia base): -2
-* Éxito en el impacto (6 contra un _to-hit_ de 3): +3
-* Total: 15
+* Penetración a la distancia base: 10
+* Éxito en el impacto (un 6 y después un 2, más 2 del _balistic_, son 10 contra un _to-hit_ de 5): +3
+* Total: 16
 
 Como el valor es superior al blindaje del objetivo, penetra la armadura.
 ====
@@ -136,8 +136,8 @@ El Panzer IV del ejemplo anterior saca un 5:
 
 * Tirada: 5
 * Daño del KwK 40 L/48: +2
-* Penetración (15 contra 14): +1
-* Total: 8
+* Penetración (16 contra 14): +2
+* Total: 9
 
 El daño es normal: el IS-1 pierde D6+3 puntos de vida y un punto de organización.
 ====

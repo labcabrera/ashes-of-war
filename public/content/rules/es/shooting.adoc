@@ -31,9 +31,9 @@ El disparo involucra dos valores definidos en el perfil de las unidades:
 |Armas remolcadas de hasta 0,7 toneladas |6
 |Armas remolcadas de hasta 3 toneladas |5
 |Armas remolcadas más pesadas |4
-|Vehículos de hasta 10 toneladas |6
-|Vehículos de hasta 35 toneladas |5
-|Vehículos más pesados |3
+|Vehículos de hasta 10 toneladas |7
+|Vehículos de hasta 35 toneladas |6
+|Vehículos más pesados |5
 |===
 
 - *[.underline]#Balistic#:* bonificación base del arma para lograr un impacto. Este valor combinará tanto la capacidad de apuntado del arma como la habilidad del tirador. En el caso de armas con diferentes perfiles de disparo este valor podrá ser diferente. Por ejemplo, una ametralladora pesada podrá realizar ráfagas cortas y precisas con un valor de _balistic_ que siendo utilizada para dar fuego de apoyo donde tendrá mayor cadencia de disparo a costa de un menor valor de _balistic_.
@@ -123,15 +123,14 @@ A 8" o menos de quien dispara no hay salvación.
 ====
 *Ejemplo de un disparo de vehículo*
 
-Un Panzer IV Ausf. G estático dispara su KwK 40 L/48 a un IS-1 situado a 56" en condiciones de humo ligero, sin cobertura, y saca un 4:
+Un Panzer IV Ausf. G estático dispara su KwK 40 L/48 a un IS-1 situado a 56", sin cobertura, y saca un 4:
 
 * Tirada: 4
 * _Balistic_ del KwK 40 L/48: +2
 * Distancia (50/10/-1): -1
-* Humo ligero: -2
-* Resultado total: 3 (4 + 2 - 1 - 2)
+* Resultado total: 5 (4 + 2 - 1)
 
-El IS-1 pesa 44 toneladas y tiene un _to-hit_ de 3. Como el resultado es igual o superior, el disparo impacta con éxito.
+El IS-1 pesa 44 toneladas y tiene un _to-hit_ de 5. Como el resultado es igual o superior, el disparo impacta con éxito.
 
 *Ejemplo de un disparo de una MG-34 contra una unidad de infantería*
 

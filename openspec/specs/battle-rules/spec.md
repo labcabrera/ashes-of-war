@@ -93,8 +93,8 @@ of the side it reaches. The margin MUST add 3 at most, and the die MUST NOT be r
 Light weapons MUST NOT penetrate armour, and take one hit point from a vehicle without it.
 
 #### Scenario: T-34/76 against the front of a Tiger I
-- **WHEN** a T-34/76 of 1942, with penetration 7, hits the front of a Tiger I, with armour 10, at 24 inches with a margin of 3
-- **THEN** it penetrates with 4 or more on the die
+- **WHEN** a T-34/76 of 1942, with penetration 6, hits the front of a Tiger I, with armour 10, at 24 inches with a margin of 3
+- **THEN** it penetrates with 5 or more on the die
 
 #### Scenario: Armour out of reach
 - **WHEN** the same gun hits the front of a Panther G, with armour 14, with the best possible rolls
@@ -102,7 +102,7 @@ Light weapons MUST NOT penetrate armour, and take one hit point from a vehicle w
 
 #### Scenario: The same shot from the side
 - **WHEN** it hits the side of a Tiger I, with armour 8, with a margin of 2 and no reduction for the angle
-- **THEN** it penetrates with 3 or more on the die
+- **THEN** it penetrates with 4 or more on the die
 
 #### Scenario: Truck
 - **WHEN** armour-piercing ammunition hits a vehicle without armour

@@ -33,6 +33,7 @@ The armour value of each facing SHALL be calculated from its historical thicknes
 For ammunition with a historical penetration table, the penetration profile SHALL be calculated from it as a
 base value and a reduction by distance. Tables measured against inclined plates MUST be converted to
 the vertical equivalent, so they are comparable with armour values.
+The base value SHALL be reduced by the points that the ruleset sets, since the margin of the hit and the die are added to it in the game, and MUST NOT be below 0.
 
 #### Scenario: Shot beyond the base distance
 - **WHEN** a weapon has a penetration profile of 10 24/20/-1 and the target is 30 inches away
@@ -41,6 +42,14 @@ the vertical equivalent, so they are comparable with armour values.
 #### Scenario: Ammunition without a table
 - **WHEN** ammunition has no historical penetration table
 - **THEN** its hand-written penetration is used and is marked as having no historical basis
+
+#### Scenario: Gun of the Tiger I
+- **WHEN** a table gives 108 mm at 600 metres against a plate at 30 degrees, and the reduction is 1
+- **THEN** its base penetration is 11, one less than the 12 points of 125 mm
+
+#### Scenario: Ruleset from before the reduction
+- **WHEN** a draft of the ruleset without the reduction is opened
+- **THEN** it is read with a reduction of 0
 
 ### Requirement: Hitting combines weapon and target
 Each weapon profile SHALL have a ballistic bonus and each unit a to-hit value. A shot hits when the roll plus
@@ -99,7 +108,7 @@ ruleset. Shaped charges MUST use a single value, whatever their calibre. The pro
 - **THEN** it is +3, the value of shaped charges, and not that of its calibre
 
 ### Requirement: To-hit depends on the type and the weight
-The to-hit of a unit SHALL be calculated from its type and its combat weight, with bands of the ruleset: 8 for infantry; 6, 5 or 4 for towed weapons up to 0.7 tonnes, up to 3 tonnes and heavier; and 6, 5 or 3 for
+The to-hit of a unit SHALL be calculated from its type and its combat weight, with bands of the ruleset: 8 for infantry; 6, 5 or 4 for towed weapons up to 0.7 tonnes, up to 3 tonnes and heavier; and 7, 6 or 5 for
 vehicles up to 10 tonnes, up to 35 tonnes and heavier. Aircraft have a 7.
 
 #### Scenario: Squad and anti-tank gun
@@ -112,4 +121,4 @@ vehicles up to 10 tonnes, up to 35 tonnes and heavier. Aircraft have a 7.
 
 #### Scenario: Versions of the same tank
 - **WHEN** a user compares the T-34/76 of 1942 with that of 1943 and with a T-34-85
-- **THEN** the three have a 5
+- **THEN** the three have a 6

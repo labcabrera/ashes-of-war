@@ -44,7 +44,7 @@ export function penetrationFromTable(ammo: AmmunitionData | undefined, ruleset: 
   }));
   if (points.length < 2) return undefined;
 
-  const { metresPerInch, baseDistance, stepRounding, modifier } = ruleset.penetration;
+  const { metresPerInch, baseDistance, stepRounding, modifier, reduction } = ruleset.penetration;
   const mmPerPoint = ruleset.armour.mmPerPoint;
   const baseMetres = baseDistance * metresPerInch;
   const atBase = { metres: baseMetres, millimetres: interpolate(points, baseMetres) };
@@ -52,7 +52,7 @@ export function penetrationFromTable(ammo: AmmunitionData | undefined, ruleset: 
   const pointsPerInch = (lossPerMetre(beyond.length > 1 ? beyond : points.slice(-2)) * metresPerInch) / mmPerPoint;
 
   return {
-    base: Math.max(0, Math.round(atBase.millimetres / mmPerPoint)),
+    base: Math.max(0, Math.round(atBase.millimetres / mmPerPoint) - reduction),
     baseDistance,
     step: Math.max(stepRounding, Math.round(-modifier / pointsPerInch / stepRounding) * stepRounding),
     modifier,

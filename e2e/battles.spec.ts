@@ -525,12 +525,12 @@ test.describe('on a large screen', () => {
     const targets = page.getByLabel('Targets');
     await expect(targets.getByRole('button', { name: /Rifle/ })).toContainText('Building blocks the sight.');
     await press(page, [20, 34]);
-    await expect(targets.getByRole('button', { name: /T-34/ })).toContainText('24", up to 83% to hit');
+    await expect(targets.getByRole('button', { name: /T-34/ })).toContainText('24", up to 67% to hit');
     await page.getByRole('button', { name: 'Shoot with 1 weapon' }).click();
     // The way of shooting is chosen here, with the values of each one.
     const modes = page.getByRole('radiogroup', { name: 'Choose how it shoots' }).getByRole('radio');
     await expect(modes.first()).toBeChecked();
-    await expect(modes.first()).toContainText('Penetration 12 + D6 -3 against armour 9 (front)');
+    await expect(modes.first()).toContainText('Penetration 11 + D6 -3 against armour 9 (front)');
     await expect(modes.first()).toContainText(/Ballistic\s*\+\d/);
     await modes.nth(1).click();
     await expect(modes.nth(1)).toBeChecked();
@@ -567,7 +567,7 @@ test.describe('on a large screen', () => {
     await expect(page.getByRole('alert').filter({ hasText: 'Choose a weapon, and then its target.' })).toBeVisible();
     await gun.click();
     await press(page, [20, 34]);
-    await expect(gun).toContainText(/T-34.*83%/);
+    await expect(gun).toContainText(/T-34.*67%/);
     await machineGun.click();
     await press(page, [20, 34]);
     await expect(page.getByRole('alert').filter({ hasText: 'It does nothing against armour.' })).toBeVisible();

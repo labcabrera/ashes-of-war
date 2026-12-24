@@ -43,7 +43,7 @@
         "shots": 1,
         "ballistic": 2,
         "rangeModifier": "40/10/-1",
-        "armourPenetration": 7
+        "armourPenetration": 6
       },
       {
         "id": "he",

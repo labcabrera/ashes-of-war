@@ -1338,6 +1338,7 @@
         "metresPerInch": "Metros por pulgada",
         "baseDistance": "Distancia base (pulgadas)",
         "stepRounding": "Redondeo del incremento",
+        "reduction": "Reducción (margen y dado)",
         "modifier": "Modificador por incremento"
       },
       "toHit": {

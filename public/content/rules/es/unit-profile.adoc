@@ -29,7 +29,7 @@ Algunas unidades no podrán moverse a determinadas velocidades (por ejemplo una 
 
 === Dificultad de impacto (To-Hit)
 
-Resultado total necesario para impactar a la unidad. Depende de su tipo y de su tamaño: 8 para la infantería, 7 para las aeronaves, entre 6 y 4 para las armas remolcadas y entre 6 y 3 para los vehículos, según su peso. Consulta link:/rules/shooting[Disparo].
+Resultado total necesario para impactar a la unidad. Depende de su tipo y de su tamaño: 8 para la infantería, 7 para las aeronaves, entre 6 y 4 para las armas remolcadas y entre 7 y 5 para los vehículos, según su peso. Consulta link:/rules/shooting[Disparo].
 
 === Resistencia (Resilience)
 
@@ -63,7 +63,7 @@ Puntos que cuesta incluir la unidad en un ejército. El coste de los vehículos 
 |Puntos de vida |x 1,5
 |===
 
-Por ejemplo, un Panzer IV Ausf. G tiene blindaje frontal 8 y lateral 3, penetración 11, movimiento 13 y 6 puntos de vida: 8 + 1,5 + 13,75 + 2,6 + 9 = 35 puntos.
+Por ejemplo, un Panzer IV Ausf. G tiene blindaje frontal 8 y lateral 3, penetración 10, movimiento 13 y 6 puntos de vida: 8 + 1,5 + 12,5 + 2,6 + 9 = 34 puntos.
 
 La infantería, las armas remolcadas y las aeronaves tienen un coste asignado a mano.
 

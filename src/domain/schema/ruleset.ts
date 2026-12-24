@@ -34,6 +34,9 @@ export const rulesetSchema = z.strictObject({
     /** The distance step is rounded to a multiple of this many inches. */
     stepRounding: positiveInt,
     modifier: z.int().max(-1),
+    /** Points taken from the base value, since the margin of the hit and the die are added to it in the game.
+     * Rulesets from before it had none. */
+    reduction: z.int().min(0).default(0),
   }),
   toHit: z.strictObject({
     infantry: positiveInt,

@@ -1,11 +1,11 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "movement": {
     "paces": { "tactical": 0.45, "cruise": 0.8, "dash": 1 },
     "roughFactor": 0.5
   },
   "armour": { "mmPerPoint": 10 },
-  "penetration": { "metresPerInch": 25, "baseDistance": 24, "stepRounding": 5, "modifier": -1 },
+  "penetration": { "metresPerInch": 25, "baseDistance": 24, "stepRounding": 5, "modifier": -1, "reduction": 1 },
   "toHit": {
     "infantry": 8,
     "aircraft": 7,
@@ -15,10 +15,10 @@
     ],
     "heavierTowed": 4,
     "vehicleBands": [
-      { "maxTons": 10, "value": 6 },
-      { "maxTons": 35, "value": 5 }
+      { "maxTons": 10, "value": 7 },
+      { "maxTons": 35, "value": 6 }
     ],
-    "heavierVehicles": 3
+    "heavierVehicles": 5
   },
   "damage": {
     "calibreBands": [

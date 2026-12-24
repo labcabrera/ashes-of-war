@@ -1338,6 +1338,7 @@
         "metresPerInch": "Metres per inch",
         "baseDistance": "Base distance (in)",
         "stepRounding": "Round step to (in)",
+        "reduction": "Reduction (margin and die)",
         "modifier": "Modifier per step"
       },
       "toHit": {
