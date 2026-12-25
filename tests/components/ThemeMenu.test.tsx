@@ -43,14 +43,14 @@ it('marks the current theme, changes it at once and remembers it', () => {
   expect(screen.getByRole('menuitemradio', { checked: true })).toHaveTextContent('Allies');
   fireEvent.click(screen.getByRole('menuitemradio', { name: 'Soviets' }));
   expectTheme('soviet');
-  expect(JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY)!)).toEqual({ theme: 'soviet', battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false, hasObjectiveRanges: true, computerSpeed: 'normal' });
+  expect(JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY)!)).toEqual({ theme: 'soviet', battleView: 'symbols', hasUnitNames: false, hasCommandAuras: false, hasObjectiveMarks: true, hasObjectiveRanges: true, hasSightZone: true, hasFiringArcs: true, computerSpeed: 'normal' });
 });
 
 it('keeps the view of the battles when the theme changes', () => {
   show(JSON.stringify({ theme: 'german', battleView: 'photos' }));
   openMenu();
   fireEvent.click(screen.getByRole('menuitemradio', { name: 'Soviets' }));
-  expect(JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY)!)).toEqual({ theme: 'soviet', battleView: 'photos', hasUnitNames: false, hasCommandAuras: false, hasObjectiveRanges: true, computerSpeed: 'normal' });
+  expect(JSON.parse(localStorage.getItem(DISPLAY_SETTINGS_KEY)!)).toEqual({ theme: 'soviet', battleView: 'photos', hasUnitNames: false, hasCommandAuras: false, hasObjectiveMarks: true, hasObjectiveRanges: true, hasSightZone: true, hasFiringArcs: true, computerSpeed: 'normal' });
 });
 
 it('moves with the keyboard, starting at the current theme', () => {

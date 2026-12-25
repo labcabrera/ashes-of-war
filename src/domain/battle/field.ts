@@ -160,19 +160,27 @@ export function walk(battle: BattleView, rules: BattleRules, unit: Placed, pace:
 }
 
 /** What cuts the line between two units, leaving out the terrain where one of them is. */
-export function sightBlocker(battle: BattleView, rules: BattleRules, from: Point, to: Point): TerrainKind | undefined {
-  return elementsOf(battle, rules).find((element) =>
+export function sightBlocker(battle: BattleView, rules: BattleRules, from: Point, to: Point, elements = elementsOf(battle, rules)): TerrainKind | undefined {
+  return elements.find((element) =>
     effectsOf(element, rules.terrain).blocksSight && !contains(element, from) && !contains(element, to) && crosses(element, from, to))?.kind;
 }
 
-/** Cover of a unit against a shot: that of its place, of what the line crosses beside it, and of digging in. */
-export function coverOf(battle: BattleView, rules: BattleRules, target: Placed, from: Point, at: Point = target.at): (typeof COVERS)[number] {
+/** Cover that the terrain gives at a place against a shot: what is there, and what the line crosses beside it. */
+export function coverAt(rules: BattleRules, elements: readonly MapElement[], at: Point, from: Point): (typeof COVERS)[number] {
   const distance = distanceBetween(from, at);
   const share = Math.min(1, rules.values.coverDistance / Math.max(distance, 1e-6));
   const near = { x: at.x + (from.x - at.x) * share, y: at.y + (from.y - at.y) * share };
-  const best = Math.max(0, ...elementsOf(battle, rules)
-    .filter((element) => contains(element, at) || crosses(element, at, near))
-    .map((element) => COVERS.indexOf(effectsOf(element, rules.terrain).cover)));
+  let best = 0;
+  for (const element of elements) {
+    const cover = COVERS.indexOf(effectsOf(element, rules.terrain).cover);
+    if (cover > best && (contains(element, at) || crosses(element, at, near))) best = cover;
+  }
+  return COVERS[best]!;
+}
+
+/** Cover of a unit against a shot: that of the terrain, and of digging in. */
+export function coverOf(battle: BattleView, rules: BattleRules, target: Placed, from: Point, at: Point = target.at): (typeof COVERS)[number] {
+  const best = COVERS.indexOf(coverAt(rules, elementsOf(battle, rules), at, from));
   const dug = target.dugIn && best < COVERS.indexOf('heavy') ? best + 1 : best;
   return COVERS[dug]!;
 }

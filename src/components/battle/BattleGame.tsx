@@ -771,6 +771,7 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
       onZoom={setZoom}
       roomForTools={isDeploying ? TOOLS_WIDTH : 0}
       reach={reach}
+      sight={mover && (ghost || path.length > 0) ? (trace?.end ?? mover.at) : undefined}
       origin={ghost && mover?.at}
       path={trace && { trace, isValid: !plan || !isRefusal(plan) }}
       watch={answering && watcher?.at}

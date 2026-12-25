@@ -94,6 +94,23 @@ test.describe('on a large screen', () => {
     await expect(ranges).toHaveCount(0);
   });
 
+  test('the objectives are hidden with their range, and it is remembered', async ({ page }) => {
+    await keepBattle(page);
+    await page.goto('/battles/b1');
+    const marks = page.locator('[data-objective]');
+    const button = page.getByRole('button', { name: 'Objectives', exact: true });
+    const range = page.getByRole('button', { name: 'Range of the objectives' });
+    await expect(marks).toHaveCount(3);
+    await button.click();
+    await expect(marks).toHaveCount(0);
+    await expect(range).toBeDisabled();
+    await page.reload();
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await expect(marks).toHaveCount(0);
+    await button.click();
+    await expect(marks.locator('[data-part="range"]')).toHaveCount(3);
+  });
+
   test('the control changes when a unit arrives, and the result has the points', async ({ page }) => {
     await keepBattle(page, { phase: 'movement', units: [piece('0-1', TIGER, [36, 8]), piece('1-1', T34, [70, 44])], held: [null, null, null] });
     await page.goto('/battles/b1');

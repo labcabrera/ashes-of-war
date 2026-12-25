@@ -21,6 +21,9 @@ const signals = {
   red: '#ff6b52',
   /** Own forces: links, focus, and what is mandatory or in its place. */
   blue: '#8cc0e4',
+  /** What a unit sees on the table of a battle: in the open, and with cover. */
+  sightOpen: '#5fd068',
+  sightCover: '#ff9a2e',
 } as const;
 
 const palettes = {

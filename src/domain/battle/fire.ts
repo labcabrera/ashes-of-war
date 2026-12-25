@@ -85,7 +85,7 @@ export function shotsOf(unit: BattleUnit, rules: BattleRules, index: number, pro
 }
 
 /** Guns and weapons in the hull only point forward. So do coaxial ones without a turret to turn them. */
-function isFixed(unit: BattleUnit, rules: BattleRules, { type }: UnitWeapon): boolean {
+export function isFixed(unit: BattleUnit, rules: BattleRules, { type }: UnitWeapon): boolean {
   if (isInfantry(unit, rules)) return false;
   return isGun(unit, rules) || type === 'hull' || (type === 'coaxial' && !weaponsOf(unit, rules).some((weapon) => weapon.type === 'turret'));
 }

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { battleRules, battleValues } from '../../data/battle';
 import { countersOf, fullHitPoints } from '../../domain/battle/fire';
 import { isInfantry, isPlaced, isVehicle, profileOf, sizeOf, type Placed } from '../../domain/battle/field';
+import type { enemiesSeen } from '../../domain/battle/sight';
 import type { Battle, BattleUnit, Phase } from '../../domain/battle/types';
 import type { BattleView } from '../../hooks/useDisplaySettings';
 import { shortUnitName, stateTexts, unitName } from '../../utils/battleText';
@@ -47,6 +48,8 @@ interface Props {
   targetIds?: ReadonlySet<string>;
   /** Units that the chosen weapon can shoot at. */
   inRange?: ReadonlySet<string>;
+  /** Enemies that the chosen unit sees, and whether they have cover. */
+  seen?: ReturnType<typeof enemiesSeen>;
   /** Units that can still do something in this phase. */
   pending?: ReadonlySet<string>;
   /** Units go to their new place instead of appearing there. */
@@ -243,15 +246,15 @@ function UnitName({ name, y }: { name: string; y: number }) {
   );
 }
 
-export default function BattleUnits({ battle, view = 'symbols', hasNames = false, selectedId, targetIds, inRange, pending, isMoving = false }: Props) {
+export default function BattleUnits({ battle, view = 'symbols', hasNames = false, selectedId, targetIds, inRange, seen, pending, isMoving = false }: Props) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
   const sideColours = [palette.info.main, palette.warning.main];
   const frontSpan = battleValues.frontArc / 2;
   const isStill = useMediaQuery('(prefers-reduced-motion: reduce)');
   const hasChosen = battle.units.some((unit) => unit.id === selectedId && isPlaced(unit));
-  /** The chosen unit stands out because the others are dimmed, except its targets. */
-  const opacityOf = ({ id }: BattleUnit) => (!hasChosen || id === selectedId || targetIds?.has(id) || inRange?.has(id) ? undefined : DIMMED);
+  /** The chosen unit stands out because the others are dimmed, except its targets and what it sees. */
+  const opacityOf = ({ id }: BattleUnit) => (!hasChosen || id === selectedId || targetIds?.has(id) || inRange?.has(id) || seen?.has(id) ? undefined : DIMMED);
   return (
     <>
       {battle.units.filter((unit) => unit.status === 'destroyed' && unit.at && isVehicle(unit, battleRules)).map((unit) => (
@@ -260,7 +263,10 @@ export default function BattleUnits({ battle, view = 'symbols', hasNames = false
       {battle.units.filter(isPlaced).map((unit) => {
         const isSelected = unit.id === selectedId;
         const high = reachOf(unit, view).high + (unit.watching ? WATCH : 0);
-        const label = [t(`battle.side.${unit.side}`), unitName(unit), ...stateTexts(unit, battle, t)].join('. ');
+        const sight = seen?.get(unit.id);
+        const isMarked = targetIds?.has(unit.id) || inRange?.has(unit.id);
+        const seenColour = sight === 'cover' ? colours.sightCover : colours.sightOpen;
+        const label = [t(`battle.side.${unit.side}`), unitName(unit), ...stateTexts(unit, battle, t), ...(sight ? [t(`battle.seen.${sight}`)] : [])].join('. ');
         return (
           <g key={unit.id} data-part={`unit:${unit.id}`} data-dimmed={opacityOf(unit) !== undefined || undefined} role="img" aria-label={label} transform={`translate(${unit.at.x} ${unit.at.y})`} style={{ cursor: 'pointer', transition: isMoving && !isStill ? 'transform 450ms ease-in-out' : undefined }}>
             {/* Easier to press than the unit. */}
@@ -275,6 +281,18 @@ export default function BattleUnits({ battle, view = 'symbols', hasNames = false
                 strokeWidth={0.12}
                 strokeDasharray="0.4 0.3"
                 pointerEvents="none"
+              />
+            )}
+            {/* The outline is that of what can be shot at, when it has one. With cover it is broken, as a sign apart from the colour. */}
+            {sight && (
+              <circle
+                data-seen={sight}
+                r={2.1}
+                fill={seenColour}
+                fillOpacity={0.35}
+                stroke={isMarked ? 'none' : seenColour}
+                strokeWidth={0.25}
+                strokeDasharray={sight === 'cover' ? '0.9 0.42' : undefined}
               />
             )}
             {inRange?.has(unit.id) && !targetIds?.has(unit.id) && (

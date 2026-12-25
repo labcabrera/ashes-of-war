@@ -6,9 +6,10 @@ import { useCallback, useState, type ComponentProps, type RefObject } from 'reac
 import { useTranslation } from 'react-i18next';
 import { battleRules } from '../../data/battle';
 import type { WeaponAim } from '../../domain/battle/aims';
-import type { Placed, walk } from '../../domain/battle/field';
+import { isPlaced, type Placed, type walk } from '../../domain/battle/field';
 import { controlOf } from '../../domain/battle/objectives';
 import type { Reach as ReachArea } from '../../domain/battle/reach';
+import { enemiesSeen } from '../../domain/battle/sight';
 import type { Battle, BattleUnit } from '../../domain/battle/types';
 import type { Point } from '../../domain/map/types';
 import { useDisplaySettings } from '../../hooks/useDisplaySettings';
@@ -18,8 +19,10 @@ import MapFrame, { type MapCamera } from '../maps/MapFrame';
 import ZoomFrame, { ZoomButtons } from '../maps/ZoomFrame';
 import BattleUnits from './BattleUnits';
 import CommandAuras from './CommandAuras';
+import FiringArcs from './FiringArcs';
 import ObjectiveMarks from './ObjectiveMarks';
 import Reach from './Reach';
+import SightZone from './SightZone';
 import TurnHandle, { handleOf } from './TurnHandle';
 import UndoMove from './UndoMove';
 
@@ -46,6 +49,8 @@ interface Props extends Pick<ComponentProps<typeof BattleUnits>, 'targetIds' | '
   /** Pixels left at one side, when the table cannot be under the tools. */
   roomForTools: number;
   reach?: ReachArea;
+  /** Where the unit that is being moved would be, to show what it would see. Without it, the chosen one looks from its place. */
+  sight?: Point;
   /** Where the unit that is being moved comes from. */
   origin?: Point;
   path?: { trace: ReturnType<typeof walk>; isValid: boolean };
@@ -68,12 +73,12 @@ interface Props extends Pick<ComponentProps<typeof BattleUnits>, 'targetIds' | '
 const cross = ({ x, y }: Point, size: number) => `M${x - size} ${y - size}l${2 * size} ${2 * size}m0 ${-2 * size}l${-2 * size} ${2 * size}`;
 
 export default function BattleTable({
-  battle, shown, selected, svgRef, handlers, isPlayable, camera, canMove, onZoom, roomForTools, reach, origin, path, watch, mark, isMoving, shooter, weapons, weapon, turner, turning, isDragging, undo, wrong,
+  battle, shown, selected, svgRef, handlers, isPlayable, camera, canMove, onZoom, roomForTools, reach, sight, origin, path, watch, mark, isMoving, shooter, weapons, weapon, turner, turning, isDragging, undo, wrong,
   targetIds, inRange, pending,
 }: Props) {
   const { t } = useTranslation();
   const { colours, palette } = useTheme();
-  const { battleView, hasUnitNames, hasCommandAuras, hasObjectiveRanges } = useDisplaySettings();
+  const { battleView, hasUnitNames, hasCommandAuras, hasObjectiveMarks, hasObjectiveRanges, hasSightZone, hasFiringArcs } = useDisplaySettings();
   const [zoom, setZoom] = useState(1);
   const { map, phase } = battle;
   const isChoosing = phase === 'initiative' || phase === 'zone';
@@ -81,6 +86,10 @@ export default function BattleTable({
     setZoom(next);
     onZoom(next);
   }, [onZoom]);
+
+  const chosen = shown.units.find(({ id }) => id === selected?.id);
+  const eyes = hasSightZone && chosen && isPlaced(chosen) ? (sight ?? chosen.at) : undefined;
+  const seen = eyes && chosen && enemiesSeen(shown, battleRules, chosen, eyes);
 
   const drawing = (
     <MapDrawing
@@ -94,11 +103,13 @@ export default function BattleTable({
       {...handlers}
       style={{ userSelect: 'none' }}
     >
-      {shown.objectives && (
+      {eyes && <SightZone battle={battle} from={eyes} />}
+      {hasObjectiveMarks && shown.objectives && (
         <ObjectiveMarks objectives={shown.objectives} table={map} control={shown.objectives.map((objective) => controlOf(shown, battleRules, objective))} hasRange={hasObjectiveRanges} />
       )}
       {hasCommandAuras && <CommandAuras battle={shown} />}
       {reach && <Reach reach={reach} />}
+      {hasFiringArcs && chosen && isPlaced(chosen) && <FiringArcs unit={{ ...chosen, angle: turning && turner?.id === chosen.id ? turning.angle : chosen.angle }} table={map} />}
       {origin && <circle cx={origin.x} cy={origin.y} r={1.3} fill="none" stroke={colours.muted} strokeWidth={0.2} strokeDasharray="0.5 0.35" pointerEvents="none" />}
       {path && (
         <g pointerEvents="none">
@@ -126,7 +137,7 @@ export default function BattleTable({
           pointerEvents="none"
         />
       ))}
-      <BattleUnits battle={shown} view={battleView} hasNames={hasUnitNames} selectedId={selected?.id} targetIds={targetIds} inRange={inRange} pending={pending} isMoving={isMoving} />
+      <BattleUnits battle={shown} view={battleView} hasNames={hasUnitNames} selectedId={selected?.id} targetIds={targetIds} inRange={inRange} seen={seen} pending={pending} isMoving={isMoving} />
       {mark && (
         <g data-part="mark" pointerEvents="none" fill="none">
           <circle cx={mark.unit.x} cy={mark.unit.y} r={2.4} stroke={colours.sand} strokeWidth={0.35} />

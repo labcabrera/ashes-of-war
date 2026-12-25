@@ -16,7 +16,7 @@ When a battle is prepared, the player SHALL choose between several layouts of ob
 - **THEN** it ends after 4 turns of each side
 
 ### Requirement: Objectives are seen on the table
-The table SHALL show each objective and which side controls it at that moment, not only by colour. A button MUST show and hide their range, and the choice MUST be remembered. Objectives and ranges MUST NOT get in the way of choosing or moving units.
+The table SHALL show each objective and which side controls it at that moment, not only by colour. A button MUST show and hide them, another one only their range, and the choices MUST be remembered. Objectives and ranges MUST NOT get in the way of choosing or moving units.
 
 #### Scenario: Arriving at an objective
 - **WHEN** a unit ends its movement within the range of an objective without other units
@@ -25,6 +25,10 @@ The table SHALL show each objective and which side controls it at that moment, n
 #### Scenario: Hiding the range
 - **WHEN** a player hides the range and opens another battle
 - **THEN** the objectives are shown without their range
+
+#### Scenario: Hiding the objectives
+- **WHEN** a player hides the objectives
+- **THEN** neither they nor their range are drawn, and they still give the same points
 
 ### Requirement: The points of each side are always seen
 The points of both sides SHALL always be in sight, with the detail of what gave them in each turn. Each time that a side scores, the log MUST say how many points, for which objectives and why, and it MUST be announced.

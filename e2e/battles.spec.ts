@@ -2,7 +2,7 @@
  * Battles: preparing them, playing them with the pointer and the keyboard, and keeping them.
  */
 import { readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { ARMIES_KEY, expect, test } from './fixtures';
 
 const BATTLES_KEY = 'aow:battles';
@@ -290,6 +290,85 @@ test.describe('on a large screen', () => {
     await expect(panel(page, /^T-34/)).toBeVisible();
     await expect(rules).toBeVisible();
     await expect(panel(page, /^T-34/).getByRole('button', { name: 'Move', exact: true })).toHaveCount(0);
+  });
+
+  test('what the chosen unit sees is shown, also while it is moved, and can be hidden', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10]), piece('1-1', T34!, [60, 45])], {
+      map: { ...river, name: 'Empty', savedAt: '', elements: [{ id: 'w', kind: 'woods', x: 34, y: 10, width: 6, height: 6, angle: 0 }] },
+    });
+    await page.goto('/battles/b1');
+    const sight = page.getByTestId('sight');
+    const [open, cover] = ['open', 'cover'].map((kind) => sight.locator(`[data-sight="${kind}"]`)) as [Locator, Locator];
+    const isIn = (area: Locator, x: number, y: number) => area.evaluate((path, at) => (path as SVGPathElement).isPointInFill(new DOMPoint(at[0], at[1])), [x, y] as const);
+    const start = async () => {
+      await page.mouse.move(...(await spot(page, [20, 10])));
+      await page.mouse.down();
+      await page.mouse.move(...(await spot(page, [20, 14])), { steps: 4 });
+    };
+    await expect(sight).toHaveCount(0);
+    // Choosing it is enough, and it follows the unit when it is moved.
+    await press(page, [20, 10]);
+    await expect(sight).toBeVisible();
+    expect(await isIn(open, 50, 10)).toBe(false);
+    expect(await isIn(open, 48, 1)).toBe(true);
+    await start();
+    await expect.poll(() => isIn(open, 48, 1)).toBe(false);
+    expect([await isIn(open, 26, 10), await isIn(cover, 26, 10)]).toEqual([true, false]);
+    expect([await isIn(open, 34, 10), await isIn(cover, 34, 10)]).toEqual([false, true]);
+    expect([await isIn(open, 50, 5.5), await isIn(cover, 50, 5.5)]).toEqual([false, false]);
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+
+    await page.getByRole('button', { name: /^Sight of the chosen unit/ }).click();
+    await expect(sight).toHaveCount(0);
+    await page.reload();
+    await start();
+    await expect(page.getByText(/^Goes \d/)).toBeVisible();
+    await expect(sight).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+  });
+
+  test('the enemies that the chosen unit sees are highlighted', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 24]), piece('0-2', PAK!, [20, 34]), piece('1-1', T34!, [50, 24]), piece('1-2', T34!, [50, 40]), piece('1-3', GRENADIERS!, [36, 24])], {
+      map: { ...river, name: 'Empty', savedAt: '', elements: [{ id: 'w', kind: 'woods', x: 36, y: 24, width: 6, height: 6, angle: 0 }] },
+    });
+    await page.goto('/battles/b1');
+    const seen = () => page.locator('[data-seen]').evaluateAll((all) => all.map((one) => `${(one.parentElement as Element).getAttribute('data-part')} ${(one as SVGElement).dataset.seen}`));
+    await expect(page.locator('[data-part="unit:0-1"]')).toBeVisible();
+    expect(await seen()).toEqual([]);
+    await press(page, [20, 24]);
+    await expect.poll(seen).toEqual(['unit:1-2 open', 'unit:1-3 cover']);
+    await expect(page.getByRole('img', { name: /T-34.*In sight, in the open/ })).toHaveCount(1);
+    // Those of the enemy can be looked at too.
+    await press(page, [50, 40]);
+    await expect.poll(seen).toEqual(['unit:0-1 open', 'unit:0-2 open']);
+    await page.getByRole('button', { name: /^Sight of the chosen unit/ }).click();
+    await expect.poll(seen).toEqual([]);
+  });
+
+  test('the firing angles of the chosen unit are shown, and can be hidden', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 20]), piece('0-2', PAK!, [40, 30]), piece('1-1', T34!, [60, 45])]);
+    await page.goto('/battles/b1');
+    const arcs = page.getByTestId('arcs');
+    const spans = () => arcs.locator('[data-span]').evaluateAll((all) => all.map((arc) => (arc as SVGElement).dataset.span));
+    await expect(arcs).toHaveCount(0);
+    await press(page, [20, 20]);
+    await expect.poll(spans).toEqual(['360', '90']);
+    await press(page, [40, 30]);
+    await expect.poll(spans).toEqual(['90']);
+    // It follows the unit when it turns.
+    const angle = () => arcs.locator('[data-span]').getAttribute('data-angle');
+    const before = await angle();
+    await page.keyboard.press('r');
+    await expect.poll(angle).not.toBe(before);
+
+    await page.getByRole('button', { name: 'Firing angles of the chosen unit' }).click();
+    await expect(arcs).toHaveCount(0);
+    await page.reload();
+    await press(page, [20, 20]);
+    await expect(panel(page)).toBeVisible();
+    await expect(arcs).toHaveCount(0);
   });
 
   test('units are turned with a handle, also after moving', async ({ page }) => {
@@ -617,6 +696,9 @@ test.describe('on a large screen', () => {
     await expect(page.locator('[data-part^="unit:"]')).toHaveCount(4);
     await expect(dimmed).toHaveCount(0);
     await press(page, [20, 10]);
+    // The enemies that it sees are not dimmed either, unless its sight is hidden.
+    await expect(dimmed).toHaveCount(1);
+    await page.getByRole('button', { name: /^Sight of the chosen unit/ }).click();
     await expect(dimmed).toHaveCount(3);
     await expect(page.locator('[data-part="unit:0-1"][data-dimmed]')).toHaveCount(0);
     // The enemies that the chosen weapon can shoot at are not dimmed.

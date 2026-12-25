@@ -28,3 +28,4 @@
 
 - [x] 5.1 Browser test: preparing a battle with objectives, scoring, hiding the range and reloading
 - [x] 5.2 Lint, unit tests, build and browser tests
+- [x] 5.3 Button that hides the objectives, with its browser test

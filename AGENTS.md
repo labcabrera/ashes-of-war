@@ -170,6 +170,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - Open rolls have two dice at most (`openTotal`, `dice.ts`), and a shot that needs more than `MAX_ROLL` is refused.
 - `reach.ts` finds where a unit can go and the way there, for the zone and for dragging: out of it, `towards` gives the last valid place in that direction. It only looks for paths: `walk` and `planMove`
   decide the movement. If one of them changes what stops or slows a unit, change the search too.
+- `sight.ts` has what a unit would see from a place, with the same functions as a shot (`sightBlocker`, `coverAt`). `SightZone` draws it for the chosen unit, or from where it is being moved: green in the open, orange with stripes with cover.
+  `enemiesSeen` gives the enemies in sight, which `BattleUnits` highlights with the same colours, with a broken outline when they have cover.
+- `arcs.ts` has where the weapons of a unit can fire (`isFixed`, `turretLimit`), and `FiringArcs` draws it for the chosen one: a ring for every direction, an angle for the rest, and dotted lines when there are only machine guns.
 - On a large screen the battle fills the window (`data-fills-window`, read by `AppLayout`). `BattleGame` keeps the state and sends the orders, `BattleTable` draws,
   `UnitPanel` floats over the table with the chosen unit, and `TableTools` opens the units, the log and the keys. Nothing else takes room from the table.
 - The left button drags a unit that can move, or its handle; from anywhere else it moves the table and never deselects.
@@ -235,7 +238,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   differ in their colours. Use palette names, or `colours`, `slotStyles` and `veil` from `useTheme`, never fixed colours.
   `tests/theme.test.ts` checks that every theme is readable. In all of them red is for actions and what is missing, and
   blue for links, focus and what is mandatory. A colour is never the only sign of a state.
-- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units and the range of the objectives in battles (`aow:display-settings`), and applies the theme. Tests of
+- `src/hooks/useDisplaySettings.tsx` keeps the theme of the user, and the view, the names and the command range of the units, what they see, their firing angles, and the objectives and their range in battles (`aow:display-settings`), and applies the theme. Tests of
   components that read those colours need its `DisplaySettingsProvider`.
 - `GameIcon` (`src/components/symbols`) has the icons of values, resources, sections and modifiers, always beside their name (`IconLabel`). Do not use one of MUI for
   something that it already has. A new part of a roll needs its icon there.

@@ -563,12 +563,19 @@
       }
     },
     "turnHandle": "Drag to turn the unit",
+    "seen": {
+      "open": "In sight, in the open",
+      "cover": "In sight, with cover"
+    },
     "unitView": {
       "names": "Names of the units",
       "auras": "Command range",
       "symbols": "Show symbols",
       "photos": "Show photographs",
-      "ranges": "Range of the objectives"
+      "objectives": "Objectives",
+      "ranges": "Range of the objectives",
+      "arcs": "Firing angles of the chosen unit",
+      "sight": "Sight of the chosen unit: green in the open, orange with cover"
     },
     "undoMove": "Undo its movement",
     "undone": "{{unit}} is back where it was.",

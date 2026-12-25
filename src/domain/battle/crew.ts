@@ -9,6 +9,9 @@ import type { BattleRules, BattleUnit, Refusal } from './types.ts';
 /** `free` weapons have their own gunner, and `crew` ones share it with the main gun. */
 export type WeaponPart = 'main' | 'free' | 'crew';
 
+/** Directions that a weapon can fire at: degrees around the one in its middle. */
+export interface Arc { angle: number; span: number }
+
 /** Degrees between the targets of a weapon in the rear of the turret and of those in its front. */
 const BEHIND = 135;
 
@@ -42,11 +45,17 @@ function turretEnd(unit: BattleUnit, rules: BattleRules, index: number): 'rear' 
   return (type === 'turret' || type === 'coaxial') && !keywords.includes('own-gunner') ? 'front' : undefined;
 }
 
-/** A weapon in the rear of the turret and one in its front cannot fire to the same side. */
-export function turretProblem(unit: BattleUnit, rules: BattleRules, index: number, direction: number): Refusal | undefined {
+/** Where a weapon can still fire when one of the other end of the turret has: the opposite side. Undefined without that limit. */
+export function turretLimit(unit: BattleUnit, rules: BattleRules, index: number): Arc | undefined {
   const end = turretEnd(unit, rules, index);
   if (!unit.turret || !end || end === unit.turret.end) return undefined;
-  return turnBetween(direction, unit.turret.angle) < BEHIND ? { reason: 'turret' } : undefined;
+  return { angle: (unit.turret.angle + 180) % 360, span: 360 - 2 * BEHIND };
+}
+
+/** A weapon in the rear of the turret and one in its front cannot fire to the same side. */
+export function turretProblem(unit: BattleUnit, rules: BattleRules, index: number, direction: number): Refusal | undefined {
+  const limit = turretLimit(unit, rules, index);
+  return limit && turnBetween(direction, limit.angle) > limit.span / 2 ? { reason: 'turret' } : undefined;
 }
 
 /** Writes in a unit, which must be a copy, what it has just fired. */

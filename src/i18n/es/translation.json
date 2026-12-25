@@ -563,12 +563,19 @@
       }
     },
     "turnHandle": "Arrastra para encarar la unidad",
+    "seen": {
+      "open": "A la vista, sin cobertura",
+      "cover": "A la vista, con cobertura"
+    },
     "unitView": {
       "names": "Nombres de las unidades",
       "auras": "Alcance de mando",
       "symbols": "Ver iconos",
       "photos": "Ver imágenes",
-      "ranges": "Alcance de los objetivos"
+      "objectives": "Objetivos",
+      "ranges": "Alcance de los objetivos",
+      "arcs": "Ángulos de tiro de la unidad elegida",
+      "sight": "Visión de la unidad elegida: verde sin cobertura, naranja con cobertura"
     },
     "undoMove": "Deshacer su movimiento",
     "undone": "{{unit}} vuelve a donde estaba.",

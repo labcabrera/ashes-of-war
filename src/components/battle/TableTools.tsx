@@ -1,6 +1,7 @@
 /**
  * TableTools - buttons at one side of the table, and what they open over the other side: the units, the log and the keys.
  */
+import AdjustIcon from '@mui/icons-material/Adjust';
 import CloseIcon from '@mui/icons-material/Close';
 import CropLandscapeIcon from '@mui/icons-material/CropLandscape';
 import FlagIcon from '@mui/icons-material/Flag';
@@ -11,7 +12,9 @@ import KeyboardIcon from '@mui/icons-material/KeyboardOutlined';
 import PhotoIcon from '@mui/icons-material/PhotoOutlined';
 import SkipNextIcon from '@mui/icons-material/SkipNext';
 import SmartToyIcon from '@mui/icons-material/SmartToyOutlined';
+import RadarIcon from '@mui/icons-material/Radar';
 import TourIcon from '@mui/icons-material/TourOutlined';
+import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import UndoIcon from '@mui/icons-material/Undo';
 import WifiTetheringIcon from '@mui/icons-material/WifiTethering';
 import { Box, Divider, IconButton, Paper } from '@mui/material';
@@ -41,12 +44,12 @@ interface Props {
 
 export default function TableTools({ zoom, camera, drawer, onDrawer, play, hasObjectives, onConcede, handOver }: Props) {
   const { t } = useTranslation();
-  const { battleView, setBattleView, hasUnitNames, setHasUnitNames, hasCommandAuras, setHasCommandAuras, hasObjectiveRanges, setHasObjectiveRanges } = useDisplaySettings();
+  const { battleView, setBattleView, hasUnitNames, setHasUnitNames, hasCommandAuras, setHasCommandAuras, hasObjectiveMarks, setHasObjectiveMarks, hasObjectiveRanges, setHasObjectiveRanges, hasSightZone, setHasSightZone, hasFiringArcs, setHasFiringArcs } = useDisplaySettings();
   const button = (label: string, icon: ReactNode, act: () => void, isDisabled = false) => (
     <IconButton aria-label={label} title={label} disabled={isDisabled} onClick={act}>{icon}</IconButton>
   );
-  const toggle = (label: string, icon: ReactNode, isOn: boolean, change: (isOn: boolean) => void) => (
-    <IconButton aria-label={label} title={label} aria-pressed={isOn} onClick={() => change(!isOn)} sx={isOn ? ON : undefined}>{icon}</IconButton>
+  const toggle = (label: string, icon: ReactNode, isOn: boolean, change: (isOn: boolean) => void, isDisabled = false) => (
+    <IconButton aria-label={label} title={label} aria-pressed={isOn} disabled={isDisabled} onClick={() => change(!isOn)} sx={isOn && !isDisabled ? ON : undefined}>{icon}</IconButton>
   );
   const opener = (name: Drawer, label: string, icon: ReactNode) => (
     <IconButton
@@ -74,7 +77,11 @@ export default function TableTools({ zoom, camera, drawer, onDrawer, play, hasOb
       {button(t(isPhotos ? 'battle.unitView.symbols' : 'battle.unitView.photos'), isPhotos ? <CropLandscapeIcon /> : <PhotoIcon />, () => setBattleView(isPhotos ? 'symbols' : 'photos'))}
       {toggle(t('battle.unitView.names'), <LabelIcon />, hasUnitNames, setHasUnitNames)}
       {toggle(t('battle.unitView.auras'), <WifiTetheringIcon />, hasCommandAuras, setHasCommandAuras)}
-      {hasObjectives && toggle(t('battle.unitView.ranges'), <TourIcon />, hasObjectiveRanges, setHasObjectiveRanges)}
+      {toggle(t('battle.unitView.arcs'), <RadarIcon />, hasFiringArcs, setHasFiringArcs)}
+      {toggle(t('battle.unitView.sight'), <VisibilityIcon />, hasSightZone, setHasSightZone)}
+      {hasObjectives && toggle(t('battle.unitView.objectives'), <TourIcon />, hasObjectiveMarks, setHasObjectiveMarks)}
+      {/* Without the objectives there is no range to show. */}
+      {hasObjectives && toggle(t('battle.unitView.ranges'), <AdjustIcon />, hasObjectiveRanges, setHasObjectiveRanges, !hasObjectiveMarks)}
       <Divider sx={{ my: 0.25 }} />
       {opener('units', t('battle.units.title'), <FormatListBulletedIcon />)}
       {opener('log', t('battle.log.title'), <HistoryIcon />)}
