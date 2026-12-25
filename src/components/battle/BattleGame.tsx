@@ -227,11 +227,9 @@ export default function BattleGame({ battle, onChange, isPlayable }: Props) {
     }
     accept(next, from, order.type === 'next', isByComputer);
     if (isByComputer) setMark('unit' in order && order.unit !== undefined && order.type !== 'turn' ? { unit: order.unit, target: order.type === 'shoot' ? order.target : order.type === 'react' ? from.reaction?.target : undefined } : undefined);
-    // Without dice of a person, the turn of the computer goes on.
-    const isWatched = !isByComputer || done.some(({ request }) => request.dice.some((die) => !isRolledByComputer(step, request, die)));
     const following = shooterId && nextShot(next, rules, shooterId, aims[shooterId] ?? {});
-    // The attack is already saved: what is left is to read what it has done.
-    if (isWatched && (order.type === 'shoot' || order.type === 'react')) {
+    // The attack is already saved: what is left is to read what it has done. The computer waits too, or its rolls would not be seen.
+    if (order.type === 'shoot' || order.type === 'react') {
       setRolling({
         from,
         order,

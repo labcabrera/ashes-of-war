@@ -101,6 +101,13 @@ and at the units meanwhile. What matters MUST be announced, and there MUST NOT b
 - **WHEN** a unit of the computer moves in sight of a unit of the player on watch
 - **THEN** the computer waits until the player shoots or lets it pass
 
+### Requirement: The shots of the computer are read before going on
+After each shot of the computer, also on watch, the dialog SHALL show every roll of the attack with what it needed and what it has done, even when the player had nothing to roll. The computer MUST wait until the player closes it.
+
+#### Scenario: A unit is destroyed at once
+- **WHEN** a shot of the computer destroys a unit without any roll of the player
+- **THEN** the dialog shows the rolls to hit, of penetration and of damage, and the turn goes on when it is closed
+
 ### Requirement: The computer never stops a battle
 The page MUST answer to the player while the computer decides. If a decision fails, is not allowed or takes more than 5 seconds (20 at the hard level), the battle SHALL go on with a simple valid order. If the computer cannot play
 at all, the application MUST say so and let the player take over its side.

@@ -90,7 +90,7 @@ Those of the computer SHALL be rolled at random without asking, and the player M
 
 #### Scenario: Shot of the computer that misses
 - **WHEN** the computer shoots and nothing is asked of the player
-- **THEN** its turn goes on without waiting for them
+- **THEN** the dialog shows its rolls, and its turn goes on when the player closes it
 
 #### Scenario: Initiative against the computer
 - **WHEN** the initiative is rolled against the computer

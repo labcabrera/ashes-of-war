@@ -49,6 +49,7 @@ Each group leaves the application working. The computer can be chosen on the scr
 - [x] 6.6 Automatic deployment of only the units of the player
 - [x] 6.7 Taking over a side and giving it back
 - [x] 6.8 Texts in both languages
+- [x] 6.9 Every shot of the computer ends with its rolls in the dialog, and a browser test
 
 ## 7. End
 

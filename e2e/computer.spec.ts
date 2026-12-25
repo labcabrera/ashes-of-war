@@ -116,6 +116,25 @@ test('the computer rolls to hit, and the player rolls the checks of their units'
   expect(log.find(({ type }: { type: string }) => type === 'check').rolls).toEqual(Array.from({ length: dice }, () => 1));
 });
 
+test('a shot of the computer shows its rolls, also when the player has nothing to roll', async ({ page }) => {
+  await setSpeed(page, 'fast');
+  await keepBattle(page, 'combat', 1, [piece('0-1', T34, [30, 24], { hitPoints: 1 }), piece('0-2', T34, [4, 4]), piece('1-1', TIGER, [40, 24], { angle: 180 })]);
+  await page.goto('/battles/b1');
+  const dialog = page.getByRole('dialog').filter({ has: page.getByRole('list', { name: 'Steps of the roll' }) });
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeVisible();
+  await expect(roll(page)).toHaveCount(0);
+  await expect(dialog.getByRole('heading', { name: /^The computer shoots: / })).toBeVisible();
+  const { units, log } = await saved(page);
+  expect(units[0].status).toBe('destroyed');
+  for (const title of ['Shots', 'Penetration', 'Damage']) await expect(dialog.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await expect(dialog.getByText(/destroyed/i).first()).toBeVisible();
+  // It waits until its rolls have been read.
+  await page.waitForTimeout(700);
+  expect((await saved(page)).log).toEqual(log);
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect.poll(async () => { const now = await saved(page); return now.log.length > log.length || now.phase !== 'combat' || now.active === 0; }).toBe(true);
+});
+
 test('its turn is paused, followed order by order and goes on after reloading', async ({ page }) => {
   await setSpeed(page, 'slow');
   await keepBattle(page, 'movement', 1, [piece('0-1', TIGER, [10, 24]), piece('1-1', T34, [62, 20]), piece('1-2', T34, [62, 28]), piece('1-3', RIFLES, [60, 24])]);

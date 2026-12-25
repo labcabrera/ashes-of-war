@@ -38,6 +38,8 @@ Cada bando tira los suyos, al azar o con dados reales. Los del ordenador se tira
 
 Por eso el turno del ordenador se detiene cuando una de tus unidades tiene que tirar. También espera cuando una unidad tuya en vigilancia puede disparar.
 
+Después de cada disparo del ordenador verás todas sus tiradas y lo que han hecho, aunque tú no tengas que tirar nada. Su turno sigue cuando cierras el diálogo.
+
 == Seguir su turno
 
 * *Velocidad:* lenta, normal o rápida.
