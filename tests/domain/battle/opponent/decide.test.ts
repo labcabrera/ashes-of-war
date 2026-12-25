@@ -12,7 +12,7 @@ import { opponentSchema } from '../../../../src/domain/battle/opponent/schema';
 import { LEVELS, type Level } from '../../../../src/domain/battle/opponent/types';
 import { isRefusal, type Battle, type Order } from '../../../../src/domain/battle/types';
 import type { MapElement } from '../../../../src/domain/map/types';
-import { GRENADIERS, listOf, PAK, PANZER, play, RIFLES, rules, scene, SHERMAN, T34, TIGER, unit, type Piece } from '../helpers';
+import { catalogue, GRENADIERS, listOf, PAK, PANZER, play, RIFLES, rules, scene, SHERMAN, T34, TIGER, unit, type Piece } from '../helpers';
 
 const mind = (level: Level = 'normal') => createMind(rules, opponentLevels[level]);
 const ask = (battle: Battle, level?: Level) => decide(viewOf(battle), mind(level));
@@ -41,7 +41,7 @@ describe('whole battles between computers', () => {
   it.each(presetMaps.map(({ id }, index) => [id, index] as const))('on %s only have valid orders, and end', (_, index) => {
     const map = { ...presetMaps[index]!, name: 'x', savedAt: '' };
     const armies = [listOf(PANZER, PAK, [GRENADIERS, 2], 'german-kompanietrupp'), listOf(T34, SHERMAN, [RIFLES, 2], 'soviet-union-heavy-mg-team')] as [ReturnType<typeof listOf>, ReturnType<typeof listOf>];
-    let battle = createBattle({ id: `b${index}`, map, armies, dice: 50 + index, rulesetVersion: '1' }, rules.units);
+    let battle = createBattle({ id: `b${index}`, map, armies, dice: 50 + index, rulesetVersion: '1' }, catalogue);
     const minds = [mind('normal'), mind('easy')];
     const seen = new Set<string>();
     for (let orders = 0; battle.phase !== 'finished'; orders += 1) {
@@ -200,7 +200,7 @@ describe('answers of a unit on watch', () => {
 
 it('always has a simple order for when it cannot decide', () => {
   const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
-  let battle = createBattle({ id: 'b', map, armies: [listOf(PANZER, GRENADIERS), listOf(T34, RIFLES)], dice: 3, rulesetVersion: '1' }, rules.units);
+  let battle = createBattle({ id: 'b', map, armies: [listOf(PANZER, GRENADIERS), listOf(T34, RIFLES)], dice: 3, rulesetVersion: '1' }, catalogue);
   for (let orders = 0; battle.phase !== 'finished'; orders += 1) {
     if (orders > 200) throw new Error('The battle does not end');
     battle = play(battle, simplestOrder(viewOf(battle)));

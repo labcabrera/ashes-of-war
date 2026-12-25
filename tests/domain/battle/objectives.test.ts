@@ -11,7 +11,7 @@ import { isRefusal, type Battle } from '../../../src/domain/battle/types';
 import { follows } from '../../../src/domain/battle/orders';
 import { createMap } from '../../../src/domain/map/edit';
 import i18n from '../../../src/i18n';
-import { GRENADIERS, listOf, PANZER, play, RIFLES, rules, scene, T34, TIGER, unit, until, type Piece } from './helpers';
+import { catalogue, GRENADIERS, listOf, PANZER, play, RIFLES, rules, scene, T34, TIGER, unit, until, type Piece } from './helpers';
 
 const CENTRE = { id: '1', x: 36, y: 24 };
 const near = (x: number) => ({ x, y: 24 });
@@ -157,7 +157,7 @@ describe('the computer', () => {
   it('plays whole battles with valid orders', () => {
     const list = listOf(PANZER, [GRENADIERS, 2]);
     const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
-    let battle = createBattle({ id: 'b', map, armies: [list, list], layout: objectiveLayouts[0], turns: 3, dice: 5, rulesetVersion: '1' }, rules.units);
+    let battle = createBattle({ id: 'b', map, armies: [list, list], layout: objectiveLayouts[0], turns: 3, dice: 5, rulesetVersion: '1' }, catalogue);
     const mind = createMind(rules, opponentLevels.normal);
     while (battle.phase !== 'finished') battle = play(battle, decide(viewOf(battle), mind));
     expect(battle.playerTurn).toBe(6);

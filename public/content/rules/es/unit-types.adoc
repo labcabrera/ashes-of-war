@@ -13,7 +13,9 @@ La infantería es el núcleo de cualquier ejército. Las escuadras de infanterí
 
 La infantería es particularmente vulnerable en campo abierto donde armas con altas cadencias de disparo harán estragos en estas unidades con esasa protección.
 
-=== Oficiales y suboficiales
+=== HQ
+
+Unidades especiales de mando, con sus oficiales y suboficiales. Son las únicas de infantería que pueden ocupar los puestos de HQ de una compañía, y solo tienen la habilidad link:/rules/chain-of-command[HQ] cuando ocupan uno.
 
 Unidades de mando que proporcionan bonificaciones a la moral, organización y habilidades de las unidades cercanas. Estas unidades son objetivos prioritarios para el enemigo, ya que su eliminación puede desmoralizar a las tropas y reducir su eficacia en combate.
 

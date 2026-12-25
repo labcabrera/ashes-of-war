@@ -10,7 +10,7 @@ import { ACTIONS, isRefusal, type Battle, type BattleEvent, type BattleUnit, typ
 import battleJson from '../../../src/data/battle.json';
 import { PACES } from '../../../src/domain/types';
 import type { MapElement } from '../../../src/domain/map/types';
-import { type Piece, GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until, rollWith } from './helpers';
+import { catalogue, type Piece, GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, SHERMAN, STUG, T34, TIGER, unit, until, rollWith } from './helpers';
 
 const at = (x: number, y = 24) => ({ x, y });
 const MAIN = 0;
@@ -550,7 +550,7 @@ it('plays whole battles with random orders inside the limits', () => {
   for (let game = 0; game < 200; game += 1) {
     const map = { ...presetMaps[game % presetMaps.length]!, name: 'x', savedAt: '' };
     const armies = [listOf(PANZER, [GRENADIERS, 2], PAK, STUG), listOf(T34, [RIFLES, 3], SHERMAN)] as [ReturnType<typeof listOf>, ReturnType<typeof listOf>];
-    let battle = createBattle({ id: 'b', map, armies, dice: game, rulesetVersion: '1' }, rules.units);
+    let battle = createBattle({ id: 'b', map, armies, dice: game, rulesetVersion: '1' }, catalogue);
     battle = play(battle, { type: 'next' }, { type: 'chooseZone', zone: pick([0, 1] as const) }, { type: 'placeAll' }, { type: 'next' });
     let orders = 0;
     while (battle.phase !== 'finished') {
@@ -641,7 +641,7 @@ describe('recovering in command', () => {
   const recovering = (pieces: Piece[], value: number, morale = 6) =>
     rollWith({ ...scene('combat', [...pieces, { unitId: T34, side: 1, at: { x: 70, y: 46 } }]), active: 1 }, { type: 'next' }, ({ request: { kind, dice } }) => dice.map(() => (kind === 'morale' ? morale : value)));
   const squad = (extra: Partial<Piece> = {}): Piece => ({ unitId: GRENADIERS, side: 0, at: { x: 10, y: 10 }, disorder: 2, ...extra });
-  const command = (extra: Partial<Piece> = {}): Piece => ({ unitId: HQ, side: 0, at: { x: 26, y: 10 }, ...extra });
+  const command = (extra: Partial<Piece> = {}): Piece => ({ unitId: HQ, side: 0, at: { x: 34, y: 10 }, command: 'company', ...extra });
   const first = ({ battle }: ReturnType<typeof recovering>, unitId = GRENADIERS as string) => battle.units.find((unit) => unit.unitId === unitId)!;
   const eventOf = (result: ReturnType<typeof recovering>, unitId?: string) => result.battle.log.find((event) => event.type === 'recover' && event.unit === first(result, unitId).id);
 
@@ -651,18 +651,28 @@ describe('recovering in command', () => {
     expect(first(near).disorder).toBe(1);
     expect(near.requests.at(-1)!.dice[0]).toMatchObject({ goal: 3, need: 2, parts: [{ key: 'command', value: 1 }] });
     expect(eventOf(near)).toMatchObject({ need: 2, recovered: 1, command: first(near, HQ).id });
-    const far = recovering([squad(), command({ at: { x: 26.1, y: 10 } })], 2);
+    const far = recovering([squad(), command({ at: { x: 34.1, y: 10 } })], 2);
     expect(first(far).disorder).toBe(2);
     expect(eventOf(far)).not.toHaveProperty('command');
   });
 
   it.each([
-    ['soviet-union-company-command', RIFLES, 12],
-    ['united-states-company-headquarters', 'united-states-rifle-squad', 16],
-  ])('%s helps its infantry up to its distance', (hq, unitId, range) => {
-    const at = (x: number) => command({ unitId: hq, at: { x: 10 + x, y: 10 } });
-    expect(first(recovering([squad({ unitId }), at(range)], 3), unitId).disorder).toBe(1);
-    expect(first(recovering([squad({ unitId }), at(range + 0.1)], 3), unitId).disorder).toBe(2);
+    ['soviet-union-company-command', 'company', RIFLES, 12],
+    ['united-states-company-headquarters', 'company', 'united-states-rifle-squad', 24],
+    // A radio only helps the HQ of a company.
+    ['united-states-company-headquarters', 'section', 'united-states-rifle-squad', 12],
+    [TIGER, 'company', PANZER, 24],
+    [T34, 'company', T34, 12],
+  ] as const)('%s as HQ of a %s helps its kind up to its distance', (hq, post, unitId, range) => {
+    const at = (x: number) => command({ unitId: hq, command: post, at: { x: 10 + x, y: 10 } });
+    // What its die needs without help, less 1.
+    const roll = rules.units.get(unitId)!.recover - 1;
+    expect(first(recovering([squad({ unitId }), at(range)], roll), unitId).disorder).toBe(1);
+    expect(first(recovering([squad({ unitId }), at(range + 0.1)], roll), unitId).disorder).toBe(2);
+  });
+
+  it('depends on the place in the company, not on the unit', () => {
+    expect(first(recovering([squad(), command({ command: undefined })], 2)).disorder).toBe(2);
   });
 
   it('always fails with a 1, and does not add up', () => {
@@ -676,9 +686,10 @@ describe('recovering in command', () => {
     expect(first(recovering([squad({ hitPoints: 3, disorder: 5 }), command()], 6)).disorder).toBe(3);
   });
 
-  it('helps guns, but neither vehicles, the enemy nor the command itself', () => {
+  it('of infantry helps guns, but neither vehicles, the enemy nor itself, and that of tanks does not help infantry', () => {
     expect(first(recovering([squad({ unitId: PAK }), command()], 2), PAK).disorder).toBe(1);
     expect(first(recovering([squad({ unitId: PANZER }), command()], 2), PANZER).disorder).toBe(2);
+    expect(first(recovering([squad(), command({ unitId: TIGER })], 2)).disorder).toBe(2);
     expect(first(recovering([squad(), command({ side: 1 })], 2)).disorder).toBe(2);
     expect(first(recovering([command({ disorder: 2 })], 2), HQ).disorder).toBe(2);
   });

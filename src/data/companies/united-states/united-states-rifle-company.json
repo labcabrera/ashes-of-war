@@ -18,7 +18,8 @@
             "roles": [
               "command"
             ]
-          }
+          },
+          "command": "company"
         }
       ]
     },
@@ -27,6 +28,17 @@
       "min": 2,
       "max": 3,
       "children": [
+        {
+          "id": "section-command-stand",
+          "min": 0,
+          "max": 1,
+          "accepts": {
+            "roles": [
+              "command"
+            ]
+          },
+          "command": "section"
+        },
         {
           "id": "rifle-squads",
           "min": 2,

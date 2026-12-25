@@ -50,8 +50,7 @@
       }
     ],
     "keywords": [
-      "radio",
-      "hq-3-16"
+      "radio"
     ],
     "resilience": 3,
     "recover": 3,

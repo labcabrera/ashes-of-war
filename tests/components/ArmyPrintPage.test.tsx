@@ -23,7 +23,7 @@ it('prints the structure and the mandatory slots that are empty', () => {
   );
 
   expect(screen.getByText('Infanteriekompanie')).toBeInTheDocument();
-  expect(screen.getByText(/^Company command: 1 x/)).toBeInTheDocument();
+  expect(screen.getByText(/^Company HQ: 1 x/)).toBeInTheDocument();
   expect(screen.getAllByText('Unit missing')).toHaveLength(4);
   expect(screen.queryByText(/Mortar/)).toBeNull();
 });

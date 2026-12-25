@@ -1,12 +1,11 @@
 /**
- * CommandAuras - how far each unit with a command keyword is in command. The units inside recover organisation better.
+ * CommandAuras - how far each HQ has other units in command. Those of its kind inside recover organisation better.
  */
 import { useTheme } from '@mui/material';
 import { useId } from 'react';
 import { battleRules } from '../../data/battle';
-import { isPlaced, profileOf } from '../../domain/battle/field';
+import { commandRange, isPlaced, profileOf } from '../../domain/battle/field';
 import type { Battle } from '../../domain/battle/types';
-import { commandRange } from '../../domain/keywords';
 import { outline } from '../../utils/mapDrawing';
 
 export default function CommandAuras({ battle }: { battle: Pick<Battle, 'units' | 'map'> }) {
@@ -14,7 +13,7 @@ export default function CommandAuras({ battle }: { battle: Pick<Battle, 'units' 
   const { colours, palette } = useTheme();
   const { width, height } = battle.map;
   const auras = battle.units.filter(isPlaced).flatMap((unit) => {
-    const range = commandRange(profileOf(unit, battleRules).keywords);
+    const range = commandRange(unit, profileOf(unit, battleRules), battleRules.values);
     return range === undefined ? [] : [{ unit, range }];
   });
   return (

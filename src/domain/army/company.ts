@@ -3,7 +3,8 @@
  * them, and what is wrong with it.
  */
 import type { CompanyGroup, CompanyRule, CompanySlot, CompanyType, Unit } from '../types.ts';
-import { isAvailable, unitFitsSlot } from './slots.ts';
+import type { CommandPost } from '../schema/organisation.ts';
+import { isAvailable, slotsOf, unitFitsSlot } from './slots.ts';
 import type { Army, ArmyNode, Catalogue } from './types.ts';
 
 /** One place for one unit. */
@@ -73,6 +74,16 @@ export function companyStructure(
       return { kind: 'slot', rule, parentId, number: index + 1, mandatory: index < rule.min, node, misfit };
     });
   });
+}
+
+/** The HQ ability of a unit of a list, by its place in its company. A unit that does not fit there does not have it, nor does any in a free company. */
+export function commandPost({ nodes }: Pick<Army, 'nodes'>, node: ArmyNode, { units, companies }: Catalogue): CommandPost | undefined {
+  const unit = units.get(node.unitId ?? '');
+  let parent = nodes.find(({ id }) => id === node.parentId);
+  while (parent && parent.kind !== 'company') parent = nodes.find(({ id }) => id === parent!.parentId);
+  const type = companies.get(parent?.companyTypeId ?? '');
+  const slot = type && slotsOf(type.rules).find(({ id }) => id === node.slotId);
+  return unit && slot && unitFitsSlot(unit, slot, type.faction) ? slot.command : undefined;
 }
 
 export interface CompanyProblem {

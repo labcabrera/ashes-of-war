@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { companiesById } from '../../../src/data/catalogue';
+import { addCompany, addUnit, createArmy, fillSlot } from '../../../src/domain/army/edit';
+import type { Army } from '../../../src/domain/army/types';
 import { createBattle, muster } from '../../../src/domain/battle/force';
 import { coverOf, impactOn, sightBlocker, unitsUnder, walk, type Placed } from '../../../src/domain/battle/field';
 import type { MapElement } from '../../../src/domain/map/types';
 import { presetMaps } from '../../../src/data/maps';
-import { GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, T34, TIGER, unit } from './helpers';
+import { catalogue, GRENADIERS, listOf, PAK, PANZER, play, reasonFor, RIFLES, rules, scene, T34, TIGER, unit } from './helpers';
 
 const area = (kind: 'woods' | 'building' | 'wall' | 'bridge' | 'hill', x: number, y: number, width: number, height: number, angle = 0): MapElement =>
   ({ id: `${kind}-${x}-${y}`, kind, x, y, width, height, angle });
@@ -15,15 +18,35 @@ describe('forces', () => {
   it('make one piece of each unit and leave out those that cannot fight yet', () => {
     const { units, leftOut, cost } = muster(
       listOf([GRENADIERS, 2], T34, 'german-medium-mortar-team', 'german-ju-87', 'german-sanitatsunteroffizier', 'german-hummel', 'german-stuh-42', 'gone'),
-      rules.units,
+      catalogue,
     );
-    expect(units.map(({ id }) => id)).toEqual([GRENADIERS, GRENADIERS, T34, 'german-stuh-42']);
+    expect(units.map(({ unit: { id } }) => id)).toEqual([GRENADIERS, GRENADIERS, T34, 'german-stuh-42']);
     expect(leftOut.map(({ reason }) => reason)).toEqual(['indirect', 'aircraft', 'medic', 'indirect', 'unknown']);
-    expect(cost).toBe(units.reduce((total, member) => total + member.cost, 0));
+    expect(cost).toBe(units.reduce((total, member) => total + member.unit.cost, 0));
+  });
+
+  it('have the HQ ability by the place of each unit in its company', () => {
+    const whole = { units: rules.units, companies: companiesById };
+    const hq = 'german-kompanietrupp';
+    const infantry = addCompany(addCompany(createArmy('german', { name: 'Force', pointBudget: 1000 }, 'companies'), companiesById.get('german-infantry-company')), companiesById.get('german-tank-company'));
+    const slot = (army: Army, slotId: string) => army.nodes.find((node) => node.slotId === slotId)!.id;
+    let army = fillSlot(infantry, { parentId: slot(infantry, 'rifle-sections'), slotId: 'section-command-stand' }, hq, whole);
+    army = fillSlot(army, { parentId: slot(army, 'rifle-sections'), slotId: 'rifle-squads' }, GRENADIERS, whole);
+    army = fillSlot(army, { parentId: slot(army, 'tank-platoons'), slotId: 'platoon-tanks' }, TIGER, whole);
+    const tanks = army.nodes.filter(({ slotId }) => slotId === 'company-hq')[1]!.id;
+    army = fillSlot(army, { parentId: tanks, slotId: 'command-tank' }, TIGER, whole);
+    const free = addCompany(army);
+    army = addUnit(free, free.nodes.at(-1)!.id, hq, whole);
+    const { units } = createBattle({ id: 'b', map: { ...presetMaps[0]!, name: '', savedAt: '' }, armies: [army, listOf(T34)], dice: 1, rulesetVersion: '1' }, whole);
+    const posts = units.filter(({ side }) => side === 0).map(({ unitId, command }) => [unitId, command]);
+    expect(posts).toEqual([[hq, 'section'], [hq, undefined], [GRENADIERS, undefined], [TIGER, 'company'], [TIGER, undefined]]);
+    // A unit that does not fit in the place does not have it.
+    const wrong = fillSlot(infantry, { parentId: slot(infantry, 'company-hq'), slotId: 'company-command-stand' }, 'german-mg42-team', whole);
+    expect(muster(wrong, whole).units).toEqual([{ unit: rules.units.get('german-mg42-team') }]);
   });
 
   const start = (a: ReturnType<typeof listOf>, b: ReturnType<typeof listOf>, map = presetMaps[0]!, dice = 1) =>
-    createBattle({ id: 'b', map: { ...map, name: map.id, savedAt: '' }, armies: [a, b], dice, rulesetVersion: '1' }, rules.units);
+    createBattle({ id: 'b', map: { ...map, name: map.id, savedAt: '' }, armies: [a, b], dice, rulesetVersion: '1' }, catalogue);
 
   it('roll for the initiative until there is no tie, and its side chooses the zone', () => {
     const won = [0, 0];
@@ -215,5 +238,5 @@ it('finds the side of a turned vehicle that a shot reaches', () => {
 it('a battle keeps the names of the players', () => {
   const [a, b] = [{ ...listOf(T34), player: 'Ana' }, listOf(T34)];
   const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
-  expect(createBattle({ id: 'b', map, armies: [a, b], dice: 1, rulesetVersion: '1' }, rules.units).forces.map(({ player }) => player)).toEqual(['Ana', undefined]);
+  expect(createBattle({ id: 'b', map, armies: [a, b], dice: 1, rulesetVersion: '1' }, catalogue).forces.map(({ player }) => player)).toEqual(['Ana', undefined]);
 });

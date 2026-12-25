@@ -38,6 +38,7 @@
   "moraleDistance": 8,
   "recoveryPoints": 2,
   "commandRecovery": 1,
+  "commandRange": { "normal": 12, "radio": 24 },
   "jamFailures": 2,
   "machineGun": { "shots": 4, "range": 25 },
   "wreck": { "movement": "rough", "cover": "light", "blocksSight": false },

@@ -3,6 +3,7 @@
  */
 import type { Level } from './opponent/types.ts';
 import type { BattleMap, Point, TerrainEffects, TerrainKind, TerrainRules } from '../map/types.ts';
+import type { CommandPost } from '../schema/organisation.ts';
 import type { Facing, Pace, Unit, Weapon } from '../types.ts';
 
 export type Side = 0 | 1;
@@ -59,6 +60,8 @@ export interface BattleValues {
   recoveryPoints: number;
   /** Added to the recovery dice of a unit in command. */
   commandRecovery: number;
+  /** Inches at which an HQ has others in command. That of a company has the second one when its unit has a radio. */
+  commandRange: { normal: number; radio: number };
   /** Added to the die of penetration. */
   penetrationDie: number;
   /** Totals up to which damage is superficial and normal, and what each kind takes. Normal damage rolls a D3 with a bonus, and critical damage a D6 with another. */
@@ -94,6 +97,8 @@ export interface BattleUnit {
   side: Side;
   /** Tells apart the equal units of a side. */
   number?: number;
+  /** The HQ ability, by its place in its company when the battle started. */
+  command?: CommandPost;
   status: (typeof UNIT_STATUSES)[number];
   /** Undefined until it is deployed. */
   at?: Point;

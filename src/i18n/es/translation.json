@@ -374,6 +374,10 @@
         "tactical": "Se ha movido en táctico",
         "cruise": "Se ha movido en crucero",
         "dash": "Se ha movido en Dash"
+      },
+      "command": {
+        "company": "HQ de compañía ({{range}}\")",
+        "section": "HQ de sección ({{range}}\")"
       }
     },
     "deploy": {
@@ -1014,8 +1018,6 @@
       "radio": "Radio",
       "rare": "Rara",
       "independent": "Independiente",
-      "hq": "HQ",
-      "section-command": "Mando de sección",
       "air-support": "Apoyo aéreo",
       "anti-air": "Antiaéreo",
       "half-track": "Semioruga",
@@ -1060,7 +1062,7 @@
       "descending": "Descendente"
     },
     "roles": {
-      "command": "Mando",
+      "command": "HQ",
       "rifle": "Fusileros",
       "assault": "Asalto",
       "armoured-infantry": "Infantería mecanizada",
@@ -1261,13 +1263,13 @@
     },
     "catalogue": {
       "german-panzergrenadier-company": {
-        "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega mando, escuadras de panzergranaderos y transporte opcional.",
+        "description": "Compañía alemana de panzergranaderos organizada alrededor de un mando de compañía, secciones de panzergranaderos y apoyos orgánicos o agregados. Cada sección despliega escuadras de panzergranaderos con transporte y HQ opcionales.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
+          "company-command-stand": "HQ de compañía",
           "company-medic-stand": "Sanitario",
           "panzergrenadier-sections": "Sección de panzergranaderos",
-          "section-command-stand": "Mando de sección",
+          "section-command-stand": "HQ de sección",
           "panzergrenadier-squad-group": "Escuadra",
           "panzergrenadier-squad": "Escuadra de panzergranaderos",
           "squad-transport": "Transporte",
@@ -1281,8 +1283,9 @@
         "description": "Compañía de infantería alemana con una plana mayor, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
+          "company-command-stand": "HQ de compañía",
           "rifle-sections": "Sección de fusileros",
+          "section-command-stand": "HQ de sección",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora",
           "mortar-support": "Mortero",
@@ -1293,11 +1296,10 @@
         }
       },
       "german-tank-company": {
-        "description": "Compañía de carros alemana con una plana mayor con su mando y su carro, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
+        "description": "Compañía de carros alemana con una plana mayor con su carro de mando, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
-          "command-tank": "Carro de mando",
+          "command-tank": "Carro de mando (HQ)",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro",
           "reconnaissance-support": "Reconocimiento",
@@ -1308,8 +1310,9 @@
         "description": "Compañía de fusileros soviética con una plana mayor, dos o tres secciones y armas de apoyo.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
+          "company-command-stand": "HQ de compañía",
           "rifle-platoons": "Sección de fusileros",
+          "section-command-stand": "HQ de sección",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora",
           "anti-tank-support": "Cañón anticarro",
@@ -1319,22 +1322,20 @@
         }
       },
       "soviet-union-tank-company": {
-        "description": "Compañía de carros soviética con una plana mayor con su mando y su carro, dos o tres secciones y un cañón autopropulsado de apoyo.",
+        "description": "Compañía de carros soviética con una plana mayor con su carro de mando, dos o tres secciones y un cañón autopropulsado de apoyo.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
-          "command-tank": "Carro de mando",
+          "command-tank": "Carro de mando (HQ)",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro",
           "self-propelled-support": "Cañón de asalto o cazacarros"
         }
       },
       "united-states-tank-company": {
-        "description": "Compañía de carros estadounidense con una plana mayor con su mando y su carro, y dos o tres secciones.",
+        "description": "Compañía de carros estadounidense con una plana mayor con su carro de mando y dos o tres secciones.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
-          "command-tank": "Carro de mando",
+          "command-tank": "Carro de mando (HQ)",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro"
         }
@@ -1343,8 +1344,9 @@
         "description": "Compañía de fusileros estadounidense con una plana mayor, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
           "company-hq": "Plana mayor",
-          "company-command-stand": "Mando de compañía",
+          "company-command-stand": "HQ de compañía",
           "rifle-platoons": "Sección de fusileros",
+          "section-command-stand": "HQ de sección",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora ligera",
           "mortar-support": "Mortero",
@@ -1360,7 +1362,11 @@
     "optional": "Opcional",
     "upTo": "hasta {{count}}",
     "upToMore": "hasta {{count}} más",
-    "structure": "Estructura de {{name}}"
+    "structure": "Estructura de {{name}}",
+    "command": {
+      "company": "habilidad HQ: {{normal}}\", o {{radio}}\" con radio",
+      "section": "habilidad HQ: {{normal}}\""
+    }
   },
   "campaign": {
     "title": "Campaña",

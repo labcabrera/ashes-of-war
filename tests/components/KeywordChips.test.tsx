@@ -70,9 +70,8 @@ it('follows the links between rules and comes back', async () => {
   fireEvent.click(await within(dialog).findByRole('link', { name: 'solicitar apoyo de artillería' }));
   expect(dialog).toHaveAccessibleName('Artillery Observer');
   expect(within(dialog).getByRole('heading', { name: 'Artillery Observer' })).toHaveFocus();
-  fireEvent.click(within(dialog).getByRole('link', { name: 'HQ' }));
-  expect(dialog).toHaveAccessibleName('HQ');
-  fireEvent.click(button(dialog, 'Volver a la anterior'));
+  // HQ is not a keyword: its link leaves for its chapter.
+  expect(within(dialog).getByRole('link', { name: 'HQ' })).toHaveAttribute('href', '/rules/chain-of-command');
   fireEvent.click(button(dialog, 'Volver a la anterior'));
   expect(dialog).toHaveAccessibleName('Radio');
   expect(within(dialog).queryByRole('button', { name: 'Volver a la anterior' })).toBeNull();

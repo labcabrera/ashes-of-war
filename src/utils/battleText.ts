@@ -5,7 +5,7 @@ import { computerOf } from '../domain/battle/players';
 import { outcomeOf, worthOf, ROLL_PARTS, type DieRequest, type RollPart } from '../domain/battle/dice';
 import { battleRules } from '../data/battle';
 import { fullHitPoints, type Shot } from '../domain/battle/fire';
-import { isGun, profileOf } from '../domain/battle/field';
+import { commandRange, isGun, profileOf } from '../domain/battle/field';
 import type { Battle, BattleEvent, BattleUnit, Refusal, Side } from '../domain/battle/types';
 import { formatModifier } from './profileFormat';
 
@@ -43,7 +43,14 @@ const casualtiesText = (unit: BattleUnit, t: Translate) => {
   return threshold !== undefined && t('battle.state.casualties', { current: unit.casualties, total: threshold });
 };
 
+/** The HQ ability of a unit, with its distance. */
+const commandText = (unit: BattleUnit, t: Translate) => {
+  const range = commandRange(unit, profileOf(unit, battleRules), battleRules.values);
+  return range !== undefined && t(`battle.state.command.${unit.command!}`, { range });
+};
+
 const markTexts = (unit: BattleUnit, { playerTurn }: Pick<Battle, 'playerTurn'>, t: Translate) => [
+  commandText(unit, t),
   unit.shaken && t('battle.state.shaken'),
   unit.watching && t('battle.state.watching'),
   unit.dugIn && t('battle.state.dugIn'),

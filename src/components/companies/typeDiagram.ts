@@ -2,6 +2,7 @@
  * Diagram of a company type. A rule that is mandatory up to a point becomes two boxes.
  */
 import type { TFunction } from 'i18next';
+import { battleValues } from '../../data/battle';
 import type { SlotCriteria } from '../../domain/schema/organisation';
 import type { CompanyRule, CompanyType } from '../../domain/types';
 import type { SymbolId } from '../symbols/NatoSymbol';
@@ -12,6 +13,10 @@ export const slotSymbol = ({ roles, types }: SlotCriteria): SymbolId | undefined
 
 export const symbolName = (symbol: SymbolId, t: TFunction): string =>
   t([`units.roles.${symbol}`, `units.types.${symbol}`]);
+
+/** The HQ ability of a place, with its distances. */
+export const commandText = ({ command }: CompanyRule, t: TFunction): string | undefined =>
+  command && t(`companies.command.${command}`, battleValues.commandRange);
 
 export function typeDiagram(company: CompanyType, t: TFunction, rules: CompanyRule[] = company.rules): DiagramItem[] {
   return rules.flatMap((rule) => {
@@ -25,14 +30,14 @@ export function typeDiagram(company: CompanyType, t: TFunction, rules: CompanyRu
     const boxes: DiagramItem[] = [];
     if (min > 0) {
       boxes.push({
-        ...box, key: `${id}-mandatory`, mandatory: true, details: `×${min}`,
+        ...box, key: `${id}-mandatory`, mandatory: true, details: [`×${min}`, commandText(rule, t)].filter(Boolean).join(' · '),
         children: children && typeDiagram(company, t, children),
       });
     }
     if (max > min) {
       boxes.push({
         ...box, key: `${id}-optional`, mandatory: false,
-        details: t(min > 0 ? 'companies.upToMore' : 'companies.upTo', { count: max - min }),
+        details: [t(min > 0 ? 'companies.upToMore' : 'companies.upTo', { count: max - min }), commandText(rule, t)].filter(Boolean).join(' · '),
         // Its contents are those of the mandatory box, when there is one.
         children: children && (min > 0 ? [] : typeDiagram(company, t, children)),
       });

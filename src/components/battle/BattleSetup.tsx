@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import { battleValues } from '../../data/battle';
-import { ruleset, unitsById } from '../../data/catalogue';
+import { companiesById, ruleset, unitsById } from '../../data/catalogue';
 import { presetMaps } from '../../data/maps';
 import { objectiveLayouts } from '../../data/objectives';
 import type { Army } from '../../domain/army/types';
@@ -21,6 +21,7 @@ import ObjectiveMarks from './ObjectiveMarks';
 
 /** Above this difference of points, the preparation warns. */
 const EVEN_SHARE = 0.1;
+const CATALOGUE = { units: unitsById, companies: companiesById };
 
 interface Props {
   armies: Army[];
@@ -52,7 +53,7 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
   const map = allMaps.find(({ id }) => id === mapId) ?? allMaps[0]!;
   const layout = objectiveLayouts.find(({ id }) => id === layoutId) ?? objectiveLayouts[0]!;
   const chosen = armyIds.map((armyId) => armies.find(({ id }) => id === armyId));
-  const musters = chosen.map((army) => army && muster(army, unitsById));
+  const musters = chosen.map((army) => army && muster(army, CATALOGUE));
   const [costA = 0, costB = 0] = musters.map((force) => force?.cost);
   const isReady = musters.every((force) => force && force.units.length > 0);
   const isUneven = isReady && Math.abs(costA - costB) > EVEN_SHARE * Math.max(costA, costB);
@@ -70,7 +71,7 @@ export default function BattleSetup({ armies, maps, onStart }: Props) {
       computers: [levelOf(0), levelOf(1)],
       dice: seed,
       rulesetVersion: ruleset.version,
-    }, unitsById));
+    }, CATALOGUE));
   };
 
   return (

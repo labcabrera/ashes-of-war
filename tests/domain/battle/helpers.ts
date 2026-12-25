@@ -5,8 +5,11 @@ import { follows, followsWith } from '../../../src/domain/battle/orders';
 import { isRefusal, type Battle, type BattleUnit, type Order, type Phase } from '../../../src/domain/battle/types';
 import { createMap } from '../../../src/domain/map/edit';
 import type { MapElement } from '../../../src/domain/map/types';
+import type { CompanyType } from '../../../src/domain/types';
 
 export { rules };
+/** Its lists have no companies, so nobody has the HQ ability unless a test gives it. */
+export const catalogue = { units: rules.units, companies: new Map<string, CompanyType>() };
 
 export const listOf = (...unitIds: Array<string | [string, number]>) => ({
   name: 'List',
@@ -25,7 +28,7 @@ export type Piece = Partial<BattleUnit> & { unitId: string; side: 0 | 1; at: { x
 export function scene(phase: Phase, pieces: Piece[], elements: MapElement[] = [], dice = 1): Battle {
   const ids = (side: 0 | 1) => pieces.filter((piece) => piece.side === side).map(({ unitId }) => unitId);
   const map = { ...createMap({ name: 'Test', width: 72, height: 48 }), elements };
-  const battle = createBattle({ id: 'b', map, armies: [listOf(...ids(0)), listOf(...ids(1))], dice, rulesetVersion: '1' }, rules.units);
+  const battle = createBattle({ id: 'b', map, armies: [listOf(...ids(0)), listOf(...ids(1))], dice, rulesetVersion: '1' }, catalogue);
   const pending = [...pieces];
   const units = [0, 1].flatMap((side) => {
     const mine = pending.filter((piece) => piece.side === side);

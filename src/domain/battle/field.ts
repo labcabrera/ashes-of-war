@@ -3,9 +3,8 @@
  */
 import { contains, crosses, effectsOf, rotate, terrainAt, toLocal } from '../map/geometry.ts';
 import { COVERS, type AreaElement, type MapElement, type Point, type TerrainEffects, type TerrainKind } from '../map/types.ts';
-import { commandRange } from '../keywords.ts';
-import type { Facing, Pace } from '../types.ts';
-import { MAX_DISORDER, type BattleRules, type BattleUnit, type BattleView, type ReasonKey, type Refusal } from './types.ts';
+import type { Facing, Pace, Unit } from '../types.ts';
+import { MAX_DISORDER, type BattleRules, type BattleUnit, type BattleValues, type BattleView, type ReasonKey, type Refusal } from './types.ts';
 
 /** A unit on the table. */
 export type Placed = BattleUnit & { at: Point };
@@ -17,14 +16,23 @@ export const isGun = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, r
 export const isInfantry = (unit: BattleUnit, rules: BattleRules) => profileOf(unit, rules).type === 'infantry';
 export const isVehicle = (unit: BattleUnit, rules: BattleRules) => !isInfantry(unit, rules) && !isGun(unit, rules);
 
-/** The nearest unit that has another one in command, which can only be infantry or a gun. */
+/** Inches at which a unit has others in command. Undefined without the HQ ability. A radio only helps the HQ of a company. */
+export function commandRange({ command }: Pick<BattleUnit, 'command'>, { keywords }: Pick<Unit, 'keywords'>, { commandRange: { normal, radio } }: BattleValues): number | undefined {
+  if (!command) return undefined;
+  return command === 'company' && keywords?.includes('radio') ? radio : normal;
+}
+
+/** Whether an HQ can help a unit: those that are vehicles help vehicles, and the rest, infantry and guns. */
+export const canCommand = (leader: BattleUnit, unit: BattleUnit, rules: BattleRules) => isVehicle(leader, rules) === isVehicle(unit, rules);
+
+/** The nearest HQ that has a unit in command. */
 export function commandOf(battle: Pick<BattleView, 'units'>, unit: BattleUnit, rules: BattleRules): Placed | undefined {
-  if (!isPlaced(unit) || isVehicle(unit, rules)) return undefined;
+  if (!isPlaced(unit)) return undefined;
   const distance = (other: Placed) => distanceBetween(other.at, unit.at);
   return battle.units
     .filter(isPlaced)
     .filter((other) => other.id !== unit.id && other.side === unit.side && !other.shaken && other.disorder < MAX_DISORDER
-      && distance(other) <= (commandRange(profileOf(other, rules).keywords) ?? -1))
+      && canCommand(other, unit, rules) && distance(other) <= (commandRange(other, profileOf(other, rules), rules.values) ?? -1))
     .sort((a, b) => distance(a) - distance(b))[0];
 }
 

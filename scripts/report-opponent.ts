@@ -62,7 +62,7 @@ function playGames({ players, games, dice, layout }: Job): Result[] {
     const pair = Math.floor(game / 2);
     const first = (game % 2) as Side;
     const list = { name: 'List', nodes: LISTS[Math.floor(pair / maps.length) % LISTS.length]!.map((unitId, index) => ({ id: String(index), kind: 'unit' as const, label: '', parentId: null, unitId, quantity: 1 })) };
-    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], layout: layouts[(pair + Math.floor(pair / maps.length) + Math.floor(pair / (maps.length * LISTS.length))) % layouts.length], dice: dice + pair, rulesetVersion: '' }, rules.units);
+    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], layout: layouts[(pair + Math.floor(pair / maps.length) + Math.floor(pair / (maps.length * LISTS.length))) % layouts.length], dice: dice + pair, rulesetVersion: '' }, { units: rules.units, companies: new Map() });
     const result: Result = { game, points: 0, pointsLost: 0, destroyed: 0, lost: 0, orders: 0, refused: 0, slowest: 0, thinking: 0 };
     while (battle.phase !== 'finished') {
       const view = viewOf(battle);

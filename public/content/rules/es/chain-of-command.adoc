@@ -15,38 +15,37 @@ El grado de organización de cada una de las compañías estará afectado por el
 
 Cada ejercito tendrá reglas especiales que afectan a la cadena de mando. Por ejemplo, una compañía de la Wehrmacht del comienzo de la guerra donde los suboficiales están muy bien entrenados tendrá menos penalizadores para reflejar que cada escuadra opera mejor de forma independiente. Por el contrario, una compañía del ejército rojo tendrá un funcionamiento más rígido donde las escuadras que con una cadena de mando dañada sufrirán penalizaciones más severas.
 
-== Keywords
+== Habilidad HQ
 
-Hay dos tipos de mando, el de los jefes de compañía y el de los jefes de sección. Los jefes de compañía pueden transmitir órdenes a cualquier unidad bajo su mando, mientras que los jefes de sección solo pueden transmitir órdenes a las unidades directamente bajo su mando.
+El mando no es una palabra clave de las unidades. *HQ* es una habilidad que una unidad tiene por el puesto que ocupa en la plantilla de su compañía. La misma unidad en otro puesto, o en una lista libre, no la tiene.
 
-=== HQ
+Hay dos puestos con esta habilidad:
 
-`HQ {X} {Y}'`
+* *HQ de compañía*: el de la plana mayor. En las compañías de infantería es obligatorio y solo lo pueden ocupar unidades de tipo HQ, como el _Kompanietrupp_. En las de carros lo ocupa uno de sus carros.
+* *HQ de sección*: cada sección de infantería puede tener una unidad de tipo HQ, aunque no es obligatoria. Las secciones de carros no tienen este puesto.
 
-* *X*: número máximo de secciones que puede administrar el jefe de compañía.
-* *Y*: Distancia en pulgadas a las que el jefe está en mando con sus oficiales de sección.
+=== Alcance
 
-La eliminación de un jefe de compañía afectará muy negativamente a toda la cadena de mando aplicando bonificadores a la reorganización, la moral y la capacidad de realizar determinadas maniobras.
+[cols="2,1,1"]
+|===
+|Puesto |Sin radio |Con link:/rules/keywords#radio[Radio]
 
-=== Section Command
+|HQ de compañía
+|12"
+|24"
 
-`Section Command {X} {Y}'`
-
-* *X*: número máximo de modelos que que pueden estar en mando con el oficial de la sección.
-* *Y*: Distancia en pulgadas a las que el jefe está en mando con sus oficiales de sección.
-
-_Ejemplo, un Teniente con *Section Command 8 16'* haría que hasta 8 peanas de infantería a rango de 16 pulgadas se consideraran en cadena de mando._
-
-Un jefe de sección deberá mantener la cadena de mando con el lider de la compañía para que sus unidades puedan beneficiarse de las órdenes del jefe de compañía. Si no es posible ya sea por la distancia o la eliminación de alguno de ellos las unidades bajo su mando tendrán diferentes penalizaciones.
-
-TIP: Durante la partida muchos pelotones pueden haber perdido el contacto con su jefe de sección ya sea porque se han alejado o porque este ha causado baja. En estos casos otras unidades con Section Command pueden asumir el control de estas unidades. De este modo no se requiere establecer a nivel de miniaturas cual es la cadena de mando de cada una de ellas. Esta regla sólo aplica a unidades que sean del mismo tipo que la composición original. Un sargento de infantería no ofrecerá su mando a una sección de carros de combate por ejemplo.
+|HQ de sección
+|12"
+|12"
+|===
 
 === Recuperación en mando
 
-En la fase de comandancia, las unidades de infantería y las armas remolcadas que están en mando suman *+1* a cada uno de sus dados de recuperación de link:/rules/organizacion[organización]. Un 1 siempre falla.
+En la fase de comandancia, las unidades que están en mando suman *+1* a cada uno de sus dados de recuperación de link:/rules/organizacion[organización]. Un 1 siempre falla.
 
-Una unidad está en mando si tiene una unidad amiga con *HQ* o *Section Command* a su distancia *Y* o menos, medida entre los centros de las dos.
+Una unidad está en mando si tiene una unidad amiga con la habilidad *HQ* a su alcance o menos, medido entre los centros de las dos.
 
+* Un HQ de infantería ayuda a la infantería y a las armas remolcadas, y un carro de mando a los vehículos.
 * El mando no se ayuda a sí mismo.
 * No ayuda si está acobardado o ha perdido sus 6 puntos de organización. La moral se comprueba antes de recuperar.
 * Los bonos de varios mandos no se suman.
@@ -56,7 +55,7 @@ Una unidad está en mando si tiene una unidad amiga con *HQ* o *Section Command*
 ====
 *Ejemplo*
 
-Una escuadra con recuperación 3+ ha perdido 5 puntos de organización, sin bajas, y está a 12 pulgadas de una unidad con *HQ 3 16'*. Tira tres dados y saca 1, 2 y 5. Con el bono le basta un 2: recupera 2 puntos. Fuera de mando habría recuperado 1.
+Una escuadra con recuperación 3+ ha perdido 5 puntos de organización, sin bajas, y está a 20 pulgadas de un HQ de compañía con radio. Tira tres dados y saca 1, 2 y 5. Con el bono le basta un 2: recupera 2 puntos. Fuera de mando habría recuperado 1.
 ====
 
 === Independent
@@ -65,7 +64,13 @@ Una escuadra con recuperación 3+ ha perdido 5 puntos de organización, sin baja
 
 === Radio
 
-`RADIO`: esta keyword se aplicará a unidades que pueden recibir órdenes a través de radio, lo que les permite ignorar la distancia de mando.
+`RADIO`: esta keyword se aplicará a unidades que pueden recibir órdenes a través de radio, lo que aumenta el alcance de un HQ de compañía a 24 pulgadas.
+
+=== Pérdida del mando
+
+La eliminación de un HQ de compañía afectará muy negativamente a toda la cadena de mando, con penalizaciones a la reorganización, la moral y la capacidad de realizar determinadas maniobras.
+
+NOTE: Pendiente de desarrollar. Por ahora, perder un HQ solo quita su ayuda para recuperar organización.
 
 == Restos de otras companías
 

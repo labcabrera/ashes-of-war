@@ -9,7 +9,8 @@ import {
   addCompany, addGroup, addUnit, changeSettings, copyArmy, createArmy, deleteNode, fillSlot, toCompanies, updateNode,
 } from '../../../src/domain/army/edit';
 import type { Army, ArmyMode } from '../../../src/domain/army/types';
-import type { FactionId } from '../../../src/domain/types';
+import { slotsOf } from '../../../src/domain/army/slots';
+import type { CompanyRule, FactionId } from '../../../src/domain/types';
 
 const catalogue = { units: unitsById, companies: companiesById };
 const infantry = companiesById.get('german-infantry-company')!;
@@ -56,10 +57,14 @@ describe('armyBudget', () => {
 const headquartersOf = ({ nodes }: Army) => nodes.find(({ slotId }) => slotId === 'company-hq')!.id;
 
 describe('companies', () => {
-  it('all have a headquarters with a mandatory command unit, before the rest', () => {
-    for (const { id, rules } of companiesById.values()) {
-      const [first] = rules;
-      expect([id, first?.id, first?.min, first?.children?.[0]]).toMatchObject([id, 'company-hq', 1, { min: 1, accepts: { roles: ['command'] } }]);
+  it('have the HQ ability in their headquarters, and those of infantry can have it in each section', () => {
+    for (const { id, classification, rules } of companiesById.values()) {
+      const isTank = classification === 'tank';
+      const posts = (items: CompanyRule[]) => slotsOf(items).filter(({ command }) => command).map(({ command, min, max, accepts }) => ({ command, min, max, accepts }));
+      const hq = { roles: ['command'] };
+      expect([id, rules[0]!.id, rules[0]!.min]).toEqual([id, 'company-hq', 1]);
+      expect(posts([rules[0]!]), id).toEqual([{ command: 'company', min: 1, max: 1, accepts: isTank ? { types: ['tank'] } : hq }]);
+      expect(posts(rules.slice(1)), id).toEqual(isTank ? [] : [{ command: 'section', min: 0, max: 1, accepts: hq }]);
     }
   });
 

@@ -2,8 +2,10 @@
  * The forces of a battle: which units of a list take part, and where they are placed automatically.
  */
 import type { Level } from './opponent/types.ts';
-import type { Army } from '../army/types.ts';
+import { commandPost } from '../army/company.ts';
+import type { Army, Catalogue } from '../army/types.ts';
 import type { BattleMap, Point } from '../map/types.ts';
+import type { CommandPost } from '../schema/organisation.ts';
 import type { Unit } from '../types.ts';
 import { bearing, placeProblem, profileOf } from './field.ts';
 import { placeLayout } from './objectives.ts';
@@ -22,25 +24,34 @@ export function leftOutReason(unit: Unit | undefined): LeftOutReason | undefined
 
 export interface Muster {
   /** One for each piece on the table. */
-  units: Unit[];
+  units: Array<{ unit: Unit; command?: CommandPost }>;
   leftOut: Array<{ unitId: string; count: number; reason: LeftOutReason }>;
   cost: number;
 }
 
-export function muster(army: Pick<Army, 'nodes'>, catalogue: ReadonlyMap<string, Unit>): Muster {
+export function muster(army: Pick<Army, 'nodes'>, catalogue: Catalogue): Muster {
   const counts = new Map<string, number>();
-  for (const { kind, unitId, quantity } of army.nodes) {
-    if (kind === 'unit' && unitId) counts.set(unitId, (counts.get(unitId) ?? 0) + (quantity ?? 1));
+  const posts = new Map<string, CommandPost[]>();
+  for (const node of army.nodes) {
+    const { kind, unitId, quantity } = node;
+    if (kind !== 'unit' || !unitId) continue;
+    counts.set(unitId, (counts.get(unitId) ?? 0) + (quantity ?? 1));
+    const post = commandPost(army, node, catalogue);
+    if (post) posts.set(unitId, [...(posts.get(unitId) ?? []), post]);
   }
   const result: Muster = { units: [], leftOut: [], cost: 0 };
   for (const [unitId, count] of counts) {
-    const unit = catalogue.get(unitId);
+    const unit = catalogue.units.get(unitId);
     const reason = leftOutReason(unit);
     if (reason || !unit) {
       result.leftOut.push({ unitId, count, reason: reason ?? 'unknown' });
       continue;
     }
-    result.units.push(...Array<Unit>(count).fill(unit));
+    // Those with the ability are the first ones of their kind.
+    result.units.push(...Array.from({ length: count }, (_, index) => {
+      const command = posts.get(unitId)?.[index];
+      return { unit, ...(command && { command }) };
+    }));
     result.cost += unit.cost * count;
   }
   return result;
@@ -62,17 +73,18 @@ export interface NewBattle {
   rulesetVersion: string;
 }
 
-export function createBattle({ armies, computers, layout, ...start }: NewBattle, catalogue: ReadonlyMap<string, Unit>): Battle {
+export function createBattle({ armies, computers, layout, ...start }: NewBattle, catalogue: Catalogue): Battle {
   const musters = armies.map((army) => muster(army, catalogue)) as [Muster, Muster];
   const units = musters.flatMap(({ units: members }, side) =>
-    members.map((unit, index): BattleUnit => {
-      const equals = members.filter(({ id }) => id === unit.id).length;
-      const number = members.slice(0, index + 1).filter(({ id }) => id === unit.id).length;
+    members.map(({ unit, command }, index): BattleUnit => {
+      const equals = members.filter((other) => other.unit.id === unit.id).length;
+      const number = members.slice(0, index + 1).filter((other) => other.unit.id === unit.id).length;
       return {
         id: `${side}-${index + 1}`,
         unitId: unit.id,
         side: side as Side,
         ...(equals > 1 && { number }),
+        ...(command && { command }),
         status: 'ready',
         angle: 0,
         hitPoints: unit.hitPoints * (unit.type === 'infantry' ? unit.baseCount : 1),

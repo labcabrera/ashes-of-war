@@ -374,6 +374,10 @@
         "tactical": "Moved at tactical pace",
         "cruise": "Moved at cruise pace",
         "dash": "Dashed"
+      },
+      "command": {
+        "company": "Company HQ ({{range}}\")",
+        "section": "Platoon HQ ({{range}}\")"
       }
     },
     "deploy": {
@@ -1014,8 +1018,6 @@
       "radio": "Radio",
       "rare": "Rare",
       "independent": "Independent",
-      "hq": "HQ",
-      "section-command": "Section Command",
       "air-support": "Air Support",
       "anti-air": "Anti-Air",
       "half-track": "Half-track",
@@ -1060,7 +1062,7 @@
       "descending": "Descending"
     },
     "roles": {
-      "command": "Command",
+      "command": "HQ",
       "rifle": "Rifle infantry",
       "assault": "Assault infantry",
       "armoured-infantry": "Armoured infantry",
@@ -1261,13 +1263,13 @@
     },
     "catalogue": {
       "german-panzergrenadier-company": {
-        "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields a headquarters, panzergrenadier squads and optional transport.",
+        "description": "German panzergrenadier company built around a company headquarters, panzergrenadier platoons and organic or attached support. Each platoon fields panzergrenadier squads, with an HQ and transport as options.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
+          "company-command-stand": "Company HQ",
           "company-medic-stand": "Medic",
           "panzergrenadier-sections": "Panzergrenadier platoon",
-          "section-command-stand": "Platoon command",
+          "section-command-stand": "Platoon HQ",
           "panzergrenadier-squad-group": "Squad",
           "panzergrenadier-squad": "Panzergrenadier squad",
           "squad-transport": "Transport",
@@ -1281,8 +1283,9 @@
         "description": "German infantry company with a company headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
+          "company-command-stand": "Company HQ",
           "rifle-sections": "Rifle platoon",
+          "section-command-stand": "Platoon HQ",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Machine gun",
           "mortar-support": "Mortar",
@@ -1293,11 +1296,10 @@
         }
       },
       "german-tank-company": {
-        "description": "German tank company with a headquarters of its command and its tank, two or three platoons, and reconnaissance and anti-aircraft support.",
+        "description": "German tank company with a headquarters with its command tank, two or three platoons, and reconnaissance and anti-aircraft support.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
-          "command-tank": "Command tank",
+          "command-tank": "Command tank (HQ)",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank",
           "reconnaissance-support": "Reconnaissance",
@@ -1308,8 +1310,9 @@
         "description": "Soviet rifle company with a company headquarters, two or three platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
+          "company-command-stand": "Company HQ",
           "rifle-platoons": "Rifle platoon",
+          "section-command-stand": "Platoon HQ",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Machine gun",
           "anti-tank-support": "Anti-tank gun",
@@ -1319,22 +1322,20 @@
         }
       },
       "soviet-union-tank-company": {
-        "description": "Soviet tank company with a headquarters of its command and its tank, two or three platoons and a supporting self-propelled gun.",
+        "description": "Soviet tank company with a headquarters with its command tank, two or three platoons and a supporting self-propelled gun.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
-          "command-tank": "Command tank",
+          "command-tank": "Command tank (HQ)",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank",
           "self-propelled-support": "Assault gun or tank destroyer"
         }
       },
       "united-states-tank-company": {
-        "description": "US tank company with a headquarters of its command and its tank, and two or three platoons.",
+        "description": "US tank company with a headquarters with its command tank and two or three platoons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
-          "command-tank": "Command tank",
+          "command-tank": "Command tank (HQ)",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank"
         }
@@ -1343,8 +1344,9 @@
         "description": "American rifle company with a company headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
-          "company-command-stand": "Company command",
+          "company-command-stand": "Company HQ",
           "rifle-platoons": "Rifle platoon",
+          "section-command-stand": "Platoon HQ",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Light machine gun",
           "mortar-support": "Mortar",
@@ -1360,7 +1362,11 @@
     "optional": "Optional",
     "upTo": "up to {{count}}",
     "upToMore": "up to {{count}} more",
-    "structure": "Structure of {{name}}"
+    "structure": "Structure of {{name}}",
+    "command": {
+      "company": "HQ ability: {{normal}}\", or {{radio}}\" with a radio",
+      "section": "HQ ability: {{normal}}\""
+    }
   },
   "campaign": {
     "title": "Campaign",

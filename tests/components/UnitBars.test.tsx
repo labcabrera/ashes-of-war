@@ -99,11 +99,11 @@ it('marks the units that can still do something with what they can do', () => {
   expect(icon()).toBeUndefined();
 });
 
-it('draws the distance of the units in command that are on the table', () => {
-  const units = [unit('german-kompanietrupp', { hitPoints: 3 }), unit('german-kompanietrupp', { id: '0-2', status: 'fled' }), unit('german-tiger-i', { id: '0-3' })];
+it('draws the distance of the HQs that are on the table', () => {
+  const units = [unit('german-kompanietrupp', { hitPoints: 3, command: 'company' }), unit('german-kompanietrupp', { id: '0-2', status: 'fled', command: 'company' }), unit('german-kompanietrupp', { id: '0-4' }), unit('german-tiger-i', { id: '0-3' })];
   const { container } = render(
     <DisplaySettingsProvider><svg><CommandAuras battle={{ ...battle(units), map: { width: 72, height: 48 } } as Battle} /></svg></DisplaySettingsProvider>,
   );
   expect(container.querySelectorAll('[data-aura]')).toHaveLength(1);
-  expect(container.querySelector('[data-aura="0-1"] circle')).toHaveAttribute('r', '16');
+  expect(container.querySelector('[data-aura="0-1"] circle')).toHaveAttribute('r', '24');
 });

@@ -5,7 +5,7 @@ import { followsWith } from '../../../src/domain/battle/orders';
 import { computerOf, computerSideOf, handOver, rollerOf } from '../../../src/domain/battle/players';
 import type { Battle, Order, Side } from '../../../src/domain/battle/types';
 import { presetMaps } from '../../../src/data/maps';
-import { GRENADIERS, listOf, play, RIFLES, rules, scene, T34, TIGER } from './helpers';
+import { catalogue, GRENADIERS, listOf, play, RIFLES, rules, scene, T34, TIGER } from './helpers';
 
 /** Who rolls each kind of group that an order asks for, over many dice. */
 function rollersOf(battle: Battle, order: Order) {
@@ -53,7 +53,7 @@ describe('whose each die is', () => {
     const battle = scene('combat', [{ unitId: T34, side: 0, at: at[0] }, { unitId: RIFLES, side: 1, at: { x: 40, y: 20 }, disorder: 3, alarmed: true }]);
     expect(rollersOf(battle, { type: 'next' })).toEqual({ morale: [1], recover: [1] });
     const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
-    const start = createBattle({ id: 'b', map, armies: [listOf(TIGER), listOf(T34)], dice: 1, rulesetVersion: '1' }, rules.units);
+    const start = createBattle({ id: 'b', map, armies: [listOf(TIGER), listOf(T34)], dice: 1, rulesetVersion: '1' }, catalogue);
     expect(rollersOf(start, { type: 'next' })).toEqual({ initiative: [0, 1] });
   });
 
@@ -67,7 +67,7 @@ describe('whose each die is', () => {
 
 describe('who plays each side', () => {
   const map = { ...presetMaps[0]!, name: 'x', savedAt: '' };
-  const start = createBattle({ id: 'b', map, armies: [listOf(TIGER), listOf(T34)], computers: [undefined, 'easy'], dice: 1, rulesetVersion: '1' }, rules.units);
+  const start = createBattle({ id: 'b', map, armies: [listOf(TIGER), listOf(T34)], computers: [undefined, 'easy'], dice: 1, rulesetVersion: '1' }, catalogue);
 
   it('a side can be of the computer, taken over and given back', () => {
     expect([computerOf(start, 0), computerOf(start, 1), computerSideOf(start)]).toEqual([undefined, { level: 'easy' }, 1]);

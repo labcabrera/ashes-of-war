@@ -18,7 +18,8 @@
             "roles": [
               "command"
             ]
-          }
+          },
+          "command": "company"
         },
         {
           "id": "company-medic-stand",
@@ -39,13 +40,14 @@
       "children": [
         {
           "id": "section-command-stand",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "accepts": {
             "roles": [
               "command"
             ]
-          }
+          },
+          "command": "section"
         },
         {
           "id": "panzergrenadier-squad-group",

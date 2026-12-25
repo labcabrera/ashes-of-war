@@ -31,10 +31,10 @@ it('saves a battle whole, so that it goes on with the same rolls', () => {
   const again = { ...shoot, unit: '0-2', weapon: 1, profile: 'support', target: '1-2' };
   expect(play(read, again).log).toEqual(play(play(battle, shoot), again).log);
   act(() => result.current.deleteBattle(battle.id));
-  expect(stored()).toEqual({ _version: 10, battles: [] });
+  expect(stored()).toEqual({ _version: 11, battles: [] });
 });
 
-it.each([1, 2, 3, 4, 5, 6, 7, 8, 9])('reads the battles of version %i as they are', (_version) => {
+it.each([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])('reads the battles of version %i as they are', (_version) => {
   const check = { type: 'check', target: '1-2', rolls: [1, 4], suppression: -2, need: 3, disorder: 2, casualties: 1 };
   const old = JSON.parse(JSON.stringify({ ...battle, log: [check] }));
   localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version, battles: [old] }));
@@ -43,8 +43,18 @@ it.each([1, 2, 3, 4, 5, 6, 7, 8, 9])('reads the battles of version %i as they ar
   expect(result.current.battles).toEqual([old]);
   const saved = { ...old, log: [{ ...check, saves: { rolls: [3], need: 3 } }] };
   act(() => result.current.saveBattle(saved));
-  expect(stored()).toMatchObject({ _version: 10, battles: [{ log: saved.log }] });
+  expect(stored()).toMatchObject({ _version: 11, battles: [{ log: saved.log }] });
   expect(open().current.battles[0]!.log).toEqual(saved.log);
+});
+
+it('gives the HQ ability to the units of command of battles saved before version 11', () => {
+  const units = [{ ...battle.units[0]!, unitId: 'german-kompanietrupp' }, ...battle.units.slice(1)];
+  const commandsOf = (_version: number) => {
+    localStorage.setItem(BATTLES_KEY, JSON.stringify({ _version, battles: [{ ...battle, units }] }));
+    return open().current.battles[0]!.units.flatMap(({ id, command }) => (command ? [[id, command]] : []));
+  };
+  expect(commandsOf(10)).toEqual([[units[0]!.id, 'company']]);
+  expect(commandsOf(11)).toEqual([]);
 });
 
 it('keeps the hits on armour as they were before the die of penetration, and those with it', () => {
@@ -68,7 +78,7 @@ it('goes on with a battle of version 8, with the critical hits that destroyed as
   expect(read.log).toEqual(log);
   const next = until((dice) => play({ ...read, dice }, { type: 'shoot', unit: '0-1', weapon: 0, profile: 'apcbc', target: '1-1' }), (played) => played.log.some((event) => event.type === 'armour' && event.damage?.disorder === 2));
   act(() => result.current.saveBattle(next));
-  expect(stored()._version).toBe(10);
+  expect(stored()._version).toBe(11);
   expect(open().current.battles[0]!.log).toEqual(next.log);
   expect(next.log.slice(0, 2)).toEqual(log);
 });
@@ -101,11 +111,11 @@ it('keeps apart the battles that are damaged or have units that no longer exist'
   result.current.downloadUnreadable();
   expect(downloadJson).toHaveBeenCalledWith(expect.any(String), [{ id: 'x' }, JSON.parse(JSON.stringify(gone))]);
   act(() => result.current.discardUnreadable());
-  expect(stored()).toEqual({ _version: 10, battles: [] });
+  expect(stored()).toEqual({ _version: 11, battles: [] });
 });
 
 it('never writes over data of an unknown version', () => {
-  const text = JSON.stringify({ _version: 11, battles: [] });
+  const text = JSON.stringify({ _version: 12, battles: [] });
   localStorage.setItem(BATTLES_KEY, text);
   const result = open();
   act(() => result.current.addBattle(battle));

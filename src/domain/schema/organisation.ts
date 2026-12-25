@@ -16,6 +16,10 @@ const accepts = z
   .refine(({ roles, types, include }) => roles ?? types ?? include, { message: 'must have roles, types or include' });
 export type SlotCriteria = z.infer<typeof accepts>;
 
+/** Units have the HQ ability because of their place: that of the company, or that of a section. */
+export const COMMAND_POSTS = ['company', 'section'] as const;
+export type CommandPost = (typeof COMMAND_POSTS)[number];
+
 interface Limits {
   id: string;
   /** Mandatory up to `min`, optional from there to `max`. */
@@ -25,12 +29,15 @@ interface Limits {
 /** A place for units. */
 export interface CompanySlot extends Limits {
   accepts: SlotCriteria;
+  /** The unit in it has the HQ ability. */
+  command?: CommandPost;
   children?: never;
 }
 /** A part of the company, such as a section, with its own slots. */
 export interface CompanyGroup extends Limits {
   children: CompanyRule[];
   accepts?: never;
+  command?: never;
 }
 export type CompanyRule = CompanyGroup | CompanySlot;
 
@@ -40,6 +47,7 @@ const companyRule = z
     min: countInt,
     max: positiveInt,
     accepts: accepts.optional(),
+    command: z.enum(COMMAND_POSTS).optional(),
     get children(): z.ZodOptional<z.ZodArray<z.ZodType<CompanyRule>>> {
       return z.array(companyRule).min(1).optional();
     },
@@ -47,7 +55,8 @@ const companyRule = z
   .refine((rule) => rule.min <= rule.max, { path: ['min'], message: 'must not exceed "max"' })
   .refine((rule) => !rule.accepts !== !rule.children, {
     message: 'must have either "accepts" or "children"',
-  }) as unknown as z.ZodType<CompanyRule>;
+  })
+  .refine((rule) => !rule.command || rule.accepts, { path: ['command'], message: 'is only for slots' }) as unknown as z.ZodType<CompanyRule>;
 
 export const companySchema = z.strictObject({
   id: text,

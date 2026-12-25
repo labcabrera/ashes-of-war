@@ -30,7 +30,7 @@ const facings = <T extends z.ZodType>(value: T) =>
   z.strictObject({ front: value, side: value, rear: value, exposed: value });
 
 const KEYWORD =
-  /^(air-support|anti-air|explosives|half-track|hq(-\d+){0,2}|independent|low-reliability|medic|open-topped|rare|radio|indirect-fire|reconnaissance|section-command-\d+-\d+|sniper|transport-\d+)$/;
+  /^(air-support|anti-air|explosives|half-track|independent|low-reliability|medic|open-topped|rare|radio|indirect-fire|reconnaissance|sniper|transport-\d+)$/;
 
 const keyword = z.string().regex(KEYWORD, 'must be a supported keyword');
 

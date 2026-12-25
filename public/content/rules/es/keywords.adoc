@@ -17,7 +17,7 @@ NOTE: Pendiente de revisión. Considerar modelo de despliegue fuera del tablero 
 
 Estas unidades tendrán capacidades para transmitir a las unidades de artillería las coordenadas de los objetivos enemigos.
 
-NOTE: No sólo es suficiente que puedan transmitir las coordenadas, también se requiere que una unidad con la keyword de <<hq,HQ>> autorice dicha acción.
+NOTE: No sólo es suficiente que puedan transmitir las coordenadas, también se requiere que una unidad con la habilidad link:/rules/chain-of-command[HQ] autorice dicha acción.
 
 [#bunker]
 
@@ -39,11 +39,6 @@ Las armas con este perfil tendrán una penalización de -X a su tirada de impact
 == Hidden X
 
 TODO
-
-[#hq]
-== HQ
-
-Estas unidades actúan como los lideres de cada compañía. Consulta link:/rules/chain-of-command[Cadena de mando].
 
 [#medic]
 == Medic
@@ -76,6 +71,8 @@ El vehículo puede disparar esta arma en el mismo turno que su cañón principal
 Las unidades con esta palabra clave pueden comunicarse a distancia con otras unidades aliadas para coordinar ataques, solicitar apoyo o compartir información sobre el campo de batalla. Estas unidades pueden ser oficiales de mando, operadores de radio o cualquier unidad equipada con un dispositivo de comunicación. Esto mejora la capacidad de mando y organización al no tener que depender de la línea de visión directa para transmitir órdenes o información entre unidades.
 
 Alguna características del juego como por ejemplo <<artillery-observer,solicitar apoyo de artillería>> requieren que la unidad tenga esta palabra clave para poder realizar esa acción.
+
+Un HQ de compañía con esta palabra clave tiene en mando a las unidades a 24 pulgadas en lugar de 12. Consulta link:/rules/chain-of-command[Cadena de mando].
 
 [#rare]
 == Rare

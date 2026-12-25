@@ -118,6 +118,12 @@ function StateMarks({ unit, side, high, low }: { unit: Placed; /** Distance to t
     <>
       <Losses unit={unit} low={low} />
       {unit.shaken && <Badge x={-side.x} y={-side.y} text="!" fill={palette.primary.main} ink={colours.ground} />}
+      {unit.command && (
+        <g data-command={unit.command} transform={`translate(${side.x} ${-side.y - 0.3})`}>
+          <rect x={-0.72} y={-0.45} width={1.44} height={0.9} fill={colours.sand} stroke={colours.ground} strokeWidth={0.1} />
+          <text y={0.27} textAnchor="middle" fontSize={0.76} fontWeight={700} fill={colours.ground}>HQ</text>
+        </g>
+      )}
       {unit.watching && <circle cx={0} cy={-high - WATCH / 2} r={0.35} fill="none" stroke={colours.sand} strokeWidth={0.15} />}
       {unit.dugIn && <path d={`M${-side.x - 0.25} 0.9V${low + 1.2}H${side.x + 0.25}V0.9`} fill="none" stroke={colours.sand} strokeWidth={0.18} />}
     </>

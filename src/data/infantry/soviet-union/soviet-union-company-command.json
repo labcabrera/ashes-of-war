@@ -49,9 +49,6 @@
         "type": "normal"
       }
     ],
-    "keywords": [
-      "hq-3-12"
-    ],
     "resilience": 3,
     "recover": 4,
     "morale": 4,

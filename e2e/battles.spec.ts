@@ -741,15 +741,28 @@ test.describe('on a large screen', () => {
     await expect(log(page).getByText(/in command of Kompanietrupp/)).toBeVisible();
   });
 
+  test('a command tank is told apart from the others of its model', async ({ page }) => {
+    await keepBattle(page, 'movement', [piece('0-1', TIGER!, [20, 10], { command: 'company', number: 1 }), piece('0-2', TIGER!, [50, 10], { number: 2 }), piece('1-1', T34!, [60, 45])]);
+    await page.goto('/battles/b1');
+    await expect(page.locator('[data-command]')).toHaveCount(1);
+    await expect(page.locator('[data-part="unit:0-1"] [data-command]')).toBeVisible();
+    await press(page, [20, 10]);
+    await expect(panel(page, 'Tiger I 1')).toContainText('Company HQ (24")');
+    await press(page, [50, 10]);
+    await expect(panel(page, 'Tiger I 2')).not.toContainText('Company HQ');
+  });
+
   test('the command range is shown when it is asked for, and follows its unit', async ({ page }) => {
     await keepBattle(page, 'movement', [piece('0-1', 'german-kompanietrupp', [20, 10], { hitPoints: 3 }), piece('0-2', TIGER!, [50, 10]), piece('1-1', T34!, [60, 45])]);
     await page.goto('/battles/b1');
     const aura = page.locator('[data-aura]');
     const button = page.getByRole('button', { name: 'Command range' });
     await expect(aura).toHaveCount(0);
+    await expect(page.locator('[data-command]')).toHaveCount(1);
+    await expect(page.getByRole('img', { name: /Kompanietrupp.*Company HQ \(24"\)/ })).toBeVisible();
     await button.click();
     await expect(aura).toHaveCount(1);
-    await expect(aura.locator('circle').first()).toHaveAttribute('r', '16');
+    await expect(aura.locator('circle').first()).toHaveAttribute('r', '24');
     await drag(page, [20, 10], [23, 10]);
     await expect.poll(async () => Number(await aura.locator('circle').first().getAttribute('cx'))).toBeCloseTo(23, 0);
     // The line does not get in the way of what is under it.

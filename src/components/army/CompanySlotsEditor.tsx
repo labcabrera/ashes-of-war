@@ -13,7 +13,7 @@ import type { Army } from '../../domain/army/types';
 import type { CompanyType } from '../../domain/types';
 import ConfirmDialog from '../common/ConfirmDialog';
 import CompanyDiagram, { type DiagramItem } from '../companies/CompanyDiagram';
-import { slotSymbol, symbolName } from '../companies/typeDiagram';
+import { commandText, slotSymbol, symbolName } from '../companies/typeDiagram';
 import { positionName, problemText, slotAnchor, slotName, unitName } from './companyText';
 import UnitPickerDialog from './UnitPickerDialog';
 
@@ -60,9 +60,7 @@ export default function CompanySlotsEditor({ army, companyId, type, name, onAddG
       symbol,
       symbolLabel: symbol && symbolName(symbol, t),
       mandatory,
-      details: node
-        ? slotName(type.id, rule.id, t)
-        : t('army.company.choose'),
+      details: [node ? slotName(type.id, rule.id, t) : t('army.company.choose'), commandText(rule, t)].filter(Boolean).join(' · '),
       problem: reason && {
         severity: reason === 'missing' ? 'error' : 'warning',
         text: problemText({ position, path: [], reason }, t),

@@ -82,7 +82,9 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   is `UNIT_ROLES`. Infantry must have at least one.
 - Infantry needs its real composition in `historical` (`members` may differ from the game) and, except medics, weapons
   that already existed in its first year.
-- Every company starts with the group `company-hq`, with a mandatory unit of the role `command`. Its loose slots are its support: the diagram draws them last.
+- HQ is an ability that a unit has by its place in a company, never a keyword: the `command` of a slot (`company` or `section`). Every company starts with the group `company-hq`, with one mandatory place of `company`:
+  for units of the role `command` (shown as HQ) in infantry, and for a tank in those of tanks. Sections of infantry have an optional place of `section`, and platoons of tanks none.
+- The loose slots of a company are its support: the diagram draws them last.
 - Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
   only for exceptions. `draft` marks companies the owner has not reviewed.
 - `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.
@@ -161,8 +163,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   exchanged so that the first one is always that of side A.
 - The facing of infantry is only drawn: it does not change its fire nor the room it takes. Infantry and guns are drawn looking to the top of their box, which turns whole with its arrow, and
   vehicles along their length. Photographs are always horizontal, and only the point of their frame turns (`noseOf`, `src/utils/unitNose.ts`).
-  `CommandAuras` draws the distance of `hq-X-Y` and `section-command-X-Y` (Y, in inches between centres). Infantry and guns inside add `commandRecovery` to their recovery
-  in the command phase, and only in it (`commandOf`, `field.ts`).
+  `createBattle` gives each unit the HQ ability (`command`) by its place in its list (`commandPost`), so free lists have none. `commandRange` gives its distance, from `battle.json`: a radio only helps the HQ of a company.
+  An HQ of infantry adds `commandRecovery` to the recovery of infantry and guns inside, and one of tanks to that of vehicles (`canCommand`), only in the command phase (`commandOf`, `field.ts`). `CommandAuras` draws the distance.
   `PendingIcon` marks the units that can still do something, with an icon for each phase. `history.ts` takes back the last unit that has moved.
 - `aims.ts` has the targets given to each weapon before shooting. The screen keeps them until the phase ends: they are not saved, and `fireAll` turns them into
   the usual orders.

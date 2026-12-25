@@ -131,6 +131,8 @@ it('has the points of the objectives and of the destroyed units', () => {
 
 it('has the bonus of command', () => {
   expect(chapter('chain-of-command')).toContain(`suman *${signed(values.commandRecovery)}* a cada uno de sus dados de recuperación`);
+  const { normal, radio } = values.commandRange;
+  expect(chapter('chain-of-command')).toContain(`|HQ de compañía\n|${normal}"\n|${radio}"\n\n|HQ de sección\n|${normal}"\n|${normal}"`);
 });
 
 it('has the same values in the summary of the wiki', () => {

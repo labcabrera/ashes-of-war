@@ -2,8 +2,7 @@
  * A plan for the movement of a whole side: the places that together give the most points until the end of the battle, without forgetting
  * what each one means for the shots of a unit and for those that it receives.
  */
-import { commandRange } from '../../keywords.ts';
-import { distanceBetween, isVehicle, profileOf, type Placed } from '../field.ts';
+import { canCommand, commandRange, distanceBetween, profileOf, type Placed } from '../field.ts';
 import type { BattleView, Side } from '../types.ts';
 import { campaignOf, type Campaign } from './campaign.ts';
 import type { Place } from './places.ts';
@@ -54,8 +53,7 @@ export interface PlannedUnit { unit: Placed; choices: Choice[] }
 export function planOf(mind: Mind, side: Side, units: readonly PlannedUnit[], weights: PlanWeights): Choice[] {
   const { view, rules } = mind;
   const campaign = campaignOf(mind, side, weights);
-  const leaders = units.map(({ unit }) => commandRange(profileOf(unit, rules).keywords) ?? -1);
-  const canBeLed = units.map(({ unit }) => !isVehicle(unit, rules));
+  const leaders = units.map(({ unit }) => commandRange(unit, profileOf(unit, rules), rules.values) ?? -1);
   const known = new Map<string, number>();
 
   const placesOf = (plan: readonly number[]) => units.map(({ choices }, index) => choices[plan[index]!]!);
@@ -72,9 +70,9 @@ export function planOf(mind: Mind, side: Side, units: readonly PlannedUnit[], we
         if (friend === index) return;
         const distance = distanceBetween(at, other);
         if (distance < CROWD) value -= mind.weights.crowding / 2;
-        if (distance <= leaders[friend]!) isLed = true;
+        if (distance <= leaders[friend]! && canCommand(units[friend]!.unit, units[index]!.unit, rules)) isLed = true;
       });
-      if (isLed && canBeLed[index]) value += mind.weights.command;
+      if (isLed) value += mind.weights.command;
     });
     const left = new Map<string, number>();
     for (const { stops } of places) for (const [id, share] of stops ?? []) left.set(id, (left.get(id) ?? 1) * (1 - weights.shots * share));

@@ -4,6 +4,7 @@
 import { z } from 'zod';
 import { mapSchema } from '../map/schema.ts';
 import { COVERS, MOVEMENT_CLASSES } from '../map/types.ts';
+import { COMMAND_POSTS } from '../schema/organisation.ts';
 import { PACES } from '../types.ts';
 import { LEVELS } from './opponent/types.ts';
 import { ACTIONS, MAX_DISORDER, PHASES, UNIT_STATUSES, type Battle, type BattleEvent, type BattleValues } from './types.ts';
@@ -50,6 +51,7 @@ export const battleValuesSchema: z.ZodType<BattleValues & { status: 'draft' | 'r
   penetrationDie: z.int(),
   recoveryPoints: z.int().min(1),
   commandRecovery: count,
+  commandRange: z.strictObject({ normal: positive, radio: positive }),
   moraleDistance: positive,
   jamFailures: z.int().min(1),
   machineGun: z.strictObject({ shots: z.int().min(1), range: positive }),
@@ -70,6 +72,7 @@ const unit = z.object({
   unitId: z.string(),
   side,
   number: count.optional(),
+  command: z.enum(COMMAND_POSTS).optional(),
   status: z.enum(UNIT_STATUSES),
   at: point.optional(),
   angle: z.number(),

@@ -10,11 +10,3 @@ export function parseKeyword(keyword: UnitKeyword): { family: string; values: nu
 }
 
 export const keywordFamily = (keyword: UnitKeyword) => parseKeyword(keyword).family;
-
-const COMMAND_FAMILIES = ['hq', 'section-command'];
-
-/** Inches at which a unit has others in command: the second value of its keyword. Without it, there is no distance to show. */
-export function commandRange(keywords: readonly UnitKeyword[] = []): number | undefined {
-  const ranges = keywords.map(parseKeyword).flatMap(({ family, values }) => (COMMAND_FAMILIES.includes(family) && values[1] ? [values[1]] : []));
-  return ranges.length > 0 ? Math.max(...ranges) : undefined;
-}

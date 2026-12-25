@@ -12,7 +12,7 @@ it('counts the mandatory units of every group and their minimum cost', () => {
   expect(minimumPoints).toBe(
     cheapest(({ roles }) => !!roles?.includes('command')) + 4 * cheapest(({ roles }) => !!roles?.includes('rifle')),
   );
-  expect(summary('german-panzergrenadier-company').mandatoryUnits).toBe(7);
+  expect(summary('german-panzergrenadier-company').mandatoryUnits).toBe(5);
 });
 
 it('takes the cover from the main slot and the year of the list', () => {

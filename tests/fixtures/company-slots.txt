@@ -25,6 +25,7 @@ german-infantry-company mortar-support german-medium-mortar-team
 german-infantry-company mortar-support german-wehrmacht-light-mortar-team
 german-infantry-company rifle-squads german-wehrmacht-grenadier-squad
 german-infantry-company rifle-squads german-wehrmacht-volksgrenadier-squad
+german-infantry-company section-command-stand german-kompanietrupp
 german-panzergrenadier-company 8cm-mortar-support german-medium-mortar-team
 german-panzergrenadier-company company-command-stand german-kompanietrupp
 german-panzergrenadier-company company-medic-stand german-sanitatsunteroffizier
@@ -60,7 +61,6 @@ german-tank-company command-tank german-panzer-iv-g
 german-tank-company command-tank german-panzer-iv-hj
 german-tank-company command-tank german-tiger-i
 german-tank-company command-tank german-tiger-ii
-german-tank-company company-command-stand german-kompanietrupp
 german-tank-company platoon-tanks german-panther-a
 german-tank-company platoon-tanks german-panther-d
 german-tank-company platoon-tanks german-panther-g
@@ -93,6 +93,7 @@ soviet-union-rifle-company company-medic soviet-union-field-medic
 soviet-union-rifle-company machine-gun-support soviet-union-heavy-mg-team
 soviet-union-rifle-company rifle-squads soviet-union-guards-rifle-squad
 soviet-union-rifle-company rifle-squads soviet-union-rifle-squad
+soviet-union-rifle-company section-command-stand soviet-union-company-command
 soviet-union-rifle-company sniper-support soviet-union-sniper
 soviet-union-tank-company command-tank soviet-union-bt-7
 soviet-union-tank-company command-tank soviet-union-is-1
@@ -106,7 +107,6 @@ soviet-union-tank-company command-tank soviet-union-t-34-76-1943
 soviet-union-tank-company command-tank soviet-union-t-34-85
 soviet-union-tank-company command-tank soviet-union-t-60
 soviet-union-tank-company command-tank soviet-union-t-70
-soviet-union-tank-company company-command-stand soviet-union-company-command
 soviet-union-tank-company platoon-tanks soviet-union-bt-7
 soviet-union-tank-company platoon-tanks soviet-union-is-1
 soviet-union-tank-company platoon-tanks soviet-union-is-2
@@ -136,6 +136,7 @@ united-states-rifle-company company-command-stand united-states-company-headquar
 united-states-rifle-company machine-gun-support united-states-light-mg-team
 united-states-rifle-company mortar-support united-states-light-mortar-team
 united-states-rifle-company rifle-squads united-states-rifle-squad
+united-states-rifle-company section-command-stand united-states-company-headquarters
 united-states-tank-company command-tank united-states-m3-stuart
 united-states-tank-company command-tank united-states-m4-sherman
 united-states-tank-company command-tank united-states-m4a1-sherman
@@ -144,7 +145,6 @@ united-states-tank-company command-tank united-states-m4a3-76-sherman
 united-states-tank-company command-tank united-states-m4a3-sherman
 united-states-tank-company command-tank united-states-m4a4-sherman
 united-states-tank-company command-tank united-states-m5a1-stuart
-united-states-tank-company company-command-stand united-states-company-headquarters
 united-states-tank-company platoon-tanks united-states-m3-stuart
 united-states-tank-company platoon-tanks united-states-m4-sherman
 united-states-tank-company platoon-tanks united-states-m4a1-sherman
