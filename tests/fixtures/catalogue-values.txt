@@ -2847,20 +2847,20 @@ soviet-union-t-26-1933 to 1945
 soviet-union-t-26-1933 toHit 7
 soviet-union-t-26-1933 weapons [{"id":"soviet-union-20-k","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"turret","keywords":["own-gunner"]}]
 soviet-union-t-34-76-1940 armor.exposed.armorInclination 0
-soviet-union-t-34-76-1940 armor.exposed.armorMM 10
+soviet-union-t-34-76-1940 armor.exposed.armorMM 20
 soviet-union-t-34-76-1940 armor.exposed.notes "Hull roof and floor."
-soviet-union-t-34-76-1940 armor.exposed.value 1
+soviet-union-t-34-76-1940 armor.exposed.value 2
 soviet-union-t-34-76-1940 armor.front.armorInclination 60
 soviet-union-t-34-76-1940 armor.front.armorMM 45
 soviet-union-t-34-76-1940 armor.front.notes "Sloped upper front plate."
 soviet-union-t-34-76-1940 armor.front.value 9
-soviet-union-t-34-76-1940 armor.rear.armorInclination 42
-soviet-union-t-34-76-1940 armor.rear.armorMM 45
+soviet-union-t-34-76-1940 armor.rear.armorInclination 48
+soviet-union-t-34-76-1940 armor.rear.armorMM 40
 soviet-union-t-34-76-1940 armor.rear.value 6
 soviet-union-t-34-76-1940 armor.side.armorInclination 40
-soviet-union-t-34-76-1940 armor.side.armorMM 45
-soviet-union-t-34-76-1940 armor.side.value 6
-soviet-union-t-34-76-1940 cost 34
+soviet-union-t-34-76-1940 armor.side.armorMM 40
+soviet-union-t-34-76-1940 armor.side.value 5
+soviet-union-t-34-76-1940 cost 33
 soviet-union-t-34-76-1940 from 1940
 soviet-union-t-34-76-1940 hitPoints 7
 soviet-union-t-34-76-1940 morale 4
@@ -2879,16 +2879,16 @@ soviet-union-t-34-76-1940 to 1944
 soviet-union-t-34-76-1940 toHit 6
 soviet-union-t-34-76-1940 weapons [{"id":"soviet-union-l-11-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull","keywords":["own-gunner"]}]
 soviet-union-t-34-76-1941 armor.exposed.armorInclination 0
-soviet-union-t-34-76-1941 armor.exposed.armorMM 10
+soviet-union-t-34-76-1941 armor.exposed.armorMM 20
 soviet-union-t-34-76-1941 armor.exposed.notes "Hull roof and floor."
-soviet-union-t-34-76-1941 armor.exposed.value 1
+soviet-union-t-34-76-1941 armor.exposed.value 2
 soviet-union-t-34-76-1941 armor.front.armorInclination 60
 soviet-union-t-34-76-1941 armor.front.armorMM 45
 soviet-union-t-34-76-1941 armor.front.notes "Sloped upper front plate."
 soviet-union-t-34-76-1941 armor.front.value 9
-soviet-union-t-34-76-1941 armor.rear.armorInclination 42
+soviet-union-t-34-76-1941 armor.rear.armorInclination 48
 soviet-union-t-34-76-1941 armor.rear.armorMM 45
-soviet-union-t-34-76-1941 armor.rear.value 6
+soviet-union-t-34-76-1941 armor.rear.value 7
 soviet-union-t-34-76-1941 armor.side.armorInclination 40
 soviet-union-t-34-76-1941 armor.side.armorMM 45
 soviet-union-t-34-76-1941 armor.side.value 6
@@ -2911,16 +2911,16 @@ soviet-union-t-34-76-1941 to 1944
 soviet-union-t-34-76-1941 toHit 6
 soviet-union-t-34-76-1941 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull","keywords":["own-gunner"]}]
 soviet-union-t-34-76-1942 armor.exposed.armorInclination 0
-soviet-union-t-34-76-1942 armor.exposed.armorMM 10
+soviet-union-t-34-76-1942 armor.exposed.armorMM 20
 soviet-union-t-34-76-1942 armor.exposed.notes "Hull roof and floor."
-soviet-union-t-34-76-1942 armor.exposed.value 1
+soviet-union-t-34-76-1942 armor.exposed.value 2
 soviet-union-t-34-76-1942 armor.front.armorInclination 60
 soviet-union-t-34-76-1942 armor.front.armorMM 45
 soviet-union-t-34-76-1942 armor.front.notes "Sloped upper front plate."
 soviet-union-t-34-76-1942 armor.front.value 9
-soviet-union-t-34-76-1942 armor.rear.armorInclination 42
+soviet-union-t-34-76-1942 armor.rear.armorInclination 48
 soviet-union-t-34-76-1942 armor.rear.armorMM 45
-soviet-union-t-34-76-1942 armor.rear.value 6
+soviet-union-t-34-76-1942 armor.rear.value 7
 soviet-union-t-34-76-1942 armor.side.armorInclination 40
 soviet-union-t-34-76-1942 armor.side.armorMM 45
 soviet-union-t-34-76-1942 armor.side.value 6
@@ -2943,20 +2943,20 @@ soviet-union-t-34-76-1942 to 1944
 soviet-union-t-34-76-1942 toHit 6
 soviet-union-t-34-76-1942 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull","keywords":["own-gunner"]}]
 soviet-union-t-34-76-1943 armor.exposed.armorInclination 0
-soviet-union-t-34-76-1943 armor.exposed.armorMM 10
+soviet-union-t-34-76-1943 armor.exposed.armorMM 20
 soviet-union-t-34-76-1943 armor.exposed.notes "Hull roof and floor."
-soviet-union-t-34-76-1943 armor.exposed.value 1
+soviet-union-t-34-76-1943 armor.exposed.value 2
 soviet-union-t-34-76-1943 armor.front.armorInclination 60
-soviet-union-t-34-76-1943 armor.front.armorMM 60
+soviet-union-t-34-76-1943 armor.front.armorMM 45
 soviet-union-t-34-76-1943 armor.front.notes "Sloped upper front plate."
-soviet-union-t-34-76-1943 armor.front.value 12
-soviet-union-t-34-76-1943 armor.rear.armorInclination 42
+soviet-union-t-34-76-1943 armor.front.value 9
+soviet-union-t-34-76-1943 armor.rear.armorInclination 48
 soviet-union-t-34-76-1943 armor.rear.armorMM 45
-soviet-union-t-34-76-1943 armor.rear.value 6
+soviet-union-t-34-76-1943 armor.rear.value 7
 soviet-union-t-34-76-1943 armor.side.armorInclination 40
 soviet-union-t-34-76-1943 armor.side.armorMM 45
 soviet-union-t-34-76-1943 armor.side.value 6
-soviet-union-t-34-76-1943 cost 39
+soviet-union-t-34-76-1943 cost 36
 soviet-union-t-34-76-1943 from 1943
 soviet-union-t-34-76-1943 hitPoints 7
 soviet-union-t-34-76-1943 morale 4
@@ -2975,20 +2975,20 @@ soviet-union-t-34-76-1943 to 1944
 soviet-union-t-34-76-1943 toHit 6
 soviet-union-t-34-76-1943 weapons [{"id":"soviet-union-f-34-76-2","count":1,"type":"turret"},{"id":"soviet-union-dt","count":1,"type":"coaxial"},{"id":"soviet-union-dt","count":1,"type":"hull","keywords":["own-gunner"]}]
 soviet-union-t-34-85 armor.exposed.armorInclination 0
-soviet-union-t-34-85 armor.exposed.armorMM 12
+soviet-union-t-34-85 armor.exposed.armorMM 20
 soviet-union-t-34-85 armor.exposed.notes "Hull roof and floor."
-soviet-union-t-34-85 armor.exposed.value 1
+soviet-union-t-34-85 armor.exposed.value 2
 soviet-union-t-34-85 armor.front.armorInclination 60
-soviet-union-t-34-85 armor.front.armorMM 60
+soviet-union-t-34-85 armor.front.armorMM 45
 soviet-union-t-34-85 armor.front.notes "Sloped upper front plate; new cast turret with thicker frontal armour."
-soviet-union-t-34-85 armor.front.value 12
-soviet-union-t-34-85 armor.rear.armorInclination 42
+soviet-union-t-34-85 armor.front.value 9
+soviet-union-t-34-85 armor.rear.armorInclination 48
 soviet-union-t-34-85 armor.rear.armorMM 45
-soviet-union-t-34-85 armor.rear.value 6
+soviet-union-t-34-85 armor.rear.value 7
 soviet-union-t-34-85 armor.side.armorInclination 40
 soviet-union-t-34-85 armor.side.armorMM 45
 soviet-union-t-34-85 armor.side.value 6
-soviet-union-t-34-85 cost 46
+soviet-union-t-34-85 cost 43
 soviet-union-t-34-85 from 1944
 soviet-union-t-34-85 hitPoints 8
 soviet-union-t-34-85 morale 4

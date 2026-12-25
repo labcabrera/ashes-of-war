@@ -22,7 +22,7 @@
     },
     "armor": {
       "front": {
-        "thicknessMM": 60,
+        "thicknessMM": 45,
         "inclinationDeg": 60,
         "notes": "Sloped upper front plate; new cast turret with thicker frontal armour."
       },
@@ -32,16 +32,16 @@
       },
       "rear": {
         "thicknessMM": 45,
-        "inclinationDeg": 42
+        "inclinationDeg": 48
       },
       "exposed": {
-        "thicknessMM": 12,
+        "thicknessMM": 20,
         "inclinationDeg": 0,
         "notes": "Hull roof and floor."
       }
     },
     "sourceUrl": "https://wikitanks.com/index.php?title=T-34-85",
-    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34-85."
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34-85. Slope of the rear plate, 48° from vertical: armour drawing in WikiTanks (T-34), whose table gives it as if measured from horizontal. Front hull plate of 45 mm instead of the 60 of WikiTanks, by decision of the owner: https://www.historyofwar.org/articles/weapons_t-34-85_medium_tank.html and https://en.wikipedia.org/wiki/T-34."
   },
   "game": {
     "resourceCosts": {

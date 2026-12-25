@@ -8,7 +8,7 @@ The balance has three parts, each one in its own file:
 | Battle values | `src/data/battle.json` | Modifiers, distances and limits during a battle |
 | Hand-written values | `game` in each entry | What cannot be calculated from history |
 
-The numbers below are those of ruleset 0.9.0. The battle values, the effects of the terrain and the weights of the computer
+The numbers below are those of ruleset 0.10.0. The battle values, the effects of the terrain and the weights of the computer
 are still drafts.
 
 ## Principles
@@ -164,7 +164,7 @@ one moves more than 10 %:
 | Tiger I | T-34/76 | 24" | Front | 3.1 |
 | T-34/85 | Tiger I | 24" | Front | 5.4 |
 | T-34/76 | Tiger I | 24" | Side | 17.3 |
-| Panther G | T-34/85 | 48" | Front | 8.5 |
+| Panther G | T-34/85 | 48" | Front | 3.9 |
 
 Hit points and organisation that an intact squad loses in one turn of fire at 24":
 

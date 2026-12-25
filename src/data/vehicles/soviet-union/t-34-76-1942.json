@@ -33,16 +33,16 @@
       },
       "rear": {
         "thicknessMM": 45,
-        "inclinationDeg": 42
+        "inclinationDeg": 48
       },
       "exposed": {
-        "thicknessMM": 10,
+        "thicknessMM": 20,
         "inclinationDeg": 0,
         "notes": "Hull roof and floor."
       }
     },
     "sourceUrl": "https://wikitanks.com/index.php?title=T-34",
-    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34. Units built come from the previous source: WikiTanks repeats those of 1941."
+    "sourceNotes": "Values that WikiTanks does not give, such as the sustained march speed: https://en.wikipedia.org/wiki/T-34. Units built come from the previous source: WikiTanks repeats those of 1941. Slope of the rear plate, 48° from vertical: armour drawing in WikiTanks (T-34), whose table gives it as if measured from horizontal."
   },
   "game": {
     "resourceCosts": {

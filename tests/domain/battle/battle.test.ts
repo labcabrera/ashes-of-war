@@ -601,7 +601,7 @@ describe('averages of the approved rules', () => {
     ['soviet-union-t-34-85', TIGER, 24, 5.4, 180],
     // From the side: the front of a Tiger I is almost out of reach.
     [T34, TIGER, 24, 17.3, 90],
-    ['german-panther-g', 'soviet-union-t-34-85', 48, 8.5, 180],
+    ['german-panther-g', 'soviet-union-t-34-85', 48, 3.9, 180],
   ])('%s destroys %s at %i inches in %f turns, turned %i degrees', (shooter, target, distance, expected, angle) => {
     expect(Math.abs(turnsToDestroy(shooter, target, distance, angle) / expected - 1)).toBeLessThan(0.1);
   });
