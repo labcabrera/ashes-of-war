@@ -1278,9 +1278,10 @@
         }
       },
       "german-infantry-company": {
-        "description": "German infantry company with a headquarters, two or three rifle platoons and support weapons.",
+        "description": "German infantry company with a company headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "rifle-sections": "Rifle platoon",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Machine gun",
@@ -1292,8 +1293,10 @@
         }
       },
       "german-tank-company": {
-        "description": "German tank company with a command tank, two or three platoons, and reconnaissance and anti-aircraft support.",
+        "description": "German tank company with a headquarters of its command and its tank, two or three platoons, and reconnaissance and anti-aircraft support.",
         "slots": {
+          "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "command-tank": "Command tank",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank",
@@ -1302,9 +1305,10 @@
         }
       },
       "soviet-union-rifle-company": {
-        "description": "Soviet rifle company with an optional headquarters, two or three platoons and support weapons.",
+        "description": "Soviet rifle company with a company headquarters, two or three platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "rifle-platoons": "Rifle platoon",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Machine gun",
@@ -1315,8 +1319,10 @@
         }
       },
       "soviet-union-tank-company": {
-        "description": "Soviet tank company with a command tank, two or three platoons and a supporting self-propelled gun.",
+        "description": "Soviet tank company with a headquarters of its command and its tank, two or three platoons and a supporting self-propelled gun.",
         "slots": {
+          "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "command-tank": "Command tank",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank",
@@ -1324,17 +1330,20 @@
         }
       },
       "united-states-tank-company": {
-        "description": "US tank company with a command tank and two or three platoons.",
+        "description": "US tank company with a headquarters of its command and its tank, and two or three platoons.",
         "slots": {
+          "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "command-tank": "Command tank",
           "tank-platoons": "Tank platoon",
           "platoon-tanks": "Tank"
         }
       },
       "united-states-rifle-company": {
-        "description": "American rifle company with a headquarters, two or three rifle platoons and support weapons.",
+        "description": "American rifle company with a company headquarters, two or three rifle platoons and support weapons.",
         "slots": {
           "company-hq": "Company headquarters",
+          "company-command-stand": "Company command",
           "rifle-platoons": "Rifle platoon",
           "rifle-squads": "Rifle squad",
           "machine-gun-support": "Light machine gun",

@@ -6,14 +6,31 @@
   "draft": true,
   "rules": [
     {
-      "id": "command-tank",
+      "id": "company-hq",
       "min": 1,
       "max": 1,
-      "accepts": {
-        "types": [
-          "tank"
-        ]
-      }
+      "children": [
+        {
+          "id": "company-command-stand",
+          "min": 1,
+          "max": 1,
+          "accepts": {
+            "roles": [
+              "command"
+            ]
+          }
+        },
+        {
+          "id": "command-tank",
+          "min": 1,
+          "max": 1,
+          "accepts": {
+            "types": [
+              "tank"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "tank-platoons",
@@ -22,7 +39,7 @@
       "children": [
         {
           "id": "platoon-tanks",
-          "min": 3,
+          "min": 2,
           "max": 5,
           "accepts": {
             "types": [

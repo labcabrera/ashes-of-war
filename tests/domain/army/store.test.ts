@@ -134,10 +134,25 @@ describe('lists of the current version', () => {
 
   it('keep a unit that no longer qualifies in its slot', () => {
     const army = migrated!.armies[0]!;
-    const hq: ArmyNode = { id: 'x', kind: 'unit', label: '', parentId: 'First', slotId: 'company-hq', unitId: 'german-sniper-01', quantity: 1 };
+    const group = army.nodes.find(({ slotId }) => slotId === 'company-hq')!;
+    const hq: ArmyNode = { id: 'x', kind: 'unit', label: '', parentId: group.id, slotId: 'company-command-stand', unitId: 'german-sniper-01', quantity: 1 };
     const loaded = migrate({ _version: 5, armies: [{ ...army, nodes: [...army.nodes, hq] }] })!.armies[0]!;
     expect(loaded.nodes.find(({ id }) => id === 'x')).toEqual({ ...hq, label: '' });
     expect(armyProblems(loaded, context).map(({ reason }) => reason)).toEqual(['role']);
+  });
+
+  it('get the headquarters when they were saved with their command directly in the company', () => {
+    const saved = [
+      company('First', infantry), unit('hq', 'First', 'german-kompanietrupp', 1, 'company-hq'),
+      company('Tanks', 'german-tank-company'), unit('command', 'Tanks', 'german-tiger-i', 1, 'command-tank'),
+    ];
+    const { nodes } = migrate({ _version: 5, armies: [{ ...listOf(...saved), mode: 'companies' }] })!.armies[0]!;
+    const groupOf = (id: string) => nodes.find((node) => node.id === nodes.find((one) => one.id === id)?.parentId);
+    expect(nodes.find(({ id }) => id === 'hq')).toMatchObject({ slotId: 'company-command-stand' });
+    expect(groupOf('hq')).toMatchObject({ slotId: 'company-hq', parentId: 'First' });
+    expect(nodes.find(({ id }) => id === 'command')).toMatchObject({ slotId: 'command-tank' });
+    expect(groupOf('command')).toMatchObject({ slotId: 'company-hq', parentId: 'Tanks' });
+    expect(totals(nodes)).toEqual(totals(saved as Array<Partial<ArmyNode>>));
   });
 
   it('get back mandatory groups and find a place for the units of removed slots', () => {

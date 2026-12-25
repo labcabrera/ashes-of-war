@@ -82,6 +82,7 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
   is `UNIT_ROLES`. Infantry must have at least one.
 - Infantry needs its real composition in `historical` (`members` may differ from the game) and, except medics, weapons
   that already existed in its first year.
+- Every company starts with the group `company-hq`, with a mandatory unit of the role `command`. Its loose slots are its support: the diagram draws them last.
 - Company rules are groups (`children`) or slots (`accepts`: roles, types, or both). Use `include` and `exclude` unit ids
   only for exceptions. `draft` marks companies the owner has not reviewed.
 - `tests/fixtures/company-slots.txt` records which units fit each slot. A new unit or role shows up there: review it.

@@ -14,7 +14,7 @@ it('prints the structure and the mandatory slots that are empty', () => {
     createArmy('german', { name: 'Force', pointBudget: 500 }, 'companies'),
     companiesById.get('german-infantry-company'),
   );
-  const army = fillSlot(start, { parentId: start.nodes[1]!.id, slotId: 'company-hq' }, 'german-kompanietrupp', catalogue);
+  const army = fillSlot(start, { parentId: start.nodes.find(({ slotId }) => slotId === 'company-hq')!.id, slotId: 'company-command-stand' }, 'german-kompanietrupp', catalogue);
   localStorage.setItem(ARMIES_KEY, JSON.stringify({ _version: 5, armies: [army] }));
   render(
     <MemoryRouter initialEntries={[`/print/${army.id}`]}>
@@ -23,7 +23,7 @@ it('prints the structure and the mandatory slots that are empty', () => {
   );
 
   expect(screen.getByText('Infanteriekompanie')).toBeInTheDocument();
-  expect(screen.getByText(/^Company headquarters: 1 x/)).toBeInTheDocument();
+  expect(screen.getByText(/^Company command: 1 x/)).toBeInTheDocument();
   expect(screen.getAllByText('Unit missing')).toHaveLength(4);
   expect(screen.queryByText(/Mortar/)).toBeNull();
 });

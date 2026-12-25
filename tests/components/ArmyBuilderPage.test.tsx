@@ -168,8 +168,8 @@ describe('a list of companies', () => {
   });
 
   it('warns about a unit that does not fit', () => {
-    const companyId = companies.nodes[1]!.id;
-    open(fillSlot(companies, { parentId: companyId, slotId: 'company-hq' }, 'german-sniper-01', catalogue));
+    const headquarters = companies.nodes.find(({ slotId }) => slotId === 'company-hq')!.id;
+    open(fillSlot(companies, { parentId: headquarters, slotId: 'company-command-stand' }, 'german-sniper-01', catalogue));
     expect(screen.getByText('1 unit should not be in its slot:')).toBeInTheDocument();
     expect(screen.getAllByText(/does not fit this slot/)).toHaveLength(2);
   });

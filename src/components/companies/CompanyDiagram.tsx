@@ -157,10 +157,10 @@ export default function CompanyDiagram({ title, items }: Props) {
   const line = useLine();
   const [initial] = useState(() => new Set(allItems(items).map(contentKey)));
   const slots = items.filter(({ children }) => !children);
-  // Slots of the company itself share the first column, so that its groups fit side by side.
+  // Slots of the company itself, its support, share the last column, after the headquarters and the platoons.
   const columns = [
-    [...slots.filter(({ mandatory }) => mandatory), ...slots.filter(({ mandatory }) => !mandatory)],
     ...items.filter(({ children }) => children).map((group) => [group]),
+    [...slots.filter(({ mandatory }) => mandatory), ...slots.filter(({ mandatory }) => !mandatory)],
   ].filter((column) => column.length > 0);
 
   return (

@@ -24,7 +24,7 @@ function withCompany(type = infantry) {
   const value = addCompany(army('german', 1000, 'companies'), type);
   const companyId = value.nodes[1]!.id;
   const sections = (current: Army) =>
-    companyStructure(current, companyId, type, unitsById).filter((item): item is GroupPosition => item.kind === 'group');
+    companyStructure(current, companyId, type, unitsById).filter((item): item is GroupPosition => item.kind === 'group' && item.rule.id !== 'company-hq');
   return { value, companyId, sections };
 }
 const missing = (value: Army) => armyProblems(value, catalogue).filter(({ reason }) => reason === 'missing')
@@ -53,11 +53,20 @@ describe('armyBudget', () => {
   });
 });
 
+const headquartersOf = ({ nodes }: Army) => nodes.find(({ slotId }) => slotId === 'company-hq')!.id;
+
 describe('companies', () => {
+  it('all have a headquarters with a mandatory command unit, before the rest', () => {
+    for (const { id, rules } of companiesById.values()) {
+      const [first] = rules;
+      expect([id, first?.id, first?.min, first?.children?.[0]]).toMatchObject([id, 'company-hq', 1, { min: 1, accepts: { roles: ['command'] } }]);
+    }
+  });
+
   it('start with their mandatory groups and report every mandatory slot', () => {
     const { value, sections } = withCompany();
     expect(sections(value)).toHaveLength(2);
-    expect(missing(value)).toEqual(['company-hq', '1/rifle-squads', '1/rifle-squads', '2/rifle-squads', '2/rifle-squads']);
+    expect(missing(value)).toEqual(['1/company-command-stand', '1/rifle-squads', '1/rifle-squads', '2/rifle-squads', '2/rifle-squads']);
   });
 
   it('start with nested mandatory groups', () => {
@@ -73,12 +82,12 @@ describe('companies', () => {
       result = fillSlot(result, { parentId: first!.node.id, slotId: 'rifle-squads' }, squad, catalogue);
     }
     expect(result.nodes.filter(({ kind }) => kind === 'unit')).toHaveLength(3);
-    expect(missing(result)).toEqual(['company-hq', '2/rifle-squads', '2/rifle-squads']);
+    expect(missing(result)).toEqual(['1/company-command-stand', '2/rifle-squads', '2/rifle-squads']);
   });
 
   it('are complete when only optional slots are empty', () => {
-    const { value, companyId, sections } = withCompany();
-    let result = fillSlot(value, { parentId: companyId, slotId: 'company-hq' }, 'german-kompanietrupp', catalogue);
+    const { value, sections } = withCompany();
+    let result = fillSlot(value, { parentId: headquartersOf(value), slotId: 'company-command-stand' }, 'german-kompanietrupp', catalogue);
     for (const { node } of sections(value)) {
       for (let index = 0; index < 2; index += 1) result = fillSlot(result, { parentId: node.id, slotId: 'rifle-squads' }, squad, catalogue);
     }
@@ -90,13 +99,14 @@ describe('companies', () => {
     const value = addCompany(army('united-states', 1000, 'companies'), type);
     const companyId = value.nodes[1]!.id;
     const support = {
-      'company-hq': ['company-headquarters', 1], 'machine-gun-support': ['light-mg-team', 2], 'mortar-support': ['light-mortar-team', 3], 'anti-tank-team': ['bazooka-team', 2],
+      'machine-gun-support': ['light-mg-team', 2], 'mortar-support': ['light-mortar-team', 3], 'anti-tank-team': ['bazooka-team', 2],
       'anti-tank-support': ['57mm-m1', 1], 'artillery-support': ['105mm-m101', 1],
     } as const;
     let result = addGroup(value, companyId, 'rifle-platoons', catalogue);
     const fill = (parentId: string, slotId: string, unit: string, count: number) => {
       for (let index = 0; index < count; index += 1) result = fillSlot(result, { parentId, slotId }, `united-states-${unit}`, catalogue);
     };
+    fill(headquartersOf(value), 'company-command-stand', 'company-headquarters', 1);
     for (const [slotId, [unit, count]] of Object.entries(support)) fill(companyId, slotId, unit, count);
     for (const { id } of result.nodes.filter(({ slotId }) => slotId === 'rifle-platoons')) fill(id, 'rifle-squads', 'rifle-squad', 3);
     expect(result.nodes.filter(({ kind }) => kind === 'unit')).toHaveLength(19);
@@ -114,9 +124,9 @@ describe('companies', () => {
   });
 
   it('warn about a unit that does not qualify or was not available', () => {
-    const { value, companyId } = withCompany();
+    const { value } = withCompany();
     const reasons = (unitId: string, year?: number) =>
-      armyProblems({ ...fillSlot(value, { parentId: companyId, slotId: 'company-hq' }, unitId, catalogue), year }, catalogue)
+      armyProblems({ ...fillSlot(value, { parentId: headquartersOf(value), slotId: 'company-command-stand' }, unitId, catalogue), year }, catalogue)
         .map(({ reason }) => reason).filter((reason) => reason !== 'missing');
     expect(reasons('german-sniper-01')).toEqual(['role']);
     expect(reasons('german-kompanietrupp')).toEqual([]);

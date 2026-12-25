@@ -35,6 +35,18 @@ it('puts the slots of a group inside it', () => {
   expect(within(platoon).queryByText('Mortar')).toBeNull();
 });
 
+it('puts the headquarters first and the support of the company last', () => {
+  for (const { id, rules } of allCompanies) {
+    const { container, unmount } = show(id);
+    const titles = [...container.querySelectorAll('[data-slot]')].map((box) => box.textContent ?? '');
+    expect(titles[0]).toMatch(/^Company headquarters/);
+    const support = rules.filter(({ children }) => !children).length;
+    const lastGroup = titles.findLastIndex((title) => /platoon/i.test(title));
+    if (support > 0) expect(titles.length - 1 - lastGroup, id).toBeGreaterThanOrEqual(support);
+    unmount();
+  }
+});
+
 it('shows a different symbol for each kind of infantry', () => {
   const { container } = show('german-infantry-company');
   const symbols = [...container.querySelectorAll('[data-symbol]')].map((symbol) => symbol.getAttribute('data-symbol'));

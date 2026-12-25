@@ -1278,9 +1278,10 @@
         }
       },
       "german-infantry-company": {
-        "description": "Compañía de infantería alemana con un mando, dos o tres secciones de fusileros y armas de apoyo.",
+        "description": "Compañía de infantería alemana con una plana mayor, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
-          "company-hq": "Mando de compañía",
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "rifle-sections": "Sección de fusileros",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora",
@@ -1292,8 +1293,10 @@
         }
       },
       "german-tank-company": {
-        "description": "Compañía de carros alemana con un carro de mando, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
+        "description": "Compañía de carros alemana con una plana mayor con su mando y su carro, dos o tres secciones y apoyos de reconocimiento y antiaéreos.",
         "slots": {
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "command-tank": "Carro de mando",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro",
@@ -1302,9 +1305,10 @@
         }
       },
       "soviet-union-rifle-company": {
-        "description": "Compañía de fusileros soviética con un mando opcional, dos o tres secciones y armas de apoyo.",
+        "description": "Compañía de fusileros soviética con una plana mayor, dos o tres secciones y armas de apoyo.",
         "slots": {
-          "company-hq": "Mando de compañía",
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "rifle-platoons": "Sección de fusileros",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora",
@@ -1315,8 +1319,10 @@
         }
       },
       "soviet-union-tank-company": {
-        "description": "Compañía de carros soviética con un carro de mando, dos o tres secciones y un cañón autopropulsado de apoyo.",
+        "description": "Compañía de carros soviética con una plana mayor con su mando y su carro, dos o tres secciones y un cañón autopropulsado de apoyo.",
         "slots": {
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "command-tank": "Carro de mando",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro",
@@ -1324,17 +1330,20 @@
         }
       },
       "united-states-tank-company": {
-        "description": "Compañía de carros estadounidense con un carro de mando y dos o tres secciones.",
+        "description": "Compañía de carros estadounidense con una plana mayor con su mando y su carro, y dos o tres secciones.",
         "slots": {
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "command-tank": "Carro de mando",
           "tank-platoons": "Sección de carros",
           "platoon-tanks": "Carro"
         }
       },
       "united-states-rifle-company": {
-        "description": "Compañía de fusileros estadounidense con un mando, dos o tres secciones de fusileros y armas de apoyo.",
+        "description": "Compañía de fusileros estadounidense con una plana mayor, dos o tres secciones de fusileros y armas de apoyo.",
         "slots": {
-          "company-hq": "Mando de compañía",
+          "company-hq": "Plana mayor",
+          "company-command-stand": "Mando de compañía",
           "rifle-platoons": "Sección de fusileros",
           "rifle-squads": "Escuadra de fusileros",
           "machine-gun-support": "Ametralladora ligera",
