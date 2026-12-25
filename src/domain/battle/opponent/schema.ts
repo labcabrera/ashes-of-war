@@ -23,7 +23,7 @@ const weights: z.ZodType<Weights> = z.strictObject({
   posture: share,
   precision: share,
   objective: weight,
-  plan: z.strictObject({ places: z.int().min(2), answers: z.int().min(1), answer: weight, next: weight, danger: weight, guess: weight, position: weight }).optional(),
+  plan: z.strictObject({ places: z.int().min(2), position: weight, hurry: weight, near: weight, stakes: share, zone: weight, shots: share, keep: share, later: share, arrive: share, effort: weight, wear: weight, worn: share, range: weight, focus: weight, shaken: share, trust: share }).optional(),
 });
 
 export const opponentSchema: z.ZodType<{ status: 'draft' | 'reviewed'; levels: Record<Level, Weights> }> = z.strictObject({

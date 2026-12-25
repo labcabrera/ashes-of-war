@@ -18,10 +18,11 @@ decide(view, mind): Order
 ```
 
 After each order it is asked again with the new battle, so it already knows how the last shot ended. Nothing of its thinking is
-saved. The `mind` has the rules, the weights of the level and two caches, which save time and never change a decision.
+saved. The `mind` has the rules, the weights of the level and some caches, which save time and never change a decision.
 
 It does not search a tree of moves. A side has 8 to 15 units with free positions and dice after almost every order: there are too
-many possibilities. Instead, it gives a score to the options of each unit and takes the best one.
+many possibilities. Instead, it gives a score to the options of each unit and takes the best one. The hard level also
+[plans the battle](#the-plan-of-the-hard-level) for the whole side.
 
 ## Value of a shot
 
@@ -101,45 +102,74 @@ It never concedes, adds modifiers or changes the cover of the table: those are f
 
 `src/data/opponent.json` has the weights of each level. They have the same dice, values and information, and only differ in how they decide.
 
-| Weight | Easy | Normal | Effect |
-| --- | --- | --- | --- |
-| `threat` | 0.1 | 0.7 | How much it avoids enemy fire |
-| `nextShot` | 0.2 | 0.6 | How much it prepares the next turn |
-| `objective` | 0.6 | 1 | Cost that a point of the battle is worth |
-| `finish` | 0 | 0.4 | Preference for finishing targets |
-| `posture` | 0 | 0.5 | How much the result changes its risk |
-| `precision` | 0.25 | 1 | 1 takes the best option. Less takes any that reaches that share of the best one |
+| Weight | Easy | Normal | Hard | Effect |
+| --- | --- | --- | --- | --- |
+| `threat` | 0.1 | 0.7 | 0.3 | How much it avoids enemy fire |
+| `nextShot` | 0.2 | 0.6 | 0.3 | How much it prepares the next turn |
+| `objective` | 0.6 | 1 | 5 | Cost that a point of the battle is worth |
+| `finish` | 0 | 0.4 | 0.4 | Preference for finishing targets |
+| `posture` | 0 | 0.5 | 0.5 | How much the result changes its risk |
+| `precision` | 0.25 | 1 | 1 | 1 takes the best option. Less takes any that reaches that share of the best one |
+| `plan` | – | – | yes | Plans the battle for the whole side |
 
 The luck of the easy level comes from a hash of the battle, the turn and the unit, never from the dice of the battle: it neither
 reads the next rolls nor changes them.
 
-### Planner of the hard level (preliminary)
+## The plan of the hard level
 
-A **hard** level is on trial. It is not in the application: only `report:opponent` uses it, with a file of weights that has a `plan`.
+Battles are won with points, and an objective needs more units than the rival. A unit that thinks alone cannot see that two together
+win what one would only tie, or that a third one is not needed. The hard level answers one question: *with these places, how many points
+would each side score until the end?*
 
-`planOf` (`plan.ts`) compares plans for the movement of the whole side, always with averages and never with dice:
+### The battle on paper
+
+`campaignOf` (`campaign.ts`) plays the rest of the battle without dice nor shots, in about a tenth of a millisecond:
+
+1. Each unit is a **strength** at a place. What it has lost and its organisation reduce it, and a shaken unit does not count.
+2. `atlasOf` knows the turns that each kind of unit needs to go from any place to each objective, over the real terrain.
+3. By turns, each side sends its units where they add most points: to win, to tie or to hold. Both sides use the same simple policy, so
+   the rival answers.
+4. Each turn wears units down, by what the enemies in range usually do to them.
+5. It adds the points of the rules: 10, 3 and 5 for each objective.
+
+Control is counted as a chance and not as yes or no (`worthOfLead`): the more units of difference, the surer. Later turns count less, since they
+are harder to foresee.
+
+### From points to orders
+
+| Phase | Use of the plan |
+| --- | --- |
+| Zone and deployment | The points are added to the value of each zone and each place. Enemies still to be deployed are imagined in their zone |
+| Movement | `planOf` (`plan.ts`) chooses the places of the whole side together |
+| Combat | An enemy is worth more if the side would score more points without it (`stakesOf`) |
+
+For the movement, each unit has up to `places` places: the best ones for shooting, those that hold each objective, and those that lead to it.
+The search starts from several plans (staying, the best place of each unit, all to one objective, all except one...), improves them unit by unit, and
+tries two units at once at the end.
 
 ```text
-value = shots now − answer × risk × best answer of each enemy + next × shots of the next turn + position × rest of the place
+value of a plan = objective × points until the end + position × scores of the places
 ```
 
-It takes up to `places` places for each unit and `answers` for each enemy, starts from four plans, and improves each one unit by unit.
-The plan is kept in the `mind` and made again when a unit is lost. Two more weights change other phases: `danger` rewards stopping
-the enemies that could do most harm in their next turn, and `guess` counts the enemies still to be deployed.
+The plan is made again before every order, from the battle as it is. So it takes in what an enemy on watch has just done, and there is nothing to save.
 
-```json
-{ "plan": { "places": 10, "answers": 8, "answer": 1, "next": 0.6, "danger": 1, "guess": 1, "position": 1 } }
-```
+### Its weights
 
-The trial is **paused without a result**, since the scoring of battles has changed. Its plans only count the
-objectives unit by unit, not the control that several units win together. It won between 48 % and 59 % of the battles
-that were not drawn, in samples of 96 against the normal level, below the 60 % that was asked for. Those battles were played before
-correcting the deployment (see below) and without `guess`, which has not been measured. Its slowest order took under 4 seconds.
+| Weight | Effect |
+| --- | --- |
+| `places`, `hurry`, `near` | Which places are compared, and how much being nearer to an objective counts |
+| `position` | Shots, cover and danger of the places, against the points |
+| `stakes`, `zone` | Points in the choice of targets and of the zone |
+| `shots` | How much the shots planned for this turn weaken the enemies |
+| `keep`, `shaken` | Chance of recovering, and what a shaken unit counts |
+| `later`, `trust` | How much later turns count, and how sure control is |
+| `arrive`, `effort` | Chance of arriving where the model sends a unit, and points needed for leaving an objective |
+| `wear`, `worn`, `range`, `focus` | Wear of each turn: how much, for units already damaged, from how far, and how many enemies shoot at one unit |
 
 ## In the application
 
 - It thinks in a Web Worker, so the table keeps answering.
-- An order that fails or takes more than 5 seconds is replaced by `simplestOrder`: pass, end the phase or place a unit. So are those
+- An order that fails or takes too long (5 seconds, or 20 at the hard level) is replaced by `simplestOrder`: pass, end the phase or place a unit. So are those
   after 200 orders in the same turn.
 - If the worker cannot start, the application says so and a person can play that side.
 - Each side rolls its own dice (`rollerOf` in `players.ts`): who shoots rolls the hits, the penetration and the damage, and the
@@ -156,30 +186,39 @@ pnpm run report:opponent weights.json normal   # weights of a file, over those o
 ```
 
 Each battle takes one layout of objectives, by turns, or the one of the fifth argument. A fourth argument changes the first dice: weights chosen with some dice have to be confirmed with others. It also gives the difference in
-cost with its error, and the results by list and by map.
+points and in cost with their errors, and the results by list and by map.
 
-It plays equal lists on the ready-made maps, changing sides. Results of 24 December 2026, with ruleset 0.9.0 and objectives:
+It plays equal lists on the ready-made maps, changing sides. Results of 25 December 2026, with ruleset 0.9.0, first dice 120001 and the weights
+of `opponent.json`. These dice were not used to choose any weight:
 
-| Player | Against | Battles | Won / drawn / lost | Won, without draws | Points |
-| --- | --- | --- | --- | --- | --- |
-| Normal | Still | 16 | 16 / 0 / 0 | 100 % | 135 to 15 |
-| Normal | Easy | 64 | 39 / 0 / 25 | 61 % | 95 to 63 |
-| Normal without `objective` | Normal | 64 | 6 / 1 / 57 | 10 % | 26 to 114 |
-| Normal with `objective` 0.5 | Normal | 64 | 21 / 0 / 43 | 33 % | 71 to 87 |
-| Normal with `objective` 2 | Normal | 64 | 37 / 0 / 27 | 58 % | 90 to 81 |
-| Normal with `objective` 4 | Normal | 64 | 32 / 0 / 32 | 50 % | 90 to 86 |
+| Player | Against | Battles | Won / drawn / lost | Won, without draws | Difference of points | Cost destroyed / lost |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hard | Normal | 208 | 165 / 1 / 42 | 80 % | 44 ± 5 | 18 % / 40 % |
+| Hard | Easy | 64 | 53 / 0 / 11 | 83 % | 59 ± 7 | 35 % / 39 % |
+| Normal | Easy | 64 | 43 / 0 / 21 | 67 % | 22 ± 6 | 45 % / 24 % |
+| Hard | Still | 64 | 63 / 0 / 1 | 98 % | 113 ± 9 | 32 % / 28 % |
+| Normal | Still | 64 | 64 / 0 / 0 | 100 % | 123 ± 9 | 43 % / 12 % |
 
-With 64 battles the error is of about 6 points of percentage: 1, 2 and 4 cannot be told apart. An order takes about 50 ms on average with
-8 battles at once.
+With 64 battles the error is of about 6 points of percentage, and of 3 with 208. An order takes 30 to 70 ms on average with 8 battles at once. The
+slowest one of the hard level took 3.9 seconds.
+
+What was learnt with the weights of the hard level, in samples of 64 and 96 battles:
+
+- Counting points is what makes it better: with `objective` 1.5 it won 51 % against normal, and with 5, 78 %.
+- Without `shots` it won 65 % instead of 81 %: the shots of the turn and the movement have to be planned together.
+- Its hardest rival was normal with `objective` 3 and `threat` 0.15, which runs to the objectives. It won 65 % against it.
+- `position` 1 and 2.2 won the same, but 2.2 lost fewer units.
 
 The tests also check that whole battles on every map only have valid orders and end, and some situations with a clear answer: finishing a
 damaged tank, looking for the side of a Tiger I, or not shooting at what cannot be harmed.
 
 ## Known limits
 
-- It does not coordinate units: a flanking movement only appears if it is good for each unit by itself.
-- It looks no further than its own next shots, and assumes that enemies do not move.
-- It thinks of the objectives unit by unit, and does not plan which ones to give up.
+- The easy and normal levels do not coordinate units, look no further than their next shots, and assume that enemies do not move.
+- The hard level plans who goes to each objective, but not flanking movements: those only appear if they are good for each unit by itself.
+- The hard level wins by points and not by destroying: it loses more units than the normal one. It leaves more units than needed on its objectives, so against a
+  rival that never moves it is not better than normal.
+- Its battle on paper does not know what each weapon does to each target, only their usual effect.
 - The weights are a draft, chosen by playing it against itself and not yet against people.
 
 ## Where to change things
@@ -188,6 +227,8 @@ damaged tank, looking for the side of a Tiger I, or not shooting at what cannot 
 | --- | --- |
 | How it plays, without code | `src/data/opponent.json` |
 | What makes a place good | `places.ts` |
+| How the hard level foresees the battle | `campaign.ts` |
+| How it chooses the places of a whole side | `plan.ts` |
 | Which places it looks at | `movement.ts` |
 | When it acts, shoots or waits | `combat.ts` |
 | A step of a shot in the rules | `resolveShot` in `fire.ts` **and** `average.ts`: a test compares both |

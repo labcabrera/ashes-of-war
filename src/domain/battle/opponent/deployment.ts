@@ -2,16 +2,16 @@
  * Where to start: the zone, and the place of each unit in it.
  */
 import { COVERS, type Point } from '../../map/types.ts';
-import { bearing, distanceBetween, groundAt, isGun, isInfantry, isPlaced, isRaised, placeProblem, profileOf, sightBlocker, type Placed } from '../field.ts';
+import { distanceBetween, groundAt, isGun, isInfantry, isPlaced, isRaised, placeProblem, profileOf, sightBlocker, type Placed } from '../field.ts';
 import { frontOf, isWaiting } from '../force.ts';
 import type { BattleUnit, Order, Side } from '../types.ts';
 import { objectiveGain } from './objectives.ts';
 import { placeOf, roleOf } from './places.ts';
 import { riskOf } from './posture.ts';
-import type { Mind } from './types.ts';
+import { campaignOf } from './campaign.ts';
+import { isPlanned, type Mind } from './types.ts';
 import { withLuck } from './choose.ts';
-import { enemyOf } from '../orders.ts';
-import { asCombat, enemiesOf, volleyOf } from './worth.ts';
+import { enemiesOf } from './worth.ts';
 
 /** Inches between the places that are tried, and between those that are looked at from them. */
 const GRID = 3;
@@ -43,6 +43,15 @@ export function zoneOrder(mind: Mind): Order {
     const points = gridOf(zone, 6);
     return points.reduce((total, at) => total + shelterAt(mind, at) * 0.5 + sightFrom(mind, at, side as Side), 0) / points.length;
   });
+  if (isPlanned(mind)) {
+    const { view, weights } = mind;
+    const [first, second] = view.map.zones;
+    values.forEach((_, zone) => {
+      // The zones are exchanged when the side takes the one that is not its own.
+      const chosen = { ...mind, view: zone === view.active ? view : { ...view, map: { ...view.map, zones: [second, first] as typeof view.map.zones } } };
+      values[zone]! += weights.plan!.zone * campaignOf(chosen, view.active, weights.plan!, assumedPlaces(chosen)).valueOf(new Map());
+    });
+  }
   return { type: 'chooseZone', zone: values[1]! > values[0]! ? 1 : 0 };
 }
 
@@ -53,31 +62,25 @@ function nextUnit({ view, rules }: Mind): BattleUnit | undefined {
     .reduce<BattleUnit | undefined>((best, unit) => (!best || rank(unit) < rank(best) ? unit : best), undefined);
 }
 
-/** What a unit can expect at a place from the enemies that are not on the table yet, which could be anywhere in their zone. */
-function guessAt(mind: Mind, there: Placed, risk: number): number {
-  const { view, rules, weights } = mind;
-  if (!weights.plan?.guess) return 0;
-  const enemy = enemyOf(there.side);
-  const waiting = view.units.filter((unit) => unit.side === enemy && isWaiting(unit));
-  if (waiting.length === 0) return 0;
-  const counts = new Map<string, { unit: BattleUnit; count: number }>();
-  for (const unit of waiting) counts.set(unit.unitId, { unit, count: (counts.get(unit.unitId)?.count ?? 0) + 1 });
-  const spots = gridOf(view.map.zones[enemy], VIEWS).filter((at) => !sightBlocker(view, rules, there.at, at));
-  const all = gridOf(view.map.zones[enemy], VIEWS).length;
-  let [shots, threat] = [0, 0];
-  for (const at of spots) {
-    let best = 0;
-    for (const { unit, count } of counts.values()) {
-      const other: Placed = { ...unit, at, angle: Math.round(bearing(at, there.at)) % 360 };
-      const own = { ...there, angle: Math.round(bearing(there.at, at)) % 360 };
-      best = Math.max(best, volleyOf(mind, asCombat(view, own, other), own, [other]));
-      threat += (count * volleyOf(mind, asCombat(view, there, other), other, [there])) / all;
-    }
-    shots += best / all;
-  }
-  // Only some of them shoot at the same unit. Who plays first shoots before being shot at.
-  const isFirst = view.first === there.side;
-  return weights.plan.guess * ((isFirst ? 1 : 0.7) * shots - (isFirst ? 0.7 : 1) * risk * threat * Math.min(1, 3 / waiting.length));
+/** Those that are not on the table yet, spread along the middle of their zone. */
+function assumedPlaces({ view }: Mind): Map<string, Point> {
+  const places = new Map<string, Point>();
+  view.map.zones.forEach(({ x, y, width, height }, side) => {
+    const waiting = view.units.filter((unit) => unit.side === side && isWaiting(unit));
+    waiting.forEach(({ id }, index) => {
+      const share = (index + 0.5) / waiting.length;
+      places.set(id, width >= height ? { x: x + width * share, y: y + height / 2 } : { x: x + width / 2, y: y + height * share });
+    });
+  });
+  return places;
+}
+
+/** With a plan, what a place is worth for the whole battle. */
+function planValue(mind: Mind, unit: BattleUnit): ((at: Point) => number) | undefined {
+  if (!isPlanned(mind)) return undefined;
+  const { plan, objective } = mind.weights;
+  const campaign = campaignOf(mind, unit.side, plan!, assumedPlaces(mind));
+  return (at) => objective * campaign.valueOf(new Map([[unit.id, at]])) - plan!.near * Math.min(...campaign.turnsFrom(unit, at));
 }
 
 export function deploymentOrder(mind: Mind): Order {
@@ -92,6 +95,7 @@ export function deploymentOrder(mind: Mind): Order {
   const depth = Math.max(view.map.width, view.map.height);
   const risk = riskOf(mind, side);
   const isSeen = enemiesOf(view, side).length > 0;
+  const planned = planValue(mind, unit);
   const friends = view.units.filter(isPlaced).filter((other) => other.side === side);
 
   const options = gridOf(view.map.zones[side], GRID)
@@ -104,7 +108,7 @@ export function deploymentOrder(mind: Mind): Order {
         // Spread along the zone.
         - friends.filter((friend) => distanceBetween(friend.at, at) < 6).length * 0.3;
       const faced = isSeen ? placeOf(mind, view, there, at, undefined, risk) : undefined;
-      return { at, gain: alone + (faced?.score ?? mind.weights.objective * objectiveGain(mind, view, there, at)) + guessAt(mind, there, risk), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
+      return { at, gain: alone + (planned ? planned(at) + (faced?.score ?? 0) : faced?.score ?? mind.weights.objective * objectiveGain(mind, view, there, at)), angle: faced && !isInfantry(unit, rules) ? faced.angle : angle };
     })
     .sort((a, b) => b.gain - a.gain);
   const least = Math.min(...options.map(({ gain }) => gain));

@@ -9,7 +9,11 @@ Al preparar la batalla, elige quién juega cada bando: una persona o el ordenado
 * *Fácil:* se arriesga mucho y no siempre elige lo mejor.
 * *Normal:* tiene en cuenta el fuego que recibirá, y arriesga más cuando va perdiendo y menos cuando va ganando.
 
-Los dos niveles van a por los objetivos, los mantienen y los disputan.
+* *Difícil:* planifica la batalla entera. Calcula los puntos que ganaría cada bando hasta el final, reparte sus unidades entre los objetivos y rehace el plan después de cada orden.
+
+Todos los niveles van a por los objetivos, los mantienen y los disputan. Tienen los mismos dados y valores: solo cambia cómo deciden.
+
+El nivel difícil puede tardar unos segundos en empezar a mover.
 
 == Quién tira cada dado
 

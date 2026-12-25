@@ -9,9 +9,10 @@ import { reachOf, REACH_STEP, type Reach } from '../reach.ts';
 import { isRefusal, type BattleView, type Order, type Side } from '../types.ts';
 import { withLuck } from './choose.ts';
 import { facingAt, placeOf, roleOf, type Place } from './places.ts';
-import { aliveIn, planOf, type Plan } from './plan.ts';
+import { campaignOf } from './campaign.ts';
+import { choicesFor, planOf, situationOf as situationAlone, type Choice, type PlannedUnit } from './plan.ts';
 import { riskOf } from './posture.ts';
-import type { Mind } from './types.ts';
+import { isPlanned, type Mind } from './types.ts';
 import { enemiesOf } from './worth.ts';
 
 /** Inches between the places that are looked at first, and around the best ones. */
@@ -54,14 +55,18 @@ interface Option extends Place {
 function placesOf(mind: Mind, view: BattleView, unit: Placed, risk: number): Array<Place & { reach: Reach }> {
   const { rules } = mind;
   const found: Array<Place & { reach: Reach }> = [];
+  /** Places that a slower pace already reaches: a faster one only makes them worse. */
+  const known = new Set<string>();
   for (const pace of PACES) {
     if (paceProblem(rules, unit, pace)) continue;
     const reach = reachOf(view, rules, unit, pace);
+    const reached: string[] = [];
     const consider = (at: Point) => {
       const [column, row] = [Math.round(at.x / REACH_STEP), Math.round(at.y / REACH_STEP)];
       if (column < 0 || row < 0 || column >= reach.columns || row >= reach.rows || reach.used[row * reach.columns + column]! > 1) return undefined;
       const place = { x: column * REACH_STEP, y: row * REACH_STEP };
-      if (distanceBetween(place, unit.at) < SHORTEST || !reach.mayEnd(place)) return undefined;
+      if (distanceBetween(place, unit.at) < SHORTEST || !reach.mayEnd(place) || known.has(`${column},${row}`)) return undefined;
+      reached.push(`${column},${row}`);
       return { ...placeOf(mind, view, unit, place, pace, risk), reach };
     };
     const places: Array<Place & { reach: Reach }> = [];
@@ -74,6 +79,7 @@ function placesOf(mind: Mind, view: BattleView, unit: Placed, risk: number): Arr
       for (const dy of [-FINE_GRID, 0, FINE_GRID]) for (const dx of [-FINE_GRID, 0, FINE_GRID]) if (dx || dy) add({ x: at.x + dx, y: at.y + dy });
     }
     found.push(...places);
+    if (isPlanned(mind)) for (const place of reached) known.add(place);
   }
   return found;
 }
@@ -114,47 +120,60 @@ function moveOf(mind: Mind, unit: Placed): Order | undefined {
   return undefined;
 }
 
-/** The plan of the turn. It is made again when a unit of any side is lost, only for those that have not moved. */
-function currentPlan(mind: Mind, units: readonly Placed[]): Plan {
-  const { view, weights, plans } = mind;
-  const key = `${view.id}/${view.playerTurn}/${view.active}`;
-  const known = plans.get(key);
-  if (known?.alive === aliveIn(view)) return known;
+/** The best movement of the plan that can be made now. The plan is made again after each one, with what is left to move. */
+function plannedMove(mind: Mind, sequence: readonly Placed[]): Order | undefined {
+  const { view, rules, weights, places } = mind;
+  const plan = weights.plan!;
+  const free = sequence.filter(({ pace }) => !pace);
+  if (free.length === 0) return undefined;
   const risk = riskOf(mind, view.active);
-  const plan = planOf(mind, units, risk, weights.plan!, (unit) => [
-    { ...placeOf(mind, view, unit, unit.at, unit.pace, risk), angle: unit.pace ? unit.angle : facingAt(mind, view, unit, unit.at) },
-    ...(unit.pace ? [] : placesOf(mind, view, unit, risk)),
-  ]);
-  plans.set(key, plan);
-  return plan;
-}
-
-/** Follows the plan. A unit that cannot, because something is in its way, decides by itself. */
-function plannedMove(mind: Mind, unit: Placed, { places }: Plan): Order | undefined {
-  const { view, rules } = mind;
-  const place = places[unit.id];
-  if (!place?.pace) return undefined;
-  const { at, pace } = place;
-  const path = reachOf(view, rules, unit, pace).routeTo(at);
-  const angle = isInfantry(unit, rules) ? Math.round(bearing(unit.at, at)) % 360 : place.angle;
-  if (path && !isRefusal(planMove(view, rules, unit, pace, path, angle))) return { type: 'move', unit: unit.id, pace, path, angle };
-  return moveOf(mind, unit);
+  const campaign = campaignOf(mind, view.active, plan);
+  // Friends do not count here: the plan knows where they will be. Those that have moved only have their place.
+  const units = [...free, ...sequence.filter(({ pace }) => pace)].map((unit): PlannedUnit => {
+    const key = situationAlone(view, unit, risk);
+    let choices = places.get(key) as Choice[] | undefined;
+    if (!choices) {
+      const alone = { ...view, units: view.units.filter((other) => other.side !== unit.side || other.id === unit.id || other.status !== 'ready') };
+      const stay = { ...placeOf(mind, alone, unit, unit.at, unit.pace, risk), pace: undefined, angle: unit.angle };
+      choices = choicesFor([stay, ...(unit.pace ? [] : placesOf(mind, alone, unit, risk))], unit, campaign, plan.places, plan.hurry);
+      places.set(key, choices);
+    }
+    return { unit, choices };
+  });
+  const chosen = planOf(mind, view.active, units, plan);
+  for (const [index, unit] of free.entries()) {
+    const { at, pace, angle: facing } = chosen[index]!;
+    if (!pace) continue;
+    const path = reachOf(view, rules, unit, pace).routeTo(at);
+    const angle = isInfantry(unit, rules) ? Math.round(bearing(unit.at, at)) % 360 : facing;
+    if (path && !isRefusal(planMove(view, rules, unit, pace, path, angle))) return { type: 'move', unit: unit.id, pace, path, angle };
+  }
+  return undefined;
 }
 
 export function movementOrder(mind: Mind): Order {
-  const { view, rules } = mind;
+  const { view } = mind;
   const sequence = sequenceOf(mind, view.active);
   if (enemiesOf(view, view.active).length === 0 && !view.objectives) return { type: 'next' };
-  const plan = mind.weights.plan && currentPlan(mind, sequence);
+  if (isPlanned(mind)) {
+    const order = plannedMove(mind, sequence);
+    return order ?? turnOrder(mind, sequence) ?? { type: 'next' };
+  }
   const last = sequence.findIndex(({ id }) => id === lastMoved(view));
   for (const unit of sequence.slice(last + 1)) {
-    const order = unit.pace ? undefined : plan ? plannedMove(mind, unit, plan) : moveOf(mind, unit);
+    const order = unit.pace ? undefined : moveOf(mind, unit);
     if (order) return order;
   }
+  return turnOrder(mind, sequence) ?? { type: 'next' };
+}
+
+/** Turns those that have stayed, if they need to. */
+function turnOrder(mind: Mind, sequence: readonly Placed[]): Order | undefined {
+  const { view, rules } = mind;
   for (const unit of sequence) {
     if (unit.pace || isInfantry(unit, rules)) continue;
     const angle = facingAt(mind, view, unit, unit.at);
     if (turnBetween(angle, unit.angle) > MIN_TURN) return { type: 'turn', unit: unit.id, angle };
   }
-  return { type: 'next' };
+  return undefined;
 }

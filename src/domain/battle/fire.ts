@@ -22,9 +22,14 @@ const ammunitionOf = (profile: WeaponProfile): number =>
 
 export const isScarce = (profile: WeaponProfile): boolean => ammunitionOf(profile) !== Infinity;
 
+/** The computer asks for them very often. */
+const ranges = new Map<string, [number, number, number]>();
+
 /** Range modifier such as "24/6/-1": free distance, step and modifier of each step. */
 function distanceModifier({ rangeModifier }: WeaponProfile, distance: number): number {
-  const [free, step, modifier] = rangeModifier.split('/').map(Number) as [number, number, number];
+  let range = ranges.get(rangeModifier);
+  if (!range) ranges.set(rangeModifier, range = rangeModifier.split('/').map(Number) as [number, number, number]);
+  const [free, step, modifier] = range;
   return Math.ceil(Math.max(0, distance - free) / step) * modifier;
 }
 
@@ -210,7 +215,7 @@ export function planShot(battle: BattleView, rules: BattleRules, unit: Placed, {
       ['fullFire', !isWatch && isFullFire(unit, rules, index, isFull) ? values.fullFire : 0],
     ] as Array<[Modifier['key'], number]>
   ).flatMap(([key, value]) => (value === 0 && key !== 'ballistic' ? [] : [{ key, value }]));
-  for (const extra of extrasFor(modifiers, target, rules).filter((option) => extras.includes(option))) {
+  if (extras.length > 0) for (const extra of extrasFor(modifiers, target, rules).filter((option) => extras.includes(option))) {
     const added = extraModifier(values, extra);
     // Only one kind of smoke.
     if (!modifiers.some(({ key }) => key === added.key)) modifiers.push(added);

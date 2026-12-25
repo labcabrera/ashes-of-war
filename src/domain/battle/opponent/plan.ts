@@ -1,196 +1,161 @@
 /**
- * A plan for the movement of a whole side. It compares many of them by three steps: its own shots, the answer of the enemy after moving,
- * and its next shots. They are all averages, so nothing is rolled and luck does not decide between two plans.
+ * A plan for the movement of a whole side: the places that together give the most points until the end of the battle, without forgetting
+ * what each one means for the shots of a unit and for those that it receives.
  */
-import type { Point } from '../../map/types.ts';
-import type { Pace } from '../../types.ts';
-import { bearing, distanceBetween, type Placed } from '../field.ts';
-import { turnsOf } from '../objectives.ts';
-import { reachOf, REACH_STEP } from '../reach.ts';
-import type { BattleView } from '../types.ts';
-import { averageShot } from './average.ts';
-import { seenFrom, type Place } from './places.ts';
+import { commandRange } from '../../keywords.ts';
+import { distanceBetween, isVehicle, profileOf, type Placed } from '../field.ts';
+import type { BattleView, Side } from '../types.ts';
+import { campaignOf, type Campaign } from './campaign.ts';
+import type { Place } from './places.ts';
 import type { Mind, PlanWeights } from './types.ts';
-import { asCombat, choicesOf, enemiesOf, rested } from './worth.ts';
 
 /** Inches between two places of the same unit that are worth comparing. */
 const APART = 2.5;
 /** Inches between two units of a plan, so that they fit. */
-const ROOM = 3.2;
+const ROOM = 2.9;
+/** Inches between friends that are too near. */
+const CROWD = 4;
+/** Turns to an objective that cannot be reached. */
+const FAR = 99;
 /** Times that every unit is looked at again, from each first plan. */
-const SWEEPS = 5;
+const SWEEPS = 6;
+/** Plans that are looked at before giving up on changing two units at once. */
+const MOST_PLANS = 20_000;
 
-export interface Plan {
-  /** Where each unit goes. Those that stay have no pace. */
-  places: Record<string, { at: Point; angle: number; pace?: Pace }>;
-  /** Units of both sides that it counts on. */
-  alive: string;
-  value: number;
+export interface Choice extends Place {
+  /** Turns from it to each objective. */
+  turns: number[];
 }
 
-interface Hit { target: number; worth: number; destroyed: number }
-/** For each weapon, what it does to each target. */
-type Volley = Hit[][];
-
-export const aliveIn = (view: BattleView) => view.units.filter(({ status }) => status === 'ready').map(({ id }) => id).join();
-
-/** What each weapon of a unit does to each target that it sees. */
-function volleyAt(mind: Mind, view: BattleView, unit: Placed, targets: readonly Placed[], turns = false): Volley {
-  const weapons = new Map<number, Hit[]>();
-  const seen = new Set(seenFrom(mind, view, unit.at, targets).map(({ id }) => id));
-  targets.forEach((target, index) => {
-    if (!seen.has(target.id)) return;
-    const state = turns ? { ...unit, angle: bearing(unit.at, target.at) } : unit;
-    const combat = asCombat(view, state, target);
-    for (const { weapon, profile, worth, isFull } of choicesOf(mind, combat, state, [target])) {
-      const { destroyed } = averageShot(combat, mind.rules, state, { weapon, profile, target, isFull }, mind.memory)!;
-      const hits = weapons.get(weapon) ?? [];
-      hits.push({ target: index, worth, destroyed });
-      weapons.set(weapon, hits);
+/** A few places for different reasons: the best ones, those of each objective, and those that lead to it. */
+export function choicesFor(places: readonly Place[], unit: Placed, campaign: Campaign, most: number, hurry: number): Choice[] {
+  const all = places.map((place): Choice => ({ ...place, turns: campaign.turnsFrom(unit, place.at) }));
+  const stay = all.find(({ pace }) => !pace)!;
+  const chosen = [stay];
+  const count = stay.turns.length;
+  const lists = [
+    (place: Choice) => place.score,
+    // Inside the range, any place holds it, so the best one is that of its shots and its cover.
+    ...Array.from({ length: count }, (_, j) => (place: Choice) => (place.turns[j] === 0 ? place.score : -Infinity)),
+    ...Array.from({ length: count }, (_, j) => (place: Choice) => (place.turns[j]! > 0 && place.turns[j]! < Infinity ? place.score - hurry * place.turns[j]! : -Infinity)),
+  ].map((value) => all.map((place) => ({ place, value: value(place) })).filter(({ value }) => value > -Infinity).sort((a, b) => b.value - a.value));
+  for (let step = 0; chosen.length < most && lists.some((list) => step < list.length); step += 1) {
+    for (const list of lists) {
+      const next = list[step]?.place;
+      if (next && next !== stay && chosen.length < most && chosen.every((other) => !other.pace || distanceBetween(other.at, next.at) >= APART)) chosen.push(next);
     }
-  });
-  return [...weapons.values()];
-}
-
-/** Good places of a unit for different reasons, the first one being that of the normal level. */
-function candidatesOf(places: Place[], risk: number, most: number): Place[] {
-  // A unit that has already moved only has its place.
-  if (places.length <= 1) return places;
-  const chosen: Place[] = [];
-  const stay = places.find(({ pace }) => !pace)!;
-  const rankings = [risk, risk * 2.5, risk * 0.3].map((weight) => (place: Place) => place.score + (risk - weight) * place.threat);
-  const lists = [...rankings, (place: Place) => place.next - 0.1 * place.threat].map((value) => [...places].sort((a, b) => value(b) - value(a)));
-  const add = (place: Place) => {
-    if (!chosen.includes(place) && chosen.every((other) => !other.pace || distanceBetween(other.at, place.at) >= APART)) chosen.push(place);
-  };
-  chosen.push(lists[0]![0]!);
-  if (!chosen.includes(stay)) chosen.push(stay);
-  for (let step = 0; chosen.length < most && step < places.length; step += 1) for (const list of lists) if (chosen.length < most) add(list[step]!);
+  }
   return chosen;
 }
 
-/** Where an enemy could shoot from in its turn: its place, and some within reach. */
-function answersOf(mind: Mind, view: BattleView, enemy: Placed, most: number): Placed[] {
-  const still = rested(enemy);
-  const { movement } = mind.rules.units.get(enemy.unitId)!;
-  const furthest = Math.max(movement.tactical.crossCountry, movement.tactical.road);
-  if (furthest === 0) return [still];
-  const reach = reachOf(view, mind.rules, still, 'tactical');
-  const placesBy = (step: number): Point[] => {
-    const places: Point[] = [];
-    for (let dy = -Math.ceil(furthest / step); dy * step <= furthest; dy += 1) {
-      for (let dx = -Math.ceil(furthest / step); dx * step <= furthest; dx += 1) {
-        const [column, row] = [Math.round((enemy.at.x + dx * step) / REACH_STEP), Math.round((enemy.at.y + dy * step) / REACH_STEP)];
-        if ((dx || dy) && column >= 0 && row >= 0 && column < reach.columns && row < reach.rows && reach.used[row * reach.columns + column]! <= 1) {
-          places.push({ x: column * REACH_STEP, y: row * REACH_STEP });
-        }
-      }
-    }
-    return places;
-  };
-  let step = Math.max(2, furthest / 2);
-  let places = placesBy(step);
-  while (places.length > most) places = placesBy(step += 0.5);
-  return [still, ...places.map((at): Placed => ({ ...still, at, pace: 'tactical', dugIn: false }))];
-}
+export interface PlannedUnit { unit: Placed; choices: Choice[] }
 
-/** The best plan that it finds. `placesOf` gives the places of a unit, the current one included. */
-export function planOf(mind: Mind, units: readonly Placed[], risk: number, weights: PlanWeights, placesOf: (unit: Placed) => Place[]): Plan {
+/** The place of each unit in the best plan that it finds, in the order given. They are all those of the side: what has moved only has its place. */
+export function planOf(mind: Mind, side: Side, units: readonly PlannedUnit[], weights: PlanWeights): Choice[] {
   const { view, rules } = mind;
-  // At the end there is nothing to fear, or nothing left to prepare.
-  const left = 2 * turnsOf(view, rules) - view.playerTurn;
-  const [answer, following, position] = [left > 0 ? weights.answer * risk : 0, left > 1 ? weights.next : 0, left > 0 ? weights.position : 0];
-  const enemies = enemiesOf(view, units[0]!.side);
-  const candidates = units.map((unit) => candidatesOf(placesOf(unit), left > 0 ? risk : 0, weights.places));
-  const stateAt = (unit: Placed, { at, angle, pace }: Place): Placed => ({ ...rested(unit), at, angle, pace, dugIn: pace ? false : unit.dugIn });
+  const campaign = campaignOf(mind, side, weights);
+  const leaders = units.map(({ unit }) => commandRange(profileOf(unit, rules).keywords) ?? -1);
+  const canBeLed = units.map(({ unit }) => !isVehicle(unit, rules));
+  const known = new Map<string, number>();
 
-  const now = units.map((unit, index) => candidates[index]!.map((place) => volleyAt(mind, view, stateAt(unit, place), enemies)));
-  const later = units.map((unit, index) => candidates[index]!.map((place) => volleyAt(mind, view, { ...stateAt(unit, place), pace: undefined }, enemies, true)));
-  /** For each enemy and each of its places, what it does to each place of each unit. */
-  const answers = enemies.map((enemy) => answersOf(mind, view, enemy, weights.answers).map((there) =>
-    units.map((unit, index) => candidates[index]!.map((place) => {
-      const hits = volleyAt(mind, view, there, [stateAt(unit, place)], true).flat();
-      return { worth: hits.reduce((total, { worth }) => total + worth, 0), destroyed: 1 - hits.reduce((left, hit) => left * (1 - hit.destroyed), 1) };
-    }))));
-
-  /** What some volleys win, each weapon at its best target. What is destroyed is no longer worth shooting at. */
-  function fire(volley: Volley, alive: number[], share: number): number {
-    let won = 0;
-    for (const hits of volley) {
-      let best: Hit | undefined;
-      let most = 0;
-      for (const hit of hits) if (hit.worth * alive[hit.target]! > most) [best, most] = [hit, hit.worth * alive[hit.target]!];
-      if (!best) continue;
-      won += share * most;
-      alive[best.target]! *= 1 - share * best.destroyed;
-    }
-    return won;
-  }
-
-  function valueOf(plan: number[]): number {
-    const [enemiesLeft, unitsLeft] = [enemies.map(() => 1), units.map(() => 1)];
+  const placesOf = (plan: readonly number[]) => units.map(({ choices }, index) => choices[plan[index]!]!);
+  function valueOf(plan: readonly number[]): number {
+    const key = plan.join();
+    const before = known.get(key);
+    if (before !== undefined) return before;
+    const places = placesOf(plan);
     let value = 0;
-    plan.forEach((choice, index) => {
-      value += fire(now[index]![choice]!, enemiesLeft, 1) + position * candidates[index]![choice]!.position;
+    places.forEach(({ score, at }, index) => {
+      value += weights.position * score;
+      let isLed = false;
+      places.forEach(({ at: other }, friend) => {
+        if (friend === index) return;
+        const distance = distanceBetween(at, other);
+        if (distance < CROWD) value -= mind.weights.crowding / 2;
+        if (distance <= leaders[friend]!) isLed = true;
+      });
+      if (isLed && canBeLed[index]) value += mind.weights.command;
     });
-    answers.forEach((places, enemy) => {
-      let best = { worth: 0, destroyed: 0, unit: -1 };
-      for (const targets of places) {
-        for (let index = 0; index < plan.length; index += 1) {
-          const { worth, destroyed } = targets[index]![plan[index]!]!;
-          if (worth * unitsLeft[index]! > best.worth) best = { worth: worth * unitsLeft[index]!, destroyed, unit: index };
-        }
-      }
-      if (best.unit < 0) return;
-      value -= answer * enemiesLeft[enemy]! * best.worth;
-      unitsLeft[best.unit]! *= 1 - enemiesLeft[enemy]! * best.destroyed;
-    });
-    plan.forEach((choice, index) => {
-      value += following * fire(later[index]![choice]!, enemiesLeft, unitsLeft[index]!);
-    });
+    const left = new Map<string, number>();
+    for (const { stops } of places) for (const [id, share] of stops ?? []) left.set(id, (left.get(id) ?? 1) * (1 - weights.shots * share));
+    value += mind.weights.objective * campaign.valueOf(new Map(units.map(({ unit }, index) => [unit.id, places[index]!.at])), weights.shots > 0 ? { left } : {});
+    known.set(key, value);
     return value;
   }
 
-  const fits = (plan: number[], index: number, choice: number) => {
-    const { at, pace } = candidates[index]![choice]!;
-    return !pace || plan.every((other, unit) => unit === index || distanceBetween(candidates[unit]![other]!.at, at) >= ROOM);
+  const fits = (plan: readonly number[], index: number, choice: number) => {
+    const { at, pace } = units[index]!.choices[choice]!;
+    return !pace || plan.every((other, friend) => friend === index || distanceBetween(units[friend]!.choices[other]!.at, at) >= ROOM);
   };
-  /** Improves a plan one unit at a time, until nothing changes. */
-  function improve(plan: number[]): { plan: number[]; value: number } {
+
+  /** Changes a plan one unit at a time, and then two at once, while it improves. */
+  function improve(plan: number[], hasPairs: boolean): { plan: number[]; value: number } {
     let value = valueOf(plan);
+    const attempt = (next: number[]) => {
+      const nextValue = valueOf(next);
+      if (nextValue <= value + 1e-6) return false;
+      [plan, value] = [next, nextValue];
+      return true;
+    };
+    const improvePair = () => {
+      for (let first = 0; first < plan.length; first += 1) {
+        for (let second = first + 1; second < plan.length; second += 1) {
+          for (let one = 0; one < units[first]!.choices.length; one += 1) {
+            for (let other = 0; other < units[second]!.choices.length; other += 1) {
+              if (one === plan[first] || other === plan[second]) continue;
+              if (known.size >= MOST_PLANS) return false;
+              const next = plan.map((old, unit) => (unit === first ? one : unit === second ? other : old));
+              if (fits(next, first, one) && fits(next, second, other) && attempt(next)) return true;
+            }
+          }
+        }
+      }
+      return false;
+    };
     for (let sweep = 0; sweep < SWEEPS; sweep += 1) {
       let hasChanged = false;
       for (let index = 0; index < plan.length; index += 1) {
-        for (let choice = 0; choice < candidates[index]!.length; choice += 1) {
-          if (choice === plan[index] || !fits(plan, index, choice)) continue;
-          const next = plan.map((old, unit) => (unit === index ? choice : old));
-          const nextValue = valueOf(next);
-          if (nextValue > value + 1e-9) [plan, value, hasChanged] = [next, nextValue, true];
+        for (let choice = 0; choice < units[index]!.choices.length; choice += 1) {
+          if (choice !== plan[index] && fits(plan, index, choice) && attempt(plan.map((old, unit) => (unit === index ? choice : old)))) hasChanged = true;
         }
       }
-      if (!hasChanged) break;
+      // When no unit improves it alone, two may do it together.
+      if (!hasChanged && !(hasPairs && improvePair())) break;
     }
     return { plan, value };
   }
 
-  const staying = candidates.map((places) => Math.max(0, places.findIndex(({ pace }) => !pace)));
+  const staying = units.map(() => 0);
   /** Everyone goes where a criterion says, if there is room. */
-  const startBy = (value: (place: Place) => number) => {
+  const startBy = (value: (place: Choice) => number) => {
     const plan = [...staying];
-    candidates.forEach((places, index) => {
-      places.map((place, choice) => ({ choice, value: value(place) })).sort((a, b) => b.value - a.value)
+    units.forEach(({ choices }, index) => {
+      choices.map((place, choice) => ({ choice, value: value(place) })).sort((a, b) => b.value - a.value)
         .some(({ choice }) => fits(plan, index, choice) && ((plan[index] = choice), true));
     });
     return plan;
   };
-  const best = [staying, startBy(({ score }) => score), startBy(({ shot, next }) => shot + next), startBy(({ threat }) => -threat)]
-    .map(improve).reduce((a, b) => (b.value > a.value ? b : a));
-  return {
-    value: best.value,
-    alive: aliveIn(view),
-    places: Object.fromEntries(units.map(({ id }, index) => {
-      const { at, angle, pace } = candidates[index]![best.plan[index]!]!;
-      return [id, { at, angle, pace }];
-    })),
-  };
+  const objectives = (view.objectives ?? []).map((_, j) => j);
+  const near = ({ turns }: Choice, wanted: readonly number[]) => -Math.min(FAR, ...wanted.map((j) => turns[j]!));
+  const starts = [
+    staying,
+    startBy(({ score }) => score),
+    startBy((place) => 10 * near(place, objectives) + 0.01 * place.score),
+    // Everything against one, and everything except one.
+    ...objectives.map((j) => startBy((place) => 10 * near(place, [j]) + 0.01 * place.score)),
+    ...(objectives.length > 2 ? objectives.map((j) => startBy((place) => 10 * near(place, objectives.filter((other) => other !== j)) + 0.01 * place.score)) : []),
+  ];
+  const best = starts.map((plan) => improve(plan, false)).reduce((a, b) => (b.value > a.value ? b : a));
+  return placesOf(improve(best.plan, true).plan);
 }
+
+/** Points that a side would win if each enemy were not there, for choosing targets. */
+export function stakesOf(mind: Mind, side: Side, weights: PlanWeights, enemies: readonly Placed[]): ReadonlyMap<string, number> {
+  const campaign = campaignOf(mind, side, weights);
+  const now = campaign.valueOf(new Map());
+  return new Map(enemies.map(({ id }) => [id, Math.max(0, campaign.valueOf(new Map(), { without: id }) - now)]));
+}
+
+/** Everything of the enemies that the places of a unit depend on, and of itself. */
+export const situationOf = (view: BattleView, unit: Placed, risk: number) =>
+  JSON.stringify(['places', unit, view.playerTurn, risk, view.units.filter(({ side, status }) => side !== unit.side || status === 'destroyed')]);

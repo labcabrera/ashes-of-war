@@ -5,7 +5,7 @@ What the engine already gives:
 - `follows(battle, order, rules)` is the only way to change a battle, and refuses what is not allowed. A computer that only gives orders cannot break the rules.
 - `planShot`, `impactFor`, `saveFor`, `reachOf`, `planMove` and `coverOf` answer what a person would look at, without changing anything.
 - Nothing is hidden in a battle, so both sides see the same.
-- The winner is who destroys more cost, with a draw below 10 %. There are no objectives and the battle lasts 6 rounds.
+- Battles are won with points, for controlling objectives and destroying units (`score-with-objectives`). Those saved before are won by the cost destroyed.
 
 What makes it hard:
 
@@ -56,7 +56,7 @@ values with averages (`planShot`) and checks movements with `planMove`, which ro
 | --- | --- |
 | **Scores of candidates, one unit at a time (chosen)** | Fast, explained by its parts, follows any change of the rules, and already proven in the prototype |
 | Fixed rules or behaviour trees | Easy to start, but they grow with each kind of unit, and values are already in the rules |
-| Minimax or Monte Carlo tree search over every order | Too many orders and dice for each turn at 190 ms for each unit. The hard level looks ahead, but only over a few whole plans (decision 7) |
+| Minimax or Monte Carlo tree search over every order | Too many orders and dice for each turn at 190 ms for each unit. The hard level looks ahead in a small model of the battle (decision 7) |
 | Machine learning | Needs training again with each change of the balance, and a model to download |
 | A language model | Needs a service, which the project does not allow, and is slow and hard to test |
 
@@ -98,25 +98,39 @@ It never concedes, never adds modifiers and never chooses another cover: those a
 Every level has the same dice, values and information. They differ in the weights of `src/data/opponent.json` and in how far they look: the easy one hardly counts the threat, does not use the plan of the turn, and chooses at random among the best options within a margin; the normal one is the algorithm above; the hard one also looks ahead. The random part comes from the id of the battle, the turn and the unit, never from
 the dice of the battle: so it neither changes the next rolls nor reads them. Bonuses to the dice were discarded: they would teach wrong rules.
 
-### 7. The hard level plans ahead
+### 7. The hard level plans the battle
 
-> The trial (`plan.ts`) compares plans with averages instead of rolling dice for each one, which was too slow and noisy. It is paused since
-> battles are now won by the points of `score-with-objectives`. This section has to be reviewed then.
+Battles are won with points, and nearly all of them come from the objectives: in eight battles between normal levels each side scored
+between 68 and 149 points, and at most 6 of them were for destroying units. An objective is worth up to 18 points a turn (10 at the start of the next turn, 3 at the end of this
+one and 5 for taking it), and a destroyed unit 1 to 3. The normal level counts in cost destroyed, and unit by unit. The hard one counts in **points of
+the battle, for the whole side and until the last turn**.
 
-It chooses among whole plans for the side, not among orders, at the start of its movement phase:
+**The battle on paper** (`campaign.ts`). A small model of what is left of the battle, without dice, where each unit is a place, a strength and the turns that it
+needs to reach each objective over the real terrain. From the places of a plan it scores the turn, and then both sides go on by turns until the end:
+each unit goes where it adds the most to the control of the objectives, shots wear down who holds them, and the points are those of the rules. The rival
+is played with the same policy, so a plan is judged by how it stands the best answer that the model knows.
 
-1. **Plans.** Between 6 and 10: hold, advance together, go round by the left or by the right, concentrate on one of the two most valuable enemies in reach, protect what is most threatened, and what the normal level would do. A plan gives each unit a goal and a target.
-2. **Realisation.** Each plan is turned into movements with the scores of the movement phase and other weights. `reachOf`, the slowest part, does not depend on the plan and is calculated once for each unit and pace while nobody has moved.
-3. **Looking ahead.** Each one is played on: its own shots, the turn of the enemy and its own next shots. The enemy answers with a quick version of the normal level, with few places for each unit. Dice are rolled several times with **dice of its own**, the same ones for every plan, so that luck does not decide between them.
-4. **Choice.** The best average of cost destroyed less cost lost, with the posture of the turn, and a penalty for plans whose bad results are very bad.
+**The plan** (`plan.ts`), in the movement phase:
 
-`imagine(view, seed)` is the only way to get a battle that can be played on, and its dice never come from the real battle.
+1. For each unit, a few places: the best ones for its shots and its safety, the best ones of each objective that it can reach or approach, and staying.
+2. The value of a plan is `points × objective + tactical value of each place`. The points are those of the battle on paper, and the rest are the scores of the normal level without its objectives.
+3. From several first plans (staying, each one by itself, and all to some of the objectives), units are changed one by one while the plan improves. The best plan is also tried with changes of two units at once.
 
-The plan is **saved** with the battle until the turn ends. Calculated again after some movements it could change, and units would go back and forth. It is only made again when it stops making sense: a unit of the plan or its target is lost, or a shot on watch stops it. The deployment uses the same idea with fewer plans.
+**The rest of the turn** uses the same model: a target is also worth the points that the rival would lose without it, so what holds an objective is shot at
+first. The deployment looks at each place with the turns that it takes to reach the objectives.
 
-The work is limited by the **number of plans and rolls, not by the clock**, so that the decision is the same on any computer. The aim is under 10 seconds for the plan of 10 units on a desktop computer, with a notice that it is thinking.
+**It is made again before each order**, with what is left to move. The plan that was being followed is one of the first ones, or is found again because the units that have
+already moved cannot change. So a decision depends only on the battle: it reacts to what a shot on watch changes, and nothing new has to be saved. Saving the plan was discarded, since it needed another version of the saved battles.
 
-**This level has not been tried in the prototype.** Its first task is a trial: it has to beat the normal one in at least 60 % of the battles that are not drawn, in 200 battles or more, within that time. Otherwise the number of plans and rolls, or the approach, is reviewed with the owner before going on.
+The work is limited by the **number of places and of changes, not by the clock**, so that the decision is the same on any computer.
+
+| Discarded | Why |
+| --- | --- |
+| Looking ahead two turns by shots only (first trial) | It won 48 to 59 % with the old scoring, and it does not see the control that several units win together |
+| Playing whole turns with the real rules for each plan | A turn takes about 0.7 seconds with the normal level, and hundreds of plans are compared |
+
+It has to beat the normal level in at least 60 % of 200 battles or more, with dice that were not used to choose its weights. It is also tried against the other players of
+the tournament, so that it does not only learn to beat one of them.
 
 ### 8. In a Web Worker
 
@@ -125,7 +139,7 @@ stay before finding one that moves. The time limit has to allow for that on slow
 
 190 ms for each unit, up to 600, would freeze the table. The worker receives the rules once and then a view for each question, so the catalogue is not bundled twice. An answer for a battle that has changed is ignored.
 
-It never stops the battle: an order that is refused, an error or taking too long (5 seconds, or 30 for the plan of the hard level) are answered with the simplest valid order (pass, end the phase, or place the unit automatically). There is a limit of orders for each turn. If the worker cannot start, the application says so and offers to take over the side.
+It never stops the battle: an order that is refused, an error or taking too long (5 seconds, or 20 at the hard level, whose first movement looks at the places of the whole side) are answered with the simplest valid order (pass, end the phase, or place the unit automatically). There is a limit of orders for each turn. If the worker cannot start, the application says so and offers to take over the side.
 
 ### 9. How its turn is seen
 
@@ -153,8 +167,8 @@ An attack is saved when it ends, as now. After reloading in the middle, the comp
 
 ### 11. What is saved
 
-`Force` gets `computer?: { level, isAway? }`. The version goes to 7, and versions 1 to 6 are read without changes. `isAway` says that a person has taken over the side, so that it can be given back with its level. The `plan` of the hard
-level comes with it, in version 11: it only exists during its turn, and taking over the side drops it.
+`Force` gets `computer?: { level, isAway? }`. The version goes to 7, and versions 1 to 6 are read without changes. `isAway` says that a person has taken over the side, so that it can be given back with its level. The hard level
+needs nothing else, since its plan is made from the battle.
 
 `concede` ends the battle for the side that has to decide. During the turn of the computer that would make it concede, so the order gets the side.
 
@@ -176,7 +190,7 @@ First results, with four lists against themselves on the four maps:
 
 ## Risks / Trade-offs
 
-- **It can be too passive when it is winning**, since there are no objectives → the posture never stops shooting nor looking for better places; objectives would be the real answer, in another change.
+- **The battle on paper is only a model** → the places that it compares come from the real rules, and the tournament decides what stays in it.
 - **Greedy units do not coordinate a flank** → the order of the units and the score of the side armour help; only the hard level plans one.
 - **The hard level can be too slow or not better** → it is tried before building its screen, and the other two do not depend on it.
 - **Many stops for dice in the turn of the computer** → rolls at random need one press, and the groups of the player are only those of their units.

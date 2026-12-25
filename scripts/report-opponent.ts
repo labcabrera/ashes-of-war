@@ -62,7 +62,7 @@ function playGames({ players, games, dice, layout }: Job): Result[] {
     const pair = Math.floor(game / 2);
     const first = (game % 2) as Side;
     const list = { name: 'List', nodes: LISTS[Math.floor(pair / maps.length) % LISTS.length]!.map((unitId, index) => ({ id: String(index), kind: 'unit' as const, label: '', parentId: null, unitId, quantity: 1 })) };
-    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], layout: layouts[(pair + Math.floor(pair / maps.length)) % layouts.length], dice: dice + pair, rulesetVersion: '' }, rules.units);
+    let battle: Battle = createBattle({ id: `game-${pair}`, map: { ...maps[pair % maps.length]!, name: 'Map', savedAt: '' }, armies: [list, list], layout: layouts[(pair + Math.floor(pair / maps.length) + Math.floor(pair / (maps.length * LISTS.length))) % layouts.length], dice: dice + pair, rulesetVersion: '' }, rules.units);
     const result: Result = { game, points: 0, pointsLost: 0, destroyed: 0, lost: 0, orders: 0, refused: 0, slowest: 0, thinking: 0 };
     while (battle.phase !== 'finished') {
       const view = viewOf(battle);
@@ -115,14 +115,21 @@ async function main() {
   // Battles of a pair only change the sides, so what one side of the map gives is taken out.
   const pairs = Array.from({ length: Math.floor(total / 2) }, (_, pair) => results.filter(({ game }) => Math.floor(game / 2) === pair));
   const gains = pairs.map((pair) => pair.reduce((all, { destroyed, lost }) => all + destroyed - lost, 0) / pair.length);
-  const mean = gains.reduce((all, gain) => all + gain, 0) / gains.length;
-  const error = Math.sqrt(gains.reduce((all, gain) => all + (gain - mean) ** 2, 0) / Math.max(1, gains.length - 1) / gains.length);
+  const estimate = (values: number[]) => {
+    const mean = values.reduce((all, value) => all + value, 0) / values.length;
+    return { mean, error: Math.sqrt(values.reduce((all, value) => all + (value - mean) ** 2, 0) / Math.max(1, values.length - 1) / values.length) };
+  };
+  const { mean, error } = estimate(gains);
+  // With fewer battles, it tells two players apart better than who wins.
+  const margin = estimate(pairs.map((pair) => pair.reduce((all, { points, pointsLost }) => all + points - pointsLost, 0) / pair.length));
+  if (gains.length > 1) console.log(`  difference of ${margin.mean.toFixed(1)} points for each battle, with an error of ${margin.error.toFixed(1)}`);
   if (gains.length > 1) console.log(`  difference of ${(100 * mean).toFixed(1)} points of every 100 of cost, with an error of ${(100 * error).toFixed(1)}`);
   const maps = globSync('src/data/maps/*.json').sort();
   const share = (name: string, group: Result[]) => {
     const [wins, losses] = [0, 1].map((side) => group.filter(({ winner }) => winner === side).length) as [number, number];
     const gain = group.reduce((all, { destroyed, lost }) => all + destroyed - lost, 0) / Math.max(1, group.length);
-    return `    ${name}: ${wins} / ${group.length - wins - losses} / ${losses}, ${(100 * gain).toFixed(1)} points`;
+    const margin = group.reduce((all, { points, pointsLost }) => all + points - pointsLost, 0) / Math.max(1, group.length);
+    return `    ${name}: ${wins} / ${group.length - wins - losses} / ${losses}, ${margin.toFixed(1)} points, ${(100 * gain).toFixed(1)} of every 100 of cost`;
   };
   console.log('  by list and by map, won / drawn / lost:');
   LISTS.forEach((list, index) => console.log(share(list[0]!, results.filter(({ game }) => Math.floor(Math.floor(game / 2) / maps.length) % LISTS.length === index))));

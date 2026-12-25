@@ -168,3 +168,18 @@ test('a person takes over the side of the computer, gives it back and concedes',
   await page.getByRole('alertdialog').getByRole('button', { name: 'Concede' }).click();
   await expect(page.getByRole('region', { name: /Side B: Computer \(Soviets\)/ })).toBeVisible();
 });
+
+test('the hard level is chosen, and sends enough units to an objective', async ({ page }) => {
+  await keepBattle(page, 'movement', 1, [piece('0-1', RIFLES, [31, 24]), piece('1-1', GRENADIERS, [46, 20]), piece('1-2', GRENADIERS, [46, 28])], {
+    forces: [{ name: 'Germans', cost: 500 }, { name: 'Soviets', cost: 500, computer: { level: 'hard' } }],
+    playerTurn: 12, objectives: [{ id: '1', x: 36, y: 24 }], held: [0],
+  });
+  await setSpeed(page, 'fast');
+  await page.goto('/battles');
+  await expect(page.getByText(/against the computer, hard level/)).toBeVisible();
+  await page.goto('/battles/b1');
+  await expect.poll(async () => {
+    const { units } = await saved(page);
+    return units.filter(({ side, at }: { side: number; at: { x: number; y: number } }) => side === 1 && Math.hypot(at.x - 36, at.y - 24) <= 6).length;
+  }, { timeout: 30_000 }).toBe(2);
+});

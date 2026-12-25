@@ -2,13 +2,13 @@
  * Shots, what is done instead of shooting, and the answers of the units on watch.
  */
 import type { Point } from '../../map/types.ts';
-import { bearing, commandOf, distanceBetween, isPlaced, profileOf, type Placed } from '../field.ts';
+import { commandOf, distanceBetween, isPlaced, profileOf, type Placed } from '../field.ts';
 import { leastDisorder } from '../fire.ts';
-import { turnsOf } from '../objectives.ts';
-import { MAX_DISORDER, type Action, type BattleView, type Order } from '../types.ts';
+import { MAX_DISORDER, type Action, type BattleView, type Order, type Side } from '../types.ts';
 import { withLuck } from './choose.ts';
 import { seenFrom, threatsTo } from './places.ts';
-import type { Mind } from './types.ts';
+import { stakesOf } from './plan.ts';
+import { isPlanned, type Mind } from './types.ts';
 import { asCombat, choicesOf, enemiesOf, nearestTo, rested, volleyOf } from './worth.ts';
 
 /** Shots that take less than this are not worth it. */
@@ -18,20 +18,18 @@ const ADVANCES = [0, 4, 8] as const;
 
 const ownUnits = (view: BattleView) => view.units.filter(isPlaced).filter(({ side }) => side === view.active);
 
-/** What each enemy could take from the side in its next turn from where it is, if there is one. */
-function dangersOf({ view, rules, weights, ...mind }: Mind, enemies: readonly Placed[]): ReadonlyMap<string, number> | undefined {
-  if (!weights.plan?.danger || view.playerTurn >= 2 * turnsOf(view, rules)) return undefined;
-  const units = ownUnits(view);
-  return new Map(enemies.map((enemy) => [enemy.id, weights.plan!.danger * Math.max(0, ...units.map((unit) => {
-    const turned = { ...rested(enemy), angle: bearing(enemy.at, unit.at) };
-    return volleyOf({ ...mind, view, rules, weights }, asCombat(view, turned), turned, [unit]);
-  }))]));
+/** With a plan, what each enemy is worth for the objectives, besides its cost. */
+function stakesFor(mind: Mind, side: Side): ReadonlyMap<string, number> | undefined {
+  const { view, weights } = mind;
+  if (!isPlanned(mind) || !weights.plan!.stakes) return undefined;
+  const stakes = stakesOf(mind, side, weights.plan!, enemiesOf(view, side));
+  return new Map([...stakes].map(([id, points]) => [id, points * weights.objective * weights.plan!.stakes]));
 }
 
 /** The best shot of the whole side. After it, everything is thought again. */
 export function combatOrder(known: Mind): Order {
   const { view } = known;
-  const mind = { ...known, dangers: dangersOf(known, enemiesOf(view, view.active)) };
+  const mind = { ...known, dangers: stakesFor(known, view.active) };
   const targets = enemiesOf(view, view.active);
   const options = ownUnits(view)
     .flatMap((unit) => choicesOf(mind, view, unit, targets).map((choice) => ({ ...choice, unit, gain: choice.worth })))

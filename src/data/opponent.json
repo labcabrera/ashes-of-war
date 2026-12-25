@@ -34,6 +34,42 @@
       "scarce": 0.8,
       "posture": 0.5,
       "precision": 1
+    },
+    "hard": {
+      "organisation": 0.3,
+      "finish": 0.4,
+      "objective": 5,
+      "nextShot": 0.3,
+      "threat": 0.3,
+      "closer": { "assault": 0.03, "support": 0, "command": 0.01 },
+      "cover": 0.2,
+      "command": 0.3,
+      "crowding": 0.2,
+      "move": 0.3,
+      "watch": 0.5,
+      "aim": 0.4,
+      "scarce": 0.8,
+      "posture": 0.5,
+      "precision": 1,
+      "plan": {
+        "places": 16,
+        "position": 2.2,
+        "hurry": 5,
+        "near": 2,
+        "stakes": 0.5,
+        "zone": 0.1,
+        "shots": 0.7,
+        "keep": 0.6,
+        "later": 0.4,
+        "arrive": 0.7,
+        "effort": 1,
+        "wear": 0.45,
+        "worn": 0.5,
+        "range": 30,
+        "focus": 3,
+        "shaken": 0.4,
+        "trust": 0.75
+      }
     }
   }
 }

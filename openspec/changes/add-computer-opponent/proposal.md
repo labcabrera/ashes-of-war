@@ -11,7 +11,7 @@ A battle needs two people at the same screen. Someone alone can only play both s
 - The player can take over the side of the computer, or give it back, at any moment of the battle.
 - A tool for the owner plays battles between two computers and reports who wins and what they destroy.
 
-Left out: lists built by the computer, objectives and scenarios, both sides played by the computer on the screen, and playing online.
+Left out: lists built by the computer, both sides played by the computer on the screen, and playing online.
 
 ## Capabilities
 
@@ -28,5 +28,5 @@ Left out: lists built by the computer, objectives and scenarios, both sides play
 - New `src/domain/battle/opponent/`, without React, DOM or data. It only gives orders: the rules do not change.
 - New `src/data/opponent.json`, with the weights of each level. They are a draft of the owner.
 - A Web Worker with its hook, and changes in `BattleSetup`, `BattleGame` and `RollDialog`.
-- Saved battles go from version 6 to 7, with who plays each side and the plan of the turn of the computer. Those from before are read as played by two people.
+- Saved battles go from version 6 to 7, with who plays each side. Those from before are read as played by two people.
 - No new dependencies, services or network: it works in a static site.

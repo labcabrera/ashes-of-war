@@ -2,27 +2,52 @@
  * What the computer needs to play a side: how it weighs things, and what it remembers while it thinks.
  */
 import type { BattleRules, BattleView } from '../types.ts';
-import type { Plan } from './plan.ts';
+import type { Atlas } from './campaign.ts';
 import type { Memory } from './average.ts';
 
-export const LEVELS = ['easy', 'normal'] as const;
+export const LEVELS = ['easy', 'normal', 'hard'] as const;
 export type Level = (typeof LEVELS)[number];
 
-/** How a plan for the whole side is compared with others. */
-export interface PlanWeights {
-  /** Places of each unit, and of each enemy in its answer, that are compared. */
+/** How the rest of the battle is imagined. All of them are shares. */
+export interface CampaignWeights {
+  /** Chance of keeping an objective in the turn of the rival with one more unit. Each other one covers the same share of what is left. */
+  keep: number;
+  /** What an objective loses for each turn that a unit needs to arrive. */
+  later: number;
+  /** Chance of each unit of arriving, or of still going, where it would go in the next turns. */
+  arrive: number;
+  /** Points that leaving an objective has to improve. */
+  effort: number;
+  /** Share of the wear of the shots at a usual distance that is expected. */
+  wear: number;
+  /** What a unit that is shaken counts for the next turns. */
+  shaken: number;
+  /** What a unit without organisation loses of its strength. */
+  worn: number;
+  /** Inches up to which units shoot at each other. */
+  range: number;
+  /** How many times more a target that holds an objective is worth. */
+  focus: number;
+  /** What each turn counts, next to the previous one, since the more distant ones are less sure. */
+  trust: number;
+}
+
+/** How the plans of the hard level are compared. */
+export interface PlanWeights extends CampaignWeights {
+  /** Places of each unit that are compared. */
   places: number;
-  answers: number;
-  /** What the answer of the enemy counts, over the threat. */
-  answer: number;
-  /** What the shots of the next turn count. */
-  next: number;
-  /** What stopping a target counts, by what it could do in its next turn. */
-  danger: number;
-  /** What the enemies that are still to be deployed count, at the places where they could be. */
-  guess: number;
-  /** What the rest of a place counts: coming closer, cover, command and room. */
+  /** What the shots and the safety of a place count. */
   position: number;
+  /** What a turn less to an objective is worth when those places are chosen. */
+  hurry: number;
+  /** What a turn less to the nearest objective is worth when units are deployed. */
+  near: number;
+  /** Share of what the shots of a plan could stop that is expected. 0 uses the usual wear. */
+  shots: number;
+  /** Share of the points that a target gives to the rival that stopping it is worth. */
+  stakes: number;
+  /** What a point of the battle is worth when the zone is chosen. */
+  zone: number;
 }
 
 /** Values of src/data/opponent.json. Scores are points of cost. */
@@ -57,7 +82,7 @@ export interface Weights {
   posture: number;
   /** Chooses at random among the options that are this share of the best one, or better. 1 always takes the best one. */
   precision: number;
-  /** Without it, each unit decides by itself. */
+  /** Only the hard level has it. Without it, each unit decides by itself. */
   plan?: PlanWeights;
 }
 
@@ -65,12 +90,15 @@ export interface Mind {
   view: BattleView;
   rules: BattleRules;
   weights: Weights;
-  /** What each enemy could take in its next turn, when stopping it matters. */
+  /** What stopping each enemy is worth, besides its cost. */
   dangers?: ReadonlyMap<string, number>;
   /** Averages of shots already calculated. */
   memory: Memory;
   /** Places already looked at, by everything that they depend on. */
   places: Map<string, unknown>;
-  /** The plan of the turn. */
-  plans: Map<string, Plan>;
+  /** The ways to the objectives of each battle. */
+  atlases: Map<string, Atlas>;
 }
+
+/** Whether the side is played with a plan. Battles saved without objectives have none. */
+export const isPlanned = ({ weights, view }: Pick<Mind, 'weights' | 'view'>): boolean => weights.plan !== undefined && (view.objectives?.length ?? 0) > 0;

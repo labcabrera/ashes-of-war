@@ -9,8 +9,8 @@ import type { Level } from '../domain/battle/opponent/types';
 import type { BattleView, Order } from '../domain/battle/types';
 import type { Answer, Question } from '../workers/opponent.worker';
 
-/** Milliseconds to decide an order, and to load the worker. */
-export const ORDER_LIMIT = 5000;
+/** Milliseconds to decide an order, and to load the worker. The first movement of a plan looks at the places of every unit. */
+export const ORDER_LIMIT: Record<Level, number> = { easy: 5000, normal: 5000, hard: 20_000 };
 export const START_LIMIT = 20_000;
 
 const newWorker = () => new Worker(new URL('../workers/opponent.worker.ts', import.meta.url), { type: 'module' });
@@ -62,7 +62,7 @@ export function createOpponentClient(create: () => Worker = newWorker): Opponent
       stop();
       question = late;
       giveUp('it takes too long');
-    }, ORDER_LIMIT);
+    }, ORDER_LIMIT[level]);
     worker.postMessage({ type: 'ask', id, view, level } satisfies Question);
   }
 

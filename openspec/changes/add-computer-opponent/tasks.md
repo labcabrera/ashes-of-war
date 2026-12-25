@@ -24,10 +24,14 @@ Each group leaves the application working. The computer can be chosen on the scr
 
 ## 4. Hard level
 
-- [ ] 4.1 Trial: plans, `imagine` and quick answer of the enemy, against the normal level in 200 battles or more. Review with the owner if it does not win 60 % in time. *Paused: the preliminary planner is in `plan.ts`, without a result, and has to be adapted to the objectives of `score-with-objectives`*
-- [ ] 4.2 Following the plan, saved in version 11, and making another one when it fails
-- [ ] 4.3 Deployment with plans
-- [ ] 4.4 Scenes of the specification, and the same plan for the same battle
+- [x] 4.1 Battle on paper: turns to each objective over the terrain, control, wear and points until the end; verify the points against the rules in simple scenes
+- [x] 4.2 Plan of the movement with it, made again before each order; verify the same order for the same battle, with other dice and after reloading
+- [x] 4.3 Targets and deployment that count the points of the battle
+- [ ] 4.4 Tournament with the points of each pair of battles, and weights tried in it; 60 % against normal in 200 battles with new dice, and better than normal against easy and still. Done except for still: 80 % against normal in 208 (+44 points), 83 % against easy (normal, 67 %), and 98 % against still, where normal wins 100 %
+- [x] 4.5 Hard level in `opponent.json`, on the screen in both languages, with its time in the worker
+- [x] 4.6 Scenes of the specification, a browser test, `docs`, `AGENTS.md` and the wiki
+- [x] 4.7 Lint, unit tests, build and browser tests
+- [ ] 4.8 Weights reviewed by the owner
 
 ## 5. Saved battles and dice
 

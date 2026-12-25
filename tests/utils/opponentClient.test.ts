@@ -59,7 +59,7 @@ it('goes on with a simple order when it fails or takes too long, and then starts
   await expect(failed).resolves.toEqual({ type: 'next' });
 
   const late = ask(battle, 'normal');
-  vi.advanceTimersByTime(ORDER_LIMIT);
+  vi.advanceTimersByTime(ORDER_LIMIT.normal);
   await expect(late).resolves.toEqual({ type: 'next' });
   expect(workers[0]!.isTerminated).toBe(true);
   void ask(battle, 'normal');

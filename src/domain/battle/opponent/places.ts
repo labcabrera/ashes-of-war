@@ -5,10 +5,11 @@ import { COVERS, type Point } from '../../map/types.ts';
 import type { Pace } from '../../types.ts';
 import { bearing, commandOf, coverOf, distanceBetween, isGun, isInfantry, profileOf, sightBlocker, type Placed } from '../field.ts';
 import { weaponsOf } from '../fire.ts';
-import type { BattleRules, BattleView } from '../types.ts';
+import { MAX_DISORDER, type BattleRules, type BattleView } from '../types.ts';
+import { averageShot } from './average.ts';
 import { objectiveGain } from './objectives.ts';
-import type { Mind } from './types.ts';
-import { asCombat, choicesOf, enemiesOf, friendsOf, nearestTo, rested, volleyOf } from './worth.ts';
+import { isPlanned, type Mind } from './types.ts';
+import { asCombat, choicesOf, enemiesOf, friendsOf, nearestTo, rested, volleyOf, type Choice } from './worth.ts';
 
 /** Enemies whose shots are counted at once: the rest will have other targets. */
 const MOST_SHOOTERS = 3;
@@ -70,6 +71,21 @@ export interface Place {
   next: number;
   threat: number;
   position: number;
+  /** Chance of leaving each enemy without shooting nor holding with the shots of this turn. Only for plans. */
+  stops?: ReadonlyMap<string, number>;
+}
+
+/** What some shots do to each target, together. */
+function stopsOf(mind: Mind, view: BattleView, unit: Placed, choices: readonly Choice[]): ReadonlyMap<string, number> {
+  const combat = asCombat(view, unit);
+  const stops = new Map<string, number>();
+  for (const { weapon, profile, target, isFull } of choices) {
+    const { destroyed, disorder } = averageShot(combat, mind.rules, unit, { weapon, profile, target, isFull }, mind.memory)!;
+    // Losing its organisation stops a unit only for a time, if it fails its check.
+    const stopped = destroyed + ((1 - destroyed) * disorder) / MAX_DISORDER / 2;
+    stops.set(target.id, 1 - (1 - (stops.get(target.id) ?? 0)) * (1 - stopped));
+  }
+  return stops;
 }
 
 /** How a unit would do at a place, after moving there with a pace or staying. `risk` is what the threat counts for now. */
@@ -80,11 +96,14 @@ export function placeOf(mind: Mind, view: BattleView, unit: Placed, at: Point, p
   const angle = facingAt(mind, view, unit, at, seen);
   const there: Placed = { ...rested(unit), at, angle, pace, dugIn: pace ? false : unit.dugIn };
   const later: Placed = { ...there, pace: undefined };
-  const best = (state: Placed) => choicesOf(mind, asCombat(view, state), state, seen).reduce((total, { worth }) => total + worth, 0);
-  const next = best(later);
+  const best = (choices: Choice[]) => choices.reduce((total, { worth }) => total + worth, 0);
+  const choicesAs = (state: Placed) => choicesOf(mind, asCombat(view, state), state, seen);
+  const nextChoices = choicesAs(later);
+  const next = best(nextChoices);
   const threat = threatsTo(mind, view, there, seen).slice(0, MOST_SHOOTERS).reduce((total, { worth }) => total + worth, 0);
 
-  const shot = pace ? best(there) : next;
+  const choices = pace ? choicesAs(there) : nextChoices;
+  const shot = best(choices);
   let position = 0;
   const nearest = nearestTo(at, enemies);
   if (nearest) {
@@ -93,8 +112,9 @@ export function placeOf(mind: Mind, view: BattleView, unit: Placed, at: Point, p
   }
   if (commandOf(asCombat(view, there), there, rules)) position += weights.command;
   position -= weights.crowding * friendsOf(view, unit).filter((friend) => distanceBetween(friend.at, at) < CROWD).length;
-  position += weights.objective * objectiveGain(mind, view, unit, at);
+  // With a plan, the objectives are counted for the whole side.
+  if (!isPlanned(mind)) position += weights.objective * objectiveGain(mind, view, unit, at);
   // Infantry pays for running, and everyone will be seen running.
   if (pace === 'dash' && isInfantry(unit, rules)) position -= (weights.organisation * profileOf(unit, rules).cost * rules.values.dashDisorder) / 6;
-  return { at, angle, pace, shot, next, threat, position, score: shot + weights.nextShot * next - risk * threat + position };
+  return { at, angle, pace, shot, next, threat, position, ...(isPlanned(mind) && { stops: stopsOf(mind, view, there, choices) }), score: shot + weights.nextShot * next - risk * threat + position };
 }

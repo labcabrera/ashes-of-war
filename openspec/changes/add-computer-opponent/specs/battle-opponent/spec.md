@@ -57,25 +57,33 @@ A player SHALL be able to choose between an easy, a normal and a hard level. The
 - **WHEN** the hard and the normal level play 200 battles or more with equal lists, changing sides
 - **THEN** the hard one wins at least 60 percent of those that are not drawn
 
-### Requirement: The hard level plans ahead
-At the hard level the computer SHALL compare several plans for its whole side before moving, looking at its shots, at the answer of the enemy and at its own next shots. It MUST follow the plan during its turn, and make another
-one only when the plan can no longer be followed. The dice that it imagines MUST NOT come from those of the battle.
+### Requirement: The hard level plans the battle
+At the hard level the computer SHALL compare plans for its whole side by the points that both sides would score until the end of the battle, counting the control that several units win together, the time that they need to arrive and the answer of
+the rival. It MUST think again before each order, and its decision MUST depend only on the battle. What it imagines MUST NOT come from the dice of the battle.
 
-#### Scenario: Going round a heavy tank
-- **WHEN** two T-34/76 face a Tiger I that they can hardly harm from the front, with a covered way to its side
-- **THEN** the plan takes at least one of them to its side
+#### Scenario: Two units are needed
+- **WHEN** a unit of the rival holds an objective, and two units of the computer can reach it but one would only tie
+- **THEN** both go to it
 
-#### Scenario: Bait
-- **WHEN** a movement allows a good shot now, but the enemy can destroy the unit in its turn and lose less
-- **THEN** another plan is chosen if there is one with a better balance
+#### Scenario: Enough units
+- **WHEN** an objective is safe with the units that it already has and another one can be won
+- **THEN** the units that are left go to the other one
 
-#### Scenario: The plan fails
-- **WHEN** a unit of the plan is destroyed by an enemy on watch
-- **THEN** the computer makes another plan with the units that have not moved
+#### Scenario: Last turn
+- **WHEN** it is the last turn and a unit can take an objective from the rival
+- **THEN** it goes there, whatever the fire that it would receive later
 
-#### Scenario: Thinking
-- **WHEN** the computer is making its plan
-- **THEN** the application says that it is thinking, and the table can be looked at meanwhile
+#### Scenario: Who holds an objective
+- **WHEN** a unit can shoot with the same effect at two equal enemies and only one of them gives the control of an objective to the rival
+- **THEN** it shoots at that one
+
+#### Scenario: Something changes during the turn
+- **WHEN** a unit is destroyed by an enemy on watch
+- **THEN** the units that have not moved follow a plan made without it
+
+#### Scenario: Battle without objectives
+- **WHEN** a battle saved before the objectives existed goes on
+- **THEN** the hard level plays it by the cost that it destroys and loses
 
 ### Requirement: The turn of the computer can be followed
 Each order of the computer SHALL be seen on the table and explained in the log. The player MUST be able to choose the speed, pause and go on one order at a time, also with the keyboard, and MUST be able to look at the table
@@ -94,7 +102,7 @@ and at the units meanwhile. What matters MUST be announced, and there MUST NOT b
 - **THEN** the computer waits until the player shoots or lets it pass
 
 ### Requirement: The computer never stops a battle
-The page MUST answer to the player while the computer decides. If a decision fails, is not allowed or takes more than 5 seconds, or 30 for a plan of the hard level, the battle SHALL go on with a simple valid order. If the computer cannot play
+The page MUST answer to the player while the computer decides. If a decision fails, is not allowed or takes more than 5 seconds (20 at the hard level), the battle SHALL go on with a simple valid order. If the computer cannot play
 at all, the application MUST say so and let the player take over its side.
 
 #### Scenario: Decision that takes too long
@@ -102,7 +110,7 @@ at all, the application MUST say so and let the player take over its side.
 - **THEN** the battle goes on with a simple valid order
 
 ### Requirement: A battle against the computer can be continued
-A battle left during the turn of the computer SHALL go on from the last order saved, with the same plan, decisions and rolls that it would have had. On a small screen, where battles are only read, the computer MUST NOT play.
+A battle left during the turn of the computer SHALL go on from the last order saved, with the same decisions and rolls that it would have had. On a small screen, where battles are only read, the computer MUST NOT play.
 
 #### Scenario: Reloading in its turn
 - **WHEN** the player reloads the page during the turn of the computer

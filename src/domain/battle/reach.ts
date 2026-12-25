@@ -5,7 +5,7 @@
 import { centreOf, terrainAt } from '../map/geometry.ts';
 import { isLine, MOVEMENT_CLASSES, type MapElement, type Point, type TerrainEffects } from '../map/types.ts';
 import type { Pace } from '../types.ts';
-import { bearing, closerCheck, distanceBetween, elementsOf, isPlaced, planMove, profileOf, unitsUnder, type Placed } from './field.ts';
+import { bearing, closerCheck, collisionAlong, distanceBetween, elementsOf, isPlaced, planMove, profileOf, type Placed } from './field.ts';
 import { isRefusal, type BattleRules, type BattleView } from './types.ts';
 
 /** Inches between the points that are tried. */
@@ -100,7 +100,6 @@ export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pa
   }
 
   const enemies = battle.units.filter((other) => isPlaced(other) && other.side !== unit.side) as Placed[];
-  const onlyEnemies = { ...battle, units: enemies };
 
   /** Share of the movement that a straight line uses. */
   function costOf(from: Point, to: Point): number {
@@ -111,6 +110,7 @@ export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pa
     const [left, right] = [Math.min(from.x, to.x) - NEAR, Math.max(from.x, to.x) + NEAR];
     const [top, bottom] = [Math.min(from.y, to.y) - NEAR, Math.max(from.y, to.y) + NEAR];
     const beside = enemies.filter(({ at }) => at.x > left && at.x < right && at.y > top && at.y < bottom);
+    let isOver: ((at: Point) => boolean) | undefined;
     let cost = 0;
     for (let part = 0; part < parts; part += 1) {
       const speed = speedNear(from.x + dx * (part + 0.5), from.y + dy * (part + 0.5));
@@ -118,7 +118,7 @@ export function reachOf(battle: BattleView, rules: BattleRules, unit: Placed, pa
       cost += length / parts / speed;
       const [x, y] = [from.x + dx * (part + 1), from.y + dy * (part + 1)];
       const isNear = beside.some(({ at }) => Math.abs(at.x - x) < NEAR && Math.abs(at.y - y) < NEAR);
-      if (isNear && unitsUnder(onlyEnemies, rules, unit, { x, y }, bearing(from, to)).length > 0) return Infinity;
+      if (isNear && (isOver ??= collisionAlong(rules, unit, bearing(from, to), beside))({ x, y })) return Infinity;
     }
     return cost;
   }

@@ -760,7 +760,8 @@
       "against": "against the computer, {{level}} level",
       "levels": {
         "easy": "easy",
-        "normal": "normal"
+        "normal": "normal",
+        "hard": "hard"
       },
       "thinking": "The computer is thinking",
       "playing": "The computer is playing",

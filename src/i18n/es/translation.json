@@ -760,7 +760,8 @@
       "against": "contra el ordenador, nivel {{level}}",
       "levels": {
         "easy": "fácil",
-        "normal": "normal"
+        "normal": "normal",
+        "hard": "difícil"
       },
       "thinking": "El ordenador está pensando",
       "playing": "Juega el ordenador",

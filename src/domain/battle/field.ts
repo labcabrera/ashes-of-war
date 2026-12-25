@@ -60,16 +60,32 @@ function corners(unit: BattleUnit, at: Point, angle: number, rules: BattleRules)
 
 /** Two rectangles are apart when they are along the direction of one of their sides. */
 function rectanglesOverlap(a: Point[], b: Point[]): boolean {
-  return [a, b].every((shape) =>
-    [0, 1].every((side) => {
-      const axis = { x: shape[side + 1]!.x - shape[side]!.x, y: shape[side + 1]!.y - shape[side]!.y };
-      const along = (points: Point[]) => points.map(({ x, y }) => x * axis.x + y * axis.y);
-      const [first, second] = [along(a), along(b)];
-      return Math.max(...first) > Math.min(...second) && Math.max(...second) > Math.min(...first);
-    }));
+  for (const shape of [a, b]) {
+    for (let side = 0; side < 2; side += 1) {
+      const [x, y] = [shape[side + 1]!.x - shape[side]!.x, shape[side + 1]!.y - shape[side]!.y];
+      let [leastA, mostA, leastB, mostB] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (let corner = 0; corner < 4; corner += 1) {
+        const [first, second] = [a[corner]!.x * x + a[corner]!.y * y, b[corner]!.x * x + b[corner]!.y * y];
+        leastA = Math.min(leastA, first);
+        mostA = Math.max(mostA, first);
+        leastB = Math.min(leastB, second);
+        mostB = Math.max(mostB, second);
+      }
+      if (mostA <= leastB || mostB <= leastA) return false;
+    }
+  }
+  return true;
 }
 
 const facingOf = (unit: BattleUnit, angle: number, rules: BattleRules) => (isInfantry(unit, rules) ? 0 : angle);
+
+/** Whether a unit that goes in a straight line would be over any of some others, which do not move. It is much faster than asking for each place. */
+export function collisionAlong(rules: BattleRules, unit: BattleUnit, angle: number, others: readonly Placed[]): (at: Point) => boolean {
+  if (others.length === 0) return () => false;
+  const shape = corners(unit, { x: 0, y: 0 }, facingOf(unit, angle, rules), rules);
+  const shapes = others.map((other) => ({ at: other.at, shape: corners(other, other.at, facingOf(other, other.angle, rules), rules) }));
+  return (at) => shapes.some((other) => distanceBetween(other.at, at) < 3 && rectanglesOverlap(shape.map(({ x, y }) => ({ x: x + at.x, y: y + at.y })), other.shape));
+}
 
 /** Units that occupy the place where another one would be. */
 export function unitsUnder(battle: BattleView, rules: BattleRules, unit: BattleUnit, at: Point, angle: number): BattleUnit[] {

@@ -179,6 +179,8 @@ One JSON file per entry, in `src/data/<kind>/<faction>/`. Faction folders use th
 - `opponent` decides for the computer: `decide` takes what is seen of a battle and gives one order. What only asks about a battle takes a `BattleView`, which has no dice: never give them to it.
   `average.ts` follows the steps of `resolveShot` without rolling, and a test compares both: change them together. Its decisions depend only on the battle; what a `Mind` remembers only saves time.
   `src/data/opponent.json` has the weights of each level, a draft of the owner. After changing them or the rules of fire, check them with `report:opponent`.
+  Only the hard level has a `plan`: `campaign.ts` plays the rest of the battle on paper, in points, and `plan.ts` chooses the places of the whole side with it. It is made again
+  before each order and never saved. If the points or the control of the objectives change, change `campaign.ts` too.
 - `players.ts` says who plays each side (`computer` of a force) and whose each die is (`rollerOf`): each side rolls its own. A new kind of roll has to be decided there.
   `useComputer` asks for the orders and follows them one by one, and `opponentClient` runs the worker (`src/workers`), which only imports the domain. What fails or takes too long gives `simplestOrder`.
 - Dice come from `dice.ts` and their state is part of the battle. Never use `Math.random`: reloading must not change a roll.
